@@ -96,6 +96,39 @@ Each tab lists one kind of object, and the property view below it shows the sele
 
 <img loading="lazy" alt="The Frame graph tab, with the forward pass selected and its render target previewed over the view" width="800" src="/img/user-manual/debugging/inspector/frame-graph.webp" />
 
+## Snapshots
+
+The Assets, Render targets, Meshes, Memory and Shaders tabs have a **Snapshots** section under their list. A snapshot records what the tab measures at one moment, and holds still while the application runs on. Use it to see where the bytes go, or compare two snapshots to see what grew in between.
+
+| Button | Description |
+|--------|-------------|
+| **Capture** | Takes a snapshot of the tab. |
+| **Compare** | Opens the two ticked snapshots as one treemap, marking what changed between them. |
+| **Delete** | Deletes the ticked snapshots. |
+| **Delete all** | Deletes every snapshot of the tab. |
+
+Click a snapshot to open it as a treemap in a tab of its own, at the end of the tab bar. Each item is a box sized by its bytes, inside a box for its group, such as a texture inside Textures, or a mesh inside the model file it came from. Several treemaps can be open at once: close one with the **×** on its tab, or with a middle click. A treemap takes the whole height of the panel; pop the panel out for more room.
+
+<img loading="lazy" alt="A treemap of the meshes of four models, with the tooltip of a mesh, and the Memory and Render targets treemaps open in tabs of their own" src="/img/user-manual/debugging/inspector/snapshots.webp" />
+
+- Click a group's name to open it, and a name in the trail above the treemap to go back up.
+- Hold <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on a Mac) and turn the mouse wheel, or pinch, to zoom at the pointer, and drag to move around. <kbd>+</kbd>, <kbd>-</kbd> and <kbd>0</kbd> zoom in, zoom out and fit.
+- Click an item to show it in the tab that lists it, such as a texture in the Textures tab or a buffer in the Memory tab.
+
+Compared, each box is the larger of the item's two sizes, with the bytes added marked red and the bytes removed striped green. **Size by change** sizes each box by how much it changed instead, and leaves out what did not change, which shows a small leak among large textures.
+
+What each tab measures:
+
+| Tab | Sizes | Grouped by |
+|-----|-------|------------|
+| **Assets** | The file of each asset, with its size from the project, or as the browser recorded its download. | Asset type |
+| **Render targets** | The video memory of each render target's attachments. Multisampled buffers, internal depth buffers and the swap chain are estimated from their dimensions. | Render target |
+| **Meshes** | The vertex and index buffers of each mesh. | Model file, or how the mesh was found |
+| **Memory** | The video memory of every texture and buffer on the device. | Kind of resource |
+| **Shaders** | The length of each shader's source. | Shader family, such as all the variants of the standard material |
+
+A snapshot keeps nothing of the application in memory, so it cannot hide a leak: an item destroyed since the snapshot is no longer listed, and clicking it says so. Snapshots last until the page is reloaded.
+
 ## Stepping Through a Frame
 
 The Frame graph tab can draw a frame one draw call at a time, to see how the image builds up and which draw puts what on the screen.
