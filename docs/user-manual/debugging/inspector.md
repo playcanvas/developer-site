@@ -1,6 +1,6 @@
 ---
 title: Inspector
-description: Inspect a running PlayCanvas application in a debug panel - its entities, cameras, assets, frame graph, GPU resources, scripts and shaders - step through the draws of a frame, and record its performance.
+description: Inspect a running PlayCanvas application in a debug panel - its entities, cameras, layers, assets, frame graph, GPU resources, scripts and shaders - step through the draws of a frame, and record its performance.
 ---
 
 The Inspector is a debug panel for a running PlayCanvas application. It docks over the canvas and shows the application's scene, GPU resources and rendered frames as they are now, with the properties of whatever you select updating live below.
@@ -15,7 +15,7 @@ Use it to answer questions such as:
 - Where does the video memory go?
 - Which frames are slow, and what holds them back?
 
-The Inspector only reads the application. The changes it makes are the ones you ask for: turning entities on and off, pausing and stepping the application, and view-only overrides (render modes, wireframe and a flown or orbited camera), which it removes when it closes.
+The Inspector only reads the application. The changes it makes are the ones you ask for: turning entities on and off, pausing and stepping the application, and view-only overrides (render modes, wireframe, a flown or orbited camera and hidden layers), which it removes when it closes.
 
 ## Adding the Inspector
 
@@ -82,6 +82,7 @@ Each tab lists one kind of object, and the property view below it shows the sele
 |-----|-------------|
 | **Hierarchy** | The entity tree, filtered by entity name, component or script name. The property view shows the selected entity's transform, every component and every script with its attributes, and the entity is outlined in the view. Each row's checkbox turns the entity on and off. |
 | **Cameras** | The cameras in render order, with where each draws. A render mode shows the scene's material inputs instead of the final image, such as albedo, world normals or lighting, for one camera or all of them, and the scene can be drawn in wireframe. |
+| **Layers** | The layer composition in the order it renders. The opaque and transparent halves of a layer have a row each, which counts the mesh instances of the half and the cameras rendering it, and is dimmed when it draws nothing. The property view shows where the layer's halves are in the composition, how each sorts, what it clears, its lights and mesh instances, and how many instances each camera drew of it in the last frame. **Hide** turns a layer off to see the view without it, and **Show all** turns the hidden layers back on. |
 | **Assets** | Every asset in the registry, with its file, its load state and what uses it. |
 | **Frame graph** | The passes that rendered the last frame, in order, with the layers, draws and render targets of each. **GPU timings** shows the time each pass takes on the GPU where the device can measure it, **Freeze** keeps showing the current frame while the application runs on, and **Preview** draws the selected pass's render target over the view. |
 | **Performance** | Records the frames of the application and charts their frame, CPU, GPU and script times, what loaded, memory and resources over time, with each frame on a timeline of its own. See [Inspector Performance](/user-manual/optimization/inspector-performance/). |
