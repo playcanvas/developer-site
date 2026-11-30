@@ -3,7 +3,7 @@ title: Organizations
 description: What a PlayCanvas Organization account is, how it differs from a personal account, and when your team should use one.
 ---
 
-An **Organization** is a shared account for teams. Instead of projects living under one person's personal account, they belong to the Organization, where an owner and any number of administrators manage its projects and people together, and the owner manages its billing. Organizations are available on the **Free plan**, with a paid plan when you need more.
+An **Organization** is a shared account for teams. Instead of projects living under one person's personal account, they belong to the Organization, where an owner and any number of administrators manage its projects and people together. Organizations are available on the **Free plan**, with a paid plan when you need more.
 
 ## What is an Organization?
 
