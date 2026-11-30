@@ -1,0 +1,64 @@
+/* Bottom left, clear of the back-to-top button (3rem wide, 1.3rem from the bottom right corner),
+   and one layer below the navbar so the mobile drawer covers it */
+.banner {
+  position: fixed;
+  left: 1.3rem;
+  bottom: 1.3rem;
+  z-index: calc(var(--ifm-z-index-fixed) - 1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: min(34rem, calc(100vw - 6.35rem));
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--ifm-global-shadow-md);
+  font-size: 0.9rem;
+}
+
+/* The link drops below the text when the two don't fit on one line */
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+/* Wrap Japanese between phrases, not mid-word (Chromium; needs the banner's lang attribute) */
+.text {
+  margin: 0;
+  word-break: auto-phrase;
+}
+
+.link {
+  flex-shrink: 0;
+}
+
+.close {
+  display: flex;
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding: 0.4rem;
+  border-radius: var(--ifm-global-radius);
+  color: var(--ifm-color-emphasis-700);
+}
+
+@media (hover: hover) {
+  .close:hover {
+    background: var(--ifm-color-emphasis-200);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .banner {
+    animation: rise var(--ifm-transition-slow) var(--ifm-transition-timing-default);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
