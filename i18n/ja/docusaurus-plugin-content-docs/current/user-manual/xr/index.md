@@ -28,10 +28,10 @@ XRアプリケーションは、最初はキャンバスに描画する普通の
 | [`XrManager`](https://api.playcanvas.com/engine/classes/XrManager.html)（`app.xr`） | 利用可能なセッションタイプの確認、セッションの開始と終了、カメラの駆動を行い、入力とすべてのXR機能へのアクセスを提供します |
 | [`CameraComponent#startXr`](https://api.playcanvas.com/engine/classes/CameraComponent.html#startxr)と`endXr` | カメラでセッションを開始、終了します |
 | [`XrSession`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-session.mjs)スクリプト | アプリケーションイベントに応じてセッションを開始、終了し、セッションの開始時にリグを配置し、ARではカメラを透明にします。[セッション](/user-manual/xr/sessions/#with-the-xrsession-script)を参照してください |
-| [`XrControllers`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-controllers.mjs)スクリプト | 各コントローラーと手のモデルを描画します。[はじめに](/user-manual/xr/using-webxr/#your-first-vr-scene)を参照してください |
-| [`XrNavigation`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-navigation.mjs)スクリプト | テレポートとサムスティックでユーザーを移動させます |
+| [`XrControllers`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-controllers.mjs)スクリプト | 各コントローラーと手のモデルを描画します。[コントローラー](/user-manual/xr/controllers/#controller-models)を参照してください |
+| [`XrNavigation`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-navigation.mjs)スクリプト | テレポートとサムスティックでユーザーを移動させます。[ロコモーション](/user-manual/xr/locomotion/#the-xrnavigation-script)を参照してください |
 | [`XrMenu`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-menu.mjs)スクリプト | ユーザーの手やコントローラーに表示するメニューです。[XRのUI](/user-manual/user-interface/xr/#xr-menus)を参照してください |
-| [`XrManipulation`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-manipulation.mjs)スクリプト | ユーザーが両手でシーンをつかみ、移動、回転、拡大縮小できるようにします |
+| [`XrManipulation`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-manipulation.mjs)スクリプト | ユーザーが両手でシーンをつかみ、移動、回転、拡大縮小できるようにします。[ポインティングとグラブ](/user-manual/xr/pointing-and-grabbing/#grabbing-the-world)を参照してください |
 
 これらのスクリプトは、npmの`playcanvas`パッケージの`scripts/esm/xr/`と、エンジンの[GitHubリポジトリ](https://github.com/playcanvas/engine/tree/main/scripts/esm/xr)にあります。[はじめに](/user-manual/xr/using-webxr/)では、それぞれの環境でこれらのスクリプトをアプリケーションに追加します。
 
@@ -59,8 +59,11 @@ XRアプリケーションは、最初はキャンバスに描画する普通の
 
 - [はじめに](/user-manual/xr/using-webxr/) - 各環境でのXRのセットアップと、最初のVRシーン
 - [セッション](/user-manual/xr/sessions/) - セッションタイプ、セッションの開始と終了、機能、参照空間、カメラリグ
-- [入力ソース](/user-manual/xr/input-sources/) - コントローラー、手、視線、画面のタップ
-- [ハンドトラッキング](/user-manual/xr/hand-tracking/) - ユーザーの手のジョイント
+- [入力ソース](/user-manual/xr/input-sources/) - コントローラー、手、画面のタップ、視線とピンチの各入力と、それらのレイとアクション
+- [コントローラー](/user-manual/xr/controllers/) - グリップポーズ、コントローラーのモデル、ボタン、サムスティック、ハプティクス
+- [ハンドトラッキング](/user-manual/xr/hand-tracking/) - ユーザーの手のジョイントとジェスチャー
+- [ポインティングとグラブ](/user-manual/xr/pointing-and-grabbing/) - オブジェクトのピッキング、グラブ、投げる操作と、シーンのグラブ
+- [ロコモーション](/user-manual/xr/locomotion/) - ユーザーのテレポート、移動、回転
 - [AR](/user-manual/xr/ar/) - ヒットテスト、アンカー、平面検出、メッシュ検出、深度センシングなど
 - [パフォーマンス](/user-manual/xr/optimizing-webxr/) - 解像度、フレームレート、フォービエーション、各フレームを時間内に収める方法
 - [テストとデバッグ](/user-manual/xr/testing/) - デスクトップブラウザでのヘッドセットのエミュレートと、デバイスでのテスト

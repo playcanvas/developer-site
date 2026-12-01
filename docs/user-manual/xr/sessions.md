@@ -144,7 +144,7 @@ While a session runs, the engine moves the session's camera. Every frame, it set
 That gives you two ways to move the user's view, which add together:
 
 - **The user moves their head.** The camera moves relative to the rig. Your code can read the camera's position and rotation, but anything it sets on them is overwritten.
-- **Your code moves the rig.** The user moves through the scene, as they do when they teleport or walk with a thumbstick. Moving the rig also moves the controllers and hands, which the engine reports relative to it. See [Input Sources](/user-manual/xr/input-sources/).
+- **Your code moves the rig.** The user moves through the scene, as they do when they teleport or walk with a thumbstick. See [Locomotion](/user-manual/xr/locomotion/). Moving the rig also moves the controllers and hands, which the engine reports relative to it. See [Input Sources](/user-manual/xr/input-sources/).
 
 Give the camera a parent entity, even if it never moves. If the camera is a child of the scene's root, the reference space's origin is at the scene's origin.
 

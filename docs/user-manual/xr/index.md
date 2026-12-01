@@ -28,10 +28,10 @@ The engine's XR manager does the work of a session, and a set of scripts that sh
 | [`XrManager`](https://api.playcanvas.com/engine/classes/XrManager.html) (`app.xr`) | Checks which session types are available, starts and ends sessions, drives the camera, and gives access to input and every XR feature |
 | [`CameraComponent#startXr`](https://api.playcanvas.com/engine/classes/CameraComponent.html#startxr) and `endXr` | Start and end a session on a camera |
 | [`XrSession`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-session.mjs) script | Starts and ends sessions in response to application events, places the rig when a session starts, and makes the camera transparent in AR. See [Sessions](/user-manual/xr/sessions/#with-the-xrsession-script) |
-| [`XrControllers`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-controllers.mjs) script | Draws a model of each controller and hand. See [Getting Started](/user-manual/xr/using-webxr/#your-first-vr-scene) |
-| [`XrNavigation`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-navigation.mjs) script | Moves the user by teleporting and with the thumbsticks |
+| [`XrControllers`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-controllers.mjs) script | Draws a model of each controller and hand. See [Controllers](/user-manual/xr/controllers/#controller-models) |
+| [`XrNavigation`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-navigation.mjs) script | Moves the user by teleporting and with the thumbsticks. See [Locomotion](/user-manual/xr/locomotion/#the-xrnavigation-script) |
 | [`XrMenu`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-menu.mjs) script | A menu on the user's hand or controller. See [UI in XR](/user-manual/user-interface/xr/#xr-menus) |
-| [`XrManipulation`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-manipulation.mjs) script | Lets the user grab the scene with both hands to move, turn and scale it |
+| [`XrManipulation`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-manipulation.mjs) script | Lets the user grab the scene with both hands to move, turn and scale it. See [Pointing and Grabbing](/user-manual/xr/pointing-and-grabbing/#grabbing-the-world) |
 
 The scripts are in the `playcanvas` package on npm, under `scripts/esm/xr/`, and in the engine's [GitHub repository](https://github.com/playcanvas/engine/tree/main/scripts/esm/xr). [Getting Started](/user-manual/xr/using-webxr/) adds them to an application on each surface.
 
@@ -59,8 +59,11 @@ The engine also gives access to the device's frame rate and fixed foveation. See
 
 - [Getting Started](/user-manual/xr/using-webxr/) - Setting up XR on each surface, and a first VR scene.
 - [Sessions](/user-manual/xr/sessions/) - Session types, starting and ending sessions, features, reference spaces and the camera rig.
-- [Input Sources](/user-manual/xr/input-sources/) - Controllers, hands, gaze and screen taps.
-- [Hand Tracking](/user-manual/xr/hand-tracking/) - The joints of the user's hands.
+- [Input Sources](/user-manual/xr/input-sources/) - Controllers, hands, screen taps and look and pinch, with their rays and actions.
+- [Controllers](/user-manual/xr/controllers/) - Grip poses, controller models, buttons, thumbsticks and haptics.
+- [Hand Tracking](/user-manual/xr/hand-tracking/) - The joints of the user's hands, and gestures.
+- [Pointing and Grabbing](/user-manual/xr/pointing-and-grabbing/) - Picking, grabbing and throwing objects, and grabbing the scene.
+- [Locomotion](/user-manual/xr/locomotion/) - Teleporting, moving and turning the user.
 - [AR](/user-manual/xr/ar/) - Hit testing, anchors, plane and mesh detection, depth sensing and more.
 - [Performance](/user-manual/xr/optimizing-webxr/) - Resolution, frame rate, foveation and keeping each frame on time.
 - [Testing and Debugging](/user-manual/xr/testing/) - Emulating a headset in a desktop browser, and testing on devices.

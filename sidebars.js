@@ -1247,8 +1247,18 @@ const sidebars = {
       items: [
         'user-manual/xr/using-webxr',
         'user-manual/xr/sessions',
-        'user-manual/xr/input-sources',
-        'user-manual/xr/hand-tracking',
+        {
+          type: 'category',
+          label: 'Input',
+          key: 'xr-input',
+          items: [
+            'user-manual/xr/input-sources',
+            'user-manual/xr/controllers',
+            'user-manual/xr/hand-tracking',
+            'user-manual/xr/pointing-and-grabbing',
+          ],
+        },
+        'user-manual/xr/locomotion',
         {
           type: 'category',
           label: 'AR',
