@@ -103,6 +103,7 @@ These tools make new assets instead of offering ready-made ones. Some use AI to 
 | [Bfxr](https://www.bfxr.net/) | Retro game sound effects, made in your browser or a Windows app and exported as WAV | Free and open source |
 | [jsfxr](https://sfxr.me/) | Retro game sound effects, made in your browser and exported as WAV. Also a JavaScript library that plays them in your game | Free, including commercial use. A paid Pro version adds MP3 and OGG export |
 | [Sloyd](https://www.sloyd.ai/) | 3D models generated with AI from a text prompt or a reference image, exported as GLB, OBJ or FBX | Free plan for personal use only. Paid plans add commercial use |
+| [Tripo](https://www.tripo3d.ai/) | 3D models generated with AI from a text prompt or reference images, exported as GLB or FBX. It can also rig and animate characters | Free plan for non-commercial use only, and your models are public. Paid plans add private models and commercial use |
 
 ## Suggest a Site
 
