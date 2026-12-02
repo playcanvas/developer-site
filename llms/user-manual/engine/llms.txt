@@ -210,15 +210,18 @@ Use this index to write code against the engine directly. React, Web Components 
 
 ## XR
 
-- [XR](/user-manual/xr/): How sessions, the camera rig and XR input work, and the engine's XR scripts.
-- [Getting Started](/user-manual/xr/using-webxr/): Setup, WebGL 2 or WebGPU, and a first VR scene with `XrSession` and `XrControllers`.
-- [Sessions](/user-manual/xr/sessions/): Availability, `startXr` options, reference spaces, the rig, tracking space and ending sessions.
-- [Input Sources](/user-manual/xr/input-sources/): Controllers, tracked hands, gaze and touch.
-- [Hit Testing](/user-manual/xr/ar/hit-testing/): Placing virtual objects on real-world surfaces in AR.
-- [Performance](/user-manual/xr/optimizing-webxr/): XR resolution and `maxPixelRatio`, foveation and frame rate.
-- [Testing and Debugging](/user-manual/xr/testing/): Emulating a headset, and testing on devices.
-- [Platforms](/user-manual/xr/platforms/): Devices and browsers, and their XR features.
-- [Troubleshooting](/user-manual/xr/troubleshooting/): Common XR problems and their causes.
+- [XR](/user-manual/xr/): How XR works, and the engine's XR scripts.
+- [Getting Started](/user-manual/xr/using-webxr/): Setup, and a first VR scene.
+- [Sessions](/user-manual/xr/sessions/): `startXr`, reference spaces and the rig.
+- [Input Sources](/user-manual/xr/input-sources/): Rays, select and squeeze.
+- [Controllers](/user-manual/xr/controllers/): Grip pose, models, buttons and haptics.
+- [Hand Tracking](/user-manual/xr/hand-tracking/): Joints and gestures.
+- [Pointing and Grabbing](/user-manual/xr/pointing-and-grabbing/): Picking, grabbing and throwing.
+- [Locomotion](/user-manual/xr/locomotion/): `XrNavigation` teleporting and turning.
+- [Performance](/user-manual/xr/optimizing-webxr/): Resolution, foveation and frame rate.
+- [Testing and Debugging](/user-manual/xr/testing/): Emulators and devices.
+- [Platforms](/user-manual/xr/platforms/): Devices and their XR features.
+- [Troubleshooting](/user-manual/xr/troubleshooting/): Common XR problems.
 
 ## Debugging and Optimization
 

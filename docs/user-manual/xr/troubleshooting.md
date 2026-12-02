@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: "Causes and fixes for common XR problems in PlayCanvas: sessions that are unavailable or fail to start, a camera at the wrong height or position, missing controllers, black AR backgrounds, misplaced AR content, blurry or juddering views."
+description: "Causes and fixes for common XR problems in PlayCanvas: sessions that are unavailable or fail to start, a camera at the wrong height or position, missing controllers, hands without poses, unwanted teleports, black AR backgrounds, misplaced AR content, blurry or juddering views."
 ---
 
 Find the problem you see, then check its causes in order.
@@ -30,12 +30,23 @@ Find the problem you see, then check its causes in order.
 | | The rig isn't on the floor of the scene | Put the rig at the height of the floor. The `XrSession` script puts it at y = 0 when a session starts |
 | The user starts in a different place, or facing another way, from the page's view | The `XrSession` script moves the rig below the camera, facing where it faces | Place and turn the camera, before the session starts, where the user should start |
 | The camera doesn't return to where it was after a session | Nothing restores it, unless the `XrSession` script is on the rig | Add `XrSession`, or save and restore the camera and rig yourself in `start` and `end` handlers |
-| No controllers or hands are drawn | Nothing draws them: the engine reports their poses, but doesn't draw models | Add the `XrControllers` script to the rig. See [Getting Started](/user-manual/xr/using-webxr/#your-first-vr-scene) |
-| | `XrControllers` can't download the models | It loads them from a CDN, so the device needs internet access. Set its `basePath` attribute to host the models yourself |
-| Controllers are drawn in the wrong place | Their models aren't children of the rig, and are placed with local poses | Use world positions and rotations, `getPosition()` and `getRotation()`, or add the models under the rig. See [Tracking Space](/user-manual/xr/sessions/#tracking-space) |
 | Objects disappear when brought close to the eyes | The camera's near clip distance is too large | Set `nearClip` to between 0.01 and 0.1 |
 | The button that enters XR stays hidden after a session ends | Its `end` handler checks `app.xr.active`, which is still `true` while `end` handlers run | Show the button in the `end` handler without checking `active`, as [Getting Started](/user-manual/xr/using-webxr/#your-first-vr-scene) does. See [Ending a Session](/user-manual/xr/sessions/#ending-a-session) |
 | The application keeps running behind the system menu | It doesn't react to the session's visibility | Pause it on the `visibility:change` event. See [Visibility](/user-manual/xr/sessions/#visibility) |
+
+## Input {#input}
+
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| No controllers or hands are drawn | Nothing draws them: the engine reports their poses, but doesn't draw models | Add the `XrControllers` script to the rig. See [Controller Models](/user-manual/xr/controllers/#controller-models) |
+| | `XrControllers` can't download the models | It loads them from a CDN, so the device needs internet access. Set its `basePath` attribute to host the models yourself |
+| | `XrControllers` was added during the session | It only draws the input sources that are added after it starts. Add it before the session starts. `XrNavigation` is the same |
+| Controllers are drawn in the wrong place | Their models aren't children of the rig, and are placed with local poses | Use world positions and rotations, `getPosition()` and `getRotation()`, or add the models under the rig. See [Tracking Space](/user-manual/xr/sessions/#tracking-space) |
+| `getPosition()` and `getRotation()` return `null` for a hand | Tracked hands have no grip pose | Use the poses of the hand's joints, such as its wrist. See [Joints](/user-manual/xr/hand-tracking/#joints) |
+| Reading a thumbstick gives `undefined` | The input source is a hand, or a controller without a thumbstick, and its gamepad leaves the axes out | Check the length of `axes`, or read it with `?? 0`. See [Buttons and Thumbsticks](/user-manual/xr/controllers/#buttons-and-thumbsticks) |
+| Selecting a button or menu item also teleports the user | `XrNavigation` teleports at the end of every select on valid ground | Turn teleporting off while a menu is open or a ray points at the interface. See [Teleporting and Menus](/user-manual/xr/locomotion/#teleporting-and-menus) |
+| Teleports land behind walls, or fall through steps | The `castRay` function returns `null` for walls, so the arc carries on, or casts from where the last segment ended | See [Landing on Your Geometry](/user-manual/xr/locomotion/#landing-on-your-geometry) |
+| A grabbed object stays behind, or shakes, when it has a rigid body | Physics moves dynamic bodies, and overrides the transform that your code sets | Make the body kinematic while it is held. See [Throwing](/user-manual/xr/pointing-and-grabbing/#throwing) |
 
 ## In AR {#in-ar}
 

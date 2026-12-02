@@ -379,6 +379,10 @@
     "message": "ワールド空間とXR",
     "description": "The label for category World Space and XR in sidebar userManualSidebar"
   },
+  "sidebar.userManualSidebar.category.xr-input": {
+    "message": "入力",
+    "description": "The label for category Input in sidebar userManualSidebar"
+  },
   "sidebar.userManualSidebar.category.PCUI": {
     "message": "PCUI",
     "description": "The label for category PCUI in sidebar userManualSidebar"
