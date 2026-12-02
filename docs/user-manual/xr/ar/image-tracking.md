@@ -1,119 +1,78 @@
 ---
 title: Image Tracking
-description: "Tracking real-world images in AR with PlayCanvas: reference images, estimated size, pose updates, and runtime support checks."
+description: "AR image tracking in PlayCanvas: providing the printed images to track before a session starts, choosing images that track well, following each image's position and rotation, and its tracking state."
 ---
 
-Image Tracking provides the ability to track real-world images using the provided image samples and their estimated size. The underlying CV system will estimate image position and orientation and tracking status.
+Image tracking finds images that you provide, such as a poster, a product label or a page of a book, in the real world, and follows their position and rotation. Use it to put content on a printed page, or to start an experience when the user points their phone at a poster.
 
-## Support
+Image tracking is experimental. Only Chrome on Android phones implements it, behind the **WebXR Incubations** flag (`chrome://flags/#webxr-incubations`), so users can't use it without changing their browser's settings. See [Platforms](/user-manual/xr/platforms/#ar-features). To track images in any mobile browser today, use a [third-party framework](/user-manual/xr/ar/third-party-frameworks/).
 
-You can check if image tracking is supported by the system:
+## Providing Images {#providing-images}
+
+Give the engine the images to track before the session starts, with each one's real-world width in meters. `app.xr.imageTracking.add()` returns an [`XrTrackedImage`](https://api.playcanvas.com/engine/classes/XrTrackedImage.html), which follows that image during the session:
 
 ```javascript
-if (app.xr.imageTracking.supported) {
-    // image tracking is supported
-}
+// A poster that is 40 cm wide
+const poster = new Image();
+poster.src = 'poster.jpg';
+await poster.decode();
 
-app.xr.on('start', () => {
-    if (app.xr.imageTracking.available) {
-        // image tracking is supported and available
-        // it can still be false if images were not provided
-    }
+const trackedPoster = app.xr.imageTracking.add(poster, 0.4);
+```
+
+The image can be an `<img>`, a `<canvas>`, a video frame, an `ImageBitmap`, a `Blob` or `ImageData`. `add()` returns `null` while a session is running, or when the browser doesn't implement image tracking, which `app.xr.imageTracking.supported` tells you. `app.xr.imageTracking.images` lists the images, and `remove()` removes one, also only between sessions.
+
+Then ask for image tracking when you start the session:
+
+```javascript
+camera.camera.startXr(XRTYPE_AR, XRSPACE_LOCALFLOOR, {
+    imageTracking: true
 });
 ```
 
-## Images
+When the session starts, the device checks each image. `trackedPoster.trackable` is `false` for an image it can't track, and `app.xr.imageTracking` fires `error` if it can't process the images at all. `available` is `true` once the images are ready.
 
-Images are provided **before the session starts** with their real-world width (in meters). Images can be in any web-friendly format and should match real-world images as closely as possible.
+## Choosing Images {#choosing-images}
 
-**The resolution** should be at least 300x300 pixels. High resolution does **not** improve tracking performance and/or reliability.
+How well an image tracks depends on the image:
 
-**The color** is irrelevant, so for download size optimization, grayscale images are preferred.
+- **Detail.** An image with plenty of detail and contrast, spread across all of it, tracks well. Large areas of flat color, repeating patterns and text alone track badly.
+- **Resolution.** 300 × 300 pixels or more. A higher resolution doesn't track any better.
+- **Color.** The color doesn't matter, so grayscale images are smaller to download.
+- **Width.** Measure the printed image. A wrong width puts content at the wrong distance until the device has measured the image itself.
 
-**Repeating patterns** or too many geometric features will reduce tracking reliability.
+## Following an Image {#following-an-image}
 
-## Add/Remove Tracked Images
-
-You can modify the list of tracked images only when the XR session is not running.
-
-Adding an image to the tracking list:
-
-```javascript
-// image that is 20cm wide (0.2m)
-const trackedImage = app.xr.imageTracking.add(image, 0.2);
-```
-
-Removing a tracked image:
+A tracked image's `getPosition()` and `getRotation()` return its pose in [tracking space](/user-manual/xr/sessions/#tracking-space). Its local Y axis points out of the image's surface, toward the viewer. Make what follows it a child of the [rig](/user-manual/xr/sessions/#the-camera-and-its-rig), and set its local position and rotation every frame while the image is tracked:
 
 ```javascript
-app.xr.imageTracking.remove(trackedImage);
-```
+const model = new Entity('model');
+model.addComponent('render', { type: 'box' });
+model.setLocalScale(0.1, 0.1, 0.1);
+model.enabled = false;
+rig.addChild(model);
 
-And you can access a list of tracked images like so:
+trackedPoster.on('tracked', () => {
+    model.enabled = true;
+});
 
-```javascript
-const trackedImages = app.xr.imageTracking.images;
-for (let i = 0; i < trackedImages.length; i++) {
-    const trackedImage = trackedImages[i];
-}
-```
+trackedPoster.on('untracked', () => {
+    model.enabled = false;
+});
 
-## Position & Rotation
-
-A tracked image's position and rotation (in world-space) are updated automatically and you can access the most recent information like so:
-
-```javascript
-const position = trackedImage.getPosition();
-const rotation = trackedImage.getRotation();
-```
-
-## Reliability
-
-Image Tracking is implemented using Computer Vision techniques that are running over the camera feed, which is subject to noise, unstable illumination, view angle, occlusion, motion blur, and more aspects of reality. The underlying system provides some details about its tracking state.
-
-Check if the image is trackable in the first place:
-
-```javascript
-if (!trackedImage.trackable) {
-    // it could be too small, or the underlying system is unable to parse the image
-}
-```
-
-When a session starts, if the underlying system is unable to use some images, the relevant error messages will be passed:
-
-```javascript
-app.xr.imageTracking.on('error', (err) => {
-    console.warn(err.message);
+app.on('update', () => {
+    if (!trackedPoster.tracking) return;
+    model.setLocalPosition(trackedPoster.getPosition());
+    model.setLocalRotation(trackedPoster.getRotation());
+    // Stand the box on the poster
+    model.translateLocal(0, 0.05, 0);
 });
 ```
 
-## Tracking State
+A tracked image fires `tracked` when the device finds it and `untracked` when it loses it, and `tracking` says which. While the image is out of view, the device can still report its last pose, assuming that it hasn't moved. Then `emulated` is `true`, so you can keep content in place on a poster on a wall, while hiding content on a page that the user could have moved.
 
-You can check if an image is actively tracked right now:
+## See Also
 
-```javascript
-if (trackedImage.tracking) {
-    // actively tracked
-}
-```
-
-When tracking becomes unavailable, an image's position and rotation will be emulated, assuming that the real-world image has not been moved:
-
-```javascript
-if (trackedImage.emulated) {
-    // position and rotation is emulated
-    // based on previously known tracking information
-}
-```
-
-It is possible to subscribe to events to know when an image becomes tracked or loses active tracking:
-
-```javascript
-trackedImage.on('tracked', () => {
-    // image is now actively tracked
-});
-
-trackedImage.on('untracked', () => {
-    // image is no longer actively tracked
-});
-```
+- [Third-Party Frameworks](/user-manual/xr/ar/third-party-frameworks/) - Image tracking in browsers without WebXR
+- [WebXR: AR Image Tracking](/tutorials/webxr-ar-image-tracking/) - A tutorial that tracks an image in the Editor
+- [XrImageTracking](https://api.playcanvas.com/engine/classes/XrImageTracking.html) and [XrTrackedImage](https://api.playcanvas.com/engine/classes/XrTrackedImage.html) - API reference

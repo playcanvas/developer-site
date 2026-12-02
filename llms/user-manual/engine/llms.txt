@@ -218,6 +218,7 @@ Use this index to write code against the engine directly. React, Web Components 
 - [Hand Tracking](/user-manual/xr/hand-tracking/): Joints and gestures.
 - [Pointing and Grabbing](/user-manual/xr/pointing-and-grabbing/): Picking, grabbing and throwing.
 - [Locomotion](/user-manual/xr/locomotion/): `XrNavigation` teleporting and turning.
+- [AR](/user-manual/xr/ar/): Hit testing, anchors, planes, meshes and depth.
 - [Performance](/user-manual/xr/optimizing-webxr/): Resolution, foveation and frame rate.
 - [Testing and Debugging](/user-manual/xr/testing/): Emulators and devices.
 - [Platforms](/user-manual/xr/platforms/): Devices and their XR features.

@@ -1,127 +1,136 @@
 ---
 title: Anchors
-description: "WebXR anchors in PlayCanvas: creating stable world-locked points, persistence, hit-test-linked anchors, and session feature flags."
+description: "WebXR anchors in PlayCanvas: keeping content fixed to a place in the real world as the device's understanding of the room improves, creating anchors from hit test results or poses, following and destroying them, and persisting them between sessions."
 ---
 
-Anchors provide the ability to create a point in 3D space that can be updated to match an ever-evolving understanding of the real world by the underlying AR system. This allows for the placement of virtual objects in relation to the real world that feel planted in the user's environment.
+An anchor is a place in the real world that the device keeps track of. As a session goes on, the device learns more about the room and corrects its estimate of where things are, so content placed at a fixed position can drift away from the real spot it was put on. An anchor moves with the correction and stays on its spot, and content that follows the anchor stays where the user put it. On some devices, anchors also last from one session to the next.
 
-Each anchor is represented as a position and orientation and can be created from an arbitrary point as well as in relation to a hit test result that will make it more reliable.
+<EngineExample id="xr/ar-anchors-persistence" title="AR Anchors Persistence" />
 
-### Using Anchors {#using-anchors}
+## Requesting Anchors {#requesting-anchors}
 
-To start using anchors, when a session is requested, a flag should be provided to the session:
+Ask for anchors when you start an AR session:
 
 ```javascript
-app.xr.start(camera, XRTYPE_AR, XRSPACE_LOCALFLOOR, {
+camera.camera.startXr(XRTYPE_AR, XRSPACE_LOCALFLOOR, {
     anchors: true
 });
-```
-
-## Support {#support}
-
-You can check if anchors are supported by the system:
-
-```javascript
-if (app.xr.anchors.supported) {
-    // anchors are supported
-}
 
 app.xr.on('start', () => {
-    if (app.xr.anchors.available) {
-        // anchors are supported and available
+    if (!app.xr.anchors.available) {
+        console.log('This session has no anchors');
     }
 });
 ```
+
+`app.xr.anchors.supported` is `true` when the browser implements anchors. `available` becomes `true`, and `app.xr.anchors` fires `available`, when a session that has them starts.
 
 ## Creating Anchors {#creating-anchors}
 
-Then you can create an anchor, e.g. using an arbitrary position and rotation:
+The best place for an anchor is on a surface that a [hit test](/user-manual/xr/ar/hit-testing/) found. Create it from the hit test result, and it's attached to that surface, so it follows the surface as the device refines it. A hit test result can only be anchored in the frame that it belongs to, so create the anchor in the result handler. This anchors the next result after each select, and puts a cone on each anchor:
 
 ```javascript
-app.xr.anchors.create(position, rotation, (err, anchor) => {
-    if (!err) {
-        // new anchor has been created
-    }
+let anchorNext = false;
+app.xr.input.on('select', () => {
+    anchorNext = true;
+});
+
+// The result handler of a hit test source, such as one that casts from the viewer
+hitTestSource.on('result', (position, rotation, inputSource, hitTestResult) => {
+    if (!anchorNext) return;
+    anchorNext = false;
+
+    app.xr.anchors.create(hitTestResult, (err, anchor) => {
+        if (err) {
+            console.error(`Failed to create an anchor: ${err.message}`);
+            return;
+        }
+        followAnchor(anchor);
+    });
 });
 ```
 
-Or for more reliable tracking, an anchor can be created from the [Hit Test Result](/user-manual/xr/ar/hit-testing/#anchors).
+`followAnchor()` is below. Anchors are created asynchronously, and the callback is passed an error or the new anchor. `app.xr.anchors` also fires `add` for each new anchor.
 
-## Anchor {#anchor}
+You can also create an anchor at any position and rotation in [tracking space](/user-manual/xr/sessions/#tracking-space), such as where the user has dragged an object to, with `app.xr.anchors.create(position, rotation, callback)`. An anchor that isn't on a detected surface can only stay as close to its spot as the device's tracking of the room allows.
 
-Each anchor has its position and rotation and can be updated at any point. When an anchor is updated, the application developer should update related virtual objects accordingly.
+:::note
 
-Anchors can be added and removed dynamically during the session:
+In engine 2.24, an anchor created from a hit test result, or [restored](#persistence), is added twice: `add` fires for two [`XrAnchor`](https://api.playcanvas.com/engine/classes/XrAnchor.html) objects on the same spot, and only the one passed to the callback has the anchor's `uuid`. So follow these anchors from their callbacks, as this page does, rather than from `add`. For `create(position, rotation)`, it's the other way around: its callback is only called if creating the anchor fails, so only `add` reports the new anchor, with its pose already set.
+
+:::
+
+## Following an Anchor {#following-an-anchor}
+
+An anchor's `getPosition()` and `getRotation()` return its pose in tracking space, and it fires `change` when the pose changes. Keep an object on the anchor by making it a child of the [rig](/user-manual/xr/sessions/#the-camera-and-its-rig), and setting its local position and rotation:
 
 ```javascript
-app.xr.anchors.on('add', (anchor) => {
-    const entity = new Entity();
+const followAnchor = (anchor) => {
+    const cone = new Entity('cone');
+    cone.addComponent('render', { type: 'cone' });
+    cone.setLocalScale(0.1, 0.1, 0.1);
+    // Hidden until the anchor has a pose
+    cone.enabled = false;
+    rig.addChild(cone);
 
-    // add a cone for an anchor
-    entity.addComponent('render', { type: 'cone' });
-    entity.setLocalScale(0.1, 0.1, 0.1); // 10cm diameter
-    app.root.addChild(entity);
-
-    // transform
-    entity.setLocalPosition(anchor.getPosition());
-    entity.setLocalRotation(anchor.getRotation());
-    entity.translateLocal(0, 0.05, 0); // offset cone
-
-    // update cone when anchor changes
     anchor.on('change', () => {
-        entity.setLocalPosition(anchor.getPosition());
-        entity.setLocalRotation(anchor.getRotation());
-        entity.translateLocal(0, 0.05, 0); // offset cone
+        cone.setLocalPosition(anchor.getPosition());
+        cone.setLocalRotation(anchor.getRotation());
+        // Stand the cone on the anchor, along the anchor's Y axis
+        cone.translateLocal(0, 0.05, 0);
+        cone.enabled = true;
     });
 
-    // remove cone when anchor is destroyed
     anchor.once('destroy', () => {
-        entity.destroy();
+        cone.destroy();
     });
-});
+};
 ```
+
+An anchor created from a hit test result, or restored, gets its pose in the frame after it's created, with its first `change`. Until then, its position is the origin of tracking space, which is why the cone stays hidden until the anchor changes.
+
+`app.xr.anchors.list` lists the session's anchors. `anchor.destroy()` deletes an anchor, and fires its `destroy` event. The device can also lose an anchor it can no longer track, and every anchor is destroyed when the session ends, so remove what follows an anchor in its `destroy` handler, as above.
 
 ## Persistence {#persistence}
 
-Anchor persistence provides a way to remember anchors between sessions, with a limited number of anchors per origin. This allows applications to place virtual objects in relation to the real-world geometry and remain there between sessions.
-
-You can check if persistence is supported:
-
-```javascript
-if (app.xr.anchors.persistence) {
-    // application can persist anchors
-}
-```
-
-Each anchor can have a UUID that allows it to be referenced and restored between sessions.
-
-You can access a list of persistent anchors and restore them on session start:
-
-```javascript
-app.xr.on('start', () => {
-    const uuids = app.xr.anchors.uuids;
-    for(let i = 0; i < uuids.length; i++) {
-        app.xr.anchors.restore(uuids[i]);
-    }
-});
-```
-
-To manage individual anchor persistence, you can use `persist` and `forget` methods:
+An anchor can outlive its session on devices that support it, such as the Meta Quest: see [Platforms](/user-manual/xr/platforms/#ar-features). `app.xr.anchors.persistence` is `true` when the browser supports it. `anchor.persist()` gives an anchor an identifier, a UUID, that a later session can restore it with:
 
 ```javascript
 anchor.persist((err, uuid) => {
-    if (uuid) {
-        // anchor has been persisted
+    if (err) {
+        console.error(`Failed to persist an anchor: ${err.message}`);
+        return;
+    }
+    // Remember what the anchor holds, to put it back in a later session
+    const saved = JSON.parse(localStorage.getItem('anchors') ?? '{}');
+    saved[uuid] = 'cone';
+    localStorage.setItem('anchors', JSON.stringify(saved));
+});
+```
+
+The device remembers the identifiers of the anchors that your site persists. During a session, `app.xr.anchors.uuids` lists them, and `app.xr.anchors.restore()` recreates an anchor from its identifier:
+
+```javascript
+app.xr.on('start', () => {
+    // uuids is null in a session without anchors, or on a device without persistence
+    const saved = JSON.parse(localStorage.getItem('anchors') ?? '{}');
+    for (const uuid of app.xr.anchors.uuids ?? []) {
+        if (!saved[uuid]) continue;
+
+        app.xr.anchors.restore(uuid, (err, anchor) => {
+            if (err) {
+                console.error(`Failed to restore an anchor: ${err.message}`);
+                return;
+            }
+            followAnchor(anchor);
+        });
     }
 });
 ```
 
-```javascript
-if (anchor.persistent) {
-    anchor.forget((err) => {
-        if (!err) {
-            // anchor is forgotten
-        }
-    });
-}
-```
+A restored anchor has its identifier in `uuid`, and `persistent` is `true`. To stop restoring an anchor, call `anchor.forget()`, or `app.xr.anchors.forget(uuid)` for one that isn't restored. Forget the anchors that the user removes, as devices limit how many a site can keep: a Meta Quest keeps 8 for each site, and none in private browsing. A device also deletes them when the user clears the site's data, so treat `restore()` failing as normal.
+
+## See Also
+
+- [Hit Testing](/user-manual/xr/ar/hit-testing/) - Finding the surfaces to anchor content to
+- [XrAnchors](https://api.playcanvas.com/engine/classes/XrAnchors.html) and [XrAnchor](https://api.playcanvas.com/engine/classes/XrAnchor.html) - API reference

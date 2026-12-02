@@ -1,43 +1,52 @@
 ---
 title: DOM Overlay
-description: "DOM Overlay for monoscopic AR: overlaying HTML and CSS UI on the camera view, root elements, and checking feature support in PlayCanvas."
+description: "DOM Overlay in PlayCanvas AR on phones: showing HTML and CSS over an AR session, choosing its root element, checking its state, and keeping taps on the overlay from selecting in the scene."
 ---
 
-When using mono screen displays for AR sessions, you can use regular HTML and CSS for the UI. This API provides the ability to overlay DOM elements over the AR application screen.
+On a phone, an AR session takes over the whole screen, so the page's HTML disappears with it. DOM Overlay keeps one element of the page on screen during the session, over the AR view, so you can build the interface with HTML and CSS: buttons, instructions, a menu.
 
-Before starting the AR session, you need to provide an element as a root to the DOM Overlay:
+Only Chrome on Android phones offers DOM Overlay. Headsets have no flat screen to put it on, so use [UI in the scene](/user-manual/user-interface/xr/) there. See [Platforms](/user-manual/xr/platforms/#ar-features).
 
-```javascript
-app.xr.domOverlay.root = element;
-app.xr.start(camera, XRTYPE_AR, XRSPACE_LOCALFLOOR);
+## Setting Up {#setting-up}
+
+Choose the element to show, the overlay's **root**, and set it before the session starts. An AR session asks for DOM Overlay whenever a root is set:
+
+```html
+<div id="overlay">
+    <button id="exit">Exit AR</button>
+    <p id="hint">Move your phone slowly to find the floor</p>
+</div>
 ```
 
-## Support
+```javascript
+const overlay = document.getElementById('overlay');
+app.xr.domOverlay.root = overlay;
 
-You can check if the DOM Overlay is supported:
+document.getElementById('exit').addEventListener('click', () => {
+    app.xr.end();
+});
+
+camera.camera.startXr(XRTYPE_AR, XRSPACE_LOCALFLOOR);
+```
+
+During the session, the browser shows the root and everything in it full screen, over the AR view, and hides the rest of the page. Style the root to fill the screen, with a transparent background so that the AR view shows through it. The root can only be changed between sessions.
+
+`app.xr.domOverlay.supported` is `true` when the browser implements DOM Overlay, and `available` is `true` while a session has it. `state` says how the browser shows it: `'screen'` on a phone, over the whole screen. The specification also allows `'floating'` and `'head-locked'`, for overlays in a headset, which no browser offers.
+
+## Taps on the Overlay {#taps-on-the-overlay}
+
+A tap on the overlay is also a tap on the AR view, so it fires `select` in the scene, and could place an object behind the button that the user meant to press. To stop that, cancel the `beforexrselect` event that the browser fires on the overlay's elements before such a select. It bubbles, so one listener on the root covers its children. This cancels taps on every element of the overlay except the root, so that taps on the empty part of the screen still reach the scene:
 
 ```javascript
-if (app.xr.domOverlay.supported) {
-    // DOM Overlay is supported
-}
-
-app.xr.on('start', () => {
-    if (app.xr.domOverlay.available) {
-        // DOM Overlay is available
+overlay.addEventListener('beforexrselect', (evt) => {
+    if (evt.target !== overlay) {
+        evt.preventDefault();
     }
 });
 ```
 
-## Events
+## See Also
 
-You can interact with elements just like with regular HTML. However, the input source's `select` event will still fire in an application. To prevent input source events from passing through DOM elements, you can intercept them:
-
-```javascript
-const buttons = app.xr.domOverlay.querySelectorAll('button');
-
-for (let i = 0; i < buttons.length; i++) {
-    buttons[i].addEventListener('beforexrselect', (evt) => {
-        evt.preventDefault();
-    });
-}
-```
+- [UI in XR](/user-manual/user-interface/xr/) - Interfaces in the scene, for headsets and phones
+- [WebXR AR: DOM Overlay](/tutorials/webxr-ar-dom-overlay/) - A tutorial with an overlay in the Editor
+- [XrDomOverlay](https://api.playcanvas.com/engine/classes/XrDomOverlay.html) - API reference

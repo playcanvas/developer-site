@@ -1,90 +1,86 @@
 ---
-title: 光の推定
-description: "PlayCanvasのAR向け実世界ライト推定: ディレクショナルとアンビエントプローブ、球面調和関数、仮想シェーディングをSceneに合わせます。"
+title: ライト推定
+description: "PlayCanvasのARにおけるライト推定: ライト推定の開始、現実世界の主な光源の方向、色、強度と、球面調和関数で表されるアンビエントライトの読み取り、部屋に合わせた仮想オブジェクトのライティング。"
 ---
 
-ARでは、現実世界は複雑な照明や様々な環境を持つことがあります。より良い没入感と、現実世界と仮想世界を融合させるために、仮想オブジェクトは光の推定データ（以下のようなもの）に基づいてシェーディングされ、照らされます。
+仮想オブジェクトは、周りの部屋と違うライティングで照らされていると、その場から浮いて見えます。薄暗い部屋なのに明るく照らされている、影が違う方向に落ちている、といった場合です。ライト推定は、デバイスから見た現実世界がどのように照らされているかを教えてくれます。わかるのは、窓から差し込む日光のような主な光源の方向、色、強度と、それ以外のあらゆる方向から届く光の色です。これを使って、シーンのライティングを部屋に合わせます。
 
-* **指向性ライト**（最も顕著なもの）、その回転、強度、色。
-* **環境光**（L3球面調和関数形式）。
-* **反射**（キューブマップ形式）([現在未統合](https://github.com/playcanvas/engine/issues/6070)）。
+## ライト推定の開始 {#starting-light-estimation}
 
-## サポート
-
-システムが光の推定をサポートしているかどうかを確認できます。
+すべてのARセッションはライト推定を要求しますが、ライト推定は開始するまで実行されません。`app.xr.lightEstimation.supported`は、ライト推定を利用できるARセッションの間は`true`になります。そのため、セッションの`start`ハンドラーでこれを確認してから開始します。
 
 ```javascript
-if (app.xr.lightEstimation.supportedColor) {
-    // 光の推定へのアクセスがサポートされています
-}
+app.xr.on('start', () => {
+    if (app.xr.lightEstimation.supported) {
+        app.xr.lightEstimation.start();
+    }
+});
 
 app.xr.lightEstimation.on('available', () => {
-    // 光の推定が利用可能になります
+    console.log('The first light estimate has arrived');
+});
+
+app.xr.lightEstimation.on('error', (err) => {
+    console.error(`Light estimation failed: ${err.message}`);
 });
 ```
 
-## 指向性ライト
+最初の推定値が届くまでには少し時間がかかります。推定値が届くと`available`が`true`になり、`available`イベントが発火します。ライト推定は`app.xr.lightEstimation.end()`で停止でき、セッションが終了したときにも停止します。ライト推定ができるデバイスは多くありません。[プラットフォーム](/user-manual/xr/platforms/#ar-features)を参照してください。
 
-光の推定が提供する最も基本的な情報は、最も顕著な指向性ライトの回転、強度、色です。
+## 主な光源 {#the-main-light}
 
-```javascript
-const lightEstimation = app.xr.lightEstimation;
+ライト推定が利用可能な間、次のプロパティは、デバイスから見える最も強い光をディレクショナルライトとみなして表します。利用可能になるまでは`null`です。
 
-// 光の推定が利用可能かを確認
-if (lightEstimation.available) {
-    // エンティティを回転
-    entity.setRotation(lightEstimation.rotation());
+| プロパティ | 説明 |
+| --- | --- |
+| `rotation` | [`Quat`](https://api.playcanvas.com/engine/classes/Quat.html)。現実の光と同じ向きに照らすディレクショナルライトの回転 |
+| `color` | [`Color`](https://api.playcanvas.com/engine/classes/Color.html)。光の色 |
+| `intensity` | 数値。ライトの`intensity`プロパティに使える光の強度で、1以上になります |
 
-    // ライトのパラメータを設定
-    entity.light.intensity = lightEstimation.intensity;
-    entity.light.color = lightEstimation.color;
-}
-```
-
-## 環境光
-
-環境は通常、単一の指向性ライトよりもはるかに複雑であるため、光の推定はL3 SH（球面調和関数）形式で環境光情報を提供します。
-
-SHを使用するには、マテリアルにプリフィルタリングされたキューブマップが適用されているか（シーンのスカイボックスも機能します）、または定数環境シェーダーチャンク（`ambientConstantPS`）を更新する必要があります。
-
-マテリアルごとにSHデータを設定できます。
+これらを毎フレーム、ディレクショナルライトにコピーします。このライトがシーンのオブジェクトを照らし、その影は部屋の影と同じ方向に落ちます。
 
 ```javascript
-if (app.xr.lightEstimation.available) {
-    material.setParameter('ambientSH[0]', app.xr.lightEstimation.sphericalHarmonics);
-}
+const light = new Entity('light');
+light.addComponent('light', {
+    type: 'directional',
+    castShadows: true
+});
+app.root.addChild(light);
+
+app.on('update', () => {
+    const estimate = app.xr.lightEstimation;
+    if (!app.xr.active || !estimate.available) return;
+
+    light.setRotation(estimate.rotation);
+    light.light.color = estimate.color;
+    light.light.intensity = estimate.intensity;
+});
 ```
 
-シーンにプリフィルタリングされたキューブマップやスカイボックスがない場合は、マテリアルチャンクを更新できます。
+この回転には、リグの回転は含まれていません。そのため、リグを回転させている場合は、ライトをリグの子にして、代わりにローカルの回転を設定してください。
+
+## アンビエントライト {#ambient-light}
+
+光は、空、壁、床など、それ以外のあらゆる場所からも届きます。`sphericalHarmonics`は、このアンビエントライトを、各方向を向いた面に届く光として、9個の球面調和関数の係数で表します。各係数は赤、緑、青の値を持ちます。値はWebXRが与える順序で27個の数値を並べた`Float32Array`で、ライト推定が利用可能になるまでは`null`です。
+
+エンジンが自動的にこの値でシーンを照らすことはありません。`ambientSH`プロパティにこの配列を設定した[`StandardMaterial`](https://api.playcanvas.com/engine/classes/StandardMaterial.html)は、シーンのアンビエントライトと環境ライティングの代わりに、この配列でサーフェスを照らします。配列はその場で更新されるため、設定は一度だけで済みます。
 
 ```javascript
-material.chunks.ambientConstantPS = chunkCode;
-material.update();
+app.xr.lightEstimation.on('available', () => {
+    material.ambientSH = app.xr.lightEstimation.sphericalHarmonics;
+    material.update();
+});
+
+app.xr.on('end', () => {
+    material.ambientSH = null;
+    material.update();
+});
 ```
 
-シェーダーチャンクコード：
+WebXRは、部屋の反射をキューブマップとして推定することもできます。ただし、エンジンはまだこれをサポートしていません。
 
-```glsl
-uniform vec3 ambientSH[9];
+## 関連情報 {#see-also}
 
-void addAmbient(vec3 worldNormal) {
-    vec3 n = worldNormal;
-
-    vec3 color =
-        ambientSH[0] +
-        ambientSH[1] * n.x +
-        ambientSH[2] * n.y +
-        ambientSH[3] * n.z +
-        ambientSH[4] * n.x * n.z +
-        ambientSH[5] * n.z * n.y +
-        ambientSH[6] * n.y * n.x +
-        ambientSH[7] * (3.0 * n.z * n.z - 1.0) +
-        ambientSH[8] * (n.x * n.x - n.y * n.y);
-
-    dDiffuseLight += color;
-}
-```
-
-## 反射
-
-WebXR Light Estimationは、環境反射の推定をキューブマップ形式で提供しますが、[現時点では](https://github.com/playcanvas/engine/issues/6070) PlayCanvas Engineには統合されていません。
+- [ライト](/user-manual/graphics/lighting/lights/) - ディレクショナルライトとその影
+- [カメラアクセス](/user-manual/xr/ar/camera-color/) - デバイスのカメラが捉えた現実世界の画像
+- [XrLightEstimation](https://api.playcanvas.com/engine/classes/XrLightEstimation.html) - APIリファレンス

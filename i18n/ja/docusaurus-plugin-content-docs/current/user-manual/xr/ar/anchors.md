@@ -1,127 +1,136 @@
 ---
 title: アンカー
-description: "PlayCanvasでのWebXRアンカー: 安定したワールド固定点の作成、永続化、ヒットテスト連動アンカー、セッション機能フラグです。"
+description: "PlayCanvasのWebXRアンカーについて、デバイスによる部屋の把握が進んでもコンテンツを現実世界の場所に固定しておく方法、ヒットテストの結果やポーズからのアンカーの作成、アンカーへの追従と破棄、セッション間でのアンカーの永続化を説明します。"
 ---
 
-アンカーは、基盤となるARシステムによる現実世界の絶えず進化する理解に合わせて更新できる、3D空間内のポイントを作成する機能を提供します。これにより、ユーザーの環境に据え付けられているように感じられる、現実世界に関連する仮想オブジェクトの配置が可能になります。
+アンカーとは、デバイスがトラッキングし続ける現実世界の場所です。セッションが進むにつれて、デバイスは部屋についてより多くを把握し、物の位置の推定を修正していきます。そのため、固定の位置に置いたコンテンツは、置かれた現実の場所からずれていくことがあります。アンカーはこの修正に合わせて動いて元の場所に留まるため、アンカーに追従するコンテンツは、ユーザーが置いた場所に留まります。一部のデバイスでは、アンカーを次のセッションまで保持することもできます。
 
-各アンカーは位置と向きとして表現され、任意の点から作成できるだけでなく、より信頼性の高いものにするヒットテストの結果に関連して作成することもできます。
+<EngineExample id="xr/ar-anchors-persistence" title="AR Anchors Persistence" />
 
-### アンカーの使用 {#using-anchors}
+## アンカーの要求 {#requesting-anchors}
 
-アンカーの使用を開始するには、セッションがリクエストされた際に、そのセッションにフラグを提供する必要があります。
+ARセッションの開始時にアンカーを要求します。
 
 ```javascript
-app.xr.start(camera, XRTYPE_AR, XRSPACE_LOCALFLOOR, {
+camera.camera.startXr(XRTYPE_AR, XRSPACE_LOCALFLOOR, {
     anchors: true
 });
-```
-
-## サポート {#support}
-
-システムがアンカーをサポートしているか確認できます。
-
-```javascript
-if (app.xr.anchors.supported) {
-    // アンカーがサポートされています
-}
 
 app.xr.on('start', () => {
-    if (app.xr.anchors.available) {
-        // アンカーはサポートされており、利用可能です
+    if (!app.xr.anchors.available) {
+        console.log('This session has no anchors');
     }
 });
 ```
+
+`app.xr.anchors.supported`は、ブラウザがアンカーを実装している場合に`true`になります。アンカーを利用できるセッションが開始すると、`available`が`true`になり、`app.xr.anchors`が`available`を発火します。
 
 ## アンカーの作成 {#creating-anchors}
 
-次に、例えば任意のポジションと回転を使用して、アンカーを作成できます。
+アンカーを置くのに最適な場所は、[ヒットテスト](/user-manual/xr/ar/hit-testing/)が見つけた表面の上です。ヒットテストの結果からアンカーを作成すると、アンカーはその表面に取り付けられ、デバイスが表面の推定を改善するのに合わせて表面に追従します。ヒットテストの結果にアンカーを設定できるのはその結果が属するフレームの中だけなので、アンカーは結果のハンドラーの中で作成します。次の例では、セレクトのたびにその次の結果にアンカーを設定し、各アンカーの上に円錐を置きます。
 
 ```javascript
-app.xr.anchors.create(position, rotation, (err, anchor) => {
-    if (!err) {
-        // 新しいアンカーが作成されました
-    }
+let anchorNext = false;
+app.xr.input.on('select', () => {
+    anchorNext = true;
+});
+
+// ヒットテストソースの結果のハンドラー（ビューアーからレイを飛ばすソースなど）
+hitTestSource.on('result', (position, rotation, inputSource, hitTestResult) => {
+    if (!anchorNext) return;
+    anchorNext = false;
+
+    app.xr.anchors.create(hitTestResult, (err, anchor) => {
+        if (err) {
+            console.error(`Failed to create an anchor: ${err.message}`);
+            return;
+        }
+        followAnchor(anchor);
+    });
 });
 ```
 
-または、より信頼性の高いトラッキングのために、アンカーは[Hit Test Result](/user-manual/xr/ar/hit-testing/#anchors)から作成できます。
+`followAnchor()`は後で示します。アンカーは非同期に作成され、コールバックにはエラーか新しいアンカーが渡されます。`app.xr.anchors`も、新しいアンカーごとに`add`を発火します。
 
-## アンカー {#anchor}
+`app.xr.anchors.create(position, rotation, callback)`を使うと、ユーザーがオブジェクトをドラッグした先など、[トラッキング空間](/user-manual/xr/sessions/#tracking-space)の任意の位置と回転にアンカーを作成することもできます。検出された表面の上にないアンカーが元の場所にどこまで正確に留まれるかは、デバイスによる部屋のトラッキングの精度次第です。
 
-各アンカーは独自のポジションと回転を持ち、いつでも更新できます。アンカーが更新された場合、アプリケーション開発者は関連する仮想オブジェクトを適切に更新する必要があります。
+:::note
 
-アンカーはセッション中に動的に追加および削除できます。
+エンジン2.24では、ヒットテストの結果から作成したアンカーや[復元](#persistence)したアンカーが2回追加されます。同じ場所にある2つの[`XrAnchor`](https://api.playcanvas.com/engine/classes/XrAnchor.html)オブジェクトについて`add`が発火し、アンカーの`uuid`を持つのは、コールバックに渡された方だけです。そのため、これらのアンカーには、`add`からではなく、このページのようにコールバックから追従してください。`create(position, rotation)`はその逆です。コールバックはアンカーの作成に失敗したときにしか呼び出されないため、新しいアンカーは`add`でしか通知されません。そのときには、ポーズはすでに設定されています。
+
+:::
+
+## アンカーへの追従 {#following-an-anchor}
+
+アンカーの`getPosition()`と`getRotation()`はトラッキング空間でのポーズを返し、ポーズが変わるとアンカーは`change`を発火します。オブジェクトをアンカーの上に保つには、オブジェクトを[リグ](/user-manual/xr/sessions/#the-camera-and-its-rig)の子にして、そのローカルの位置と回転を設定します。
 
 ```javascript
-app.xr.anchors.on('add', (anchor) => {
-    const entity = new Entity();
+const followAnchor = (anchor) => {
+    const cone = new Entity('cone');
+    cone.addComponent('render', { type: 'cone' });
+    cone.setLocalScale(0.1, 0.1, 0.1);
+    // アンカーがポーズを得るまで非表示にする
+    cone.enabled = false;
+    rig.addChild(cone);
 
-    // アンカー用にコーンを追加
-    entity.addComponent('render', { type: 'cone' });
-    entity.setLocalScale(0.1, 0.1, 0.1); // 直径10cm
-    app.root.addChild(entity);
-
-    // 変換
-    entity.setLocalPosition(anchor.getPosition());
-    entity.setLocalRotation(anchor.getRotation());
-    entity.translateLocal(0, 0.05, 0); // コーンをオフセット
-
-    // アンカーが変更されたときにコーンを更新
     anchor.on('change', () => {
-        entity.setLocalPosition(anchor.getPosition());
-        entity.setLocalRotation(anchor.getRotation());
-        entity.translateLocal(0, 0.05, 0); // コーンをオフセット
+        cone.setLocalPosition(anchor.getPosition());
+        cone.setLocalRotation(anchor.getRotation());
+        // アンカーのY軸に沿って、円錐をアンカーの上に立たせる
+        cone.translateLocal(0, 0.05, 0);
+        cone.enabled = true;
     });
 
-    // アンカーが破棄されたときにコーンを削除
     anchor.once('destroy', () => {
-        entity.destroy();
+        cone.destroy();
     });
-});
+};
 ```
+
+ヒットテストの結果から作成したアンカーや復元したアンカーは、作成された次のフレームで、最初の`change`とともにポーズを得ます。それまでは位置がトラッキング空間の原点になっているため、円錐はアンカーが変化するまで非表示にしています。
+
+`app.xr.anchors.list`には、セッションのアンカーが列挙されます。`anchor.destroy()`はアンカーを削除し、その`destroy`イベントを発火します。デバイスがトラッキングできなくなったアンカーを失うこともあり、また、セッションが終了するとすべてのアンカーが破棄されます。そのため、上の例のように、アンカーに追従しているものは`destroy`ハンドラーの中で取り除いてください。
 
 ## 永続化 {#persistence}
 
-アンカーの永続化は、セッション間でアンカーを記憶する方法を提供し、オリジンごとにアンカーの数が制限されています。これにより、アプリケーションは現実世界のジオメトリに関連して仮想オブジェクトを配置し、セッション間でそれらを維持することができます。
-
-永続化がサポートされているか確認できます。
-
-```javascript
-if (app.xr.anchors.persistence) {
-    // アプリケーションはアンカーを永続化できます
-}
-```
-
-各アンカーは、セッション間で参照および復元できるUUIDを持つことができます。
-
-永続的なアンカーのリストにアクセスし、セッション開始時にそれらを復元できます。
-
-```javascript
-app.xr.on('start', () => {
-    const uuids = app.xr.anchors.uuids;
-    for(let i = 0; i < uuids.length; i++) {
-        app.xr.anchors.restore(uuids[i]);
-    }
-});
-```
-
-個々のアンカーの永続化を管理するには、`persist` および `forget` メソッドを使用できます。
+Meta Questなど、永続化をサポートするデバイスでは、アンカーをセッションの終了後も残せます。[プラットフォーム](/user-manual/xr/platforms/#ar-features)を参照してください。`app.xr.anchors.persistence`は、ブラウザが永続化をサポートしている場合に`true`になります。`anchor.persist()`はアンカーに識別子（UUID）を与え、後のセッションでその識別子からアンカーを復元できるようにします。
 
 ```javascript
 anchor.persist((err, uuid) => {
-    if (uuid) {
-        // アンカーが永続化されました
+    if (err) {
+        console.error(`Failed to persist an anchor: ${err.message}`);
+        return;
+    }
+    // 後のセッションで元に戻せるよう、アンカーに何を置いたかを記録する
+    const saved = JSON.parse(localStorage.getItem('anchors') ?? '{}');
+    saved[uuid] = 'cone';
+    localStorage.setItem('anchors', JSON.stringify(saved));
+});
+```
+
+デバイスは、サイトが永続化したアンカーの識別子を記憶します。セッション中は、`app.xr.anchors.uuids`にそれらの識別子が列挙され、`app.xr.anchors.restore()`で識別子からアンカーを再作成できます。
+
+```javascript
+app.xr.on('start', () => {
+    // アンカーのないセッションや、永続化をサポートしないデバイスでは、uuidsはnull
+    const saved = JSON.parse(localStorage.getItem('anchors') ?? '{}');
+    for (const uuid of app.xr.anchors.uuids ?? []) {
+        if (!saved[uuid]) continue;
+
+        app.xr.anchors.restore(uuid, (err, anchor) => {
+            if (err) {
+                console.error(`Failed to restore an anchor: ${err.message}`);
+                return;
+            }
+            followAnchor(anchor);
+        });
     }
 });
 ```
 
-```javascript
-if (anchor.persistent) {
-    anchor.forget((err) => {
-        if (!err) {
-            // アンカーは忘れられました
-        }
-    });
-}
-```
+復元したアンカーは`uuid`に識別子を持ち、`persistent`が`true`になります。アンカーを復元しないようにするには、`anchor.forget()`を呼び出します。復元していないアンカーの場合は、`app.xr.anchors.forget(uuid)`を呼び出します。デバイスはサイトごとに保持できるアンカーの数を制限しているため、ユーザーが取り除いたアンカーは、デバイスに忘れさせてください。Meta Questが保持するのはサイトごとに8個までで、プライベートブラウジングでは1つも保持しません。また、ユーザーがサイトのデータを消去するとデバイスはアンカーも削除するため、`restore()`の失敗は通常起こりうるものとして扱ってください。
+
+## 関連情報 {#see-also}
+
+- [ヒットテスト](/user-manual/xr/ar/hit-testing/) - コンテンツを固定する表面の検出
+- [XrAnchors](https://api.playcanvas.com/engine/classes/XrAnchors.html)と[XrAnchor](https://api.playcanvas.com/engine/classes/XrAnchor.html) - APIリファレンス

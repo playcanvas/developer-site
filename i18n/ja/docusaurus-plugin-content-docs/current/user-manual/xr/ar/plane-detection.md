@@ -1,142 +1,167 @@
 ---
-title: Plane Detection
-description: "PlayCanvasでのAR平面検出: 床や壁などラベル付きサーフェス、ジオメトリへのアクセス、平面とメッシュ検出の比較です。"
+title: 平面検出
+description: "PlayCanvasのAR平面検出：デバイスが見つけた床、壁、テーブルなどの平らな面とその輪郭、向き、ラベル、平面の描画、特定の種類の面へのコンテンツの配置、変化への追従について説明します。"
 ---
 
-[Mesh Detection](/user-manual/xr/ar/mesh-detection/)と非常によく似ており、Plane Detectionは現実世界の表面を推定するプレーンへのアクセスを提供します。
+平面検出は、デバイスが部屋の中で見つけた平らな面を提供します。床、壁、天井、テーブル、ドア、窓などです。各平面には輪郭と向きがあり、ほとんどのデバイスでは、それが何であるかを示すラベルもあります。平面を使うと、テーブルのような特定の種類の面にコンテンツを置いたり、デバイスが見つけたものをユーザーに示したりできます。
 
-各プレーンは、`wall`、`floor`、`table`などのオプションで利用可能なラベルを持つ表面を表すことができます。
+![ARで見たキッチン。デバイスが見つけた平面がラベル付きで重ねて描画されている。床は青、壁はオレンジ、カウンター、アイランド、ダイニングテーブルはテーブルとして緑、天井と窓はグレー](/img/user-manual/xr/ar/plane-detection/planes.webp)
 
-基盤となるシステムの実装によっては、基盤となるシステムは事前にキャプチャされたデータとリアルタイムの再構築の両方を提供できます。
+<EngineExample id="xr/ar-plane-detection" title="AR Plane Detection" />
 
-## Support
+## 平面検出のリクエスト {#requesting-plane-detection}
 
-```javascript
-if (app.xr.planeDetection.supported) {
-    // プレーン検出がサポートされています
-}
-
-app.xr.on('start', () => {
-    if (app.xr.planeDetection.available) {
-        // プレーン検出が利用可能です
-    }
-});
-```
-
-## Access
-
-セッションの開始時に機能フラグを追加する必要があります。
+ARセッションを開始するときに、平面検出をリクエストします。
 
 ```javascript
-app.xr.start(camera, XRTYPE_AR, XRSPACE_LOCALFLOOR, {
+camera.camera.startXr(XRTYPE_AR, XRSPACE_LOCALFLOOR, {
     planeDetection: true
 });
+
+app.xr.on('start', () => {
+    if (!app.xr.planeDetection.available) {
+        console.log('This session has no plane detection');
+    }
+});
 ```
 
-その後、プレーンは非同期で追加/削除されます。
+`app.xr.planeDetection.supported`は、ブラウザが平面検出を実装している場合に`true`になります。`available`は、平面検出のあるセッションが開始すると`true`になり、そのとき`app.xr.planeDetection`が`available`を発火します。これは`startXr()`のコールバックではなく、`app.xr`の`start`ハンドラーで確認してください。このコールバックは、機能がセットアップされる直前に呼ばれるためです。
+
+平面がどこから得られるかは、デバイスによって異なります。Meta Questは、ユーザーがヘッドセットのスペース設定で登録した部屋を報告するため、セッションの開始時点で平面がそろっています。スマートフォンは、ユーザーが端末を動かしている間にカメラ画像から平面を見つけるため、平面は最初の数秒間で現れます。ユーザーが部屋を設定していない場合は、`app.xr.initiateRoomCapture()`を使うと、部屋のセットアップ機能を持つデバイスで、そのセットアップを開始するようデバイスに求めることができます。
 
 ```javascript
-app.xr.planeDetection.on('add', (xrPlane) => {
-    // 新しいXrPlaneが追加されました
+app.xr.initiateRoomCapture((err) => {
+    if (err) {
+        console.log(`Room setup is unavailable: ${err.message}`);
+    }
+});
+```
 
-    xrPlane.once('remove', () => {
-        // XrPlaneが削除されました
+## 平面 {#planes}
+
+`app.xr.planeDetection.planes`は、デバイスが報告する平面のリストです。`app.xr.planeDetection`は新しい平面ごとに`add`を、なくなった平面ごとに`remove`を発火し、各平面自体も`remove`を発火します。
+
+```javascript
+app.xr.planeDetection.on('add', (plane) => {
+    console.log(`Found a ${plane.orientation ?? 'sloping'} plane: ${plane.label || 'unlabeled'}`);
+
+    plane.once('remove', () => {
+        console.log(`Lost a plane: ${plane.label || 'unlabeled'}`);
     });
 });
 ```
 
-また、XrPlaneのリストが利用可能です。
+各平面は[`XrPlane`](https://api.playcanvas.com/engine/classes/XrPlane.html)です。
+
+| プロパティまたはメソッド | 説明 |
+| --- | --- |
+| `getPosition()`, `getRotation()` | [トラッキング空間](/user-manual/xr/sessions/#tracking-space)での平面のポーズ。ローカルのY軸が平面の法線 |
+| `points` | 平面の輪郭。平面のローカル空間における多角形の角を、順番に並べたもの。各点は`x`、`y`、`z`を持ち、`y`は常に0 |
+| `orientation` | `'horizontal'`、`'vertical'`、または傾いている平面やデバイスが分類できない平面では`null` |
+| `label` | `'floor'`、`'wall'`、`'ceiling'`、`'table'`、`'door'`、`'window'`など、平面が何であるか。または空の文字列 |
+| `id` | セッションの実行中、平面を識別する数値 |
+
+ラベルは[WebXRのセマンティックラベル](https://github.com/immersive-web/semantic-labels)のレジストリに基づきますが、デバイスがそれ以外のラベルを報告することもあります。知らないラベルは、空のラベルと同じように扱ってください。セッションが終了すると、すべての平面が削除されます。
+
+## 平面の描画 {#drawing-planes}
+
+面をユーザーに示すには、各平面に、その輪郭のメッシュを持つエンティティを用意します。平面のポーズはトラッキング空間のものなので、エンティティを[リグ](/user-manual/xr/sessions/#the-camera-and-its-rig)の子にして、ローカルの位置と回転を設定します。ポーズはイベントなしにどのフレームでも変わる可能性があるため、毎フレーム設定してください。
 
 ```javascript
-const xrPlanes = app.xr.planeDetection.meshes;
-for (let i = 0; i < xrPlanes.length; i++) {
-    const xrPlane = xrPlanes[i];
+// ラベルごとの色。それ以外のラベルはグレー
+const colors = {
+    floor: new Color(0.2, 0.5, 1),
+    wall: new Color(1, 0.55, 0.15),
+    table: new Color(0.2, 0.85, 0.4)
+};
+
+app.xr.planeDetection.on('add', (plane) => {
+    const material = new StandardMaterial();
+    material.useLighting = false;
+    material.emissive = colors[plane.label] ?? new Color(0.7, 0.7, 0.7);
+    material.opacity = 0.4;
+    material.blendType = BLEND_NORMAL;
+    material.cull = CULLFACE_NONE;
+    material.update();
+
+    // 最初の点から扇状に張った三角形で輪郭を塗りつぶす
+    const mesh = new Mesh(app.graphicsDevice);
+    mesh.clear(true, true);
+    const build = () => {
+        const positions = [];
+        const indices = [];
+        for (const point of plane.points) {
+            positions.push(point.x, point.y, point.z);
+        }
+        for (let i = 1; i < plane.points.length - 1; i++) {
+            indices.push(0, i, i + 1);
+        }
+        mesh.setPositions(positions);
+        mesh.setIndices(indices);
+        mesh.update();
+    };
+    build();
+    plane.on('change', build);
+
+    const entity = new Entity(plane.label || 'plane');
+    entity.addComponent('render', {
+        meshInstances: [new MeshInstance(mesh, material)]
+    });
+    rig.addChild(entity);
+
+    const follow = app.on('update', () => {
+        entity.setLocalPosition(plane.getPosition());
+        entity.setLocalRotation(plane.getRotation());
+    });
+
+    plane.once('remove', () => {
+        follow.off();
+        entity.destroy();
+        mesh.destroy();
+        material.destroy();
+    });
+});
+```
+
+最初の点から扇状に三角形を張る方法で塗りつぶせるのは、凸型の輪郭です。点の順序と、それによって決まる各三角形の向きはデバイスによって異なる場合があるため、このマテリアルは各三角形の両面を描画します。
+
+## 面へのコンテンツの配置 {#placing-content-on-a-surface}
+
+ラベルを使うと、テーブルの上に花瓶、壁に絵画というように、コンテンツをふさわしい場所に置けます。次のコードは最初のテーブルを見つけ、その中央にオブジェクトを置きます。
+
+```javascript
+const table = app.xr.planeDetection.planes.find((plane) => plane.label === 'table');
+
+if (table) {
+    // 平面のローカル空間での、テーブルの輪郭の中央
+    const min = new Vec3(Infinity, 0, Infinity);
+    const max = new Vec3(-Infinity, 0, -Infinity);
+    for (const point of table.points) {
+        min.set(Math.min(min.x, point.x), 0, Math.min(min.z, point.z));
+        max.set(Math.max(max.x, point.x), 0, Math.max(max.z, point.z));
+    }
+    const middle = new Vec3().add2(min, max).mulScalar(0.5);
+
+    // 平面のローカル空間からトラッキング空間へ変換する
+    const transform = new Mat4().setTRS(table.getPosition(), table.getRotation(), Vec3.ONE);
+    transform.transformPoint(middle, middle);
+
+    // vaseはリグの子なので、そのローカル位置はトラッキング空間での位置になる
+    vase.setLocalPosition(middle);
 }
 ```
 
-## Mesh
+平面の位置はデバイスが定めた中心で、必ずしも輪郭の中央とは限りません。このコードは花瓶の位置だけを設定するので、花瓶はまっすぐに立ったままです。壁に掛ける絵のように、水平でない平面にコンテンツを沿わせるには、回転も平面の回転から設定します。平面のローカルのY軸は、平面の法線です。
 
-各プレーンはXrPlaneのインスタンスとして表され、アクティブなセッション中に動的に追加/削除できます。また、そのライフタイム中に変更可能なデータも持っています。
+## 変化 {#changes}
 
-XrPlaneの位置と回転（ワールド空間）にアクセスできます。
+デバイスは、部屋について多くを知るにつれて平面を改良していきます。平面は、輪郭、向き、ラベルが変わると`change`を発火し、ポーズはどのフレームでも変わる可能性があります。デバイスが平面を統合することもあり、その場合は一部の平面が削除され、別の平面が追加されます。そのため、描画したり配置したりするものは平面のオブジェクトに対応付け、上の描画コードのように`remove`で後片付けをしてください。
 
-```javascript
-entity.setPosition(xrPlane.getPosition());
-entity.setRotation(xrPlane.getRotation());
-```
+平面は平らで、デバイスが分類した面しかカバーしません。家具など、部屋にあるすべてのものの形状については、[メッシュ検出](/user-manual/xr/ar/mesh-detection/)を参照してください。
 
-各XrPlaneは、視覚的なメッシュを構築するために使用できるポイント（ローカル空間）と向きを持っています。ポイントのリストは、多角形の境界の頂点を表します。
+## 関連情報 {#see-also}
 
-`xrPlane.orientation`は、プレーンが垂直、水平、またはその他のいずれであるかに関する情報を提供します。
-
-以下の例は、各XrPlaneの視覚的なメッシュを作成し、それをシーンルートに追加します。
-
-```javascript
-app.xr.planeDetection.on('add', (xrPlane) => {
-    // ジオメトリデータ
-    const mesh = new Mesh(app.graphicsDevice);
-    mesh.clear(true, true); // メッシュが動的バッファで作成されていることを確認
-
-    // 頂点リストを作成
-    const vertices = new Float32Array((xrPlane.points.length + 1) * 3);
-
-    // 最初の点は常に原点にあります
-    vertices[0] = 0;
-    vertices[1] = 0;
-    vertices[2] = 0;
-
-    // インデックスリストを作成
-    const indices = new Uint32Array(xrPlane.points.length * 3);
-
-    // 各エッジがメッシュの原点に接続されたポリゴンを構築
-    for (let i = 0; i < xrPlane.points.length; i++) {
-        vertices[i * 3 + 3 + 0] = xrPlane.points[i].x;
-        vertices[i * 3 + 3 + 1] = xrPlane.points[i].y;
-        vertices[i * 3 + 3 + 2] = xrPlane.points[i].z;
-        indices[i * 3 + 0] = 0;
-        indices[i * 3 + 1] = i + 1;
-        indices[i * 3 + 2] = ((i + 1) % xrPlane.points.length) + 1;
-    }
-
-    mesh.setPositions(vertices); // 頂点を設定
-    mesh.setNormals(calculateNormals(vertices, indices)); // 法線を計算
-    mesh.setIndices(indices); // インデックスを設定
-    mesh.update(PRIMITIVE_TRIANGLES); // バッファを更新
-
-    const material = new StandardMaterial();
-    const meshInstance = new MeshInstance(mesh, material);
-
-    const entity = new Entity(xrPlane.label);
-
-    // レンダーコンポーネントを追加
-    entity.addComponent('render', {
-        meshInstances: [ meshInstance ]
-    });
-
-    // エンティティをシーンルートに追加
-    app.root.addChild(entity);
-
-    // XrPlaneが削除された後のクリーンアップ
-    xrPlane.once('remove', () => {
-        material.destroy();
-        mesh.destroy();
-        entity.destroy();
-    });
-});
-```
-
-## Semantic Label
-
-XrPlaneは様々な現実世界のオブジェクトを表すことができ、そのプロパティ`XrPlane.label`を使用してそれが何を表しているかを特定するのに役立つラベルを持っています。
-
-これらのラベルは次のいずれかになります: `floor`、`wall`、`door`、`window`、`table`、`screen`、`global mesh`、`other` など。こちらは[セマンティックラベルのリスト](https://github.com/immersive-web/semantic-labels/blob/master/labels.json)ですが、このリストは確定的なものではなく、プラットフォームが適切だと判断したものを報告できます。
-
-## 変更点
-
-基盤となるシステムの機能に応じて、XRセッションがアクティブな間にXrPlane属性が変更されることがあります。そのイベントを購読し、視覚的なメッシュを適切に更新できます:
-
-```javascript
-xrPlane.on('change', () => {
-    // ポイントおよび/またはラベルが変更されました
-});
-```
+- [メッシュ検出](/user-manual/xr/ar/mesh-detection/) - 部屋とその家具の形状
+- [ヒットテスト](/user-manual/xr/ar/hit-testing/) - ユーザーが指している面を見つける
+- [WebXR: Plane Detection](/tutorials/webxr-plane-detection/) - エディターで検出した平面を描画するチュートリアル
+- [XrPlaneDetection](https://api.playcanvas.com/engine/classes/XrPlaneDetection.html)と[XrPlane](https://api.playcanvas.com/engine/classes/XrPlane.html) - APIリファレンス

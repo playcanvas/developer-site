@@ -1,178 +1,176 @@
 ---
 title: Depth Sensing
-description: "WebXR depth sensing in PlayCanvas for occlusion and scene interaction: GPU and CPU paths, textures, and configuring depth session options."
+description: "AR depth sensing in PlayCanvas: requesting the distance to the real world at each pixel, what phones and headsets provide, measuring the distance at a point on the CPU, and using the depth texture in a shader."
 ---
 
-In the MR context, immersion is achieved by visual and logical interaction of virtual objects with the real world. This is achieved by many techniques including Depth Occlusion, particles interacting with the world, 3D scanning and more.
+Depth sensing measures how far the real world is from the device at each pixel of the view, many times a second, as a depth map. It covers everything the device's cameras or depth sensors see, including people and things that move, so it can hide virtual objects behind a real hand, let content rest at the distance of whatever the user looks at, or make effects react to real surfaces.
 
-Depth sensing provides access to depth estimation of real-world objects in real-time. Underlying systems might have different methods of estimation such as Lidar hardware or Computer Vision, which provide various levels of quality and reliability.
+![A kitchen seen in AR on the left, and the depth map of the same view on the right, where nearer surfaces are darker](/img/user-manual/xr/ar/depth-sensing/depth.webp)
 
-WebXR Depth Sensing provides access to depth information for each view and matches the color information. Various browsers might implement two paths: CPU and GPU, with various performance impacts depending on the path. PlayCanvas integrates an API abstracting away the differences as much as possible, e.g. texture is available for both CPU and GPU paths.
+<EngineExample id="xr/ar-camera-depth" title="AR Camera Depth" />
 
-Platforms might implement either path: CPU or GPU, or even both.
+## Requesting Depth Sensing {#requesting-depth-sensing}
 
-To request access to camera depth, the session should be started as follows:
+Ask for depth sensing when you start an AR session, with the usage and the data format that you prefer:
 
 ```javascript
-app.xr.start(camera, XRTYPE_AR, XRSPACE_LOCALFLOOR, {
-    depthSensing: { // request access to camera depth
-        usagePreference: XRDEPTHSENSINGUSAGE_GPU, // prefer GPU implementation
-        dataFormatPreference: XRDEPTHSENSINGFORMAT_F32 // prefer data as Float 32 array/texture
+camera.camera.startXr(XRTYPE_AR, XRSPACE_LOCALFLOOR, {
+    depthSensing: {
+        usagePreference: XRDEPTHSENSINGUSAGE_CPU,
+        dataFormatPreference: XRDEPTHSENSINGFORMAT_F32
     }
 });
-```
-
-## Support
-
-You can check if camera depth is supported by the system:
-
-```javascript
-if (app.xr.views.supportedDepth) {
-    // camera depth access is supported
-}
 
 app.xr.on('start', () => {
     if (app.xr.views.availableDepth) {
-        // camera depth information is available
-
-        if (app.xr.views.depthGpuOptimized) {
-            // GPU path
-        } else {
-            // CPU path
-        }
+        console.log(`Depth sensing: ${app.xr.views.depthUsage}, ${app.xr.views.depthFormat}`);
     }
 });
 ```
 
-## Distance Measurements
+The **usage** says where the depth map is: in memory that JavaScript reads, `XRDEPTHSENSINGUSAGE_CPU`, or in a texture on the GPU, `XRDEPTHSENSINGUSAGE_GPU`. The **data format** is how each value is stored: as a 32-bit float, `XRDEPTHSENSINGFORMAT_F32`, as two bytes, `XRDEPTHSENSINGFORMAT_L8A8`, or as a 16-bit integer, `XRDEPTHSENSINGFORMAT_R16U`. The engine asks for your preferences first, and then for the others, so the session gets whichever the device offers. Both options are optional, and `depthSensing: {}` takes any.
 
-Depth estimation and availability of the data is subject to the reliability of the underlying AR system, so depth information might not be always available.
+`app.xr.views.supportedDepth` is `true` when the browser implements depth sensing, and `availableDepth` is `true` when a session that has it starts. `depthUsage` and `depthFormat` say what the session got, and `depthGpuOptimized` is `true` for the GPU usage. What each device offers, as the browsers implement it:
 
-WebXR supports it only for the CPU-path. Using Depth Sensing, you can measure the distance by providing U and V, which are 0 to 1 coordinates of a screen (left-right and top-bottom).
+| Device | Usage | Formats | Depth maps |
+| --- | --- | --- | --- |
+| Android phones | CPU | Two bytes or 16-bit integers, in millimeters | One |
+| Android XR headsets | CPU | 32-bit floats, in meters, or the 16-bit formats, in millimeters | One for each eye |
+| Meta Quest 3 and 3S | GPU | Not documented by Meta. The values aren't proportional to distance | One for each eye, in the layers of one texture |
+
+So code that should run everywhere has to handle both usages. GPU depth sensing needs a WebGL device: see [Choosing a Graphics Device](/user-manual/xr/using-webxr/#choosing-a-graphics-device).
+
+## Measuring a Distance {#measuring-a-distance}
+
+With the CPU usage, a view's `getDepth(u, v)` returns the distance in meters to the real world at a point of the view, where `u` and `v` run from 0 to 1, from the view's top-left corner. It returns `null` while the depth isn't known, and always with the GPU usage. Views are added after the session starts, so read them in `update`:
 
 ```javascript
-// get monoscopic view (mobile screens)
-const view = app.xr.views.get(XREYE_NONE);
-if (view) {
-    // get distance from the middle of a screen
-    const distance = view.getDepth(0.5, 0.5);
-
+app.on('update', () => {
+    // A phone has one view; a headset has one for each eye
+    const view = app.xr.views.list[0];
+    const distance = view?.getDepth(0.5, 0.5) ?? null;
     if (distance !== null) {
-        // distance is in meters
+        console.log(`The real world is ${distance.toFixed(2)} m away at the center of the view`);
     }
-}
+});
 ```
 
-## Texture
-
-You can access a texture of the depth. PlayCanvas augments the different CPU/GPU paths and provides one texture that can be an array texture in the case of stereoscopic screens (e.g. HMDs).
-
-Accessing the texture:
+The distance is measured along the view's direction, from the plane of the camera. To find the point it describes at the center of the view, go that far ahead of the camera, which is where the [AR Depth Sensing Placer](https://playcanvas.com/examples/#/xr/ar-depth-sensing-placer) example puts its object:
 
 ```javascript
-const view = app.xr.views.list[0];
-if (view) {
-    const texture = view.textureDepth;
+const point = camera.getPosition().clone().add(camera.forward.clone().mulScalar(distance));
+```
 
-    if (texture) {
-        // get global uniform
-        const scopeDepthMap = app.graphicsDevice.scope.resolve('depthMap');
-        // set uniform
-        scopeDepthMap.setValue(texture);
+## The Depth Texture {#the-depth-texture}
+
+With either usage, each view's `textureDepth` is a [`Texture`](https://api.playcanvas.com/engine/classes/Texture.html) that the engine updates with the depth map every frame, for shaders to read. With one view, it's a 2D texture. With one view for each eye, it's a texture array, with a layer for each eye. Its pixel format is `app.xr.views.depthPixelFormat`:
+
+| Data format | Pixel format | Each value |
+| --- | --- | --- |
+| `XRDEPTHSENSINGFORMAT_F32` | `PIXELFORMAT_R32F` | A float, in the red channel |
+| `XRDEPTHSENSINGFORMAT_L8A8` | `PIXELFORMAT_LA8` | A 16-bit integer split across two bytes, the luminance and the alpha |
+| `XRDEPTHSENSINGFORMAT_R16U` | `PIXELFORMAT_DEPTH` | A 16-bit integer |
+
+:::note
+
+In engine 2.24, the depth texture stays empty in a CPU session with a view for each eye, as on an Android XR headset. Use `getDepth()` there.
+
+:::
+
+Multiply a value by the view's `depthValueToMeters` to get meters: 1 for floats in meters, 0.001 for integers in millimeters. A depth map doesn't always line up with the view, so transform the view's UV coordinates with the view's `depthUvMatrix` before you read the texture. The matrix can change when the depth map's size does, which the view reports with a `depth:resize` event, but that also happens before the view's `add` event, so set the matrix every frame.
+
+This shader draws the depth as shades of gray, on a plane that covers the view. It reads both two-byte and float values, from a 2D texture or from a texture array:
+
+```javascript
+const vertexGLSL = /* glsl */ `
+    attribute vec3 aPosition;
+    uniform mat4 matrix_model;
+    uniform mat4 matrix_viewProjection;
+    void main(void) {
+        gl_Position = matrix_viewProjection * matrix_model * vec4(aPosition, 1.0);
     }
-}
-```
+`;
 
-### Stereo Views
-
-When using the depth texture in the shader, depending on a monoscopic or stereoscopic scenario, a different approach should be used. This can be implemented by a `#define` in the shader:
-
-```javascript
-const view = app.xr.views.list[0];
-if (view && view.eye !== XREYE_NONE) {
-    // add define for stereo views
-    fragShader = '#define XRDEPTH_ARRAY\n' + fragShader;
-}
-```
-
-### Data Format
-
-WebXR can provide depth sensing data in two formats: F32 (array of 32-bit floats) and packed as LA8 (flat array of pairs of 8-bit values). They do provide slightly different precision: 32 vs 16 bits for depth, but even 16 bits is plenty for close-proximity use.
-
-We can use shader branching to unpack depth values from a texture depending on the format:
-
-```javascript
-if (app.xr.views.depthPixelFormat === PIXELFORMAT_R32F) {
-    fragShader = '#define XRDEPTH_FLOAT\n' + fragShader;
-}
-```
-
-### UV Normalization
-
-WebXR might provide the texture rotated and flipped in any combination, so normalization should be implemented using the provided matrix. We can set this matrix like so:
-
-```javascript
-// get a global uniform scope
-const scopeDepthUvMatrix = app.graphicsDevice.scope.resolve('matrix_depth_uv');
-// set UV normalization matrix
-scopeDepthUvMatrix.setValue(view.depthUvMatrix.data);
-```
-
-## Shader
-
-With all the preparation we can cover mono/stereo scenarios and different texture formats in a single shader:
-
-`screen_size` and `view_index` are [built-in uniforms](/user-manual/graphics/shaders/built-in-uniforms) supplied by the forward renderer. `view_index` is an unsigned integer (`uint`).
-
-```glsl
-uniform vec4 screen_size; // provided by the engine
-uniform mat4 matrix_depth_uv;
-
-#ifdef XRDEPTH_ARRAY
-    uniform uint view_index; // provided by the engine
-    uniform highp sampler2DArray depthMap;
-#else
-    uniform sampler2D depthMap;
-#endif
-
-void main (void) {
-    // construct UV for screen-space
-    vec2 uvScreen = gl_FragCoord.xy * screen_size.zw;
+const fragmentGLSL = /* glsl */ `
+    uniform vec4 screen_size;
+    uniform mat4 matrix_depth_uv;
+    uniform float depth_raw_to_meters;
 
     #ifdef XRDEPTH_ARRAY
-        // stereo
-        // modify screen-space based on view_index (left/right eye)
-        uvScreen = uvScreen * vec2(2.0, 1.0) - vec2(float(view_index), 0.0);
-        // normalize UV using provided matrix
-        vec2 uvNormalized = (matrix_depth_uv * vec4(uvScreen.xy, 0.0, 1.0)).xy;
-        // use view_index for array-texture index
-        vec3 uv = vec3(uvNormalized, float(view_index));
+        uniform int view_index;
+        uniform highp sampler2DArray depthMap;
     #else
-        // mono
-        // flip it vertically and normalize
-        vec2 uv = (matrix_depth_uv * vec4(uvScreen.x, 1.0 - uvScreen.y, 0.0, 1.0)).xy;
+        uniform sampler2D depthMap;
     #endif
 
-    #ifdef XRDEPTH_FLOAT
-        // F32
-        float depth = texture2D(depthMap, uv).r;
-    #else
-        // LA8
-        vec2 packedDepth = texture2D(depthMap, uv).ra;
-        // unpack from AlphaLuminance (2 floats) to a single float
-        float depth = dot(packedDepth, vec2(255.0, 256.0 * 255.0));
-    #endif
+    void main(void) {
+        vec2 uvScreen = gl_FragCoord.xy * screen_size.zw;
 
-    // normalize to meters
-    depth *= depth_raw_to_meters;
+        #ifdef XRDEPTH_ARRAY
+            // Both eyes share the render target, side by side
+            uvScreen = uvScreen * vec2(2.0, 1.0) - vec2(view_index, 0.0);
+            vec3 uv = vec3((matrix_depth_uv * vec4(uvScreen, 0.0, 1.0)).xy, view_index);
+        #else
+            vec2 uv = (matrix_depth_uv * vec4(uvScreen.x, 1.0 - uvScreen.y, 0.0, 1.0)).xy;
+        #endif
 
-    // render as greyscale, darker - closer, lighter - further
-    gl_FragColor = vec4(depth, depth, depth, 1.0);
-}
+        #ifdef XRDEPTH_FLOAT
+            float depth = texture2D(depthMap, uv).r;
+        #else
+            vec2 packed = texture2D(depthMap, uv).ra;
+            float depth = dot(packed, vec2(255.0, 256.0 * 255.0));
+        #endif
+
+        // Black at the camera, white at 4 meters and beyond
+        depth = min(depth * depth_raw_to_meters / 4.0, 1.0);
+        gl_FragColor = vec4(depth, depth, depth, 1.0);
+    }
+`;
+
+const material = new ShaderMaterial();
+
+const plane = new Entity('depth view');
+plane.addComponent('render', { type: 'plane', material });
+plane.setLocalPosition(0, 0, -1);
+plane.setLocalEulerAngles(90, 0, 0);
+plane.setLocalScale(4, 1, 4);
+plane.enabled = false;
+camera.addChild(plane);
+
+app.on('update', () => {
+    const view = app.xr.views.list[0];
+    if (!app.xr.views.availableDepth || !view?.textureDepth) {
+        plane.enabled = false;
+        return;
+    }
+
+    if (!material.shaderDesc) {
+        // Compile the shader for this session's texture type and data format
+        material.setDefine('XRDEPTH_ARRAY', app.xr.views.list.length > 1);
+        material.setDefine('XRDEPTH_FLOAT', app.xr.views.depthPixelFormat === PIXELFORMAT_R32F);
+        material.shaderDesc = {
+            uniqueName: 'DepthView',
+            vertexGLSL,
+            fragmentGLSL,
+            attributes: { aPosition: SEMANTIC_POSITION }
+        };
+        material.update();
+    }
+
+    material.setParameter('depthMap', view.textureDepth);
+    material.setParameter('matrix_depth_uv', view.depthUvMatrix.data);
+    material.setParameter('depth_raw_to_meters', view.depthValueToMeters);
+    plane.enabled = true;
+});
 ```
 
-## Example
+`screen_size` and `view_index` are [built-in uniforms](/user-manual/graphics/shaders/built-in-uniforms/) that the engine sets for each view. The shader handles two-byte and float values, and a device with 16-bit integers needs a branch of its own. GPU depth values aren't always proportional to distance: a Meta Quest stores them in a non-linear form, as a depth buffer does, so this shader shows its depth map with the wrong shades.
 
-You can check out this example that renders a quad in front of a camera with depth sensing applied with a similar shader as described above.
+To hide virtual objects behind real ones, compare the real depth with the depth of each fragment of your objects in their shaders, and discard the fragments that are farther away. The engine doesn't do this for you. For a simpler, coarser way, see [Hiding Objects Behind Real Ones](/user-manual/xr/ar/mesh-detection/#hiding-objects-behind-real-ones).
 
-<EngineExample id="xr/ar-camera-depth" title="this example" />
+## See Also
+
+- [Mesh Detection](/user-manual/xr/ar/mesh-detection/) - The shape of the room, for physics and coarse occlusion
+- [Camera Access](/user-manual/xr/ar/camera-color/) - The camera image, which the depth map matches
+- [Shaders](/user-manual/graphics/shaders/) - Writing shaders for the engine
+- [XrViews](https://api.playcanvas.com/engine/classes/XrViews.html) and [XrView](https://api.playcanvas.com/engine/classes/XrView.html) - API reference

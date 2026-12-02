@@ -16,7 +16,7 @@ It emulates:
 - **The headset.** Move and turn it with the mouse and keyboard, and choose the device it emulates, such as a Meta Quest 3.
 - **Controllers.** Move them, and press their triggers, grips, buttons and thumbsticks.
 - **Hands.** Switch from controllers to tracked hands, and pinch.
-- **AR.** Choose a room for the emulated device to see. AR sessions can then use [hit testing](/user-manual/xr/ar/hit-testing/), [anchors](/user-manual/xr/ar/anchors/), [plane detection](/user-manual/xr/ar/plane-detection/) and [mesh detection](/user-manual/xr/ar/mesh-detection/) against it.
+- **AR.** Choose a room for the emulated device to see: a scan of a real room, or a furnished room that looks like a headset's passthrough view. AR sessions can then use [hit testing](/user-manual/xr/ar/hit-testing/), [anchors](/user-manual/xr/ar/anchors/), [plane detection](/user-manual/xr/ar/plane-detection/), [mesh detection](/user-manual/xr/ar/mesh-detection/) and [depth sensing](/user-manual/xr/ar/depth-sensing/) against it.
 
 It doesn't emulate light estimation, camera access, image tracking or DOM overlays. Turn the extension off for pages where you want the browser's own WebXR, such as when a headset is connected to your computer.
 

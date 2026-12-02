@@ -1,43 +1,52 @@
 ---
-title: DOM Overlay
-description: "単眼AR向けDOM Overlay: カメラ映像上にHTMLとCSSのUIを重ねる、ルート要素、PlayCanvasでの機能サポートの確認です。"
+title: DOMオーバーレイ
+description: "PlayCanvasのスマートフォン向けARにおけるDOMオーバーレイ: ARセッションの上へのHTMLとCSSの表示、ルート要素の選択、状態の確認、オーバーレイのタップでシーン内がセレクトされないようにする方法。"
 ---
 
-ARセッションでモノスクリーンディスプレイを使用する場合、UIには通常のHTMLとCSSを使用できます。このAPIは、ARアプリケーション画面上にDOM要素をオーバーレイする機能を提供します。
+スマートフォンでは、ARセッションが画面全体を占めるため、ページのHTMLは見えなくなります。DOMオーバーレイを使うと、セッション中もページの要素を1つ、ARビューの上に表示し続けられます。そのため、ボタン、説明、メニューなどのインターフェースをHTMLとCSSで構築できます。
 
-ARセッションを開始する前に、DOM Overlayのルートとして要素を提供する必要があります。
+DOMオーバーレイを提供しているのは、AndroidスマートフォンのChromeだけです。ヘッドセットにはオーバーレイを置く平らな画面がないため、ヘッドセットでは[シーン内のUI](/user-manual/user-interface/xr/)を使用してください。[プラットフォーム](/user-manual/xr/platforms/#ar-features)を参照してください。
 
-```javascript
-app.xr.domOverlay.root = element;
-app.xr.start(camera, XRTYPE_AR, XRSPACE_LOCALFLOOR);
+## セットアップ {#setting-up}
+
+表示する要素、つまりオーバーレイの**ルート**を選び、セッションの開始前に設定します。ルートが設定されていれば、ARセッションは常にDOMオーバーレイを要求します。
+
+```html
+<div id="overlay">
+    <button id="exit">Exit AR</button>
+    <p id="hint">Move your phone slowly to find the floor</p>
+</div>
 ```
 
-## サポート
+```javascript
+const overlay = document.getElementById('overlay');
+app.xr.domOverlay.root = overlay;
 
-DOM Overlayがサポートされているかどうかを確認できます。
+document.getElementById('exit').addEventListener('click', () => {
+    app.xr.end();
+});
+
+camera.camera.startXr(XRTYPE_AR, XRSPACE_LOCALFLOOR);
+```
+
+セッション中、ブラウザはルートとその中のすべてを、ARビューの上に全画面で表示し、ページの残りの部分を非表示にします。ルートは画面いっぱいに広がるようにスタイルを設定し、ARビューが透けて見えるように背景を透明にしてください。ルートは、セッションとセッションの間にしか変更できません。
+
+`app.xr.domOverlay.supported`は、ブラウザがDOMオーバーレイを実装している場合に`true`になります。`available`は、セッションがDOMオーバーレイを利用できる間`true`になります。`state`は、ブラウザがオーバーレイをどのように表示しているかを示し、スマートフォンでは画面全体に表示する`'screen'`になります。仕様では、ヘッドセット内のオーバーレイ向けに`'floating'`と`'head-locked'`も定められていますが、これらを提供しているブラウザはありません。
+
+## オーバーレイのタップ {#taps-on-the-overlay}
+
+オーバーレイのタップはARビューのタップでもあるため、シーン内で`select`が発火します。その結果、ユーザーが押そうとしたボタンの奥にオブジェクトを配置してしまうことがあります。これを防ぐには、このようなセレクトの前にブラウザがオーバーレイの要素で発火する`beforexrselect`イベントをキャンセルします。このイベントはバブリングするため、ルートにリスナーを1つ登録すれば、その子要素すべてに対応できます。次のコードは、ルート以外のオーバーレイのすべての要素で、タップをキャンセルします。こうすると、画面の何もない部分のタップは引き続きシーンに届きます。
 
 ```javascript
-if (app.xr.domOverlay.supported) {
-    // DOM Overlayはサポートされています
-}
-
-app.xr.on('start', () => {
-    if (app.xr.domOverlay.available) {
-        // DOM Overlayは利用可能です
+overlay.addEventListener('beforexrselect', (evt) => {
+    if (evt.target !== overlay) {
+        evt.preventDefault();
     }
 });
 ```
 
-## イベント
+## 関連情報 {#see-also}
 
-通常のHTMLと同じように要素を操作できます。しかし、`input source`の`select`イベントはアプリケーション内で引き続き発生します。`input source`イベントがDOM要素を通過するのを防ぐには、それらをインターセプトできます。
-
-```javascript
-const buttons = app.xr.domOverlay.querySelectorAll('button');
-
-for (let i = 0; i < buttons.length; i++) {
-    buttons[i].addEventListener('beforexrselect', (evt) => {
-        evt.preventDefault();
-    });
-}
-```
+- [XRのUI](/user-manual/user-interface/xr/) - ヘッドセットとスマートフォン向けの、シーン内のインターフェース
+- [WebXR AR: DOM Overlay](/tutorials/webxr-ar-dom-overlay/) - エディターでオーバーレイを使うチュートリアル
+- [XrDomOverlay](https://api.playcanvas.com/engine/classes/XrDomOverlay.html) - APIリファレンス
