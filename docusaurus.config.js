@@ -247,6 +247,7 @@ const config = {
         { from: ['/user-manual/xr/capabilities/'], to: '/user-manual/xr/' },
         { from: ['/user-manual/xr/vr/'], to: '/user-manual/xr/using-webxr/' },
         { from: ['/user-manual/xr/vr/types-of-vr/'], to: '/user-manual/xr/sessions/' },
+        { from: ['/user-manual/xr/ar/8th-wall-integration/', '/user-manual/xr/ar/zappar-integration/'], to: '/user-manual/xr/ar/third-party-frameworks/' },
       ],
       createRedirects: (existingPath) => {
         // Create redirects from old paths prefixed with /en

@@ -1,180 +1,176 @@
 ---
 title: 深度センシング
-description: "PlayCanvasでのWebXR深度センシングによるオクルージョンとSceneのインタラクション: GPUとCPUのパス、テクスチャ、深度セッションオプションの設定です。"
+description: "PlayCanvasのAR深度センシング：各ピクセルにおける現実世界までの距離のリクエスト、スマートフォンとヘッドセットが提供するもの、CPUでのある点の距離の測定、シェーダーでの深度テクスチャの使用について説明します。"
 ---
 
-MRコンテキストでは、仮想オブジェクトと現実世界との視覚的・論理的な相互作用によって没入感が実現されます。これは、Depth Occlusion、世界と相互作用するパーティクル、3Dスキャンなど、多くの技術によって実現されます。
+深度センシングは、ビューの各ピクセルで現実世界がデバイスからどれだけ離れているかを、深度マップとして毎秒何回も測定します。デバイスのカメラや深度センサーに映るすべてのものが対象で、人や動いているものも含まれます。そのため、仮想オブジェクトを現実の手の後ろに隠したり、ユーザーが見ているものと同じ距離にコンテンツを置いたり、エフェクトを現実の面に反応させたりできます。
 
-深度センシングは、現実世界のオブジェクトの深度推定にリアルタイムでアクセスを提供します。基盤となるシステムは、Lidarハードウェアやコンピュータビジョンなど、さまざまな推定方法を持つ可能性があり、それらは多様な品質と信頼性を提供します。
+![左はARで見たキッチン、右は同じビューの深度マップ。近い面ほど暗い](/img/user-manual/xr/ar/depth-sensing/depth.webp)
 
-WebXR Depth Sensingは、各ビューの深度情報へのアクセスを提供し、カラー情報と一致させます。さまざまなブラウザが、CPUとGPUの2つのパスを実装する可能性があり、パスによってさまざまなパフォーマンスへの影響があります。PlayCanvasは、可能な限り違いを抽象化するAPIを統合しており、例えば、テクスチャはCPUパスとGPUパスの両方で利用可能です。
+<EngineExample id="xr/ar-camera-depth" title="AR Camera Depth" />
 
-プラットフォームは、CPUまたはGPUのいずれかのパス、あるいはその両方を実装する可能性があります。
+## 深度センシングのリクエスト {#requesting-depth-sensing}
 
-カメラ深度へのアクセスを要求するには、セッションを次のように開始する必要があります。
+ARセッションを開始するときに、希望する用途とデータ形式を指定して、深度センシングをリクエストします。
 
 ```javascript
-app.xr.start(camera, XRTYPE_AR, XRSPACE_LOCALFLOOR, {
-    depthSensing: { // カメラ深度へのアクセスを要求
-        usagePreference: XRDEPTHSENSINGUSAGE_GPU, // GPU実装を優先
-        dataFormatPreference: XRDEPTHSENSINGFORMAT_F32 // データをFloat 32配列/テクスチャとして優先
+camera.camera.startXr(XRTYPE_AR, XRSPACE_LOCALFLOOR, {
+    depthSensing: {
+        usagePreference: XRDEPTHSENSINGUSAGE_CPU,
+        dataFormatPreference: XRDEPTHSENSINGFORMAT_F32
     }
 });
-```
-
-## サポート
-
-システムがカメラ深度をサポートしているか確認できます。
-
-```javascript
-if (app.xr.views.supportedDepth) {
-    // カメラ深度アクセスがサポートされています
-}
 
 app.xr.on('start', () => {
     if (app.xr.views.availableDepth) {
-        // カメラ深度情報が利用可能です
-
-        if (app.xr.views.depthGpuOptimized) {
-            // GPUパス
-        } else {
-            // CPUパス
-        }
+        console.log(`Depth sensing: ${app.xr.views.depthUsage}, ${app.xr.views.depthFormat}`);
     }
 });
 ```
 
-## 距離測定
+**用途**は、深度マップがどこにあるかを表します。JavaScriptから読み取れるメモリ上（`XRDEPTHSENSINGUSAGE_CPU`）か、GPU上のテクスチャ（`XRDEPTHSENSINGUSAGE_GPU`）です。**データ形式**は、各値の格納方法です。32ビット浮動小数点数（`XRDEPTHSENSINGFORMAT_F32`）、2バイト（`XRDEPTHSENSINGFORMAT_L8A8`）、16ビット整数（`XRDEPTHSENSINGFORMAT_R16U`）のいずれかです。エンジンはまず希望した設定をリクエストし、次にそれ以外の設定をリクエストするため、セッションはデバイスが提供するいずれかの設定になります。どちらのオプションも省略でき、`depthSensing: {}`ではどの設定でも受け入れます。
 
-深度推定とデータの利用可能性は、基盤となるARシステムの信頼性に左右されるため、深度情報が常に利用可能であるとは限りません。
+`app.xr.views.supportedDepth`は、ブラウザが深度センシングを実装している場合に`true`になり、`availableDepth`は、深度センシングのあるセッションが開始すると`true`になります。`depthUsage`と`depthFormat`はセッションで得られた設定を表し、`depthGpuOptimized`はGPUの用途で`true`になります。ブラウザの実装に基づいて、各デバイスが提供するものは次のとおりです。
 
-WebXRはCPUパスのみをサポートしています。Depth Sensingを使用すると、画面の0から1の座標（左右、上下）であるUとVを提供することで距離を測定できます。
+| デバイス | 用途 | 形式 | 深度マップ |
+| --- | --- | --- | --- |
+| Androidスマートフォン | CPU | 2バイトまたは16ビット整数（ミリメートル単位） | 1つ |
+| Android XRヘッドセット | CPU | 32ビット浮動小数点数（メートル単位）、または16ビットの形式（ミリメートル単位） | 目ごとに1つ |
+| Meta Quest 3と3S | GPU | Metaは公開していません。値は距離に比例しません | 目ごとに1つ（1つのテクスチャのレイヤーとして） |
+
+そのため、すべての環境で動作させるコードは、両方の用途に対応する必要があります。GPUの深度センシングにはWebGLデバイスが必要です。[グラフィックスデバイスの選択](/user-manual/xr/using-webxr/#choosing-a-graphics-device)を参照してください。
+
+## 距離の測定 {#measuring-a-distance}
+
+CPUの用途では、ビューの`getDepth(u, v)`が、ビュー上のある点における現実世界までの距離をメートル単位で返します。`u`と`v`は、ビューの左上隅を起点として0から1の範囲です。深度がまだ不明な間と、GPUの用途では常に、`null`を返します。ビューはセッションの開始後に追加されるため、`update`の中で読み取ってください。
 
 ```javascript
-// モノスコープビュー（モバイル画面）を取得
-const view = app.xr.views.get(XREYE_NONE);
-if (view) {
-    // 画面中央からの距離を取得
-    const distance = view.getDepth(0.5, 0.5);
-
+app.on('update', () => {
+    // スマートフォンにはビューが1つ、ヘッドセットには目ごとに1つある
+    const view = app.xr.views.list[0];
+    const distance = view?.getDepth(0.5, 0.5) ?? null;
     if (distance !== null) {
-        // 距離はメートル単位
+        console.log(`The real world is ${distance.toFixed(2)} m away at the center of the view`);
     }
-}
+});
 ```
 
-## テクスチャ
-
-深度のテクスチャにアクセスできます。PlayCanvasは、異なるCPU/GPUパスを拡張し、ステレオスコピック画面（例：HMD）の場合に配列テクスチャとなり得る1つのテクスチャを提供します。
-
-テクスチャへのアクセス:
+距離は、カメラの平面からビューの方向に沿って測定されます。ビューの中心でこの距離が表す点を求めるには、カメラからその距離だけ前方に進みます。[AR Depth Sensing Placer](https://playcanvas.com/examples/#/xr/ar-depth-sensing-placer)の例でも、この位置にオブジェクトを置いています。
 
 ```javascript
-const view = app.xr.views.list[0];
-if (view) {
-    const texture = view.textureDepth;
+const point = camera.getPosition().clone().add(camera.forward.clone().mulScalar(distance));
+```
 
-    if (texture) {
-        // グローバルユニフォームを取得
-        const scopeDepthMap = app.graphicsDevice.scope.resolve('depthMap');
-        // ユニフォームを設定
-        scopeDepthMap.setValue(texture);
+## 深度テクスチャ {#the-depth-texture}
+
+どちらの用途でも、各ビューの`textureDepth`は、エンジンが毎フレーム深度マップで更新する[`Texture`](https://api.playcanvas.com/engine/classes/Texture.html)で、シェーダーから読み取れます。ビューが1つの場合は2Dテクスチャです。目ごとにビューがある場合は、目ごとにレイヤーを持つテクスチャ配列です。ピクセル形式は`app.xr.views.depthPixelFormat`です。
+
+| データ形式 | ピクセル形式 | 各値 |
+| --- | --- | --- |
+| `XRDEPTHSENSINGFORMAT_F32` | `PIXELFORMAT_R32F` | 赤チャンネルの浮動小数点数 |
+| `XRDEPTHSENSINGFORMAT_L8A8` | `PIXELFORMAT_LA8` | 輝度とアルファの2バイトに分割された16ビット整数 |
+| `XRDEPTHSENSINGFORMAT_R16U` | `PIXELFORMAT_DEPTH` | 16ビット整数 |
+
+:::note
+
+エンジン2.24では、Android XRヘッドセットのように目ごとにビューがあるCPUセッションで、深度テクスチャが空のままになります。その場合は`getDepth()`を使ってください。
+
+:::
+
+値をメートルに変換するには、ビューの`depthValueToMeters`を掛けます。メートル単位の浮動小数点数では1、ミリメートル単位の整数では0.001です。深度マップは必ずしもビューと位置が揃っていないため、テクスチャを読み取る前に、ビューのUV座標をビューの`depthUvMatrix`で変換してください。この行列は深度マップのサイズが変わると変わることがあり、ビューはそれを`depth:resize`イベントで報告します。ただし、このイベントはビューの`add`イベントより前にも発生するため、行列は毎フレーム設定してください。
+
+次のシェーダーは、ビューを覆う平面に深度をグレーの濃淡で描画します。2Dテクスチャとテクスチャ配列のどちらからでも、2バイトの値と浮動小数点数の値を読み取れます。
+
+```javascript
+const vertexGLSL = /* glsl */ `
+    attribute vec3 aPosition;
+    uniform mat4 matrix_model;
+    uniform mat4 matrix_viewProjection;
+    void main(void) {
+        gl_Position = matrix_viewProjection * matrix_model * vec4(aPosition, 1.0);
     }
-}
-```
+`;
 
-### ステレオビュー
-
-シェーダーで深度テクスチャを使用する場合、モノスコープまたはステレオスコープのシナリオに応じて、異なるアプローチを使用する必要があります。これは、シェーダー内の`#define`によって実装できます。
-
-```javascript
-const view = app.xr.views.list[0];
-if (view && view.eye !== XREYE_NONE) {
-    // ステレオビューのdefineを追加
-    fragShader = '#define XRDEPTH_ARRAY\n' + fragShader;
-}
-```
-
-### データ形式
-
-WebXRは、深度センシングデータを2つの形式で提供できます。F32（32ビット浮動小数点数の配列）とLA8（8ビット値のペアのフラット配列）としてパックされたものです。それらは深度に対して32ビット対16ビットというわずかに異なる精度を提供しますが、16ビットでも近接使用には十分です。
-
-フォーマットに応じてテクスチャから深度値をアンパックするために、シェーダーブランチを使用できます。
-
-```javascript
-if (app.xr.views.depthPixelFormat === PIXELFORMAT_R32F) {
-    fragShader = '#define XRDEPTH_FLOAT\n' + fragShader;
-}
-```
-
-### UV正規化
-
----
-
-WebXRは、テクスチャを任意の組み合わせで回転および反転して提供する場合があるため、提供された行列を使用して正規化を実装する必要があります。この行列は次のように設定できます。
-
-```javascript
-// グローバルなuniformスコープを取得
-const scopeDepthUvMatrix = app.graphicsDevice.scope.resolve('matrix_depth_uv');
-// UV正規化行列を設定
-scopeDepthUvMatrix.setValue(view.depthUvMatrix.data);
-```
-
-## シェーダー
-
-すべての準備が整ったので、単一のシェーダーでモノ/ステレオのシナリオと異なるテクスチャ形式に対応できます。
-
-`screen_size` と `view_index` は、フォワードレンダラーが提供する[組み込みユニフォーム](/user-manual/graphics/shaders/built-in-uniforms)です。`view_index` は符号なし整数 (`uint`) です。
-
-```glsl
-uniform vec4 screen_size; // エンジンによって提供されます
-uniform mat4 matrix_depth_uv;
-
-#ifdef XRDEPTH_ARRAY
-    uniform uint view_index; // エンジンによって提供されます
-    uniform highp sampler2DArray depthMap;
-#else
-    uniform sampler2D depthMap;
-#endif
-
-void main (void) {
-    // スクリーン空間用のUVを構築
-    vec2 uvScreen = gl_FragCoord.xy * screen_size.zw;
+const fragmentGLSL = /* glsl */ `
+    uniform vec4 screen_size;
+    uniform mat4 matrix_depth_uv;
+    uniform float depth_raw_to_meters;
 
     #ifdef XRDEPTH_ARRAY
-        // ステレオ
-        // view_index（左目/右目）に基づいてスクリーン空間を変更
-        uvScreen = uvScreen * vec2(2.0, 1.0) - vec2(float(view_index), 0.0);
-        // 提供された行列を使用してUVを正規化
-        vec2 uvNormalized = (matrix_depth_uv * vec4(uvScreen.xy, 0.0, 1.0)).xy;
-        // 配列テクスチャのインデックスとしてview_indexを使用
-        vec3 uv = vec3(uvNormalized, float(view_index));
+        uniform int view_index;
+        uniform highp sampler2DArray depthMap;
     #else
-        // モノ
-        // 垂直方向に反転して正規化
-        vec2 uv = (matrix_depth_uv * vec4(uvScreen.x, 1.0 - uvScreen.y, 0.0, 1.0)).xy;
+        uniform sampler2D depthMap;
     #endif
 
-    #ifdef XRDEPTH_FLOAT
-        // F32
-        float depth = texture2D(depthMap, uv).r;
-    #else
-        // LA8
-        vec2 packedDepth = texture2D(depthMap, uv).ra;
-        // AlphaLuminance（2つのfloat）から単一のfloatにアンパック
-        float depth = dot(packedDepth, vec2(255.0, 256.0 * 255.0));
-    #endif
+    void main(void) {
+        vec2 uvScreen = gl_FragCoord.xy * screen_size.zw;
 
-    // メートルに正規化
-    depth *= depth_raw_to_meters;
+        #ifdef XRDEPTH_ARRAY
+            // 両目は1つのレンダーターゲットを左右に並べて共有する
+            uvScreen = uvScreen * vec2(2.0, 1.0) - vec2(view_index, 0.0);
+            vec3 uv = vec3((matrix_depth_uv * vec4(uvScreen, 0.0, 1.0)).xy, view_index);
+        #else
+            vec2 uv = (matrix_depth_uv * vec4(uvScreen.x, 1.0 - uvScreen.y, 0.0, 1.0)).xy;
+        #endif
 
-    // グレースケールでレンダリング、暗いほど近く、明るいほど遠く
-    gl_FragColor = vec4(depth, depth, depth, 1.0);
-}
+        #ifdef XRDEPTH_FLOAT
+            float depth = texture2D(depthMap, uv).r;
+        #else
+            vec2 packed = texture2D(depthMap, uv).ra;
+            float depth = dot(packed, vec2(255.0, 256.0 * 255.0));
+        #endif
+
+        // カメラの位置で黒、4メートル以上で白
+        depth = min(depth * depth_raw_to_meters / 4.0, 1.0);
+        gl_FragColor = vec4(depth, depth, depth, 1.0);
+    }
+`;
+
+const material = new ShaderMaterial();
+
+const plane = new Entity('depth view');
+plane.addComponent('render', { type: 'plane', material });
+plane.setLocalPosition(0, 0, -1);
+plane.setLocalEulerAngles(90, 0, 0);
+plane.setLocalScale(4, 1, 4);
+plane.enabled = false;
+camera.addChild(plane);
+
+app.on('update', () => {
+    const view = app.xr.views.list[0];
+    if (!app.xr.views.availableDepth || !view?.textureDepth) {
+        plane.enabled = false;
+        return;
+    }
+
+    if (!material.shaderDesc) {
+        // このセッションのテクスチャの種類とデータ形式に合わせてシェーダーをコンパイルする
+        material.setDefine('XRDEPTH_ARRAY', app.xr.views.list.length > 1);
+        material.setDefine('XRDEPTH_FLOAT', app.xr.views.depthPixelFormat === PIXELFORMAT_R32F);
+        material.shaderDesc = {
+            uniqueName: 'DepthView',
+            vertexGLSL,
+            fragmentGLSL,
+            attributes: { aPosition: SEMANTIC_POSITION }
+        };
+        material.update();
+    }
+
+    material.setParameter('depthMap', view.textureDepth);
+    material.setParameter('matrix_depth_uv', view.depthUvMatrix.data);
+    material.setParameter('depth_raw_to_meters', view.depthValueToMeters);
+    plane.enabled = true;
+});
 ```
 
-## 例
+`screen_size`と`view_index`は、エンジンがビューごとに設定する[組み込みユニフォーム](/user-manual/graphics/shaders/built-in-uniforms/)です。このシェーダーが扱うのは2バイトと浮動小数点数の値で、16ビット整数のデバイスには専用の分岐が必要です。GPUの深度値は、必ずしも距離に比例しません。Meta Questは深度バッファーと同じように非線形の形式で値を格納するため、このシェーダーではその深度マップが誤った濃淡で表示されます。
 
-上記で説明したものと同様のシェーダーで深度センシングを適用して、カメラの前にクアッドをレンダリングするこの例を確認できます。
+仮想オブジェクトを現実の物体の後ろに隠すには、オブジェクトのシェーダーで現実の深度と各フラグメントの深度を比較し、現実の深度より遠いフラグメントを破棄します。エンジンはこれを自動では行いません。よりシンプルで粗い方法については、[現実の物体の後ろにオブジェクトを隠す](/user-manual/xr/ar/mesh-detection/#hiding-objects-behind-real-ones)を参照してください。
 
-<EngineExample id="xr/ar-camera-depth" title="この例" />
+## 関連情報 {#see-also}
+
+- [メッシュ検出](/user-manual/xr/ar/mesh-detection/) - 物理演算と粗いオクルージョンに使う部屋の形状
+- [カメラアクセス](/user-manual/xr/ar/camera-color/) - 深度マップと対応するカメラ画像
+- [シェーダー](/user-manual/graphics/shaders/) - エンジン用のシェーダーの記述
+- [XrViews](https://api.playcanvas.com/engine/classes/XrViews.html)と[XrView](https://api.playcanvas.com/engine/classes/XrView.html) - APIリファレンス

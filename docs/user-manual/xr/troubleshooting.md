@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: "Causes and fixes for common XR problems in PlayCanvas: sessions that are unavailable or fail to start, a camera at the wrong height or position, missing controllers, hands without poses, unwanted teleports, black AR backgrounds, misplaced AR content, blurry or juddering views."
+description: "Causes and fixes for common XR problems in PlayCanvas: sessions that are unavailable or fail to start, a camera at the wrong height or position, missing controllers, hands without poses, unwanted teleports, black AR backgrounds, misplaced AR content, AR hit tests and anchors that fail, blurry or juddering views."
 ---
 
 Find the problem you see, then check its causes in order.
@@ -54,6 +54,14 @@ Find the problem you see, then check its causes in order.
 | --- | --- | --- |
 | The background is black or a color, not the real world | The camera clears to an opaque color, or a skybox is drawn | Give the camera a transparent clear color, `new Color(0, 0, 0, 0)`, and hide the skybox layer. The `XrSession` script does both during AR sessions |
 | Content placed on hit test results, planes or anchors is in the wrong place, or drifts as the user moves | These poses are in tracking space, and the rig has moved away from the scene's origin | Add the content as a child of the rig, and set its local position and rotation. See [Tracking Space](/user-manual/xr/sessions/#tracking-space) |
+| The background turns opaque during an AR session in React | `<Camera>` sets the clear color from its `clearColor` prop each time it renders, over the transparent color that `XrSession` sets | Keep the component from rendering during the session, or give `clearColor` a transparent value during AR sessions. See [Your First AR Scene](/user-manual/xr/ar/#your-first-ar-scene) |
+| Hit tests return no results on a phone | The phone hasn't found any surfaces yet | Ask the user to move the phone slowly over the floor for a few seconds. See [Starting a Hit Test](/user-manual/xr/ar/hit-testing/#starting-a-hit-test) |
+| A controller's or a hand's hit test source returns no results | `hitTestStart()` uses hit tests for transient input, which WebXR only gives for transient input sources, such as taps | Test the ray against detected planes or meshes. See [Hit Tests from Screen Taps](/user-manual/xr/ar/hit-testing/#hit-tests-from-screen-taps) |
+| Creating an anchor from a hit test result fails with `XRFrame access outside the callback that produced it is invalid` | The result belongs to an earlier frame, such as one kept for a later select | Create the anchor in the hit test source's `result` handler. See [Creating Anchors](/user-manual/xr/ar/anchors/#creating-anchors) |
+| Each anchor gets two objects, or the callback of `create()` is never called | In engine 2.24, an anchor from a hit test result, or restored, fires `add` twice, and `create(position, rotation)` doesn't call its callback when it succeeds | Follow anchors from hit test results, and restored anchors, from their callbacks, and others from `add`. See [Creating Anchors](/user-manual/xr/ar/anchors/#creating-anchors) |
+| Light estimation is never available | It doesn't run until it's started | Call `app.xr.lightEstimation.start()` in the session's `start` handler. See [Starting Light Estimation](/user-manual/xr/ar/light-estimation/#starting-light-estimation) |
+| `getDepth()` always returns `null` | The session's depth sensing uses the GPU, as on a Meta Quest | Read the depth texture in a shader instead. See [The Depth Texture](/user-manual/xr/ar/depth-sensing/#the-depth-texture) |
+| Virtual objects show in front of real objects that should hide them | Nothing hides them: the scene is drawn over the real world | Draw the room's meshes into the depth buffer, or use depth sensing. See [Hiding Objects Behind Real Ones](/user-manual/xr/ar/mesh-detection/#hiding-objects-behind-real-ones) |
 
 ## Performance {#performance}
 

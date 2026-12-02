@@ -1,90 +1,86 @@
 ---
 title: Light Estimation
-description: "Real-world light estimation for AR in PlayCanvas: directional and ambient probes, spherical harmonics, and matching virtual shading to the scene."
+description: "AR light estimation in PlayCanvas: starting it, reading the direction, color and intensity of the real world's main light and its ambient light as spherical harmonics, and lighting virtual objects to match the room."
 ---
 
-In AR, the real world can have complex illumination and various environments. For better immersion and the ability to blend between the real and the virtual world, virtual objects can be shaded and illuminated based on Light Estimation data, such as:
+Virtual objects look out of place when they're lit differently from the room around them: brightly lit in a dim room, or with shadows that fall the wrong way. Light estimation tells you how the real world is lit, from the device's view of it: the direction, color and intensity of the main light, such as the sun through a window, and the color of the light from every other direction. Use it to light your scene to match.
 
-* **Directional light** (the most prominent), its rotation, intensity and color.
-* **Ambient light** in the form of L3 spherical harmonics.
-* **Reflections** in the form of a cube map ([currently not integrated](https://github.com/playcanvas/engine/issues/6070)).
+## Starting Light Estimation {#starting-light-estimation}
 
-## Support
-
-You can check if light estimation is supported by the system:
+Every AR session asks for light estimation, but it doesn't run until you start it. `app.xr.lightEstimation.supported` is `true` during an AR session that has it, so check it and start in the session's `start` handler:
 
 ```javascript
-if (app.xr.lightEstimation.supportedColor) {
-    // light estimation access is supported
-}
+app.xr.on('start', () => {
+    if (app.xr.lightEstimation.supported) {
+        app.xr.lightEstimation.start();
+    }
+});
 
 app.xr.lightEstimation.on('available', () => {
-    // light estimation becomes available
+    console.log('The first light estimate has arrived');
+});
+
+app.xr.lightEstimation.on('error', (err) => {
+    console.error(`Light estimation failed: ${err.message}`);
 });
 ```
 
-## Directional Light
+The first estimate takes a moment, and `available` is `true`, firing `available`, once it has arrived. `app.xr.lightEstimation.end()` stops it, and it stops when the session ends. Few devices estimate light: see [Platforms](/user-manual/xr/platforms/#ar-features).
 
-The most basic information that light estimation provides is the most prominent directional light rotation, intensity and color:
+## The Main Light {#the-main-light}
 
-```javascript
-const lightEstimation = app.xr.lightEstimation;
+While light estimation is available, these properties describe the strongest light that the device can see, as if it were a directional light. They are `null` until it's available:
 
-// check if light estimation is available
-if (lightEstimation.available) {
-    // rotate entity
-    entity.setRotation(lightEstimation.rotation());
+| Property | Description |
+| --- | --- |
+| `rotation` | A [`Quat`](https://api.playcanvas.com/engine/classes/Quat.html): the rotation of a directional light that shines the way the real light does |
+| `color` | A [`Color`](https://api.playcanvas.com/engine/classes/Color.html): the light's color |
+| `intensity` | A number: the light's intensity, for a light's `intensity` property. It's at least 1 |
 
-    // set light parameters
-    entity.light.intensity = lightEstimation.intensity;
-    entity.light.color = lightEstimation.color;
-}
-```
-
-## Ambient Light
-
-As the environment is usually much more complex than a single directional light, light estimation provides ambient light information in the form of L3 SH (spherical harmonics).
-
-To use SH, the material either has a prefiltered cube map applied (scene skybox works also), or the constant ambient shader chunk (`ambientConstantPS`) should be updated.
-
-You can set SH data per material:
+Copy them to a directional light every frame. This light lights the scene's objects, and its shadows fall the way the room's do:
 
 ```javascript
-if (app.xr.lightEstimation.available) {
-    material.setParameter('ambientSH[0]', app.xr.lightEstimation.sphericalHarmonics);
-}
+const light = new Entity('light');
+light.addComponent('light', {
+    type: 'directional',
+    castShadows: true
+});
+app.root.addChild(light);
+
+app.on('update', () => {
+    const estimate = app.xr.lightEstimation;
+    if (!app.xr.active || !estimate.available) return;
+
+    light.setRotation(estimate.rotation);
+    light.light.color = estimate.color;
+    light.light.intensity = estimate.intensity;
+});
 ```
 
-If there is no prefiltered cube map or skybox on the scene, you can update the material chunk:
+The rotation doesn't include the rig's rotation, so for a rig that is turned, make the light a child of the rig and set its local rotation instead.
+
+## Ambient Light {#ambient-light}
+
+Light also comes from everywhere else: the sky, the walls and the floor. `sphericalHarmonics` describes this ambient light, as it reaches a surface facing each direction, with nine spherical harmonic coefficients, each one red, green and blue. It's a `Float32Array` of 27 numbers, in the order WebXR gives them, or `null` until light estimation is available.
+
+The engine doesn't light the scene with it for you. A [`StandardMaterial`](https://api.playcanvas.com/engine/classes/StandardMaterial.html) whose `ambientSH` property is set to such an array lights its surfaces with it, in place of the scene's ambient light and environment lighting. The array is updated in place, so set it once:
 
 ```javascript
-material.chunks.ambientConstantPS = chunkCode;
-material.update();
+app.xr.lightEstimation.on('available', () => {
+    material.ambientSH = app.xr.lightEstimation.sphericalHarmonics;
+    material.update();
+});
+
+app.xr.on('end', () => {
+    material.ambientSH = null;
+    material.update();
+});
 ```
 
-Shader chunk code:
+WebXR can also estimate the room's reflections, as a cube map. The engine doesn't support it yet.
 
-```glsl
-uniform vec3 ambientSH[9];
+## See Also
 
-void addAmbient(vec3 worldNormal) {
-    vec3 n = worldNormal;
-
-    vec3 color =
-        ambientSH[0] +
-        ambientSH[1] * n.x +
-        ambientSH[2] * n.y +
-        ambientSH[3] * n.z +
-        ambientSH[4] * n.x * n.z +
-        ambientSH[5] * n.z * n.y +
-        ambientSH[6] * n.y * n.x +
-        ambientSH[7] * (3.0 * n.z * n.z - 1.0) +
-        ambientSH[8] * (n.x * n.x - n.y * n.y);
-
-    dDiffuseLight += color;
-}
-```
-
-## Reflections
-
-WebXR Light Estimation provides an estimation of the environment reflection in form of a cube map, but [at the moment](https://github.com/playcanvas/engine/issues/6070) it is not integrated into PlayCanvas Engine.
+- [Lights](/user-manual/graphics/lighting/lights/) - Directional lights and their shadows
+- [Camera Access](/user-manual/xr/ar/camera-color/) - The camera's image of the real world
+- [XrLightEstimation](https://api.playcanvas.com/engine/classes/XrLightEstimation.html) - API reference

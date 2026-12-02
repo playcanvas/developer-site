@@ -102,17 +102,17 @@ WebXRでは、ハンドトラッキングや部屋の平面の検出など、ほ
 
 また、すべてのセッションは[ハンドトラッキング](/user-manual/xr/hand-tracking/)を、すべてのARセッションは[ヒットテスト](/user-manual/xr/ar/hit-testing/)と[ライト推定](/user-manual/xr/ar/light-estimation/)を要求します。ARセッションは、`app.xr.domOverlay.root`が設定されている場合に[DOMオーバーレイ](/user-manual/xr/ar/dom-overlay/)を要求します。
 
-これらはすべてオプションです。デバイスにない機能があっても、セッションはその機能なしで開始します。セッションが開始したら、例えば`app.xr.planeDetection.available`のようにして、各機能を確認してください。必須なのは参照空間だけで、参照空間を利用できないとセッションは開始に失敗します。
+これらはすべてオプションです。デバイスにない機能があっても、セッションはその機能なしで開始します。`app.xr`の`start`ハンドラーで、例えば`app.xr.planeDetection.available`のようにして、各機能を確認してください。機能はセッションが`start`を発火するときに準備されるため、その直前に呼び出される`startXr()`のコールバックでは、まだ利用できません。必須なのは参照空間だけで、参照空間を利用できないとセッションは開始に失敗します。
 
 ```javascript
 camera.camera.startXr(XRTYPE_AR, XRSPACE_LOCALFLOOR, {
     planeDetection: true,
-    anchors: true,
-    callback: (err) => {
-        if (err) return;
-        if (!app.xr.planeDetection.available) {
-            // 平面を使わずにコンテンツを配置する方法にフォールバックする
-        }
+    anchors: true
+});
+
+app.xr.on('start', () => {
+    if (!app.xr.planeDetection.available) {
+        // 平面を使わずにコンテンツを配置する方法にフォールバックする
     }
 });
 ```

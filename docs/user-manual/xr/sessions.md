@@ -102,17 +102,17 @@ WebXR keeps most of its abilities, such as hand tracking or detecting the planes
 
 Every session also asks for [hand tracking](/user-manual/xr/hand-tracking/), and every AR session for [hit testing](/user-manual/xr/ar/hit-testing/) and [light estimation](/user-manual/xr/ar/light-estimation/). An AR session asks for a [DOM overlay](/user-manual/xr/ar/dom-overlay/) when `app.xr.domOverlay.root` is set.
 
-All of these are optional: a session starts without the features the device doesn't have. Check each one once the session has started, for example with `app.xr.planeDetection.available`. Only the reference space is required, and a session fails to start without it.
+All of these are optional: a session starts without the features the device doesn't have. Check each one in a `start` handler of `app.xr`, for example with `app.xr.planeDetection.available`. The features are set up as the session fires `start`, so they aren't available yet in the callback of `startXr()`, which is called just before. Only the reference space is required, and a session fails to start without it.
 
 ```javascript
 camera.camera.startXr(XRTYPE_AR, XRSPACE_LOCALFLOOR, {
     planeDetection: true,
-    anchors: true,
-    callback: (err) => {
-        if (err) return;
-        if (!app.xr.planeDetection.available) {
-            // fall back to placing content without planes
-        }
+    anchors: true
+});
+
+app.xr.on('start', () => {
+    if (!app.xr.planeDetection.available) {
+        // fall back to placing content without planes
     }
 });
 ```
