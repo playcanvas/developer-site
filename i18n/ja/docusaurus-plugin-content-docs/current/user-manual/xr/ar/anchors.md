@@ -56,7 +56,7 @@ hitTestSource.on('result', (position, rotation, inputSource, hitTestResult) => {
 
 :::note
 
-エンジン2.24では、ヒットテストの結果から作成したアンカーや[復元](#persistence)したアンカーが2回追加されます。同じ場所にある2つの[`XrAnchor`](https://api.playcanvas.com/engine/classes/XrAnchor.html)オブジェクトについて`add`が発火し、アンカーの`uuid`を持つのは、コールバックに渡された方だけです。そのため、これらのアンカーには、`add`からではなく、このページのようにコールバックから追従してください。`create(position, rotation)`はその逆です。コールバックはアンカーの作成に失敗したときにしか呼び出されないため、新しいアンカーは`add`でしか通知されません。そのときには、ポーズはすでに設定されています。
+エンジン2.24では、ヒットテストの結果から作成したアンカーや[復元](#persistence)したアンカーが2回追加されます。同じ場所にある2つの[`XrAnchor`](https://api.playcanvas.com/engine/classes/XrAnchor.html)オブジェクトについて`add`が発火し、アンカーの`uuid`を持つのは、コールバックに渡された方だけです。そのため、これらのアンカーには、`add`からではなく、このページのようにコールバックから追従してください。コールバックに渡された方は、次のフレームで、描画される前に、最初の`change`とともにポーズを得ます。`create(position, rotation)`はその逆です。コールバックはアンカーの作成に失敗したときにしか呼び出されないため、新しいアンカーは`add`でしか通知されません。そのときには、ポーズはすでに設定されています。
 
 :::
 
@@ -69,17 +69,16 @@ const followAnchor = (anchor) => {
     const cone = new Entity('cone');
     cone.addComponent('render', { type: 'cone' });
     cone.setLocalScale(0.1, 0.1, 0.1);
-    // アンカーがポーズを得るまで非表示にする
-    cone.enabled = false;
     rig.addChild(cone);
 
-    anchor.on('change', () => {
+    const place = () => {
         cone.setLocalPosition(anchor.getPosition());
         cone.setLocalRotation(anchor.getRotation());
         // アンカーのY軸に沿って、円錐をアンカーの上に立たせる
         cone.translateLocal(0, 0.05, 0);
-        cone.enabled = true;
-    });
+    };
+    place();
+    anchor.on('change', place);
 
     anchor.once('destroy', () => {
         cone.destroy();
@@ -87,7 +86,7 @@ const followAnchor = (anchor) => {
 };
 ```
 
-ヒットテストの結果から作成したアンカーや復元したアンカーは、作成された次のフレームで、最初の`change`とともにポーズを得ます。それまでは位置がトラッキング空間の原点になっているため、円錐はアンカーが変化するまで非表示にしています。
+円錐はすぐにアンカーのポーズを取り、アンカーが変化するたびに、もう一度取ります。
 
 `app.xr.anchors.list`には、セッションのアンカーが列挙されます。`anchor.destroy()`はアンカーを削除し、その`destroy`イベントを発火します。デバイスがトラッキングできなくなったアンカーを失うこともあり、また、セッションが終了するとすべてのアンカーが破棄されます。そのため、上の例のように、アンカーに追従しているものは`destroy`ハンドラーの中で取り除いてください。
 

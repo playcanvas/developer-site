@@ -56,7 +56,7 @@ You can also create an anchor at any position and rotation in [tracking space](/
 
 :::note
 
-In engine 2.24, an anchor created from a hit test result, or [restored](#persistence), is added twice: `add` fires for two [`XrAnchor`](https://api.playcanvas.com/engine/classes/XrAnchor.html) objects on the same spot, and only the one passed to the callback has the anchor's `uuid`. So follow these anchors from their callbacks, as this page does, rather than from `add`. For `create(position, rotation)`, it's the other way around: its callback is only called if creating the anchor fails, so only `add` reports the new anchor, with its pose already set.
+In engine 2.24, an anchor created from a hit test result, or [restored](#persistence), is added twice: `add` fires for two [`XrAnchor`](https://api.playcanvas.com/engine/classes/XrAnchor.html) objects on the same spot, and only the one passed to the callback has the anchor's `uuid`. So follow these anchors from their callbacks, as this page does, rather than from `add`. The one passed to the callback gets its pose with its first `change`, in the next frame, before it's drawn. For `create(position, rotation)`, it's the other way around: its callback is only called if creating the anchor fails, so only `add` reports the new anchor, with its pose already set.
 
 :::
 
@@ -69,17 +69,16 @@ const followAnchor = (anchor) => {
     const cone = new Entity('cone');
     cone.addComponent('render', { type: 'cone' });
     cone.setLocalScale(0.1, 0.1, 0.1);
-    // Hidden until the anchor has a pose
-    cone.enabled = false;
     rig.addChild(cone);
 
-    anchor.on('change', () => {
+    const place = () => {
         cone.setLocalPosition(anchor.getPosition());
         cone.setLocalRotation(anchor.getRotation());
         // Stand the cone on the anchor, along the anchor's Y axis
         cone.translateLocal(0, 0.05, 0);
-        cone.enabled = true;
-    });
+    };
+    place();
+    anchor.on('change', place);
 
     anchor.once('destroy', () => {
         cone.destroy();
@@ -87,7 +86,7 @@ const followAnchor = (anchor) => {
 };
 ```
 
-An anchor created from a hit test result, or restored, gets its pose in the frame after it's created, with its first `change`. Until then, its position is the origin of tracking space, which is why the cone stays hidden until the anchor changes.
+The cone takes the anchor's pose straight away, and again whenever it changes.
 
 `app.xr.anchors.list` lists the session's anchors. `anchor.destroy()` deletes an anchor, and fires its `destroy` event. The device can also lose an anchor it can no longer track, and every anchor is destroyed when the session ends, so remove what follows an anchor in its `destroy` handler, as above.
 
