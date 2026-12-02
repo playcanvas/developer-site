@@ -1,144 +1,142 @@
 ---
 title: 入力ソース
-description: コントローラー、トラッキングされた手、視線、タッチ向けにXR入力ソースを使い、ソースの列挙とPlayCanvasでの一時的な入力の扱いを解説します。
+description: "PlayCanvasのXR入力について、コントローラーやトラッキングされた手から画面のタップ、Apple Vision Proの視線とピンチまでの入力ソースの種類、入力ソースの追加と削除への対応、レイ、セレクトとスクイーズのアクション、利き手とプロファイル、入力ソースによるユーザーインターフェースの操作を説明します。"
 ---
 
-[XrInputSource](https://api.playcanvas.com/engine/classes/XrInputSource.html)は、ユーザーが仮想世界と対話できるようにする入力メカニズムを表します。これらには、ハンドヘルドコントローラー、光学的に追跡される手、視線ベースの入力方法、タッチスクリーンが含まれますが、これらに限定されません。ただし、入力ソースは従来のゲームパッド、マウス、またはキーボードとは明示的に関連付けられていません。
+入力ソースとは、XRセッションでユーザーが指し示したり操作したりするために使うもののことです。両手に持ったコントローラー、トラッキングされた手、スマートフォンの画面のタップ、Apple Vision Proでの視線とピンチなどがあります。エンジンはそれぞれを[`XrInputSource`](https://api.playcanvas.com/engine/classes/XrInputSource.html)として表します。`XrInputSource`は、シーンを指すレイと、**セレクト**という主要なアクションを持ちます。レイとセレクトを扱うコードは、どの種類の入力ソースでも動作します。
 
-<img loading="lazy" src="/img/user-manual/xr/controllers.webp" alt="レイを持つコントローラーモデル" width="720" />
+![外から見た、ヘッドセットを着けたユーザー。右手のコントローラーがボックスにレイを向けており、手が握る位置にグリップの軸が描かれている。トラッキングされた左手も、親指と人差し指の間から独自のレイを向けている](/img/user-manual/xr/input-sources/input-sources.webp)
 
-## 入力ソースへのアクセス
+このページでは、すべての入力ソースに共通する内容を扱います。コントローラーと手だけが持つものについては[コントローラー](/user-manual/xr/controllers/)と[ハンドトラッキング](/user-manual/xr/hand-tracking/)で、それらを使ったインタラクションの構築については[ポインティングとグラブ](/user-manual/xr/pointing-and-grabbing/)で説明します。
 
-入力ソースのリストは、[XrManager](https://api.playcanvas.com/engine/classes/XrManager.html)によって作成される[XrInput](https://api.playcanvas.com/engine/classes/XrInput.html)マネージャーで利用可能です。
+## 入力ソースの種類 {#kinds-of-input-source}
 
-```javascript
-const inputSources = app.xr.input.inputSources;
-for (let i = 0; i < inputSources.length; i++) {
-    // 利用可能な入力ソースを反復処理します
-}
-```
+入力ソースの`targetRayMode`は、その入力ソースの種類と、レイの始点を示します。
 
-入力ソースは動的に追加および削除できます。これは、物理デバイスを接続するか、基盤となるプラットフォームを介して入力デバイスを切り替えることによって行われます。
+| `targetRayMode` | 定数 | 内容 | レイ |
+| --- | --- | --- | --- |
+| `'tracked-pointer'` | `XRTARGETRAY_POINTER` | コントローラー、またはトラッキングされた手 | コントローラーの前端、または親指と人差し指の間から、ユーザーが指す方向へ |
+| `'transient-pointer'` | | Apple Vision Proでの視線とピンチ | ユーザーの両目の間から、ピンチしたときに見ていたものへ |
+| `'screen'` | `XRTARGETRAY_SCREEN` | ARでのスマートフォンの画面へのタッチ | 画面から、ユーザーがタッチした点を通って、シーンの中へ |
+| `'gaze'` | `XRTARGETRAY_GAZE` | Google CardboardなどのVRビューアーに入れたスマートフォンでの、ユーザーの頭 | ユーザーの頭から、顔が向いている方向へ |
 
-一部の入力ソースは **一時的（transient）** であり、主要なアクション中に短い寿命を持ちます。例としては次のものがあります。
+コントローラーと手は、デバイスがトラッキングしている間ずっと存在します。それ以外の種類は**一時的**です。画面へのタッチやApple Vision Proでのピンチは、始まったときに入力ソースを追加し、終わったときにそれを削除します。エンジンには`'transient-pointer'`の定数がないため、`targetRayMode`を文字列と比較してください。
 
-- モバイルARセッションでのタッチスクリーンタップ。
-- Apple Vision Proなどのアイトラッキングデバイスで使用される視線 + ピンチ操作。
-- シンプルなVRデバイスで一般的な視線VR操作。
+1つのデバイスが複数の種類を持つこともあります。Meta Questは、ユーザーがコントローラーを置いたり手に取ったりするのに合わせて、コントローラーとトラッキングされた手を切り替えます。Apple Vision Proでは、ユーザーの手は各ジョイントの位置を提供する`'tracked-pointer'`の入力ソースですが、セレクトは、視線とピンチのたびに追加される`'transient-pointer'`の入力ソースから届きます。
 
-`add`および`remove`イベントを購読し、必要に応じてそれらの視覚的表現を作成するのが最善です。
+## 追加と削除 {#adding-and-removing}
+
+`app.xr.input.inputSources`は、その時点の入力ソースのリストです。このリストは、ユーザーがコントローラーを手に取ったり置いたりしたとき、手が視界に入ったり外れたりしたとき、タッチが始まったり終わったりしたときに変わります。リストが変わると`app.xr.input`が`add`と`remove`を発火し、各入力ソースも、なくなるときに`remove`を発火します。
 
 ```javascript
 app.xr.input.on('add', (inputSource) => {
-    // 入力ソースが追加されました
+    console.log(`Added a ${inputSource.targetRayMode} input source (${inputSource.handedness})`);
 
     inputSource.once('remove', () => {
-        // 入力ソースが削除されたことを知る
+        console.log(`Removed a ${inputSource.targetRayMode} input source (${inputSource.handedness})`);
     });
 });
 ```
 
-## プライマリアクション (select) {#primary-action-select}
+`add`は、セッションの開始前にリッスンしてください。セッションの開始時にある入力ソースは、セッションの開始と同時に追加されます。また、セッションが終了すると、残っている入力ソースごとに`remove`が発火します。セッションの途中で動き始めるコードは、まず`inputSources`にある入力ソースを処理し、その後は`add`をリッスンしてください。
 
-各入力ソースにはプライマリアクション`select`を設定できます。コントローラーの場合、これはプライマリボタン/トリガーです。タッチスクリーンの場合、タップです。手の場合、親指と人差し指のピンチです。また、次のように購読できる`selectstart`および`selectend`イベントもあります。
+モデルやレーザーなど、入力ソースに属するものは`add`ハンドラーで作成し、`remove`で破棄してください。削除された入力ソースは保持し続けないでください。再接続したコントローラーは、新しい`id`を持つ新しい入力ソースとして戻ってきます。
 
-```javascript
-inputSource.on('select', () => {
-    // プライマリアクション
-});
-```
+## レイ {#rays}
 
-または入力マネージャーを介して:
+すべての入力ソースはレイを持ちます。`getOrigin()`と`getDirection()`は、[リグ](/user-manual/xr/sessions/#the-camera-and-its-rig)のトランスフォームを適用したワールド空間でレイを返します。そのため、レイは、リグがユーザーを移動させた先の位置からシーンを指します。ユーザーが何を指しているかを調べるには、レイをシーンに対してテストします。
 
 ```javascript
-app.xr.input.on('select', (inputSource) => {
-    // プライマリアクション
-});
-```
+const ray = new Ray();
 
-## レイ
+app.on('update', () => {
+    for (const inputSource of app.xr.input.inputSources) {
+        ray.set(inputSource.getOrigin(), inputSource.getDirection());
 
-各入力ソースには、それが指す **原点（origin）** と、それが指している **方向（direction）** を持つレイがあります。レイはワールド空間に変換されます。入力ソースのいくつかの例としては、以下が挙げられますが、これらに限定されません。
-
-- **コントローラー**（例: Meta Quest Touch）は、ハンドヘルドデバイスの先端から発するレイを持ち、その方向はデバイスの回転に基づきます。
-- **手**は、親指と人差し指の先端の間の点から発し、前方へ指すレイを持ちます。基盤となるシステムが手用のレイを提供しない場合でも、PlayCanvas engineがそれをエミュレートします。したがって、すべての手にはレイがあるはずです。
-- **スクリーン**ベースの入力。これは、ARセッションタイプでモバイルデバイス（モノスクリーン）上で利用できる場合があります。そこでは、ユーザーはタッチスクリーンを介して仮想世界と対話できます。
-- **視線**ベースの入力。例えば、Google Cardboardスタイルのデバイスに携帯電話が挿入されるような場合です。これは`targetRayMode`が`XRTARGETRAY_GAZE`に設定された入力ソースを持ち、視聴者の位置から発し、ユーザーが向いている方向にまっすぐ指します。
-
-<img loading="lazy" src="/img/user-manual/xr/controller-ray.webp" alt="コントローラーからのレイ" width="480" />
-
-ターゲットレイのタイプを確認できます。
-
-```javascript
-switch (inputSource.targetRayMode) {
-    case XRTARGETRAY_SCREEN:
-        // ARモードのモバイルにおけるタッチスクリーンなどのスクリーンベースの操作
-        break;
-    case XRTARGETRAY_POINTER:
-        // ハンドヘルドコントローラーや手などのポインターベース
-        break;
-    case XRTARGETRAY_GAZE:
-        // 視聴デバイスの向きと位置に基づく視線ベース
-        break;
-}
-```
-
-レイがメッシュのバウンディングボックスと交差したかどうかを確認する方法を示す例を次に示します。
-
-```javascript
-// 入力ソースデータでレイを設定
-ray.set(inputSource.getOrigin(), inputSource.getDirection());
-
-// メッシュのバウンディングボックスがレイと交差するかどうかを確認
-if (meshInstance.aabb.intersectsRay(ray)) {
-    // 入力ソースがメッシュを指している
-}
-```
-
-## グリップ
-
-一部の入力ソースは、Meta Quest Touchのような物理的なハンドヘルドデバイスと関連付けられており、位置と回転を持つことができます。それらの位置と回転はワールド空間で提供されます。
-
-これは、現実のコントローラーの位置と回転に一致する仮想コントローラーをレンダリングするために使用できます。
-
-```javascript
-if (inputSource.grip) {
-    // デバイスモデルをレンダリング可能
-    // モデルに関連付けられたエンティティを配置および回転
-    entity.setPosition(inputSource.getPosition());
-    entity.setRotation(inputSource.getRotation());
-}
-```
-
-## ゲームパッド
-
-プラットフォームが[WebXR Gamepads Module](https://www.w3.org/TR/webxr-gamepads-module-1/)をサポートしている場合、入力ソースには関連する[GamePad](https://w3c.github.io/gamepad/)オブジェクトが含まれることがあり、これによりボタン、トリガー、軸、その他の入力ハードウェアの状態にアクセスできます。
-
-```javascript
-const gamepad = inputSource.gamepad;
-if (gamepad) {
-    if (gamepad.buttons[0] && gamepad.buttons[0].pressed) {
-        // ユーザーがゲームパッドのボタンを押した
+        // ボックスのメッシュのバウンディングボックスに対してレイをテストする
+        if (box.render.meshInstances[0].aabb.intersectsRay(ray)) {
+            console.log(`The ${inputSource.handedness} input source points at the box`);
+        }
     }
-}
+});
 ```
 
-## ハンド
+原点と方向は入力ソースが使い回すベクトルなので、値を保持する必要がある場合はコピーしてください。[ポインティングとグラブ](/user-manual/xr/pointing-and-grabbing/#pointing)では、バウンディングボックスまたは物理演算を使って多数のオブジェクトの中から最も近いものを選び、レイをレーザーとして描画します。
 
-[ハンドトラッキング](/user-manual/xr/hand-tracking/)の専用ページをご覧ください。
+## セレクトとスクイーズ {#select-and-squeeze}
 
-## プロファイル
+すべての入力ソースは、**セレクト**という主要なアクションを持ちます。コントローラーと手には、物をつかむのによく使われる**スクイーズ**もあります。
 
-各入力ソースには、[プロファイルレジストリ](https://github.com/immersive-web/webxr-input-profiles/tree/master/packages/registry)に記述されている入力ソースのタイプを説明する文字列のリストが含まれる場合があります。これに基づいて、ハンドヘルドデバイスにどのようなモデルをレンダリングするか、またはどのような機能を備えているかを判断できます。さらに、プロファイルレジストリには、ボタンや軸などのゲームパッドのマッピング詳細がリストされています。
+| 入力ソース | セレクト | スクイーズ |
+| --- | --- | --- |
+| コントローラー | トリガーを引く | グリップボタンを握る |
+| トラッキングされた手 | 親指と人差し指をつまみ合わせる | 握りこぶしを作る |
+| 視線とピンチ | ピンチする | |
+| 画面 | 画面にタッチする | |
+| 視線 | ビューアーのボタンを押す | |
+
+各アクションは、入力ソースと`app.xr.input`の両方で、3つのイベントを発火します。
+
+| イベント | 発火するタイミング |
+| --- | --- |
+| `selectstart`, `squeezestart` | アクションが始まったとき |
+| `select`, `squeeze` | アクションが完了したとき（終わる直前） |
+| `selectend`, `squeezeend` | アクションが終わったとき（完了したかどうかにかかわらず） |
+
+`select`と`squeeze`は、完了したアクションに対してだけ発火します。例えばアクションを行っている手がヘッドセットの視界から外れたなどの理由でキャンセルされたアクションは、終了のイベントだけを発火します。マウスのクリックのように一度だけ起こるアクションには`select`を、狙いを定めるときのように、ユーザーが押さえている間続くアクションには`selectstart`と`selectend`を使用してください。
+
+`app.xr.input`のハンドラーには、最初の引数として入力ソースが渡されます。一時的な入力ソースはアクションの間しか存在しないため、この形が適しています。
 
 ```javascript
-if (inputSource.profiles.includes('oculus-touch-v2')) {
-    // これはOculus Touch™ハンドヘルドデバイスです
-}
+// すべての入力ソースのすべてのセレクト
+app.xr.input.on('select', (inputSource) => {
+    console.log(`Selected with a ${inputSource.targetRayMode} input source`);
+});
+
+// 1つの入力ソースのスクイーズ
+app.xr.input.on('add', (inputSource) => {
+    inputSource.on('squeezestart', () => {
+        console.log(`Started a squeeze (${inputSource.handedness})`);
+    });
+});
 ```
 
-## UI
+入力ソースのハンドラーにはブラウザの[`XRInputSourceEvent`](https://developer.mozilla.org/docs/Web/API/XRInputSourceEvent)が渡され、`app.xr.input`のハンドラーには入力ソースの後にそれが渡されます。毎フレーム実行するコードのために、アクションが続いている間は入力ソースの`selecting`または`squeezing`プロパティが`true`になります。
 
-エレメントとボタンは、マウスやタッチと同じように入力ソースに反応します。入力ソースのレイが指しているエレメントはホバー状態になり、エレメント上でのセレクトでそのエレメントがクリックされるので、`click`のリスナーとボタンの状態はそのまま動作します。エレメントは入力ソースに対して`selectenter`、`selectleave`、`selectstart`、`selectmove`、`selectend`も発生させ、ボタンは`selectmove`以外のすべてを発生させます。入力ソースの`elementInput`を`false`にするとその入力ソースはインターフェースに反応しなくなり、`elementEntity`でそれが指しているエレメントのエンティティを取得できます。
+手のピンチは、ブラウザがセレクトとして報告します。スクイーズはエンジンが追加するもので、4本の指が曲がって握りこぶしになると、エンジンがその手のスクイーズのイベントを発火します。
 
-XR向けのインターフェースの構築、ポインティングとセレクト、`XrMenu`スクリプトについては、[XRのUI](/user-manual/user-interface/xr/)を参照してください。
+## 利き手 {#handedness}
+
+`handedness`は、入力ソースを持っている手、または入力ソースそのものである手が、左右どちらかを示します。値は`'left'`（`XRHAND_LEFT`）、`'right'`（`XRHAND_RIGHT`）、または画面へのタッチや視線のように手に持たないものの場合は`'none'`（`XRHAND_NONE`）です。これを使って、それぞれの手に別の役割を与えます。例えばエンジンの`XrNavigation`スクリプトは、左のサムスティックでユーザーを移動させ、右のサムスティックで向きを変えます。右利きの人ばかりではないため、精度が必要なアクションについては、ユーザーが左右の手を入れ替えられるようにしてください。
+
+## プロファイル {#profiles}
+
+`profiles`は、[WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles/tree/main/packages/registry)レジストリにおける入力ソースのプロファイル名を、最も具体的なものから最も汎用的なものの順に並べたものです。Meta Quest 3のコントローラーは、次のプロファイルを報告します。
+
+```none
+meta-quest-touch-plus, oculus-touch-v3, oculus-touch, generic-trigger-squeeze-thumbstick
+```
+
+プロファイルは入力ソースのボタンとサムスティックを記述しており、レジストリのアセットにはプロファイルごとの3Dモデルが含まれています。エンジンの`XrControllers`スクリプトは、これらを使って[各コントローラーのモデル](/user-manual/xr/controllers/#controller-models)を描画します。自分のコードでプロファイルを使って、ユーザーが手に持っているコントローラーに合わせた操作説明を表示することもできます。
+
+```javascript
+app.xr.input.on('add', (inputSource) => {
+    // 初代Touchコントローラー以降の、Meta Questの右コントローラー
+    if (inputSource.handedness === XRHAND_RIGHT && inputSource.profiles.includes('oculus-touch')) {
+        console.log('Press A to jump');
+    }
+});
+```
+
+新しいデバイスは新しいプロファイル名を持ちますが、自身のプロファイルの後に、古いプロファイルや汎用的なプロファイルも並べます。上の例のように、想定したプロファイルをリストの先頭だけでなくリスト全体から探し、見つからない場合は汎用的な説明を表示してください。
+
+## 入力とユーザーインターフェース {#input-and-the-user-interface}
+
+入力ソースのレイは、マウスと同じように[UIエレメント](/user-manual/user-interface/xr/)を指します。入力が有効なエレメントの上にレイが乗るとエレメントが`selectenter`を発火し、その上でセレクトするとエレメントがクリックされます。そのため、ボタンとその`click`リスナーは変更なしで動作します。各入力ソースの`elementEntity`は、その入力ソースが指しているエレメントのエンティティで、指していなければ`null`です。`elementInput`を`false`に設定すると、その入力ソースはインターフェースに作用しなくなります。[XRのUI](/user-manual/user-interface/xr/#pointing-and-selecting)を参照してください。
+
+## 関連情報 {#see-also}
+
+- [コントローラー](/user-manual/xr/controllers/) - グリップポーズ、モデル、ボタン、サムスティック、ハプティクス
+- [ハンドトラッキング](/user-manual/xr/hand-tracking/) - トラッキングされた手のジョイントとジェスチャー
+- [ポインティングとグラブ](/user-manual/xr/pointing-and-grabbing/) - オブジェクトを指して選ぶ、つかむ、投げる操作
+- [XrInputSource](https://api.playcanvas.com/engine/classes/XrInputSource.html)と[XrInput](https://api.playcanvas.com/engine/classes/XrInput.html) - APIリファレンス

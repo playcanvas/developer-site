@@ -43,10 +43,6 @@
     "message": "XR",
     "description": "The label for category XR in sidebar userManualSidebar"
   },
-  "sidebar.userManualSidebar.category.VR": {
-    "message": "VR",
-    "description": "The label for category VR in sidebar userManualSidebar"
-  },
   "sidebar.userManualSidebar.category.AR": {
     "message": "AR",
     "description": "The label for category AR in sidebar userManualSidebar"
@@ -382,6 +378,10 @@
   "sidebar.userManualSidebar.category.ui-world-space-and-xr": {
     "message": "ワールド空間とXR",
     "description": "The label for category World Space and XR in sidebar userManualSidebar"
+  },
+  "sidebar.userManualSidebar.category.xr-input": {
+    "message": "入力",
+    "description": "The label for category Input in sidebar userManualSidebar"
   },
   "sidebar.userManualSidebar.category.PCUI": {
     "message": "PCUI",
