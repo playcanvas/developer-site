@@ -139,45 +139,6 @@ We've now got a basic 3D scene with a camera, a rotating model, and some environ
     <StagingTheScene />
 </CodeExample>
 
-## Live example
-
-We now have a complete 3D scene with a camera, a rotating model, and some environment lighting. You can now start adding your own assets and creating your own scenes. Check out the [loading assets guide](../guide/loading-assets) to learn how to load your own assets and add interactivity with scripts.
-
-```jsx title="src/App.tsx" live noInline
-const Scene = () => {
-  // load the assets
-  const { asset: envAtlas } = useEnvAtlas('/assets/environment.png');
-  const { asset: lambo } = useModel('/assets/lambo.glb');
-
-  // if the assets haven't loaded, don't render anything
-  if (!lambo || !envAtlas) return null;
-
-  return <Entity name='model' >
-    <Render type='asset' asset={lambo} />
-    <Entity name='directional-light' position={[0, .001, 0]}>
-      <Light type='directional' />
-    </Entity>
-    <Environment envAtlas={envAtlas} showSkybox={false} />
-  </Entity>
-}
-
-const App = () => {
-  return <Application>
-    <ShadowCatcher width={5} depth={5} />
-    <Entity name='grid' scale={[1000, 1, 1000]}>
-      <Script script={GridScript}/>
-    </Entity>
-    <Entity name='camera' position={[4, 1, 4]}>
-      <Camera clearColor='#090707' fov={28} renderSceneColorMap={true} />
-      <Script script={CameraControls} enableFly={false}/>
-    </Entity>
-    <Scene />
-  </Application>
-}
-
-render(<App />)
-```
-
 ## Your next steps
 
 Now you've got a basic understanding of the core concepts of PlayCanvas React, you're ready to start building your own scenes. Check out the [loading assets guide](../guide/loading-assets) to learn how to load your own assets and add interactivity with scripts.
