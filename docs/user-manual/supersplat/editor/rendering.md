@@ -1,9 +1,9 @@
 ---
 title: Rendering Media
-description: "Render still images (PNG, JPEG, or WebP) and videos from SuperSplat locally, including 360° equirectangular output and timeline-driven video."
+description: "Preview reference renders with depth of field and motion blur in the Render Window, and export still images, videos, or PNG sequences locally — including 360° equirectangular output."
 ---
 
-The Editor renders still images of your splat from the current camera, and videos from the camera animation on the [Timeline](timeline.md).
+The Editor uses a unified reference renderer for the live **Render Window**, still image exports, and video or PNG sequence exports driven by the [Timeline](timeline.md). Reference renders always sort by distance and evaluate every spherical harmonic band in the scene.
 
 :::important
 
@@ -17,7 +17,29 @@ To render from your splat:
 
 1. Open your splat in the [SuperSplat Editor](https://superspl.at/editor).
 2. Position your camera for the desired view (for images) or set up camera animations on the [Timeline](timeline.md) (for videos).
-3. Click the `Render` menu in the menu bar and select either `Image` or `Video`.
+3. Click the `Render` menu in the menu bar and open **Render Window** to configure output size, lens effects, and sampling, or choose **Image...** or **Video...** to export directly.
+
+## Render Window {#render-window}
+
+The **Render Window** (`Render > Render Window`) shows a live reference render of the current camera view while the viewport stays interactive underneath. It can float inside the Editor or pop out into its own browser window (using **Open in New Window** and **Dock in Editor** in the title bar).
+
+![The Render Window showing the preview canvas on the left and render settings on the right](/img/user-manual/supersplat/editor/render-window.webp)
+
+The output size, camera lens, and sampling settings you choose here are shared by **Image** and **Video** exports, and lens settings are saved with the project.
+
+- **Top bar:** **Render Now** triggers a render immediately; **Auto** (on by default) automatically re-renders after the view or settings settle.
+- **Preview toolbar:** Shows the current output dimensions and zoom percentage, with **Fit**, **1:1**, and **Download PNG** buttons. Scroll to zoom about the cursor and drag to pan.
+- **Output:**
+  - **Size:** Choose `Fit Window`, `Viewport`, `HD` (`1920×1080`), `QHD` (`2560×1440`), `4K` (`3840×2160`), or `Custom` (up to `16000` pixels per side).
+  - **Resolution:** Editable width and height when **Size** is `Custom`.
+  - **Portrait:** Swaps width and height for preset sizes (`HD`, `QHD`, `4K`).
+- **Camera:** Mirrors the document's **Field of View**, **Tone Mapping**, and **Anti-Aliasing** controls from [Preferences](interface.md#preferences).
+- **Depth of Field:** Enable to blur content away from the focus plane:
+  - **Aperture:** Lens f-number from `f/0.7` to `f/64` (default `f/2.8`; lower values blur more). Drag sideways, scroll, or use arrow keys to step in third stops, or click to type a value.
+  - **Focus Distance:** Distance in world units to the plane in focus; leave empty to follow the **Orbit target**.
+- **Motion Blur:** Enable to blur an animated camera's motion along its [Timeline](timeline.md) track:
+  - **Shutter Angle:** Degrees of each frame the shutter stays open (`0°`–`360°`, default `180°`).
+- **Sampling:** Choose adaptive quality (**Auto: Draft**, **Auto: Normal**, **Auto: High**) or a fixed sample count (`16`, `32`, `64`, `128`, or `256 samples`).
 
 ## Image Rendering
 
@@ -27,27 +49,19 @@ Image rendering creates a single high-quality frame from your current camera pos
 
 When you select `Image` from the Render menu, a dialog will appear with settings to customize your image:
 
-<img loading="lazy" alt="The Image Settings dialog" width="408" src="/img/user-manual/supersplat/editor/render-image-settings.webp" />
+![The Image Settings dialog](/img/user-manual/supersplat/editor/render-image-settings.webp)
 
 - **Projection:** Choose the type of image to render:
   - `Standard` (default) - A regular flat image rendered from the camera's point of view
   - `360° Equirectangular` - A monoscopic 360° panorama capturing the full sphere around the camera's position
-- **Preset:** Choose the output resolution. Available options depend on the selected projection:
-  - For `Standard`:
-    - `Current` (default) - Uses the current viewport resolution
-    - `HD` - `1920x1080` resolution
-    - `QHD` - `2560x1440` resolution
-    - `4K` - `3840x2160` resolution
-    - `Custom` - Allows manual resolution selection
-  - For `360° Equirectangular` (2:1 aspect ratio): `1024x512`, `2048x1024`, `3840x1920` (default), `4096x2048`, `7680x3840`, `8192x4096` and `Custom`
-- **Resolution:** Only active when `Custom` preset is selected. Allows you to specify custom width and height values.
+- **Preset:** For `Standard`, displays the output size inherited from the [Render Window](#render-window) (change it there). For `360° Equirectangular` (2:1 aspect ratio), choose `1024x512`, `2048x1024`, `3840x1920` (default), `4096x2048`, `7680x3840`, `8192x4096`, or `Custom`.
+- **Resolution:** Shown for `360° Equirectangular` when `Custom` is selected, letting you enter custom width and height values.
 - **Format:** Choose the output image format:
   - `PNG` (default) - Lossless output with transparency support
   - `JPEG` - Smaller, lossy output for photographs and sharing
   - `WebP` - Lossless WebP output with transparency support
 - **Quality:** Only shown for `JPEG`. Set the JPEG quality from 1 to 100 (default 90).
-- **Transparent Background:** If checked, the rendered image will have a transparent background instead of the scene's background color. This is useful for creating images that can be composited over other content or used as overlays. This option is unavailable for JPEG, which does not support transparency.
-- **Show Debug Overlays:** If checked, the viewport's overlays — the grid, and the center or ring markers when **Markers** is on — are rendered into the image. Only available for `Standard` projection.
+- **Transparent Background:** If checked, the rendered image will have a transparent background instead of the scene's background color. Useful for compositing over other content; unavailable for JPEG.
 - **Level Horizon:** Only shown for `360° Equirectangular` projection. If checked (the default), the image stays level and follows only the camera's heading. If unchecked, the camera's full orientation (including pitch) is baked into the image.
 
 ### Rendering the Image
@@ -68,41 +82,27 @@ Video rendering creates an animated sequence using camera animations from the Ti
 
 When you select `Video` from the Render menu, a dialog will appear with several settings to customize your video:
 
-<img loading="lazy" alt="The Video Settings dialog" width="408" src="/img/user-manual/supersplat/editor/render-video-settings.webp" />
+![The Video Settings dialog](/img/user-manual/supersplat/editor/render-video-settings.webp)
 
 - **Projection:** Choose the type of video to render:
   - `Standard` (default) - A regular flat video rendered from the camera's point of view
   - `360° Equirectangular` - A monoscopic 360° video that can be viewed on YouTube, in VR headsets and in 360°-capable players like VLC
-- **Resolution:** Choose the output resolution. Available options depend on the selected projection:
-  - For `Standard`: `960x540`, `1280x720`, `1920x1080` (default), `2560x1440`, `3840x2160`, `7680x4320`
-  - For `360° Equirectangular` (2:1 aspect ratio): `1024x512`, `2048x1024`, `3840x1920` (default), `4096x2048`, `7680x3840`, `8192x4096`
-- **Format:** Choose the output video format:
+- **Resolution:** For `Standard`, uses the output size from the [Render Window](#render-window) (rounded to even pixel dimensions, including **Portrait** orientation when enabled there). For `360° Equirectangular` (2:1 aspect ratio), choose `1024x512`, `2048x1024`, `3840x1920` (default), `4096x2048`, `7680x3840`, or `8192x4096`.
+- **Format:** Choose the output format:
   - `MP4` (default) - Most widely compatible format, ideal for general use
   - `WebM` - Open format, excellent for web use
   - `MOV` - Apple QuickTime format, ideal for professional video editing workflows
   - `MKV` - Flexible open container format supporting various codecs
-- **Codec:** Choose the video codec for compression. Available options depend on the selected format:
+  - `PNG Sequence` - Writes each frame as a numbered lossless PNG file into a folder you choose (available in browsers that support the File System Access API; prompts before replacing existing frames)
+- **Codec:** Choose the video codec for compression (hidden for `PNG Sequence`). Available options depend on the selected format:
   - For MP4 and MOV: `H.264` (default), `H.265/HEVC`
   - For WebM: `VP9` (default), `AV1`
   - For MKV: `H.264` (default), `H.265/HEVC`, `VP9`, `AV1`
-- **Frame Rate:** Choose from the following frame rates:
-  - `12 fps`
-  - `15 fps`
-  - `24 fps`
-  - `25 fps`
-  - `30 fps` (default)
-  - `48 fps`
-  - `60 fps`
-  - `120 fps`
-- **Bitrate:** Adjust the quality of your video by choosing a higher or lower bitrate. Options are:
-  - `Low`
-  - `Medium`
-  - `High` (default)
-  - `Ultra`
-- **Frame Range:** Specify the start and end frames from the Timeline to include in your video. By default, the entire Timeline is rendered.
-- **Portrait Mode:** If checked, the resolution will be flipped to be vertical. This is useful if you intend your video to be viewed in portrait on mobile. Only available for `Standard` projection.
+- **Frame Rate:** Choose from `12 fps`, `15 fps`, `24 fps`, `25 fps`, `30 fps` (default), `48 fps`, `60 fps`, or `120 fps` (hidden for `PNG Sequence`).
+- **Bitrate:** Choose `Low`, `Medium`, `High` (default), or `Ultra` (hidden for `PNG Sequence`).
+- **Frame Range:** Specify the start and end frames from the Timeline to include. By default, the entire Timeline is rendered.
 - **Level Horizon:** Only shown for `360° Equirectangular` projection. If checked (the default), the video stays level and follows only the camera's heading, which is generally the most comfortable to watch. If unchecked, the camera's full orientation (including pitch) is baked into the video.
-- **Show Debug Overlays:** If checked, the viewport's overlays — the grid, and the center or ring markers when **Markers** is on — are rendered into the video. Only available for `Standard` projection.
+- **Transparent Background:** Only shown for `PNG Sequence`. Renders each PNG frame with a transparent background for compositing.
 
 :::note Resolution availability
 
@@ -145,4 +145,4 @@ You can render 360° still images in the same way: set the `Projection` option i
 ## Tips
 
 - **For 360° Videos:** The camera animation drives the viewer's position through the scene. Slow, smooth camera movement is much more comfortable to watch in a VR headset than rapid motion.
-- **Debug Overlays:** Enable **Show Debug Overlays** when you need to show the Gaussian structure for educational or technical presentations. Press <kbd>Tab</kbd> in the Editor first so the markers are visible, and choose and configure them on the [mode strip](color-and-appearance.md#appearance).
+- **Compositing and Post-Production:** Choose `PNG Sequence` with **Transparent Background** in **Video Settings** when you want lossless, frame-by-frame alpha output to composite in an external video editor.
