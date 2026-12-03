@@ -5,7 +5,7 @@ description: "The public page for a published splat on superspl.at — embedded 
 
 The **scene page** at `https://superspl.at/scene/<hash>` is the public face of a published splat. Whatever you authored in the [Editor](/user-manual/supersplat/editor/) and curated in [Studio](/user-manual/supersplat/studio/) shows up here for visitors. Owners see additional controls that open Studio or take them back to Manage.
 
-Visitors can browse a scene page without a PlayCanvas account. An account is required to **like** the splat, **leave a comment** or **follow** its creator.
+Visitors can browse a scene page without a PlayCanvas account. An account is required to **like** the splat, **leave a comment**, **follow** its creator, or **download** the splat.
 
 ## What visitors see
 
