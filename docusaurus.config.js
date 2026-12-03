@@ -64,7 +64,7 @@ const config = {
     mermaid: true,
   },
 
-  themes: ['@docusaurus/theme-mermaid', '@docusaurus/theme-live-codeblock'],
+  themes: ['@docusaurus/theme-mermaid'],
 
   clientModules: [
     './src/client-modules/reveal-current-page.js',
@@ -339,7 +339,6 @@ const config = {
         return redirects;
       }
     }],
-    'docusaurus-plugin-sass',
     // Fail CI builds on docs the LLM files cannot represent faithfully
     [pluginLlms, { failOnError: process.env.CI === 'true' }],
     // Builds the tutorials index page at /tutorials/ from the docs under docs/tutorials/
@@ -396,7 +395,7 @@ const config = {
         },
         blog: false,
         theme: {
-          customCss: './src/css/custom.scss',
+          customCss: './src/css/custom.css',
         },
       }),
     ],

@@ -26,7 +26,7 @@
   --ifm-color-white: rgb(244, 240, 240);
   --ifm-background-color: rgb(244, 240, 240);
 
-  // footer
+  /* footer */
   --ifm-footer-padding-vertical: 1.8rem;
 }
 
@@ -186,7 +186,6 @@ html[data-theme='dark'] .navbar--github-link:before {
 
 /* footer */
 .footer__copyright {
-  // background-color: red;
   opacity: 0.5;
   font-size: 0.9rem;
 }
