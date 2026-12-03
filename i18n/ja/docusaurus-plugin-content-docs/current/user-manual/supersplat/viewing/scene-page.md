@@ -70,7 +70,6 @@ Downloadボタンは、[Manageページ](/user-manual/supersplat/publishing/mana
 | セクション | 内容 |
 |---------|----------|
 | **Targets** | ダウンロードできるフォーマットの一覧 — 通常は元の公開フォーマット、圧縮済みPLY、自己完結型のHTMLビューア、（シーンにコリジョンがある場合は）`voxel.zip`。各エントリにはファイルサイズが表示されます。 |
-| **Download for Blender** | [SuperSplat Blender拡張機能](https://github.com/playcanvas/supersplat-blender-extension)への**Get extension**リンクを含むコールアウトで、ダウンロード可能なシーンを直接Blenderに取り込めます。 |
 | **License** | オーナーが選んだクリエイティブ・コモンズライセンスを表示する展開可能なセクション。CCアイコン、概要、**Open License**リンク、貼り付け可能なクレジット文を生成する**Copy Credit**ボタンを表示します。 |
 
 :::note 準備に時間がかかる場合があります

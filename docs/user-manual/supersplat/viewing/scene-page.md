@@ -70,7 +70,6 @@ The Download button is shown only when the owner has enabled **Downloadable** fo
 | Section | Contents |
 |---------|----------|
 | **Targets** | A list of formats you can download — typically the original published format, a compressed PLY, a self-contained HTML viewer, and (if the scene has collision) a `voxel.zip`. Each entry shows its file size. |
-| **Download for Blender** | A callout with a **Get extension** link to the [SuperSplat Blender extension](https://github.com/playcanvas/supersplat-blender-extension) so you can pull downloadable scenes straight into Blender. |
 | **License** | Expandable section with the Creative Commons license the owner picked. Shows the CC icons, a summary, an **Open License** link, and a **Copy Credit** button that produces ready-to-paste attribution text. |
 
 :::note Preparation may take a moment
