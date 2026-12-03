@@ -40,7 +40,7 @@ The grid loads progressively as you scroll: the first page returns 32 splats, an
 
 ## Search and filters {#search-and-filters}
 
-The search box at the top of every page opens the search page at [superspl.at/search](https://superspl.at/search), with your words matched against splat **titles** and **descriptions**. Its filter bar combines feature filters, a time period and a sort order. Every option is also a URL parameter, so any view is a shareable link.
+The search box at the top of every page (**Search scenes and creators…**) opens the search page at [superspl.at/search](https://superspl.at/search), matching your query against **creators** as well as splat **titles** and **descriptions**. Its filter bar combines feature filters, a time period, and a sort order. Every option is also a URL parameter, so any view is a shareable link.
 
 ### Sort (`?sort=...`)
 
@@ -79,7 +79,13 @@ A comma-separated list of filters, shown as switches in the filter bar:
 
 ### Search (`?q=...`)
 
-The words you search for, matched against splat titles and descriptions. When nothing matches, the page suggests adjusting a filter to browse everything.
+The words you search for, matched against creator names and usernames as well as splat titles and descriptions.
+
+When creators match your query, a **Creators** strip appears above the scene results showing each creator's preview thumbnails, display name, `@username`, follower count, published splat count, and a **Follow** button:
+
+![Search results for a creator showing the Creators strip above matching scenes](/img/user-manual/supersplat/viewing/creator-search.webp)
+
+When no scenes match, the page suggests adjusting a filter to browse everything.
 
 ### Combined example
 
