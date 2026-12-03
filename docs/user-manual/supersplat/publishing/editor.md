@@ -36,14 +36,12 @@ To publish your splat:
    | **Field of View** | The field of view of the viewer's camera in degrees, measured across the longer side of the screen. Defaults to the Editor camera's current setting |
    | **Animation** | If enabled, the camera animation authored on the [Timeline](/user-manual/supersplat/editor/timeline/) is baked into the scene and plays when it loads. Only available when the Timeline has keyframes (and enabled by default in that case) |
    | **Loop Mode** | How an included camera animation plays back in the viewer:<br/>• **None**: Play once and stop<br/>• **Repeat**: Loop continuously<br/>• **Ping Pong**: Play forwards, then backwards, repeatedly<br/>Initialized from the Timeline's Loop toggle - **Repeat** if looping is enabled, **None** otherwise |
-   | **SH Bands** | The number of spherical harmonic bands to publish (0–3). Defaults to the highest band count in the scene, capped by the **SH Bands** setting in [Preferences](/user-manual/supersplat/editor/interface/#preferences). Choosing more bands than the scene contains fills the missing ones with zeros |
-   | **Generate LODs** | Generate levels of detail so the published splat is streamed progressively. Automatically enabled for scenes with 1 million or more Gaussians that span a large area. Scenes with more than 40 million Gaussians (not counting deleted ones) must be published with LODs: the toggle is switched on and disabled, with a note saying it is required. See [Streaming & Performance](/user-manual/supersplat/publishing/streaming) |
 
 4. Select `Publish`.
 
 If your account cannot publish another model right now, the dialog says why and `Publish` is disabled. This happens when your account reaches one of its [publishing limits](/user-manual/supersplat/publishing/#limits). Updating only the animation of an existing scene is still allowed, since no model is uploaded.
 
-The published scene's camera starts at the pose your viewport camera has at the moment you publish, so frame your favorite view before opening the dialog.
+The published scene's camera starts at the pose your viewport camera has at the moment you publish, so frame your favorite view before opening the dialog. All spherical harmonic bands present in the scene are preserved, and scenes with 1 million Gaussians or more are automatically published with levels of detail — see [Streaming & Performance](/user-manual/supersplat/publishing/streaming).
 
 :::note
 
@@ -61,7 +59,7 @@ Once the publish process is complete, a modal dialog will show with the URL of y
 
 ## Republishing to an Existing Scene
 
-Setting **Publish to** to one of your existing scenes overwrites that scene in place. The scene keeps its URL, title, description, and [Studio](/user-manual/supersplat/studio/) settings, so the dialog hides **Title**, **Description**, **Background**, **Field of View**, and **Animation**. Instead, two toggles choose what gets replaced (**SH Bands** and **Generate LODs** are hidden when only the animation is replaced):
+Setting **Publish to** to one of your existing scenes overwrites that scene in place. The scene keeps its URL, title, description, and [Studio](/user-manual/supersplat/studio/) settings, so the dialog hides **Title**, **Description**, **Background**, **Field of View**, and **Animation**. Instead, two toggles choose what gets replaced:
 
 | Option | Description |
 |--------|-------------|

@@ -39,7 +39,11 @@ The file contents are validated after selection. Direct Upload does not accept `
 
 ### Levels of detail
 
-When you choose a PLY or SPZ file, the dialog shows an **Auto generate LODs** checkbox. When it is ticked, the splat is published as a progressively streamed [Streamed SOG](/user-manual/supersplat/publishing/streaming) instead of a single SOG file. It is ticked automatically for splats of 1 million Gaussians or more, and you can change it before uploading. Splats of more than 40 million Gaussians must be streamed, so for them it is ticked and locked. SOG files are always published as a single file, while SSOG and LCC archives are always streamed.
+Levels of detail are chosen automatically from the uploaded file:
+
+- **PLY and SPZ** files with **1 million Gaussians or more** are automatically published as a progressively streamed [Streamed SOG](/user-manual/supersplat/publishing/streaming) bundle with LODs; smaller PLY and SPZ files are published as a single SOG file.
+- **SOG** files are always published as-is (a single file, without generating LODs). If you select a SOG with 1 million Gaussians or more, the dialog warns that it may not run well on all devices and recommends uploading a PLY or SPZ instead so LODs are generated.
+- **SSOG and LCC archives** are always streamed.
 
 ## What happens after upload
 
