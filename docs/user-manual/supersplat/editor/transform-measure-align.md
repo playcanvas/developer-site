@@ -34,6 +34,7 @@ Gizmos start in the splat's local coordinate space. Press <kbd>Shift</kbd>+<kbd>
 
 The pivot marks the transform origin — where rotation and scale are applied — and defines the splat's local coordinate frame:
 
+- Hold <kbd>Shift</kbd> while dragging the **Move** or **Rotate** gizmo to move or rotate the pivot without moving the splat.
 - While Move, Rotate, or Scale is active, double-click a visible surface to place the pivot at that point.
 - Click **Reset Pivot** in the bottom toolbar to return the pivot to the splat's origin and reset its orientation. <kbd>Shift</kbd>-click it to place the pivot at the bound center instead: the center of the whole splat, or of the selected Gaussians when a selection exists.
 - The [Orient tool](#orient-a-splat-to-the-grid) can set the pivot from a plane picked on the splat's surface.

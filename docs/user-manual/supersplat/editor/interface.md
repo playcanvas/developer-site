@@ -18,7 +18,7 @@ The Menu Bar gives you access to the most commonly used functions in the SuperSp
 * **File Menu:** Create, open, and save `.ssproj` projects; import splats, including an **Import Recent** list; export to the supported formats and repeat the last export with **Re-export**; publish to superspl.at.
 * **Edit Menu:** Undo or redo changes, or duplicate or separate selected Gaussians into a new splat.
 * **Select Menu:** Select all, none, or the inverse; **Lock Selection**, **Unlock All**, **Delete Selection**, and **Reset Splat** to restore deleted Gaussians.
-* **Render Menu:** Render an image or a video of your currently loaded scene.
+* **Render Menu:** Open the [Render Window](rendering.md), or render an image or video of your currently loaded scene.
 * **Help Menu:** Video tutorials, this user guide, the keyboard shortcuts reference, community links, and **About SuperSplat**.
 
 ### Scene Manager
@@ -96,35 +96,33 @@ The **Overlays** popup (the eye icon in the [Right Toolbar](#right-toolbar)) hol
 | | **Dimensions** | Off | Labels the bounding box edges with their lengths in the viewport, and the [Measure](transform-measure-align.md#measure-and-rescale-a-splat) tool's line with its length. |
 | | **Camera Poses** | Off | Draws a camera gizmo at every [Timeline](timeline.md) keyframe. |
 | | **Camera Info** (<kbd>I</kbd>) | Off | Shows the editable [camera position and target overlay](camera-controls.md#camera-info-overlay). |
+| | **Rule of Thirds** | Off | Displays a rule-of-thirds composition grid over the viewport. |
 | Diagnostics | **Frame Timings** | Off | Live GPU and CPU frame times (median, minimum, and 95th percentile over the last second) with a graph, and whether the last frame was rendered sorted or stochastic. |
 | | **Overdraw** | Off | Replaces the image with a heat map of how many Gaussians overlap each pixel, with a legend from 1 to over 1000. Red-to-white regions are where cleanup would help performance most. |
 
 ![The Overdraw heat map: red and pink where many Gaussians overlap, with its legend at the bottom left](/img/user-manual/supersplat/editor/overdraw-heatmap.webp)
 
-Click the reset icon in the popup's header to restore the Overlays defaults.
+Click the reset icon in the popup's header to restore the Overlays defaults, or the close icon to dismiss the popup.
 
 ## Preferences
 
 The **Preferences** popup (the gear icon in the [Right Toolbar](#right-toolbar)) holds application-wide settings. They are saved in your browser and restored the next time you open the Editor. Hover a setting's name for a short description of what it does.
 
-<img loading="lazy" alt="The Preferences popup" width="320" src="/img/user-manual/supersplat/editor/preferences-panel.webp" />
+![The Preferences popup](/img/user-manual/supersplat/editor/preferences-panel.webp)
 
 | Section | Setting | Default | Description |
 |---|---|---|---|
-| | **Language** | Automatic | Interface language. See [Language](#language). |
-| Rendering | **Tone Mapping** | Linear | Viewport tone mapping curve: Linear, Neutral, ACES, ACES2, Filmic, or Hejl. |
-| | **SH Bands** | 3 | Spherical harmonic bands evaluated in the viewport (0–3). Lower values render faster and preview how a reduced-band export will look. |
-| | **Min Splat Size** | 2 | Hides Gaussians that project smaller than this many pixels on screen (0–5), which speeds up large scenes. Lower it if small Gaussians leave gaps; values of 1.5 or less hide nothing. This affects the Editor viewport only: exported viewers always use 2. |
-| | **Anti-Aliasing** | Auto | For splats trained with anti-aliasing, such as Mip-Splatting. Without it, they draw too bright. **Auto** follows the anti-aliasing tag stored in each file; **On** and **Off** override it for every splat. Unlike the other settings, this is saved with the project rather than as a preference, and a new scene starts at Auto. Exports are tagged to match what the viewport shows. |
-| | **Sort Mode** | Radial | The order in which Gaussians are blended. **Radial** sorts by distance from the camera, which stays stable when the camera turns in place. **Depth** sorts along the view direction. Orthographic views always sort by depth. |
-| | **Stochastic Alpha** | Auto | How heavy scenes are drawn while you move the camera. **Disabled** always draws depth-sorted, blended frames. **Enabled** always uses stochastic transparency, which needs no sorting and stays responsive on very large scenes at some cost in image quality. **Movement** uses stochastic frames only while the camera or a tool is moving and draws an exact sorted frame once the view settles. **Auto** keeps drawing sorted frames until one proves slow, then behaves like Movement. |
-| Camera | **Field of View** | 85° | Field of view of the viewport camera (10°–120°), measured across the viewport's longer side. See [Camera Settings](camera-controls.md#camera-settings). |
-| | **Fly Speed** | 1 | Speed of WASD navigation in fly mode (0.1–30). |
+| General | **Language** | Automatic | Interface language. See [Language](#language). |
+| | **Colors** | Black / Yellow / Blue / Black (5%) | Four color swatches: **Background Color** (viewport background and default for published scenes and exported viewers), **Selected Color** (selected markers, selection tint and outline, and selected histogram bars), **Unselected Color** (unselected markers unless **Splat Colors** is on, and unselected histogram bars), and **Locked Color** ([locked](editing-splats.md#lock-delete-and-restore) Gaussians). Hover a swatch for its name. |
+| Camera | **Field of View** | 85° | Field of view of the viewport camera (10°–120°), measured across the viewport's longer side. Saved with the document. See [Camera Settings](camera-controls.md#camera-settings). |
+| | **Tone Mapping** | Linear | Tone mapping curve: Linear, Neutral, ACES, ACES2, Filmic, or Hejl. Saved with the document. |
+| | **Anti-Aliasing** | Auto | For splats trained with anti-aliasing, such as Mip-Splatting. Without it, they draw too bright. **Auto** follows the anti-aliasing tag stored in each file; **On** and **Off** override it for every splat. Saved with the document; exports are tagged to match what the viewport shows. |
+| Viewport | **Stochastic Alpha** | Auto | How heavy scenes are drawn while you move the camera. **Disabled** always draws depth-sorted, blended frames. **Enabled** always uses stochastic transparency, which needs no sorting and stays responsive on very large scenes at some cost in image quality. **Movement** uses stochastic frames only while the camera or a tool is moving and draws an exact sorted frame once the view settles. **Auto** keeps drawing sorted frames until one proves slow, then behaves like Movement. |
+| | **Sort Mode** | Radial | The order in which Gaussians are blended in the viewport. **Radial** sorts by distance from the camera, which stays stable when the camera turns in place. **Depth** sorts along the view direction. Orthographic views always sort by depth; reference renders always sort by distance. |
+| | **SH Bands** | 4 | Spherical harmonic bands evaluated in the viewport (0–4). Fewer bands draw faster; reference renders and exports always use every band present in the scene. |
+| | **Min Splat Size** | 2 | Hides Gaussians that project smaller than this many pixels on screen (0–5), which speeds up large scenes. Lower it if small Gaussians leave gaps; values of 1.5 or less hide nothing. Affects the Editor viewport only: exported viewers always use 2. |
+| Navigation | **Fly Speed** | 1 | Speed of WASD navigation in fly mode (0.1–30). |
 | | **FOV Auto Dolly** | Off | Move the camera as the field of view changes so the subject keeps its framing. See [Camera Settings](camera-controls.md#camera-settings). |
-| Colors | **Background Color** | Black | The viewport background. Also the default background of [published](/user-manual/supersplat/publishing/editor/) scenes and exported viewers. |
-| | **Selected Color** | Yellow | The color of selected Gaussians' markers, the selection tint and outline, and the selected bars in the [Splat Data](data-panel.md) histogram. |
-| | **Unselected Color** | Blue | The color of unselected Gaussians' markers (unless they show **Splat Colors**) and the unselected bars in the histogram. |
-| | **Locked Color** | Black, 5% opacity | Applied to [locked](editing-splats.md#lock-delete-and-restore) Gaussians. The default leaves them dark and almost transparent. |
 
 The four colors are the swatches in the **Colors** row; hover a swatch for its name. Loading an `.ssproj` project applies the view and camera settings saved in that project for the current session without replacing your stored preferences. Selecting **File > New** reapplies your preferences. To restore the factory settings, click the reset icon in the popup's header (**Reset to Defaults**). This also returns the interface language to **Automatic**. The Overlays popup has its own reset button.
 
