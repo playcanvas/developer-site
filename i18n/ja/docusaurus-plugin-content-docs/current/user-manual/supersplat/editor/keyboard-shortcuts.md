@@ -28,6 +28,7 @@ Rectangle、Lasso、Polygon、Brush、Sphere Brush、Flood、Eyedropperで選択
 | 操作 | ショートカット |
 |---|---|
 | Move / Rotate / Scale | <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd>（Box SelectionまたはSphere Selectionがアクティブな間は、代わりに選択ボリュームのギズモを切り替えます） |
+| ピボットのみを移動または回転 | MoveまたはRotateギズモを<kbd>Shift</kbd>-ドラッグ |
 | Rectangle / Lasso / Polygon Selection | <kbd>R</kbd> / <kbd>L</kbd> / <kbd>P</kbd> |
 | Brush / Sphere Brush Selection | <kbd>B</kbd> / <kbd>Shift</kbd>+<kbd>B</kbd> |
 | Flood Selection | <kbd>O</kbd> |

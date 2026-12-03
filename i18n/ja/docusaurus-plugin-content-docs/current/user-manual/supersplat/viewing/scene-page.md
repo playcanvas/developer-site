@@ -5,7 +5,7 @@ description: "superspl.atに公開されたスプラットの公開ページ —
 
 `https://superspl.at/scene/<hash>`にある**シーンページ**は、公開済みスプラットの公開フェイスです。[Editor](/user-manual/supersplat/editor/)で作成し、[Studio](/user-manual/supersplat/studio/)でキュレーションした内容のすべてが、訪問者にはここに表示されます。オーナーには、Studioを開いたりManageに戻ったりする追加のコントロールが見えます。
 
-訪問者はPlayCanvasアカウントなしでシーンページを閲覧できます。スプラットへの**いいね**、コメント投稿、クリエイターの**フォロー**にはアカウントが必要です。
+訪問者はPlayCanvasアカウントなしでシーンページを閲覧できます。スプラットへの**いいね**、コメント投稿、クリエイターの**フォロー**、スプラットの**ダウンロード**にはアカウントが必要です。
 
 ## 訪問者に表示されるもの
 
@@ -70,6 +70,7 @@ Downloadボタンは、[Manageページ](/user-manual/supersplat/publishing/mana
 | セクション | 内容 |
 |---------|----------|
 | **Targets** | ダウンロードできるフォーマットの一覧 — 通常は元の公開フォーマット、圧縮済みPLY、自己完結型のHTMLビューア、（シーンにコリジョンがある場合は）`voxel.zip`。各エントリにはファイルサイズが表示されます。 |
+| **Download for Blender** | [SuperSplat Blender拡張機能](https://github.com/playcanvas/supersplat-blender-extension)への**Get extension**リンクを含むコールアウトで、ダウンロード可能なシーンを直接Blenderに取り込めます。 |
 | **License** | オーナーが選んだクリエイティブ・コモンズライセンスを表示する展開可能なセクション。CCアイコン、概要、**Open License**リンク、貼り付け可能なクレジット文を生成する**Copy Credit**ボタンを表示します。 |
 
 :::note 準備に時間がかかる場合があります

@@ -28,6 +28,7 @@ For Rectangle, Lasso, Polygon, Brush, Sphere Brush, Flood, and Eyedropper select
 | Action | Shortcut |
 |---|---|
 | Move / Rotate / Scale | <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> (while Box or Sphere Selection is active, these switch the selection volume's gizmo instead) |
+| Move or rotate the pivot only | <kbd>Shift</kbd>-drag the Move or Rotate gizmo |
 | Rectangle / Lasso / Polygon Selection | <kbd>R</kbd> / <kbd>L</kbd> / <kbd>P</kbd> |
 | Brush / Sphere Brush Selection | <kbd>B</kbd> / <kbd>Shift</kbd>+<kbd>B</kbd> |
 | Flood Selection | <kbd>O</kbd> |

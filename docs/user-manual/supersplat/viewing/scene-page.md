@@ -5,7 +5,7 @@ description: "The public page for a published splat on superspl.at — embedded 
 
 The **scene page** at `https://superspl.at/scene/<hash>` is the public face of a published splat. Whatever you authored in the [Editor](/user-manual/supersplat/editor/) and curated in [Studio](/user-manual/supersplat/studio/) shows up here for visitors. Owners see additional controls that open Studio or take them back to Manage.
 
-Visitors can browse a scene page without a PlayCanvas account. An account is required to **like** the splat, **leave a comment** or **follow** its creator.
+Visitors can browse a scene page without a PlayCanvas account. An account is required to **like** the splat, **leave a comment**, **follow** its creator, or **download** the splat.
 
 ## What visitors see
 
@@ -70,6 +70,7 @@ The Download button is shown only when the owner has enabled **Downloadable** fo
 | Section | Contents |
 |---------|----------|
 | **Targets** | A list of formats you can download — typically the original published format, a compressed PLY, a self-contained HTML viewer, and (if the scene has collision) a `voxel.zip`. Each entry shows its file size. |
+| **Download for Blender** | A callout with a **Get extension** link to the [SuperSplat Blender extension](https://github.com/playcanvas/supersplat-blender-extension) so you can pull downloadable scenes straight into Blender. |
 | **License** | Expandable section with the Creative Commons license the owner picked. Shows the CC icons, a summary, an **Open License** link, and a **Copy Credit** button that produces ready-to-paste attribution text. |
 
 :::note Preparation may take a moment

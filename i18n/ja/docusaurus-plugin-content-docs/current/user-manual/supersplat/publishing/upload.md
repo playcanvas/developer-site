@@ -34,12 +34,17 @@ Upload Splatダイアログを開く方法は3つあります：
 | **SOG** | `.sog` | 10 GB | 1つの`meta.json`ファイルと、期待されるSOGのWebPペイロードファイルを含むこと。 |
 | **Streamed SOGバンドル (SSOG)** | `.zip` | 10 GB | `lod-meta.json`と1つ以上のSOGチャンクフォルダを含むこと。[ストリーミングとパフォーマンス](/user-manual/supersplat/publishing/streaming)を参照してください。 |
 | **LCCまたはLCC2** | `.zip` | 10 GB | 正確に1つの`.lcc2`ファイル、または正確に1つの`.lcc`ファイルと隣接する`index.bin`および`data.bin`ファイルを含むこと。 |
+| **GSAF** | `.gsaf` | 1 GB | `GSAF`ヘッダーで検証されます。アニメーション再生用としてそのまま公開されます（再生にはWebGPUが必要）。GSAFシーンではダウンロードとコリジョンは利用できません。 |
 
 ファイルの内容は選択後に検証されます。Direct Uploadは`.compressed.ply`、`.ksplat`、`.splat`ファイルを直接受け付けません。これらの変換や、フォーマットの最大サイズに収めるための縮小には、[Convert](/user-manual/supersplat/convert)ユーティリティまたは[splat-transform CLI](/user-manual/splat-transform/)を使用してください。
 
 ### 詳細レベル
 
-PLYまたはSPZファイルを選ぶと、ダイアログに**Auto generate LODs**チェックボックスが表示されます。オンにすると、スプラットは単一のSOGファイルではなく、段階的にストリーミングされる[Streamed SOG](/user-manual/supersplat/publishing/streaming)として公開されます。100万ガウシアン以上のスプラットでは自動的にオンになり、アップロード前に変更できます。4,000万ガウシアンを超えるスプラットはストリーミングが必須のため、オンに固定されます。SOGファイルは常に単一ファイルとして公開され、SSOGおよびLCCアーカイブは常にストリーミングされます。
+レベルオブディテール（LOD）は、アップロードしたファイルに応じて自動的に決定されます：
+
+- **100万ガウシアン以上のPLYおよびSPZ**ファイルは、LOD付きの段階的ストリーミング形式である[Streamed SOG](/user-manual/supersplat/publishing/streaming)バンドルとして自動的に公開されます。100万未満のPLYおよびSPZファイルは単一のSOGファイルとして公開されます。
+- **SOG**ファイルは常にそのまま単一ファイルとして公開されます（LODは生成されません）。100万ガウシアン以上のSOGを選択すると、すべてのデバイスでは快適に動作しない可能性がある旨の警告が表示され、LODが自動生成されるPLYまたはSPZのアップロードが推奨されます。
+- **SSOGおよびLCCアーカイブ**は常にストリーミングされ、**GSAF**ファイルはそのまま公開されます。
 
 ## アップロード後の流れ
 

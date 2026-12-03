@@ -12,10 +12,11 @@ description: "SuperSplatが公開済みスプラットをSOGに圧縮し、大�
 - **SOG** — スプラットは単一の非ストリーミング **`.sog`** ファイルに圧縮されます。
 - **Streamed SOG** — SuperSplatが[splat-transform](/user-manual/splat-transform/)を使って一連の **レベルオブディテール（LOD）** を生成し、各レベルでガウシアン数を半分にしていき（デシメーション）、それらを**Streamed SOG**バンドル — `lod-meta.json`インデックスと、LODごとの`.sog`チャンク — に圧縮します。スプラットが大きいほどレベル数も増えるため、アップロード後にバックエンドでの処理時間が多少かかります。
 
-どちらになるかは、公開方法によって決まります：
+どちらになるかは、公開するスプラットから自動的に決定されます。[Editor](/user-manual/supersplat/publishing/editor)、[直接アップロード](/user-manual/supersplat/publishing/upload)、[Publishing API](/user-manual/supersplat/developers/api-integrations)のいずれから公開しても同じルールが適用されます：
 
-- **Editorから公開する場合**は、[Publish Settings](/user-manual/supersplat/publishing/editor)ダイアログの**Generate LODs**トグルで決まります。100万ガウシアン以上で、広い範囲にわたるシーンではデフォルトでオンになります。4000万ガウシアンを超えるシーンはストリーミングが必須のため、トグルはオンになり、オフにはできません。
-- **[直接アップロード](/user-manual/supersplat/publishing/upload)の場合**は、PLYまたはSPZファイルに**Auto generate LODs**チェックボックスが表示され、100万ガウシアン以上では自動的にオンになります（公開前に切り替え可能ですが、4,000万ガウシアンを超える場合はオンに固定されます）。SOGファイルは単一ファイルとして公開され、事前にビルドされたLCCまたはSSOGアーカイブとしてアップロードされたスプラットは、常にストリーミングされます。
+- **100万ガウシアン以上のPLYおよびSPZ**はLODを生成して**Streamed SOG**として公開され、それ未満は単一の**SOG**ファイルとして公開されます。
+- **SOG**のアップロードはそのまま単一ファイルとして公開されます（LODは生成されません）。
+- **事前にビルドされたLCCまたはSSOGアーカイブ**は常にストリーミングされます。
 
 ## ほぼ瞬時の読み込みとガウシアンバジェット {#near-instant-loads-and-the-gaussian-budget}
 
