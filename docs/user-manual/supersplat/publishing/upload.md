@@ -34,12 +34,17 @@ Drag and drop, or pick from your filesystem. The dialog accepts these formats, e
 | **SOG** | `.sog` | 10 GB | Contains one `meta.json` file and the expected SOG WebP payload files. |
 | **Streamed SOG bundle (SSOG)** | `.zip` | 10 GB | Contains `lod-meta.json` and one or more SOG chunk folders. See [Streaming & Performance](/user-manual/supersplat/publishing/streaming). |
 | **LCC or LCC2** | `.zip` | 10 GB | Contains exactly one `.lcc2` file, or exactly one `.lcc` file with sibling `index.bin` and `data.bin` files. |
+| **GSAF** | `.gsaf` | 1 GB | Validated by its `GSAF` header. Published directly for animated playback (requires WebGPU); downloads and collision are not available for GSAF scenes. |
 
 The file contents are validated after selection. Direct Upload does not accept `.compressed.ply`, `.ksplat`, or `.splat` files directly. Use the [Convert](/user-manual/supersplat/convert) utility or the [splat-transform CLI](/user-manual/splat-transform/) to convert those first, or to bring a file under its format's maximum size.
 
 ### Levels of detail
 
-When you choose a PLY or SPZ file, the dialog shows an **Auto generate LODs** checkbox. When it is ticked, the splat is published as a progressively streamed [Streamed SOG](/user-manual/supersplat/publishing/streaming) instead of a single SOG file. It is ticked automatically for splats of 1 million Gaussians or more, and you can change it before uploading. Splats of more than 40 million Gaussians must be streamed, so for them it is ticked and locked. SOG files are always published as a single file, while SSOG and LCC archives are always streamed.
+Levels of detail are chosen automatically from the uploaded file:
+
+- **PLY and SPZ** files with **1 million Gaussians or more** are automatically published as a progressively streamed [Streamed SOG](/user-manual/supersplat/publishing/streaming) bundle with LODs; smaller PLY and SPZ files are published as a single SOG file.
+- **SOG** files are always published as-is (a single file, without generating LODs). If you select a SOG with 1 million Gaussians or more, the dialog warns that it may not run well on all devices and recommends uploading a PLY or SPZ instead so LODs are generated.
+- **SSOG and LCC archives** are always streamed, and **GSAF** files are published directly.
 
 ## What happens after upload
 
