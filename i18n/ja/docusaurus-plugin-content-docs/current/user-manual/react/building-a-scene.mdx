@@ -3,172 +3,143 @@ title: シーンの構築
 description: "PlayCanvas React でシーンを構築するステップバイステップチュートリアル: アプリシェル、カメラ、ライト、入力、モデル、ステージングをライブ埋め込み例付きで解説します。"
 ---
 
-import { Application, Entity } from '@playcanvas/react';
-import { Camera, Render, Light, Collision } from '@playcanvas/react/components';
-import { useState, lazy } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import InteractiveSource from '!!raw-loader!@site/src/components/playcanvas-react-example';
+import TOCInline from '@theme/TOCInline';
 import CodeBlock from '@theme/CodeBlock';
-import BrowserOnly from '@docusaurus/BrowserOnly';
+import PlayCanvasReactExample from '@site/src/components/playcanvas-react/PlayCanvasReactExample';
+import { CodeExample } from '@site/src/components/playcanvas-react/CodeExample';
 
-export const LazyInteractive = lazy(() => import('@site/src/components/playcanvas-react-example'));
+import { App as CreateAScene } from './components/1.create-a-scene';
+import CreateASceneSource from '!!raw-loader!./components/1.create-a-scene';
+import { App as AddACamera } from './components/2.add-a-camera';
+import AddACameraSource from '!!raw-loader!./components/2.add-a-camera';
+import { App as AddALight } from './components/3.add-lighting';
+import AddALightSource from '!!raw-loader!./components/3.add-lighting';
+import { App as AddInteractivity } from './components/4.add-interactivity';
+import AddInteractivitySource from '!!raw-loader!./components/4.add-interactivity';
+import { App as AddModel } from './components/5.add-a-model';
+import AddModelSource from '!!raw-loader!./components/5.add-a-model';
+import { App as StagingTheScene } from './components/6.staging-the-scene';
+import StagingTheSceneSource from '!!raw-loader!./components/6.staging-the-scene';
 
-PlayCanvas Reactを使用して、シンプルな3Dシーンをステップバイステップで構築しましょう。照明を当てた球体のある基本的なシーンを作成し、ブラウザで実際に動作するのを見ます。
+このガイドでは、新しい `@playcanvas/react` プロジェクトをセットアップし、シンプルな 3D シーンを作成する手順を説明します。ガイドを終える頃には、PlayCanvas React の基本的なコンセプトを理解できているはずです。
 
-## 開始点
+最終的には、次のようなシーンができあがります。
 
-まず、`Application`コンポーネントを使用して、アプリケーションの基本的な構造を作成しましょう。
+<div style={{ position: 'relative' }}>
+    <PlayCanvasReactExample />
+    <div style={{ textAlign: 'center', position: 'absolute', bottom: 0, right: 0, margin: '1rem 2rem', fontSize: '0.9rem' }}><b>@playcanvas/react</b> で構築したインタラクティブな 3D シーン。</div>
+</div>
 
-```jsx
-import { Application } from '@playcanvas/react'
+:::info
 
-export default function App() {
-  return (
-    <Application>
-      {/* ここに3Dシーンが入ります */}
-    </Application>
-  )
-}
+このガイドは、React についてある程度の知識があることを前提としています。React を初めて使う場合は、まず [React のドキュメント](https://react.dev/learn)に目を通しておくとよいでしょう。
+
+:::
+
+シーンはステップごとに構築し、各ステップでコードとライブサンプルを確認できます。
+
+<TOCInline toc={toc} minHeadingLevel={2} maxHeadingLevel={4}/>
+
+## 最初のシーン {#your-first-scene}
+
+まだの場合は、**[インストールガイド](../getting-started/installation)に従って**新しい PlayCanvas React プロジェクトを作成してください。
+
+```bash
+npm create playcanvas@latest my-first-3d-app -- -f react
 ```
 
-これにより、空の3Dシーンが作成されます。しかし、まだ何もレンダリングされたものは見えません。カメラといくつかのコンテンツが必要です。
+複雑なことに取り組む前に、ボックスを表示するシンプルな例を作成しましょう。PlayCanvas のシーンで何かを表示するには、まず **Application**、**Scene**、**Camera** が必要です。
 
-## カメラの追加
+`/src/App.tsx` ファイルの内容をすべて削除し、次のコードに置き換えてください。
 
-シーンを表示するにはカメラが必要です。PlayCanvas Reactでは、`Entity`コンポーネントをコンテナとして使用し、`Camera`のようなコンポーネントの振る舞いをアタッチします。
+<CodeExample label="シンプルなボックスのレンダリング" filename="/src/App.tsx" code={CreateASceneSource}>
+    <CreateAScene />
+</CodeExample>
 
-```jsx
-import { Application, Entity } from '@playcanvas/react'
-import { Camera } from '@playcanvas/react/components'
+これを実行するか Demo タブをクリックすると、画面の中央に正方形が表示されます。
 
-export default function App() {
-  return (
-    <Application>
-      <Entity name="camera" position={[0, 0, 5]}>
-        <Camera />
-      </Entity>
-    </Application>
-  )
-}
-```
+### 何が起きているのか {#whats-happening-here}
 
-正のZ軸方向に5単位離れた位置にカメラエンティティを追加しました。デフォルトでは、カメラは負のZ軸方向を向いているため、カメラは現在原点を見ています。レンダリングされたシーンは、単一の灰色（カメラのクリアカラー）で表示されます。
+PlayCanvas の `Application` と、`Render` コンポーネントを持つ `Entity` を含む独立した `Scene` を作成しました。`Application` はすべての PlayCanvas アプリケーションのルートです。HTML の `canvas` 要素をセットアップし、レンダリングコンテキストを定義します。
 
-## ライトの追加
+レンダリングしたいものをすべて含む `Scene` は、別のコンポーネントとして切り出しています。必須ではありませんが、コードをすっきりと論理的に整理できます。`Scene` の中には、`Render` コンポーネントを持つ `Entity` コンポーネントを追加しています。`Entity` コンポーネントは単なるコンテナです。位置、回転、スケールを設定できますが、それ自体では何もしません。`Render` コンポーネントは、`Entity` に 3D Asset をレンダリングする機能を与えます。
 
-シーンを照らすための指向性ライトを追加しましょう。
+:::tip
 
-```jsx
-import { Application, Entity } from '@playcanvas/react'
-import { Camera, Light } from '@playcanvas/react/components'
+PlayCanvas は **ECS（Entity Component System）アーキテクチャ**を採用しています。`Entity` に**コンポーネント**を追加して機能を与えます。
 
-export default function App() {
-  return (
-    <Application>
-      <Entity name="camera" position={[0, 0, 5]}>
-        <Camera />
-      </Entity>
-      <Entity name="light" rotation={[45, 45, 0]}>
-        <Light type="directional" />
-      </Entity>
-    </Application>
-  )
-}
-```
+:::
 
-ライトは斜めに回転されており、オブジェクトにより興味深い陰影を付けます。
+最後に、`Entity` に `Camera` コンポーネントを追加しました。`Entity` に `Camera` コンポーネントを取り付けると、そのエンティティの位置から、エンティティの負の Z 軸方向にシーンをレンダリングします。カメラの位置は、ボックスから少し離れるように `[0, 0, 5]` に設定しています。この値を変えてみると、レンダリングされるシーンがどう変わるかを確認できます。
 
-## オブジェクトの追加
+## ライトの追加 {#adding-lights}
 
-それでは、`Render`コンポーネントを使用してシーンに球体を追加しましょう。
+よいスタートですが、シーンにはまだライトがありません。シーンにライティングを追加するには、`Environment` コンポーネントか `Light` コンポーネントを追加します。PlayCanvas にはさまざまな種類のライトがあるので、全体像は[ドキュメント](/user-manual/graphics/lighting/lights)を確認してください。ここでは、環境ライティング（より自然に照らされたシーンになります）と、シンプルなディレクショナルライトを使います。ディレクショナルライトは、後でシーンに接地感を出すのにも役立ちます。
 
-<Tabs>
-<TabItem value="code" label="コード">
+<CodeExample label="シーンへのライトの追加" filename="/src/App.tsx" code={AddALightSource} showDemo>
+    <AddALight />
+</CodeExample>
 
-```jsx
-import { Application, Entity } from '@playcanvas/react'
-import { Camera, Light, Render } from '@playcanvas/react/components'
+これを実行するか Demo タブをクリックすると、ライティングが少し当たったボックスが表示されます。新しい概念がいくつか登場したので、順に見ていきましょう。
 
-export default function App() {
-  return (
-    <Application>
-      <Entity name="camera" position={[0, 0, 5]}>
-        <Camera />
-      </Entity>
-      <Entity name="light" rotation={[45, 45, 0]}>
-        <Light type="directional" />
-      </Entity>
-      <Entity name="sphere">
-        <Render type="sphere" />
-      </Entity>
-    </Application>
-  )
-}
-```
+### Asset の読み込み {#loading-assets}
 
-</TabItem>
-<TabItem value="demo" label="ライブデモ">
+`useEnvAtlas` フックを使って環境アトラスを読み込みました。このフックで URL から環境アトラスを読み込み、それを `Environment` コンポーネントに渡します。ライブラリには、さまざまな種類の Asset を読み込むための強力なフックが多数用意されており、読み込み状態やエラーを管理できます。
 
-export const CompleteScene = () => {
-  return (
-    <div style={{height: '400px', width: '100%', position: 'relative'}}>
-      <Application>
-        <Entity name="camera" position={[0, 0, 5]}>
-          <Camera clearColor="#1a1a1a" />
-        </Entity>
-        <Entity name="light" rotation={[45, 45, 0]}>
-          <Light type="directional" intensity={1} />
-        </Entity>
-        <Entity name="sphere">
-          <Render type="sphere" />
-        </Entity>
-      </Application>
-    </div>
-  );
-};
+詳しくは [Asset の読み込み](../guide/loading-assets)を参照してください。
 
-<CompleteScene />
+### コンポーネントの追加 {#adding-components}
 
-</TabItem>
-</Tabs>
+- `Environment` - シーンに環境ライティングを追加します。
+- `Light` - シーンにライトを追加します。
+- `Render` - ボックスをレンダリングします。
 
-これで、画面中央に白い球体が表示されるはずです！
+環境アトラスを読み込んで `Environment` コンポーネントに渡し、`Light` コンポーネントを追加することで、シーンを照らしています。
 
-## インタラクティブにする
+## インタラクティビティの追加 {#adding-interactivity}
 
-Reactを使用する大きな利点の1つは、インタラクティブ性を簡単に追加できることです。球体がクリックに反応するようにしましょう。
+ライティングができました。次は `Script` コンポーネントを追加して、マウスでキューブを回転できるようにしましょう。`CameraControls` スクリプトを使って、マウスでカメラを回転できるようにします。また、`Entity` の `Camera` コンポーネントで、クリアカラーと視野角も設定しています。
 
-**結果を表示するには、デモタブをクリックしてください。**
+<CodeExample label="シーンへのインタラクティビティの追加" filename="/src/App.tsx" code={AddInteractivitySource} showDemo>
+    <AddInteractivity />
+</CodeExample>
 
-<Tabs>
-    <TabItem default value="code" label="コード">
-      <CodeBlock language="jsx">{InteractiveSource}</CodeBlock>
-    </TabItem>
-    <TabItem  value="demo" label="デモ" className='example-demo'>
-      <BrowserOnly>
-        {() => <LazyInteractive/>}
-      </BrowserOnly>
-    </TabItem>
-</Tabs>
+シーンにインタラクティビティを追加する方法はいくつかあります。エンティティに直接イベントリスナーを取り付けることも、`Script` コンポーネントで独自の振る舞いを追加することもできます。
 
-## Web Componentsとの主な違い
+### `Script` コンポーネントの使用 {#using-the-script-component}
 
-[Web Components](/user-manual/web-components/)と比較してPlayCanvas Reactでシーンを構築する場合：
+上の例では、`Script` コンポーネントを `CameraControls` スクリプトと組み合わせて使っています。`Script` コンポーネントは、`Entity` に独自の振る舞いを取り付ける便利な方法です。エンジンの更新ループに組み込まれ、React のレンダーループの外で毎フレームコードを実行できます。ユーザー入力への応答やアニメーションなど、インタラクティブな処理に最適です。
 
-1. **コンポーネント構造**: `<pc-app>`のようなHTMLタグの代わりに、`<Application>`のようなReactコンポーネントを使用します。
-2. **PropsとAttributes**: HTML属性の代わりに、camelCaseのReact props（例: `clearColor`）を使用します。
-3. **イベント処理**: Reactのイベントシステムを直接使用できます（例: `onClick`）。
-4. **状態管理**: 動的な動作のために`useState`のようなReactフックを活用できます。
-5. **型安全性**: 型安全性を持つ完全なTypeScriptサポート。
+:::tip
 
-## 次のステップ
+`<Script>` コンポーネントを使うほうが、React ツリーを再レンダリングするよりもパフォーマンスに優れています。ただし、Script が Entity の Props を上書きすることがあるので注意してください。
 
-最初のシーンを構築したので、次に試してみてください：
+:::
 
-- 異なる形状（`box`、`cylinder`、`cone`など）のオブジェクトを追加する
-- 異なるライトタイプ（`point`、`spot`）を試す
-- `OrbitControls`スクリプトで動きを追加する
-- `RigidBody`および`Collision`コンポーネントを追加して物理を探索する
+実行すると、マウスでキューブを回転できるようになります。詳しくは[スクリプティング](/user-manual/scripting/)のセクションを参照してください。
 
-これで基本は理解できたので、より多くの例については[ドキュメント](https://playcanvas-react.vercel.app/docs)を参照してください。
+## 3D モデルの追加 {#adding-3d-models}
+
+カメラと回転するボックスができました。シーンに 3D モデルを追加して、もっと面白くしましょう。PlayCanvas がサポートする 3D モデル形式であれば、どれでも使えます。無料の 3D モデルを探すなら [Fab](https://www.fab.com/) がおすすめです。
+
+<CodeExample label="シーンへの 3D モデルの追加" filename="/src/App.tsx" code={AddModelSource} showDemo>
+    <AddModel />
+</CodeExample>
+
+シーンにランボルギーニのモデルが表示されるはずです。`Render` を Asset のレンダリングに切り替えて、ボックスのプリミティブを取り除きました。Asset は `useModel` フックで読み込み、`Render` コンポーネントに直接渡します。Asset の読み込み中は `null` を返すので、読み込みが終わるまで何もレンダリングされません。代わりに読み込み中のスピナーを表示することもできます。Asset の読み込みについて詳しくは、[Asset の読み込みガイド](../guide/loading-assets)を参照してください。
+
+## シーンのステージング {#staging-the-scene}
+
+カメラ、回転するモデル、環境ライティングを備えた基本的な 3D シーンができました。地面と影を追加して、シーンの見栄えをもう少し整えましょう。これには `ShadowCatcher` と `Grid` が役立ちます。
+
+<CodeExample label="シーンのステージング" filename="/src/App.tsx" code={StagingTheSceneSource} showDemo>
+    <StagingTheScene />
+</CodeExample>
+
+## 次のステップ {#your-next-steps}
+
+PlayCanvas React のコアコンセプトの基本を理解したので、自分のシーンを作り始める準備ができました。独自の Asset を読み込む方法やスクリプトでインタラクティビティを追加する方法は、[Asset の読み込みガイド](../guide/loading-assets)を参照してください。
+
+シーンの構築に使えるさまざまなコンセプトやテクニックについては、[コンセプト](../guide/)のページも参照してください。
