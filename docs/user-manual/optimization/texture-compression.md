@@ -13,23 +13,23 @@ The Editor has the ability to apply lossy compression schemes to your textures t
 
 Consider this texture asset:
 
-<img loading="lazy" src="/img/user-manual/assets/textures/texture-compression/brick.webp" alt="Brick Texture" width="256" height="256" />
+<img loading="lazy" src="/img/user-manual/optimization/texture-compression/brick.webp" alt="Brick Texture" width="256" height="256" />
 
 It's a 512x512 JPG that is 202KB in size. However, JPG is a compressed format and when passed to the graphics engine, it is expanded to an uncompressed RGB8 format that occupies 1.05MB of VRAM (including mipmap levels).
 
 Enabling texture compression achieves the following results:
 
-<img loading="lazy" src="/img/user-manual/assets/textures/texture-compression/compression-results.webp" alt="Basis Compression results" width="400" />
+<img loading="lazy" src="/img/user-manual/optimization/texture-compression/compression-results.webp" alt="Basis Compression results" width="400" />
 
 The compression has achieved a 6 times reduction in VRAM usage. Furthermore, in this case, compression has also reduced download size from 202KB to as little as 46KB using the Default quality setting and ETC Mode.
 
 Below is a side by side comparison of the brick texture on Mac with Chrome:
 
-<a href="/img/user-manual/assets/textures/texture-compression/basis-vs-no-compression-brick.webp" target="_blank"><img loading="lazy" src="/img/user-manual/assets/textures/texture-compression/basis-vs-no-compression-brick-thumb.webp" alt="Brick texture compression comparison" /></a>
+<a href="/img/user-manual/optimization/texture-compression/basis-vs-no-compression-brick.webp" target="_blank"><img loading="lazy" src="/img/user-manual/optimization/texture-compression/basis-vs-no-compression-brick-thumb.webp" alt="Brick texture compression comparison" /></a>
 
 Here is another example of the PlayCanvas cube [with Basis (ETC mode)](https://playcanv.as/p/j8rsh3eO/) and [without](https://playcanv.as/p/nAW3WkW8/) on Mac with Chrome:
 
-<a href="/img/user-manual/assets/textures/texture-compression/basis-vs-no-compression-cube.webp" target="_blank"><img loading="lazy" src="/img/user-manual/assets/textures/texture-compression/basis-vs-no-compression-cube-thumb.webp" alt="PlayCanvas cube compression comparison" /></a>
+<a href="/img/user-manual/optimization/texture-compression/basis-vs-no-compression-cube.webp" target="_blank"><img loading="lazy" src="/img/user-manual/optimization/texture-compression/basis-vs-no-compression-cube-thumb.webp" alt="PlayCanvas cube compression comparison" /></a>
 
 ## Using Basis Texture Compression {#using-basis-texture-compression}
 
@@ -42,7 +42,7 @@ Once the texture has been imported into the Editor, select it and scroll down in
 5. Change the quality setting to balance file size vs quality. Lower quality results in smaller file sizes.
 6. Click on Compress Basis.
 
-<StepVideo src="/video/user-manual/assets/textures/texture-compression/enable-basis-texture-compression.mp4" poster="/img/user-manual/assets/textures/texture-compression/enable-basis-texture-compression.webp" label="Enabling Basis Texture Compression" width={400} height={285} />
+<StepVideo src="/video/user-manual/optimization/texture-compression/enable-basis-texture-compression.mp4" poster="/img/user-manual/optimization/texture-compression/enable-basis-texture-compression.webp" label="Enabling Basis Texture Compression" width={400} height={285} />
 
 The Basis WASM module will add 253KB of extra gzipped data to the preload download size but that should be offset by the texture size savings compared to using the legacy texture compression format files ([see below](#legacy-texture-compression)).
 
@@ -51,11 +51,11 @@ To remove Basis compression from a texture:
 1. Untick BASIS.
 2. Click on Compress Basis.
 
-<StepVideo src="/video/user-manual/assets/textures/texture-compression/disable-basis-texture-compression.mp4" poster="/img/user-manual/assets/textures/texture-compression/disable-basis-texture-compression.webp" label="Disabling Basis Texture Compression" width={400} height={222} />
+<StepVideo src="/video/user-manual/optimization/texture-compression/disable-basis-texture-compression.mp4" poster="/img/user-manual/optimization/texture-compression/disable-basis-texture-compression.webp" label="Disabling Basis Texture Compression" width={400} height={222} />
 
 If you would no longer want to use Basis, remove Basis compression from all textures and delete the Basis folder from the project.
 
-<img loading="lazy" src="/img/user-manual/assets/textures/texture-compression/delete-basis-library.webp" alt="Delete Basis Module" width="400" />
+<img loading="lazy" src="/img/user-manual/optimization/texture-compression/delete-basis-library.webp" alt="Delete Basis Module" width="400" />
 
 ## Basis Limitations {#basis-limitations}
 
@@ -80,14 +80,14 @@ To use the Legacy Texture Compression options, select the texture and scroll dow
 2. Tick all the formats you wish to use.
 3. Click on Compress Legacy.
 
-<StepVideo src="/video/user-manual/assets/textures/texture-compression/enable-legacy-texture-compression.mp4" poster="/img/user-manual/assets/textures/texture-compression/enable-legacy-texture-compression.webp" label="Enabling Legacy Texture Compression" width={400} height={311} />
+<StepVideo src="/video/user-manual/optimization/texture-compression/enable-legacy-texture-compression.mp4" poster="/img/user-manual/optimization/texture-compression/enable-legacy-texture-compression.webp" label="Enabling Legacy Texture Compression" width={400} height={311} />
 
 To remove one or several formats:
 
 1. Untick all the formats you wish to remove.
 2. Click on Compress Legacy.
 
-<StepVideo src="/video/user-manual/assets/textures/texture-compression/disable-legacy-texture-compression.mp4" poster="/img/user-manual/assets/textures/texture-compression/disable-legacy-texture-compression.webp" label="Disabling Legacy Texture Compression" width={400} height={311} />
+<StepVideo src="/video/user-manual/optimization/texture-compression/disable-legacy-texture-compression.mp4" poster="/img/user-manual/optimization/texture-compression/disable-legacy-texture-compression.webp" label="Disabling Legacy Texture Compression" width={400} height={311} />
 
 ## Migrating from Legacy to Basis Texture Compression {#migrating-from-legacy-to-basis-texture-compression}
 
@@ -96,4 +96,4 @@ If you have a project that is already using the Legacy Texture Compression forma
 1. Remove all the legacy texture formats.
 2. Enable and use Basis.
 
-<StepVideo src="/video/user-manual/assets/textures/texture-compression/migrate-legacy-to-basis.mp4" poster="/img/user-manual/assets/textures/texture-compression/migrate-legacy-to-basis.webp" label="Migrate from Legacy to Basis" width={400} height={482} />
+<StepVideo src="/video/user-manual/optimization/texture-compression/migrate-legacy-to-basis.mp4" poster="/img/user-manual/optimization/texture-compression/migrate-legacy-to-basis.webp" label="Migrate from Legacy to Basis" width={400} height={482} />

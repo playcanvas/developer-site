@@ -13,23 +13,23 @@ import StepVideo from '@site/src/components/StepVideo';
 
 次のようなTextureアセットがあるとします。
 
-<img loading="lazy" src="/img/user-manual/assets/textures/texture-compression/brick.webp" alt="Brick Texture" width="256" height="256" />
+<img loading="lazy" src="/img/user-manual/optimization/texture-compression/brick.webp" alt="Brick Texture" width="256" height="256" />
 
 これは512x512のJPGでサイズは202KBです。しかし、JPGは圧縮された形式であり、グラフィックエンジンに渡されると解凍されたRGB8形式に拡張され、ミップマップレベルを含めると1.05MBのVRAMを占有します。
 
 テクスチャ圧縮を有効にすると、以下のような結果が得られます。
 
-<img loading="lazy" src="/img/user-manual/assets/textures/texture-compression/compression-results.webp" alt="Basis Compression results" width="400" />
+<img loading="lazy" src="/img/user-manual/optimization/texture-compression/compression-results.webp" alt="Basis Compression results" width="400" />
 
 圧縮により、VRAMの使用量が6分の1に減少しました。さらに、この場合、圧縮によりダウンロードサイズが202KBからDefault品質設定とETCモードを使用して最小46KBまで減少しました。
 
 以下に、MacのChromeでのレンガテクスチャの並べて比較を示します。
 
-<a href="/img/user-manual/assets/textures/texture-compression/basis-vs-no-compression-brick.webp" target="_blank"><img loading="lazy" src="/img/user-manual/assets/textures/texture-compression/basis-vs-no-compression-brick-thumb.webp" alt="Brick texture compression comparison" /></a>
+<a href="/img/user-manual/optimization/texture-compression/basis-vs-no-compression-brick.webp" target="_blank"><img loading="lazy" src="/img/user-manual/optimization/texture-compression/basis-vs-no-compression-brick-thumb.webp" alt="Brick texture compression comparison" /></a>
 
 以下は、MacとChromeで PlayCanvas のキューブを Basis [ETCモード](https://playcanv.as/p/j8rsh3eO/) で比較したものと、[圧縮していないもの](https://playcanv.as/p/nAW3WkW8/)です。
 
-<a href="/img/user-manual/assets/textures/texture-compression/basis-vs-no-compression-cube.webp" target="_blank"><img loading="lazy" src="/img/user-manual/assets/textures/texture-compression/basis-vs-no-compression-cube-thumb.webp" alt="PlayCanvas cube compression comparison" /></a>
+<a href="/img/user-manual/optimization/texture-compression/basis-vs-no-compression-cube.webp" target="_blank"><img loading="lazy" src="/img/user-manual/optimization/texture-compression/basis-vs-no-compression-cube-thumb.webp" alt="PlayCanvas cube compression comparison" /></a>
 
 ## Basis テクスチャ圧縮の使用 {#using-basis-texture-compression}
 
@@ -42,7 +42,7 @@ import StepVideo from '@site/src/components/StepVideo';
 5. ファイルサイズと品質のバランスを取るために、品質設定を変更します。品質を下げると、より小さなファイルサイズになります。
 6. Compress Basis をクリックします。
 
-<StepVideo src="/video/user-manual/assets/textures/texture-compression/enable-basis-texture-compression.mp4" poster="/img/user-manual/assets/textures/texture-compression/enable-basis-texture-compression.webp" label="Enabling Basis Texture Compression" width={400} height={285} />
+<StepVideo src="/video/user-manual/optimization/texture-compression/enable-basis-texture-compression.mp4" poster="/img/user-manual/optimization/texture-compression/enable-basis-texture-compression.webp" label="Enabling Basis Texture Compression" width={400} height={285} />
 
 BasisのWASMモジュールは、プリロードダウンロードサイズに追加で253KBのgzip圧縮データを追加しますが、それはレガシーのテクスチャ圧縮フォーマットのファイルを使用する場合と比較してテクスチャサイズの節約によって相殺されるはずです（[下記参照](#legacy-texture-compression)）。
 
@@ -51,11 +51,11 @@ BasisのWASMモジュールは、プリロードダウンロードサイズに�
 1. BASIS のチェックを外します。
 2. Compress Basis をクリックします。
 
-<StepVideo src="/video/user-manual/assets/textures/texture-compression/disable-basis-texture-compression.mp4" poster="/img/user-manual/assets/textures/texture-compression/disable-basis-texture-compression.webp" label="Disabling Basis Texture Compression" width={400} height={222} />
+<StepVideo src="/video/user-manual/optimization/texture-compression/disable-basis-texture-compression.mp4" poster="/img/user-manual/optimization/texture-compression/disable-basis-texture-compression.webp" label="Disabling Basis Texture Compression" width={400} height={222} />
 
 もう Basis を使用しない場合は、すべてのテクスチャから Basis 圧縮を削除し、プロジェクトから Basis フォルダを削除してください。
 
-<img loading="lazy" src="/img/user-manual/assets/textures/texture-compression/delete-basis-library.webp" alt="Delete Basis Module" width="400" />
+<img loading="lazy" src="/img/user-manual/optimization/texture-compression/delete-basis-library.webp" alt="Delete Basis Module" width="400" />
 
 ## Basis の制限 {#basis-limitations}
 
@@ -80,14 +80,14 @@ Legacy Texture Compression オプションを使用するには、テクスチ�
 2. 使いたいすべてのフォーマットをチェックします。
 3. Compress Legacy をクリックします。
 
-<StepVideo src="/video/user-manual/assets/textures/texture-compression/enable-legacy-texture-compression.mp4" poster="/img/user-manual/assets/textures/texture-compression/enable-legacy-texture-compression.webp" label="Enabling Legacy Texture Compression" width={400} height={311} />
+<StepVideo src="/video/user-manual/optimization/texture-compression/enable-legacy-texture-compression.mp4" poster="/img/user-manual/optimization/texture-compression/enable-legacy-texture-compression.webp" label="Enabling Legacy Texture Compression" width={400} height={311} />
 
 フォーマットを1つまたは複数削除するには:
 
 1. 削除したいすべてのフォーマットのチェックを外します。
 2. Compress Legacy をクリックします。
 
-<StepVideo src="/video/user-manual/assets/textures/texture-compression/disable-legacy-texture-compression.mp4" poster="/img/user-manual/assets/textures/texture-compression/disable-legacy-texture-compression.webp" label="Disabling Legacy Texture Compression" width={400} height={311} />
+<StepVideo src="/video/user-manual/optimization/texture-compression/disable-legacy-texture-compression.mp4" poster="/img/user-manual/optimization/texture-compression/disable-legacy-texture-compression.webp" label="Disabling Legacy Texture Compression" width={400} height={311} />
 
 ## Legacy テクスチャ圧縮から Basis テクスチャ圧縮への移行 {#migrating-from-legacy-to-basis-texture-compression}
 
@@ -96,4 +96,4 @@ Legacy Texture Compression オプションを使用するには、テクスチ�
 1. すべての Legacy テクスチャフォーマットを削除します。
 2. Basis を有効にして使用します。
 
-<StepVideo src="/video/user-manual/assets/textures/texture-compression/migrate-legacy-to-basis.mp4" poster="/img/user-manual/assets/textures/texture-compression/migrate-legacy-to-basis.webp" label="Migrate from Legacy to Basis" width={400} height={482} />
+<StepVideo src="/video/user-manual/optimization/texture-compression/migrate-legacy-to-basis.mp4" poster="/img/user-manual/optimization/texture-compression/migrate-legacy-to-basis.webp" label="Migrate from Legacy to Basis" width={400} height={482} />

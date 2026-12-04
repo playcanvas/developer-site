@@ -35,14 +35,14 @@ For projects created prior to this date, they will still create JSON assets by d
 
 If you would like to migrate assets to the GLB format, please go to 'Project Settings'.
 
-<img loading="lazy" src="/img/user-manual/assets/importing/project-settings.webp" alt="Project settings" width="300" />
+<img loading="lazy" src="/img/user-manual/editor/assets/importing/project-settings.webp" alt="Project settings" width="300" />
 
 Open 'Asset Import' and tick 'Convert to GLB'.
 
-<img loading="lazy" src="/img/user-manual/assets/importing/asset-tasks.webp" alt="Asset Import settings" width="400" />
+<img loading="lazy" src="/img/user-manual/editor/assets/importing/asset-tasks.webp" alt="Asset Import settings" width="400" />
 
 And finally reimport the model and/or animation file (via drag and drop or the 'Upload' menu option) to create the GLB asset.
 
-<StepVideo src="/video/user-manual/assets/importing/drag-and-drop.mp4" poster="/img/user-manual/assets/importing/drag-and-drop.webp" label="Drag and drop file" width={800} height={298} />
+<StepVideo src="/video/user-manual/editor/assets/importing/drag-and-drop.mp4" poster="/img/user-manual/editor/assets/importing/drag-and-drop.webp" label="Drag and drop file" width={800} height={298} />
 
 Once created, this can be referenced to Entities in place of the existing JSON asset.

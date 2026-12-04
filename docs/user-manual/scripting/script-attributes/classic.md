@@ -41,11 +41,11 @@ MyScript.attributes.add('names', {
 
 ## Getting Attributes into the Editor
 
-![Script Attributes](/img/user-manual/scripting/script-attributes.webp)
+![Script Attributes](/img/user-manual/scripting/script-attributes/script-attributes.webp)
 
 Once you've declared your attributes, the Editor needs to parse the code in order to expose the script attributes. If attributes have been changed, you need to manually refresh them by clicking the parse button.
 
-![Parse Button](/img/user-manual/scripting/script-parse-button.webp)
+![Parse Button](/img/user-manual/scripting/script-attributes/script-parse-button.webp)
 
 ## Accessing Attributes in Your Code
 

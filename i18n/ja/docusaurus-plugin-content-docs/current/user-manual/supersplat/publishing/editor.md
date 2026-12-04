@@ -9,7 +9,7 @@ Editorを開かずに完成済みのファイルを公開するには、[ダイ�
 
 superspl.atに公開する代わりに（または併用して）自前のサーバーで公開済みビューアをホストする方法については、[ビューアのセルフホスティング](/user-manual/supersplat/developers/self-hosting)を参照してください。
 
-![SuperSplat Website](/img/user-manual/supersplat/editor/supersplat-website.webp)
+![SuperSplat Website](/img/user-manual/supersplat/publishing/supersplat-website.webp)
 
 ## ログイン状態の確認
 
@@ -25,7 +25,7 @@ superspl.atに公開する代わりに（または併用して）自前のサー
 2. `Publish`を選択します。
 3. Publishダイアログのオプションを記入します：
 
-   <img loading="lazy" alt="Publish Settings" width="400" src="/img/user-manual/supersplat/editor/publish-settings.webp" />
+   <img loading="lazy" alt="Publish Settings" width="400" src="/img/user-manual/supersplat/publishing/publish-settings.webp" />
 
    | オプション | 説明 |
    |--------|-------------|

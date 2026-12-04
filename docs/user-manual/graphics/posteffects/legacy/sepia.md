@@ -13,11 +13,11 @@ The Sepia effect makes the image look like an old photograph.
 
 Here is an image without the effect:
 
-![Image without effect](/img/user-manual/graphics/posteffects/without-effects.webp)
+![Image without effect](/img/user-manual/graphics/posteffects/legacy/without-effects.webp)
 
 And the same image with the effect applied:
 
-![Image with effect](/img/user-manual/graphics/posteffects/with-sepia.webp)
+![Image with effect](/img/user-manual/graphics/posteffects/legacy/with-sepia.webp)
 
 The built-in sepia effect has the following attributes:
 

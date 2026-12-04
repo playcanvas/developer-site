@@ -7,7 +7,7 @@ import StepVideo from '@site/src/components/StepVideo';
 
 エディターのビューポートは、アプリケーションを視覚的に構築する場所です。そこから「起動」ボタンを押すと、起動ページが開き、実際にアプリケーションを*実行*できます。
 
-![起動ボタン](/img/user-manual/editor/launch-page/launch-button.webp)
+![起動ボタン](/img/user-manual/editor/interface/launch-page/launch-button.webp)
 
 ## 起動 {#launching}
 
@@ -32,7 +32,7 @@ import StepVideo from '@site/src/components/StepVideo';
 
 起動ページをアクティブにすると、新しいタブで開きます。エディターと起動ページの間を行き来することは全く問題ありません。ただし、大画面やマルチモニターのセットアップをお持ちの場合は、起動ページのタブを切り離してエディターと並べて配置することを検討してください。
 
-![起動ページを並べて表示](/img/user-manual/editor/launch-page/launch-page-side-by-side.webp)
+![起動ページを並べて表示](/img/user-manual/editor/interface/launch-page/launch-page-side-by-side.webp)
 
 これにより、両者をより簡単かつ迅速に切り替えることができます。
 
@@ -45,7 +45,7 @@ import StepVideo from '@site/src/components/StepVideo';
 - **アセット**: マテリアルの編集やテクスチャの置き換えなどの変更。
 - **設定**: 重力、スカイボックス、フォグ、露出などのシーン設定と、解像度、レイヤー、バッチグループ、ローカライズ用アセットなどのプロジェクト設定。
 
-<StepVideo src="/video/user-manual/editor/launch-page/launch-page-live-link.mp4" poster="/img/user-manual/editor/launch-page/launch-page-live-link.webp" label="起動ページのライブリンク" width={1799} height={1001} />
+<StepVideo src="/video/user-manual/editor/interface/launch-page/launch-page-live-link.mp4" poster="/img/user-manual/editor/interface/launch-page/launch-page-live-link.webp" label="起動ページのライブリンク" width={1799} height={1001} />
 
 また、他のユーザー（書き込み権限を持つ）があなたと一緒にエディターにいる場合、彼らの編集もあなたの起動ページを更新することができます。
 

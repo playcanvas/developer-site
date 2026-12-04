@@ -17,7 +17,7 @@ description: 生成または選択した Script によるローディング画�
 
 次に、「LOADING SCREEN」セクションに移動します。
 
-![Loading Screen Settings](/img/user-manual/editor/launch-page/loading-screen/loading-screen-settings.png)
+![Loading Screen Settings](/img/user-manual/editor/interface/launch-page/loading-screen/loading-screen-settings.png)
 
 2つのオプションがあります。
 

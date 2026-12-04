@@ -22,7 +22,7 @@ import StepVideo from '@site/src/components/StepVideo';
 
 ## Batch Groupの作成
 
-![Creating Batch Groups](/img/user-manual/optimization/batching/batch-groups.webp)
+![Creating Batch Groups](/img/user-manual/graphics/advanced-rendering/batching/batch-groups.webp)
 
 Batch Groupは、[シーン設定パネル](/user-manual/editor/interface/settings/batch-groups/)のBatch Groupセクションから作成できます。各Batch Groupには、このBatch Groupからバッチを作成する方法に関するエンジンのヒントに使用されるいくつかのプロパティがあります。
 
@@ -34,7 +34,7 @@ Batch Groupは、[シーン設定パネル](/user-manual/editor/interface/settin
 
 ## Batch Groupにコンポーネントを追加
 
-![Selecting Batch Groups](/img/user-manual/optimization/batching/model-component.webp)
+![Selecting Batch Groups](/img/user-manual/graphics/advanced-rendering/batching/model-component.webp)
 
 モデルコンポーネントにはBatch Groupプロパティがあり、このプロパティを使用してモデルをBatch Groupに割り当てます。
 
@@ -69,15 +69,15 @@ if (element.batchGroupId)
 
 ## 例 - 静的環境のバッチング
 
-![Western Scene](/img/user-manual/optimization/batching/western-scene.webp)
+![Western Scene](/img/user-manual/graphics/advanced-rendering/batching/western-scene.webp)
 
 このシーンでは、7つの個別のモデルファイルから静的環境を作成しました。これらの一部はシーン内で反復されます。たとえば、ロードタイルは50個のエンティティで使用され、シーンの中央で長い道路が作成されています。
 
-<StepVideo src="/video/user-manual/optimization/batching/western-animation-all.mp4" poster="/img/user-manual/optimization/batching/western-animation-all.webp" label="Western Animation" width={600} height={337} />
+<StepVideo src="/video/user-manual/graphics/advanced-rendering/batching/western-animation-all.mp4" poster="/img/user-manual/graphics/advanced-rendering/batching/western-animation-all.webp" label="Western Animation" width={600} height={337} />
 
 アニメーションでは、各ドローコールが作成される点を参照できます。この環境では、エンジンは50以上のドローコールを作成して、各モデルを個別にドローしています。ただし地面を除き、これらのモデルはすべて同じマテリアルを使用しており、このためBatch Groupに結合することができます。
 
-<StepVideo src="/video/user-manual/optimization/batching/western-animation.mp4" poster="/img/user-manual/optimization/batching/western-animation.webp" label="Western Animation Batched" width={600} height={338} />
+<StepVideo src="/video/user-manual/graphics/advanced-rendering/batching/western-animation.mp4" poster="/img/user-manual/graphics/advanced-rendering/batching/western-animation.webp" label="Western Animation Batched" width={600} height={338} />
 
 このアニメーションでは、建物、サボテン、道路、地面用に4つのBatch Groupを作成しました。道路と地面は1つのドローコールに結合されていない点に留意してください。これは、メッシュがBatch Groupで定義されたMax AABBサイズよりも大きいためです。
 

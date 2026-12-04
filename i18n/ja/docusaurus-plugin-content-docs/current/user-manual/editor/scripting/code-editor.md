@@ -11,13 +11,13 @@ import StepVideo from '@site/src/components/StepVideo';
 
 [PlayCanvasエディター](/user-manual/editor/)内で<kbd>Ctrl</kbd>+<kbd>I</kbd>を押すことで、コードエディターを開くことができます。また、ツールバーアイコンをクリックすることでも開くことができます。
 
-![Code Editor Toolbar](/img/user-manual/scripting/code-editor-toolbar.webp)
+![Code Editor Toolbar](/img/user-manual/editor/scripting/code-editor/code-editor-toolbar.webp)
 
 テキストベースのアセット(スクリプトなど)をダブルクリックすることでも、そのアセットに焦点を当てたコードエディターを開くことができます。
 
 ## インターフェイス
 
-![Code Editor](/img/user-manual/scripting/code-editor.webp)
+![Code Editor](/img/user-manual/editor/scripting/code-editor/code-editor.webp)
 
 ### メニュー
 
@@ -61,7 +61,7 @@ import StepVideo from '@site/src/components/StepVideo';
 
 テキスト編集機能は、コマンドパレットを使用して見つけることができます。Windowsでは<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>、macOSでは<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>を使用します。
 
-![](/img/user-manual/scripting/command-palette.webp)
+![](/img/user-manual/editor/scripting/code-editor/command-palette.webp)
 
 ## ホットキー
 
@@ -88,7 +88,7 @@ import StepVideo from '@site/src/components/StepVideo';
 
 ファイル内のテキストを検索するには、Windowsでは<kbd>Ctrl</kbd>+<kbd>F</kbd>、macOSでは<kbd>Cmd</kbd>+<kbd>F</kbd>を押します。これにより、右上に検索パネルが表示されます。
 
-![](/img/user-manual/scripting/monaco-find-panel.webp)
+![](/img/user-manual/editor/scripting/code-editor/monaco-find-panel.webp)
 
 ここに検索語を入力し、<kbd>Enter</kbd>キーを押してください。<kbd>Enter</kbd>キーを連続して押すことでマッチした項目間を移動できます（<kbd>Shift</kbd>+<kbd>Enter</kbd>で後方に移動します）。
 
@@ -100,7 +100,7 @@ import StepVideo from '@site/src/components/StepVideo';
 
 入力フィールドの左側には、様々な検索オプションがあります。これらを使用すると、正規表現を使用した検索、大文字・小文字を区別する検索、または全単語を検索することができます。もし、正規表現をより深く学び、実験したいなら、[RegExr](https://regexr.com/)はチートシート、例、そして正規表現のテスト用のオンラインエディタを提供している素晴らしいサイトです。
 
-![Find in Files](/img/user-manual/scripting/find-in-files-results.webp)
+![Find in Files](/img/user-manual/editor/scripting/code-editor/find-in-files-results.webp)
 
 検索結果の行をダブルクリックすると、そのアセットの特定の行に移動します。
 
@@ -112,13 +112,13 @@ import StepVideo from '@site/src/components/StepVideo';
 
 <kbd>Ctrl</kbd>+<kbd>P</kbd>（macOSでは<kbd>Cmd</kbd>+<kbd>P</kbd>）を押すことで、アセットを素早く開くことができます。これにより、そのアセットの名前で検索できるパネルが開きます。アセットの名前を入力し始めると、パネルはあいまい検索を行い、探しているアセットを見つけます。<kbd>Enter</kbd>キーを押すと選択したアセットが開きます。
 
-<StepVideo src="/video/user-manual/scripting/go-to-anything.mp4" poster="/img/user-manual/scripting/go-to-anything.webp" label="Go to Anything" width={1500} height={650} />
+<StepVideo src="/video/user-manual/editor/scripting/code-editor/go-to-anything.mp4" poster="/img/user-manual/editor/scripting/code-editor/go-to-anything.webp" label="Go to Anything" width={1500} height={650} />
 
 ## Preferences
 
 「Edit」->「Preferences」をクリックすることで、設定を編集できます。ここでは、テキストエディタのフォントサイズを変更したり、他のエディタ関連のオプションを編集したりできます。
 
-![Preferences](/img/user-manual/scripting/preferences.webp)
+![Preferences](/img/user-manual/editor/scripting/code-editor/preferences.webp)
 
 ## 追加のヒント
 
@@ -126,16 +126,16 @@ import StepVideo from '@site/src/components/StepVideo';
 
 コードエディターで単語をハイライトすると、そのファイル内の他のすべてのマッチがハイライトされ、変数や関数がどこで使用されているかを確認するのが容易になります。
 
-<StepVideo src="/video/user-manual/scripting/code-editor-quick-searching.mp4" poster="/img/user-manual/scripting/code-editor-quick-searching.webp" label="Quick Searching" width={660} height={218} />
+<StepVideo src="/video/user-manual/editor/scripting/code-editor/code-editor-quick-searching.mp4" poster="/img/user-manual/editor/scripting/code-editor/code-editor-quick-searching.webp" label="Quick Searching" width={660} height={218} />
 
 ### 複数選択編集
 
 <kbd>Alt</kbd>キーを押しながら左マウスボタンをクリックすると、エディタに別のカーソルが追加されます。これにより、ファイルの複数の箇所で同じ変更を素早く行うことができます。
 
-<StepVideo src="/video/user-manual/scripting/code-editor-multiple-selection.mp4" poster="/img/user-manual/scripting/code-editor-multiple-selection.webp" label="Multiple Selection Editing" width={660} height={68} />
+<StepVideo src="/video/user-manual/editor/scripting/code-editor/code-editor-multiple-selection.mp4" poster="/img/user-manual/editor/scripting/code-editor/code-editor-multiple-selection.webp" label="Multiple Selection Editing" width={660} height={68} />
 
 ### 矩形選択
 
 <kbd>Alt</kbd>+<kbd>Shift</kbd>キーを押しながら左マウスボタンをドラッグすると、矩形選択が作成されます。これは、テキストの列を選択し、編集するのに便利です。
 
-<StepVideo src="/video/user-manual/scripting/code-editor-rectangular-selection.mp4" poster="/img/user-manual/scripting/code-editor-rectangular-selection.webp" label="Rectangular Selection" width={660} height={68} />
+<StepVideo src="/video/user-manual/editor/scripting/code-editor/code-editor-rectangular-selection.mp4" poster="/img/user-manual/editor/scripting/code-editor/code-editor-rectangular-selection.webp" label="Rectangular Selection" width={660} height={68} />

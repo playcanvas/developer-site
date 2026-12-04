@@ -22,7 +22,7 @@ The use of batching is currently not compatible with [runtime lightmaps](/user-m
 
 ## Creating Batch Groups
 
-![Creating Batch Groups](/img/user-manual/optimization/batching/batch-groups.webp)
+![Creating Batch Groups](/img/user-manual/graphics/advanced-rendering/batching/batch-groups.webp)
 
 Batch Groups can be created from the Batch Groups section of the [scene settings panel](/user-manual/editor/interface/settings/batch-groups/). Each batch group has a number of properties that are used to give the engine hints about how to create batches from this batch group.
 
@@ -34,7 +34,7 @@ Batch Groups can be created from the Batch Groups section of the [scene settings
 
 ## Adding a component to a Batch Group
 
-![Selecting Batch Groups](/img/user-manual/optimization/batching/model-component.webp)
+![Selecting Batch Groups](/img/user-manual/graphics/advanced-rendering/batching/model-component.webp)
 
 The Model component has a Batch Group property to assign a model into a batch group.
 
@@ -69,15 +69,15 @@ if (element.batchGroupId)
 
 ## Example - Batching a static environment
 
-![Western Scene](/img/user-manual/optimization/batching/western-scene.webp)
+![Western Scene](/img/user-manual/graphics/advanced-rendering/batching/western-scene.webp)
 
 In this scene we have created a static environment from 7 separate model files, some of which are repeated in the scene. For example, the road tile is used in 50 entities to create the long road through the center of the scene.
 
-<StepVideo src="/video/user-manual/optimization/batching/western-animation-all.mp4" poster="/img/user-manual/optimization/batching/western-animation-all.webp" label="Western Animation" width={600} height={337} />
+<StepVideo src="/video/user-manual/graphics/advanced-rendering/batching/western-animation-all.mp4" poster="/img/user-manual/graphics/advanced-rendering/batching/western-animation-all.webp" label="Western Animation" width={600} height={337} />
 
 You can see in the animation each draw call as it is made. In this environment the engine makes over 50 draw calls to draw each of the models individually. However, apart from the ground, all of these models use the same material and so they can be combined into batch groups.
 
-<StepVideo src="/video/user-manual/optimization/batching/western-animation.mp4" poster="/img/user-manual/optimization/batching/western-animation.webp" label="Western Animation Batched" width={600} height={338} />
+<StepVideo src="/video/user-manual/graphics/advanced-rendering/batching/western-animation.mp4" poster="/img/user-manual/graphics/advanced-rendering/batching/western-animation.webp" label="Western Animation Batched" width={600} height={338} />
 
 In this animation we have created 4 batch groups for the buildings, the cacti, the road and the ground. Notice, that the road and the ground are not combined into single draw calls because the meshes are larger than the Max AABB Size defined on the batch group.
 

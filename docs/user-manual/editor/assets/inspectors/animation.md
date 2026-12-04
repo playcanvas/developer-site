@@ -11,11 +11,11 @@ An Animation asset is used to play a single animation on a 3D model. Animations 
 
 The inspector has a viewer that can be used to preview the animation with any Template or Model asset. This is useful if you have a single animation that can be applied to different character rigs.
 
-<StepVideo src="/video/user-manual/assets/animation/inspector-preview.mp4" poster="/img/user-manual/assets/animation/inspector-preview.webp" label="Asset Inspector Preview" width={1449} height={911} />
+<StepVideo src="/video/user-manual/editor/assets/inspectors/animation/inspector-preview.mp4" poster="/img/user-manual/editor/assets/inspectors/animation/inspector-preview.webp" label="Asset Inspector Preview" width={1449} height={911} />
 
 There is also a viewer in the [Anim State Graph Editor](/user-manual/animation/state-graphs/) when you select a state in the graph. When selected, all Entities in the scene that are using the graph will show in a list and can be selected for preview.
 
-<StepVideo src="/video/user-manual/assets/animation/anim-state-graph-preview.mp4" poster="/img/user-manual/assets/animation/anim-state-graph-preview.webp" label="Anim State Graph Preview" width={1449} height={911} />
+<StepVideo src="/video/user-manual/editor/assets/inspectors/animation/anim-state-graph-preview.mp4" poster="/img/user-manual/editor/assets/inspectors/animation/anim-state-graph-preview.webp" label="Anim State Graph Preview" width={1449} height={911} />
 
 ## Animation Import Settings
 
@@ -29,7 +29,7 @@ When importing animations, there are settings that can be tweaked to adjust the 
 
 They can be found in the Project Settings under Asset Import.
 
-![Animation Import Settings](/img/user-manual/assets/animation/animation-import-settings.webp)
+![Animation Import Settings](/img/user-manual/editor/assets/inspectors/animation/animation-import-settings.webp)
 
 ### Naming Strategy
 

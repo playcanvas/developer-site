@@ -7,7 +7,7 @@ import StepVideo from '@site/src/components/StepVideo';
 
 The Editor's Viewport is where you visually construct your application. From there, you can press the Launch button to open the Launch Page and actually _run_ your application.
 
-![Launch Button](/img/user-manual/editor/launch-page/launch-button.webp)
+![Launch Button](/img/user-manual/editor/interface/launch-page/launch-button.webp)
 
 ## Launching {#launching}
 
@@ -32,7 +32,7 @@ The options apply to every launch until you untick them. **Debug**, **Mini stats
 
 When you activate the Launch Page, it will open in a new tab. It is perfectly valid to switch back and forth between the Editor and the Launch Page. However, if you have a large screen or even a multi-monitor setup, consider tearing off the Launch Page tab and placing it side by side with the Editor.
 
-![Launch Page Side by Side](/img/user-manual/editor/launch-page/launch-page-side-by-side.webp)
+![Launch Page Side by Side](/img/user-manual/editor/interface/launch-page/launch-page-side-by-side.webp)
 
 This can make it easier and quicker to switch between the two.
 
@@ -45,7 +45,7 @@ A key feature of the Launch Page is that it maintains a real-time connection (or
 - **Assets**: changes such as editing a material or replacing a texture.
 - **Settings**: scene settings such as gravity, the skybox, fog and exposure, and project settings such as the resolution, layers, batch groups and localization assets.
 
-<StepVideo src="/video/user-manual/editor/launch-page/launch-page-live-link.mp4" poster="/img/user-manual/editor/launch-page/launch-page-live-link.webp" label="Launch Page Live Link" width={1799} height={1001} />
+<StepVideo src="/video/user-manual/editor/interface/launch-page/launch-page-live-link.mp4" poster="/img/user-manual/editor/interface/launch-page/launch-page-live-link.webp" label="Launch Page Live Link" width={1799} height={1001} />
 
 And if any other users (with write permission) are present in the Editor with you, their edits can update your Launch Page as well.
 

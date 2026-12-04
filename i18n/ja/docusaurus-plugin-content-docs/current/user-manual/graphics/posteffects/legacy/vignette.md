@@ -13,11 +13,11 @@ description: エッジを暗くするレガシーのビネット offset と dark
 
 これはエフェクトをかけていない画像です。
 
-![Image without effect](/img/user-manual/graphics/posteffects/without-effects.webp)
+![Image without effect](/img/user-manual/graphics/posteffects/legacy/without-effects.webp)
 
 これがエフェクトを適用した同じ画像です。
 
-![Image with effect](/img/user-manual/graphics/posteffects/with-vignette.webp)
+![Image with effect](/img/user-manual/graphics/posteffects/legacy/with-vignette.webp)
 
 ビルドインのビネットエフェクトには次の属性があります：
 

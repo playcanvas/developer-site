@@ -151,7 +151,7 @@ Engine apps run in the browser, so whatever you build is a link away for anyone,
   </div>
   <div className="col col--4">
     <Link className="card path-card showcase-card" to="/user-manual/xr/">
-      <div className="card__image"><img src="/img/user-manual/xr/skinned-hands.webp" alt="Two tracked hands in VR, each casting a pointer ray" width="1024" height="720" loading="lazy" /></div>
+      <div className="card__image"><img src="/img/user-manual/engine/showcases/skinned-hands.webp" alt="Two tracked hands in VR, each casting a pointer ray" width="1024" height="720" loading="lazy" /></div>
       <div className="card__body"><h3>XR Apps</h3><p>VR and AR that open straight from a link with WebXR, on headsets and phones, with controller and hand tracking.</p></div>
       <div className="card__footer">Read the XR guide →</div>
     </Link>

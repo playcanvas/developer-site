@@ -11,7 +11,7 @@ The Texture Atlas is used in combination with the [Sprite asset](/user-manual/ed
 
 ## Inspector
 
-![Texture Atlas](/img/user-manual/assets/texture-atlas/texture-atlas.webp)
+![Texture Atlas](/img/user-manual/editor/assets/inspectors/texture-atlas/texture-atlas.webp)
 
 ## Properties
 
