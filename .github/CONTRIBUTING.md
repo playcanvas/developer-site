@@ -51,7 +51,7 @@ Refer to existing pages to see examples of prior use.
 
 ### Images
 
-Images should be placed in the [`static/img`](https://github.com/playcanvas/developer-site/tree/main/static/img) folder. The folder structure should mirror the same structure as the folder for the Markdown files mentioned in the [Pages section](#pages).
+Images should be placed in the [`static/img`](https://github.com/playcanvas/developer-site/tree/main/static/img) folder, in the folder that matches the page's path. For `docs/user-manual/graphics/lighting/shadows.md`, use `static/img/user-manual/graphics/lighting/` or `static/img/user-manual/graphics/lighting/shadows/`. When you move or rename a page, move its images with it.
 
 Use WebP for new images. It is smaller than PNG and JPEG for the same quality:
 
@@ -88,7 +88,7 @@ Existing screenshots don't need to change until their page is next updated.
 
 Use MP4 video for anything that moves, such as screen recordings and animations. Avoid animated WebP and animated GIF. Safari plays animated WebP slower and slower as it goes, and GIF has poor compression and quality.
 
-Put videos in the [`static/video`](https://github.com/playcanvas/developer-site/tree/main/static/video) folder and embed them with a `<video>` tag:
+Put videos in the [`static/video`](https://github.com/playcanvas/developer-site/tree/main/static/video) folder, in the folder that matches the page's path as for [images](#images), and embed them with a `<video>` tag:
 
 ```html
 <video autoPlay muted loop controls playsInline src="/video/my-feature.mp4" style={{width: '100%', height: 'auto'}} />
@@ -102,7 +102,7 @@ ffmpeg -i input.mov -vf scale=1600:-2 -c:v libx264 -crf 26 -preset slow -pix_fmt
 
 On a page with several videos, the `StepVideo` component plays each one only while it's on screen. See [Your First App](https://github.com/playcanvas/developer-site/blob/main/docs/user-manual/editor/getting-started/your-first-app.md) for an example.
 
-CI checks `static/` and fails on an animated GIF, an image over 1 MB, a video over 25 MB, or a file that no page or component uses. When a page stops using an image, delete the image too. Run the check yourself with `npm run check:static`.
+CI checks `static/` and fails on an animated GIF, an image over 1 MB, a video over 25 MB, a file that no page or component uses, or a User Manual image or video that isn't in the folder of a page that uses it. When a page stops using an image, delete the image too. Run the check yourself with `npm run check:static`.
 
 ### Code Blocks
 

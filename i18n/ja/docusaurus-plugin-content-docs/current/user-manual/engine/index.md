@@ -151,7 +151,7 @@ Engineのアプリはブラウザで動くため、作ったものはどんな�
   </div>
   <div className="col col--4">
     <Link className="card path-card showcase-card" to="/user-manual/xr/">
-      <div className="card__image"><img src="/img/user-manual/xr/skinned-hands.webp" alt="VRでトラッキングされ、それぞれポインターレイを伸ばす両手" width="1024" height="720" loading="lazy" /></div>
+      <div className="card__image"><img src="/img/user-manual/engine/showcases/skinned-hands.webp" alt="VRでトラッキングされ、それぞれポインターレイを伸ばす両手" width="1024" height="720" loading="lazy" /></div>
       <div className="card__body"><h3>XRアプリ</h3><p>WebXRでリンクから直接開けるVRとAR。ヘッドセットでもスマートフォンでも動作し、コントローラーとハンドトラッキングに対応します。</p></div>
       <div className="card__footer">XRガイドを読む →</div>
     </Link>

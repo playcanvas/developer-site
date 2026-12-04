@@ -11,13 +11,13 @@ The Code Editor is an online real-time collaborative editor that allows you to e
 
 You can open the Code Editor from inside the [PlayCanvas Editor](/user-manual/editor/) by pressing <kbd>Ctrl</kbd>+<kbd>I</kbd>. You can also click on this toolbar icon:
 
-![Code Editor Toolbar](/img/user-manual/scripting/code-editor-toolbar.webp)
+![Code Editor Toolbar](/img/user-manual/editor/scripting/code-editor/code-editor-toolbar.webp)
 
 Alternatively you can double click on a text-based asset like a Script to open the Code Editor focused on that asset.
 
 ## Interface
 
-![Code Editor](/img/user-manual/scripting/code-editor.webp)
+![Code Editor](/img/user-manual/editor/scripting/code-editor/code-editor.webp)
 
 ### Menu
 
@@ -61,7 +61,7 @@ If you have unsaved changes the Revert option in the File menu will cancel these
 
 All the text editing features can be found using the command palette via <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> (Windows) or <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> (macOS).
 
-![](/img/user-manual/scripting/command-palette.webp)
+![](/img/user-manual/editor/scripting/code-editor/command-palette.webp)
 
 ## Hot Keys
 
@@ -88,7 +88,7 @@ The editor supports various shortcuts to help you when editing code. You can fin
 
 You can search for text in a file by pressing <kbd>Ctrl</kbd>+<kbd>F</kbd> (Windows) or <kbd>Cmd</kbd>+<kbd>F</kbd> (macOS). This will open up the Find panel on the top right:
 
-![](/img/user-manual/scripting/monaco-find-panel.webp)
+![](/img/user-manual/editor/scripting/code-editor/monaco-find-panel.webp)
 
 Enter your search term here and press <kbd>Enter</kbd>. You can navigate between matches by continuously hitting <kbd>Enter</kbd> (or <kbd>Shift</kbd>+<kbd>Enter</kbd> to go backwards).
 
@@ -100,7 +100,7 @@ You can also find a term by searching in all your assets. To do this hit <kbd>Ct
 
 On the left side of the input fields there are various search options. These allow you to search using a regular expression, do a case-sensitive search or search for whole words. If you would like to learn and experiment more with regex, then [RegExr](https://regexr.com/) is great site with cheat sheets, examples and an online editor for testing regex expressions.
 
-![Find in Files](/img/user-manual/scripting/find-in-files-results.webp)
+![Find in Files](/img/user-manual/editor/scripting/code-editor/find-in-files-results.webp)
 
 You can double click on a line in the search results to go that particular line in the asset.
 
@@ -112,13 +112,13 @@ For changes spanning related text assets, use an AI coding assistant through **[
 
 You can quickly open an asset by hitting <kbd>Ctrl</kbd>+<kbd>P</kbd> (or <kbd>Cmd</kbd>+<kbd>P</kbd> on macOS) which will open a panel where you can search for the asset by its name. Start typing the name of the asset and the panel will perform a fuzzy search to find the asset you are looking for. Hit <kbd>Enter</kbd> to open the selected asset.
 
-<StepVideo src="/video/user-manual/scripting/go-to-anything.mp4" poster="/img/user-manual/scripting/go-to-anything.webp" label="Go to Anything" width={1500} height={650} />
+<StepVideo src="/video/user-manual/editor/scripting/code-editor/go-to-anything.mp4" poster="/img/user-manual/editor/scripting/code-editor/go-to-anything.webp" label="Go to Anything" width={1500} height={650} />
 
 ## Preferences
 
 You can edit your preferences by clicking on Edit -> Preferences. Here you can change the font size for the text editor and also edit other editor related options.
 
-![Preferences](/img/user-manual/scripting/preferences.webp)
+![Preferences](/img/user-manual/editor/scripting/code-editor/preferences.webp)
 
 ## Extra Tips
 
@@ -126,16 +126,16 @@ You can edit your preferences by clicking on Edit -> Preferences. Here you can c
 
 Highlighting a word in the code editor will highlight all other matches in the file which makes it easier to check where a variable or function is being used.
 
-<StepVideo src="/video/user-manual/scripting/code-editor-quick-searching.mp4" poster="/img/user-manual/scripting/code-editor-quick-searching.webp" label="Quick Searching" width={660} height={218} />
+<StepVideo src="/video/user-manual/editor/scripting/code-editor/code-editor-quick-searching.mp4" poster="/img/user-manual/editor/scripting/code-editor/code-editor-quick-searching.webp" label="Quick Searching" width={660} height={218} />
 
 ### Multiple Selection Editing
 
 Holding down <kbd>Alt</kbd> and clicking left mouse button will add another cursor to the editor. This allows you to quickly make the same changes in multiple areas of the file.
 
-<StepVideo src="/video/user-manual/scripting/code-editor-multiple-selection.mp4" poster="/img/user-manual/scripting/code-editor-multiple-selection.webp" label="Multiple Selection Editing" width={660} height={68} />
+<StepVideo src="/video/user-manual/editor/scripting/code-editor/code-editor-multiple-selection.mp4" poster="/img/user-manual/editor/scripting/code-editor/code-editor-multiple-selection.webp" label="Multiple Selection Editing" width={660} height={68} />
 
 ### Rectangular Selection
 
 Holding down <kbd>Alt</kbd>+<kbd>Shift</kbd> and dragging left mouse button will create a rectangular selection which is useful for selecting and editing columns of text.
 
-<StepVideo src="/video/user-manual/scripting/code-editor-rectangular-selection.mp4" poster="/img/user-manual/scripting/code-editor-rectangular-selection.webp" label="Rectangular Selection" width={660} height={68} />
+<StepVideo src="/video/user-manual/editor/scripting/code-editor/code-editor-rectangular-selection.mp4" poster="/img/user-manual/editor/scripting/code-editor/code-editor-rectangular-selection.webp" label="Rectangular Selection" width={660} height={68} />

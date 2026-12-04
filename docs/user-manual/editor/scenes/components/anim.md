@@ -21,7 +21,7 @@ The Anim Component is used to connect an animstategraph asset and all of its req
 
 After selecting an animstategraph asset, the Anim Component will display a list of animation asset slots organized by layer. There will be one slot for each animation state in every layer of the state graph asset (excluding START, END, and ANY states). This is where actual animation data is connected to the previously created state graph.
 
-![Anim Component With Graph](/img/user-manual/animation/anim-component-with-graph.webp)
+![Anim Component With Graph](/img/user-manual/editor/scenes/components/anim-component-with-graph.webp)
 
 Multiple Anim Components can use the same animstategraph asset, each with their own set of animation assets. After all animation state slots have been filled, the Anim Component will become playable. With the Activate option enabled, the animations play automatically. Otherwise, start them from a script by setting `entity.anim.playing = true` and calling `play()` on each layer, such as `entity.anim.baseLayer.play()`.
 

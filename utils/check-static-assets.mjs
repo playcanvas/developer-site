@@ -9,6 +9,10 @@
 //   - a file whose path, relative to static/, appears in no tracked text file. That catches an
 //     image left behind when a page stops using it. Delete it, or if something outside this
 //     repository links to it, add it to KEEP with the reason.
+//   - an image or video under img/user-manual/ or video/user-manual/ whose folder matches none of
+//     the User Manual pages that use it. A page's media go in the folder that matches its path:
+//     for docs/user-manual/graphics/lighting/shadows.md, graphics/lighting/ or
+//     graphics/lighting/shadows/ (and below). That catches media left behind when a page moves.
 //
 // Usage:
 //   node utils/check-static-assets.mjs
@@ -33,9 +37,9 @@ const TEXT_EXTENSIONS = new Set([
 
 // Images allowed over IMAGE_LIMIT, relative to static/, with why
 const LARGE_IMAGES = {
-    'img/user-manual/assets/textures/texture-compression/basis-vs-no-compression-brick.webp':
+    'img/user-manual/optimization/texture-compression/basis-vs-no-compression-brick.webp':
         'lossless on purpose: readers zoom in to compare compression artefacts',
-    'img/user-manual/assets/textures/texture-compression/basis-vs-no-compression-cube.webp':
+    'img/user-manual/optimization/texture-compression/basis-vs-no-compression-cube.webp':
         'lossless on purpose: readers zoom in to compare compression artefacts',
     'assets/materials/concrete/normal.webp': 'normal map, near-lossless so lighting stays smooth',
     'assets/materials/granite/normal.webp': 'normal map, near-lossless so lighting stays smooth',
@@ -52,6 +56,12 @@ const KEEP = {
     'assets/fonts/source-sans.png': 'atlas loaded beside source-sans.json'
 };
 
+// Folders, relative to static/, whose media may sit apart from the pages that use them, with why
+const FOLDER_EXCEPTIONS = {
+    'img/user-manual/2D/texture-packer/': 'pull request #1428 adds an image here. Once it lands or closes, ' +
+        'move the folder to 2D/texture-packing/ and remove this entry'
+};
+
 const args = process.argv.slice(2);
 const rootFlag = args.indexOf('--root');
 const root = rootFlag === -1
@@ -66,6 +76,41 @@ const corpus = tracked
     .filter(file => TEXT_EXTENSIONS.has(path.extname(file).toLowerCase()) && !file.endsWith('package-lock.json'))
     .map(file => fs.readFileSync(path.join(root, file), 'utf8'))
     .join('\n');
+
+// User Manual media path (relative to static/) -> ids of the User Manual pages, in either locale,
+// that name it, such as graphics/lighting/shadows or graphics/lighting/index
+const PAGE_PREFIX = /^(docs|i18n\/ja\/docusaurus-plugin-content-docs\/current)\/user-manual\//;
+const MEDIA_LINK = /(?:img|video)\/user-manual\/[^\s"'`)\]?#>]+/g;
+const mediaPages = new Map();
+for (const file of tracked.filter(f => PAGE_PREFIX.test(f) && /\.mdx?$/.test(f))) {
+    const page = file.replace(PAGE_PREFIX, '').replace(/\.mdx?$/, '');
+    for (const [link] of fs.readFileSync(path.join(root, file), 'utf8').matchAll(MEDIA_LINK)) {
+        let rel = link;
+        try {
+            rel = decodeURI(link);
+        } catch {
+            // keep the link as written
+        }
+        if (!mediaPages.has(rel)) {
+            mediaPages.set(rel, new Set());
+        }
+        mediaPages.get(rel).add(page);
+    }
+}
+
+// The folders, below user-manual/, that a page's media may use: its own folder (and below), or
+// the folder its Markdown file is in
+const pageFolders = (page) => {
+    const dir = path.posix.dirname(page);
+    return { dir, own: path.posix.basename(page) === 'index' ? dir : page };
+};
+const inPageFolder = (rel, pages) => {
+    const folder = path.posix.dirname(rel.replace(/^(img|video)\/user-manual\//, ''));
+    return [...pages].some((page) => {
+        const { dir, own } = pageFolders(page);
+        return folder === dir || folder === own || folder.startsWith(`${own}/`);
+    });
+};
 
 const problems = [];
 const mib = bytes => `${(bytes / MiB).toFixed(1)} MiB`;
@@ -86,11 +131,25 @@ for (const file of tracked.filter(f => f.startsWith('static/'))) {
     if (!KEEP[rel] && !corpus.includes(rel) && !corpus.includes(encodeURI(rel))) {
         problems.push(`${file}: used by nothing. Delete it, or add it to KEEP in utils/check-static-assets.mjs with the reason`);
     }
+
+    const pages = mediaPages.get(rel);
+    const excepted = Object.keys(FOLDER_EXCEPTIONS).some(folder => rel.startsWith(folder));
+    if (pages && !excepted && !inPageFolder(rel, pages)) {
+        const [first] = [...pages].sort();
+        const kind = rel.split('/')[0];
+        problems.push(`${file}: in no folder of the pages that use it (${[...pages].sort().join(', ')}). ` +
+            `Move it to static/${kind}/user-manual/${pageFolders(first).own}/ and update the links in both locales`);
+    }
 }
 
 for (const rel of [...Object.keys(LARGE_IMAGES), ...Object.keys(KEEP)]) {
     if (!tracked.includes(`static/${rel}`)) {
         problems.push(`static/${rel}: listed in utils/check-static-assets.mjs but missing. Remove it from the list`);
+    }
+}
+for (const folder of Object.keys(FOLDER_EXCEPTIONS)) {
+    if (!tracked.some(file => file.startsWith(`static/${folder}`))) {
+        problems.push(`static/${folder}: listed in FOLDER_EXCEPTIONS but empty. Remove it from the list`);
     }
 }
 
@@ -99,4 +158,4 @@ if (problems.length) {
     console.error(`\n${problems.length} problem${problems.length === 1 ? '' : 's'} in static/`);
     process.exit(1);
 }
-console.log(`static/: ${tracked.filter(f => f.startsWith('static/')).length} files, all used and within size limits`);
+console.log(`static/: ${tracked.filter(f => f.startsWith('static/')).length} files, all used, within size limits and beside their pages`);

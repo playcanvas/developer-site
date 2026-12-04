@@ -21,7 +21,7 @@ Animコンポーネントは、Animstategraphアセットとその必要なア�
 
 Animstategraphアセットを選択すると、Animコンポーネントにレイヤーごとに整理されたアニメーションアセットスロットのリストが表示されます。ステートグラフアセットの各レイヤーの各アニメーションステート（START、END、ANYステートを除く）に対して1つのスロットがあります。これにより、実際のアニメーションデータが以前に作成したステートグラフに接続されます。
 
-![Anim Component With Graph](/img/user-manual/animation/anim-component-with-graph.webp)
+![Anim Component With Graph](/img/user-manual/editor/scenes/components/anim-component-with-graph.webp)
 
 複数のAnimコンポーネントが同じAnimstategraphアセットを使用でき、それぞれが独自のアニメーションアセットセットを持つことができます。すべてのアニメーションステートスロットが埋められると、Animコンポーネントは再生可能になります。Activateオプションが有効な場合、アニメーションは自動的に再生されます。無効な場合は、スクリプトで`entity.anim.playing = true`を設定し、`entity.anim.baseLayer.play()`のように各レイヤーの`play()`を呼び出して再生を開始します。
 

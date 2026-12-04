@@ -31,7 +31,7 @@ The game has 3 phases:
 2. Title Screen and Character Customization
 3. Main Game
 
-![Virtual Voodoo Phases](/img/user-manual/optimization/loading/virtual-voodoo-phases.jpg)
+![Virtual Voodoo Phases](/img/user-manual/optimization/load-time/virtual-voodoo-phases.jpg)
 
 The Preloader phase loads the assets that are needed for the first PlayCanvas scene which is the Title Screen and Character Customization. This would include assets for the UI, character model and assets.
 
@@ -39,7 +39,7 @@ When the Title Screen is active, the game starts background loading the assets t
 
 However, if the user presses the start button before the assets have finished loading, a progress bar will appear on the button instead. Once it reaches 100%, the game will automatically transition to the Main Game.
 
-<StepVideo src="/video/user-manual/optimization/loading/virtual-voodoo-assets-not-ready.mp4" poster="/img/user-manual/optimization/loading/virtual-voodoo-assets-not-ready.webp" label="Virtual Voodoo Assets Not Ready" width={862} height={480} />
+<StepVideo src="/video/user-manual/optimization/load-time/virtual-voodoo-assets-not-ready.mp4" poster="/img/user-manual/optimization/load-time/virtual-voodoo-assets-not-ready.webp" label="Virtual Voodoo Assets Not Ready" width={862} height={480} />
 
 With the assets being loaded in phases and giving something new for the user to interact with and/or look at periodically, the user stays engaged despite a long loading time.
 
@@ -51,4 +51,4 @@ If the game allows, using common placeholders while the more detailed assets are
 
 An example below is using a silhouette of a character as the placeholder until it has fully loaded. The silhouette placeholder is small in file size so it can be part of a preload sequence and also can be reused for other characters in the application.
 
-<StepVideo src="/video/user-manual/optimization/loading/character-load.mp4" poster="/img/user-manual/optimization/loading/character-load.webp" label="Lazy Load Character" width={444} height={360} />
+<StepVideo src="/video/user-manual/optimization/load-time/character-load.mp4" poster="/img/user-manual/optimization/load-time/character-load.webp" label="Lazy Load Character" width={444} height={360} />

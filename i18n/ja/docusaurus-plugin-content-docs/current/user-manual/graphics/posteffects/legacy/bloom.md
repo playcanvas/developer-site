@@ -13,11 +13,11 @@ description: "レガシーの Script ブルーム：intensity、threshold、blur
 
 次は、ブルームを適用していないイメージです。
 
-![Image without effect](/img/user-manual/graphics/posteffects/without-effects.webp)
+![Image without effect](/img/user-manual/graphics/posteffects/legacy/without-effects.webp)
 
 そして下の画像がブルームエフェクトを適応した画像です。
 
-![Image with effect](/img/user-manual/graphics/posteffects/with-bloom.webp)
+![Image with effect](/img/user-manual/graphics/posteffects/legacy/with-bloom.webp)
 
 ビルトインのブルームエフェクトは以下のパラメータを持ちます:
 

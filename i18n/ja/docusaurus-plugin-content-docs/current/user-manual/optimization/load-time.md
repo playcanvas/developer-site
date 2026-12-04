@@ -31,7 +31,7 @@ import StepVideo from '@site/src/components/StepVideo';
 2. タイトルスクリーンとキャラクターカスタマイズ
 3. メインゲーム
 
-![Virtual Voodoo Phases](/img/user-manual/optimization/loading/virtual-voodoo-phases.jpg)
+![Virtual Voodoo Phases](/img/user-manual/optimization/load-time/virtual-voodoo-phases.jpg)
 
 ローダーフェーズは、最初の PlayCanvas シーンであるタイトルスクリーンとキャラクターカスタマイズに必要なアセットをロードします。これには、UI、キャラクターモデル、アセットなどが含まれます。
 
@@ -39,7 +39,7 @@ import StepVideo from '@site/src/components/StepVideo';
 
 ただし、ユーザーがアセットのロードが完了する前に開始ボタンを押した場合は、ボタンに進行状況バーが表示されます。バーが100%に達すると、ゲームは自動的にメインゲームに移行します。
 
-<StepVideo src="/video/user-manual/optimization/loading/virtual-voodoo-assets-not-ready.mp4" poster="/img/user-manual/optimization/loading/virtual-voodoo-assets-not-ready.webp" label="Virtual Voodoo Assets Not Ready" width={862} height={480} />
+<StepVideo src="/video/user-manual/optimization/load-time/virtual-voodoo-assets-not-ready.mp4" poster="/img/user-manual/optimization/load-time/virtual-voodoo-assets-not-ready.webp" label="Virtual Voodoo Assets Not Ready" width={862} height={480} />
 
 アセットを段階的にロードし、定期的にユーザーが新しいものとやりとりおよび/または見ることができるようにすることで、ロード時間が長い場合でも、ユーザーは参加し続けることができます。
 
@@ -51,4 +51,4 @@ import StepVideo from '@site/src/components/StepVideo';
 
 以下は、キャラクターの輪郭線を完全に読み込むまでのプレースホルダーとして、キャラクターのシルエットを使用する例です。シルエットのプレースホルダーはファイルサイズが小さいため、プリロードシーケンスの一部として使用できます。また、アプリケーション内の他のキャラクターでも再利用できます。
 
-<StepVideo src="/video/user-manual/optimization/loading/character-load.mp4" poster="/img/user-manual/optimization/loading/character-load.webp" label="Lazy Load Character" width={444} height={360} />
+<StepVideo src="/video/user-manual/optimization/load-time/character-load.mp4" poster="/img/user-manual/optimization/load-time/character-load.webp" label="Lazy Load Character" width={444} height={360} />

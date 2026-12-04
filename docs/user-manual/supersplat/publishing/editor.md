@@ -9,7 +9,7 @@ To publish a finished file without opening the Editor, use [Direct Upload](/user
 
 To self-host your own copy of the published viewer instead of (or in addition to) publishing to superspl.at, see [Self-Hosting the Viewer](/user-manual/supersplat/developers/self-hosting).
 
-![SuperSplat Website](/img/user-manual/supersplat/editor/supersplat-website.webp)
+![SuperSplat Website](/img/user-manual/supersplat/publishing/supersplat-website.webp)
 
 ## Ensuring you are Logged In
 
@@ -25,7 +25,7 @@ To publish your splat:
 2. Select `Publish`.
 3. Fill out the options in the Publish dialog:
 
-   <img loading="lazy" alt="Publish Settings" width="400" src="/img/user-manual/supersplat/editor/publish-settings.webp" />
+   <img loading="lazy" alt="Publish Settings" width="400" src="/img/user-manual/supersplat/publishing/publish-settings.webp" />
 
    | Option | Description |
    |--------|-------------|

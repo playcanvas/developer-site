@@ -7,7 +7,7 @@ import StepVideo from '@site/src/components/StepVideo';
 
 PlayCanvasでは、シーン内のエンティティ階層ごとにメッシュを持つモデルをインポートすることができます。これにより、エディタで異なるメッシュを直接編集することができます。コンポーネントを追加したり、他のエンティティをアタッチしたり、エンティティ階層内のエンティティを移動/回転/スケールしたりすることができます。
 
-<StepVideo src="/video/user-manual/assets/import-pipeline/import-hierarchy/edit-hierarchy.mp4" poster="/img/user-manual/assets/import-pipeline/import-hierarchy/edit-hierarchy.webp" label="Edit model hierarchy in the Editor" width={945} height={480} />
+<StepVideo src="/video/user-manual/editor/assets/import-pipeline/import-hierarchy/edit-hierarchy.mp4" poster="/img/user-manual/editor/assets/import-pipeline/import-hierarchy/edit-hierarchy.webp" label="Edit model hierarchy in the Editor" width={945} height={480} />
 
 ## 有効化の方法
 
@@ -19,11 +19,11 @@ PlayCanvasでは、シーン内のエンティティ階層ごとにメッシュ�
 
 「プロジェクト設定」を開きます。
 
-<img loading="lazy" src="/img/user-manual/assets/import-pipeline/import-hierarchy/project-settings.webp" width="480" />
+<img loading="lazy" src="/img/user-manual/editor/assets/import-pipeline/import-hierarchy/project-settings.webp" width="480" />
 
 'Asset Import' までスクロールし、 'Import Hierarchy' を有効にします。
 
-<img loading="lazy" src="/img/user-manual/assets/import-pipeline/import-hierarchy/asset-tasks.webp" width="360" />
+<img loading="lazy" src="/img/user-manual/editor/assets/import-pipeline/import-hierarchy/asset-tasks.webp" width="360" />
 
 ## モデルのインポート
 
@@ -31,11 +31,11 @@ PlayCanvasでは、シーン内のエンティティ階層ごとにメッシュ�
 
 概要として、モデルファイルを 'アセットパネル' にドラッグします。
 
-<StepVideo src="/video/user-manual/assets/import-pipeline/import-hierarchy/import-model.mp4" poster="/img/user-manual/assets/import-pipeline/import-hierarchy/import-model.webp" label="Drag Model into Assets Panel" width={1235} height={480} />
+<StepVideo src="/video/user-manual/editor/assets/import-pipeline/import-hierarchy/import-model.mp4" poster="/img/user-manual/editor/assets/import-pipeline/import-hierarchy/import-model.webp" label="Drag Model into Assets Panel" width={1235} height={480} />
 
 インポート時に次のアセットが作成されます。
 
-![Created Assets](/img/user-manual/assets/import-pipeline/import-hierarchy/created-assets.webp)
+![Created Assets](/img/user-manual/editor/assets/import-pipeline/import-hierarchy/created-assets.webp)
 
 | アセットタイプ | 説明 |
 |------------|-------------|

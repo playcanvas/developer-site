@@ -35,14 +35,14 @@ PlayCanvasにアセットをアップロードするには、以下の手順に�
 
 アセットをGLB形式に移行する場合は、 'Project Settings' に移動してください。
 
-<img loading="lazy" src="/img/user-manual/assets/importing/project-settings.webp" alt="Project settings" width="300" />
+<img loading="lazy" src="/img/user-manual/editor/assets/importing/project-settings.webp" alt="Project settings" width="300" />
 
 'Asset Import' を開き、 'Convert to GLB' をチェックしてください。
 
-<img loading="lazy" src="/img/user-manual/assets/importing/asset-tasks.webp" alt="Asset Import settings" width="400" />
+<img loading="lazy" src="/img/user-manual/editor/assets/importing/asset-tasks.webp" alt="Asset Import settings" width="400" />
 
 最後に、モデルおよび/またはアニメーションファイルを再インポートします。ドラッグアンドドロップまたは「アップロード」メニューオプションを使用して、GLBアセットを作成します。
 
-<StepVideo src="/video/user-manual/assets/importing/drag-and-drop.mp4" poster="/img/user-manual/assets/importing/drag-and-drop.webp" label="Drag and drop file" width={800} height={298} />
+<StepVideo src="/video/user-manual/editor/assets/importing/drag-and-drop.mp4" poster="/img/user-manual/editor/assets/importing/drag-and-drop.webp" label="Drag and drop file" width={800} height={298} />
 
 作成されたGLBアセットは、既存のJSONアセットの代わりにエンティティに参照されることができます。

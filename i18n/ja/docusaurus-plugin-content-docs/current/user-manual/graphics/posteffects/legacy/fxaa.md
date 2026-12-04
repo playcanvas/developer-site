@@ -13,10 +13,10 @@ Fast Approximateアンチエイリアシング(FXAA)はNVIDIAが考案したア�
 
 これはエフェクトをかけていない画像です。
 
-![Image without effect](/img/user-manual/graphics/posteffects/without-effects.webp)
+![Image without effect](/img/user-manual/graphics/posteffects/legacy/without-effects.webp)
 
 これがエフェクトを適用した同じ画像です。
 
-![Image with effect](/img/user-manual/graphics/posteffects/with-fxaa.webp)
+![Image with effect](/img/user-manual/graphics/posteffects/legacy/with-fxaa.webp)
 
 ポストエフェクトスクリプトは[GitHub](https://github.com/playcanvas/engine/blob/main/scripts/posteffects/posteffect-fxaa.js)で入手できます。

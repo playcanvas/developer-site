@@ -17,7 +17,7 @@ If you want to create a custom loading screen, load the Settings into the [Inspe
 
 Then, navigate to the `LOADING SCREEN` section:
 
-![Loading Screen Settings](/img/user-manual/editor/launch-page/loading-screen/loading-screen-settings.png)
+![Loading Screen Settings](/img/user-manual/editor/interface/launch-page/loading-screen/loading-screen-settings.png)
 
 You have two options:
 
