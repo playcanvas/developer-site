@@ -66,7 +66,7 @@ Use this index to edit, publish, present or embed splats. To render splats in yo
 
 ## Viewing scenes
 
-- [Scene Page](/user-manual/supersplat/viewing/scene-page/): The public page of a published splat: viewer, sharing, embedding, downloads and comments.
+- [Scene Page](/user-manual/supersplat/viewing/scene-page/): The public page of a published splat: viewer, sharing, embedding with a live preview, downloads and comments.
 - [Viewer Controls](/user-manual/supersplat/viewing/controls/): Navigating a scene in the Viewer: toolbar, orbit, fly and walk, the Controls, Settings and Info panels, shortcuts, touch and annotations.
 - [Viewing in VR and AR](/user-manual/supersplat/viewing/xr/): VR and AR sessions in the Viewer: teleporting, grabbing and scaling, AR placement and the hand menu.
 
