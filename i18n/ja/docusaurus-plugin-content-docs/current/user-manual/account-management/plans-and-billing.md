@@ -19,7 +19,7 @@ description: "PlayCanvasのプランを比較して購読し、Billingタブか�
 
 ## 請求タブ {#billing-tab}
 
-開くには、プロジェクトダッシュボードのサイドバー下部にある自分の名前を選択し、**Account settings**を選んで**Billing**タブを選択します。Organizationの場合は、先にページ上部のアカウント切り替えでそのOrganizationに切り替えます。
+開くには、プロジェクトダッシュボードのサイドバー下部にある自分の名前を選択し、**Account settings**を選んで**Billing**タブを選択します。Organizationの場合は、先にページ上部のアカウント切り替えでそのOrganizationに切り替えます。Organizationの請求を表示したりプランを変更したりできるのは、そのOrganizationのオーナーのみです。
 
 ![請求](/img/user-manual/account-management/plans-and-billing/billing.webp)
 
