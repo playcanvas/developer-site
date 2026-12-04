@@ -56,10 +56,16 @@ The Share dialog gives one-click sharing to social platforms plus a copyable lin
 
 The Embed dialog gives you an `<iframe>` snippet to drop into your own webpage. The snippet points back at the scene's public URL so any future Studio updates show up automatically.
 
-| Field | Description |
-|-------|-------------|
-| **Iframe snippet** | A copy-to-clipboard `<iframe>` tag. |
-| **Size presets** | Pick from a few common embed sizes or use a responsive layout. |
+![Embed dialog with a live scene preview and responsive sizing selected](/img/user-manual/supersplat/viewing/embed-dialog.webp)
+
+| Option | What it does |
+|--------|--------------|
+| **Controls** | Show or hide the embedded viewer controls. |
+| **Autoplay** | Start the scene animation automatically when the embed loads. |
+| **Responsive** | Fill the available width at a 16:9 aspect ratio. |
+| **Fixed size** | Set the width and height in pixels. |
+
+The live preview and the iframe snippet update as you change the options. Select **Copy embed code** and paste the snippet into your web page.
 
 If you'd rather host your own copy of the viewer and bundle the splat into a self-contained file instead of pointing back at superspl.at, see [Self-Hosting the Viewer](/user-manual/supersplat/developers/self-hosting).
 
