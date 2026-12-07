@@ -39,7 +39,7 @@ The keyframe will appear as a yellow diamond on the timeline at the current fram
 
 ## Creating a 360° Orbit {#creating-a-360-orbit}
 
-The **Create 360° Orbit** button (a ball circled by an arrow, next to the Add and Remove Key buttons) creates a looping camera animation that circles your subject in one click, keeping it centered:
+The **Create 360° Orbit** button (labeled **360°**, next to the Add and Remove Key buttons) creates a looping camera animation that circles your subject in one click, keeping it centered:
 
 1. Set the camera's focal point on the subject by double-clicking it (see [Camera Controls](camera-controls.md))
 2. Orbit the camera to the view the animation should start from. Its height above the focal point and its distance from it set the size of the circle
