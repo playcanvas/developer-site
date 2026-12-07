@@ -16,6 +16,7 @@ The Timeline panel includes the following controls:
 - **Add Key button (`+`)** - Create a new keyframe at the current timeline position
 - **Remove Key button (`-`)** - Delete the keyframe at the current playhead position
 - **Create 360° Orbit button** - Replace the keyframes with a looping orbit around the camera's focal point. See [Creating a 360° Orbit](#creating-a-360-orbit)
+- **Reverse Keys button** - Reorder the keyframes so the animation plays backwards. See [Reversing Keyframes](#reversing-keyframes)
 - **Timeline slider** - Scrub through the animation by dragging the playhead (which displays the current frame number)
 - **FPS setting** - Set the frames per second for the animation
 - **Total Frames** - Set the length of the animation in frames
@@ -48,6 +49,8 @@ The **Create 360° Orbit** button (the circular arrow next to the Add and Remove
 SuperSplat adds 12 keyframes evenly spaced around a full circle, all looking at the focal point and keeping the current field of view, and turns on the Loop toggle. The last keyframe is placed before the end of the timeline (with 240 frames, at frames 0, 20, ... 220), so the camera turns from it back to the first without a snap. If you look almost straight down at the focal point, the circle is widened so the camera still travels around the subject.
 
 If the timeline already has keyframes, SuperSplat asks before replacing them. The whole orbit is a single edit: one **Undo** (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) brings back the previous keyframes. The Loop toggle stays on after an undo.
+
+The camera circles clockwise when seen from above. To orbit the other way, click **Reverse Keys** (see [Reversing Keyframes](#reversing-keyframes)).
 
 The orbit is an ordinary set of keyframes, so you can edit it like any other: drag keyframes to change the timing, or lengthen the timeline and click the button again for a slower turn.
 
@@ -88,6 +91,15 @@ Click and drag the yellow diamond keyframes along the timeline to adjust when ea
 ### Copying Keyframes
 
 Hold <kbd>Shift</kbd> and drag a keyframe to copy it instead of moving it. A clone of the keyframe follows the pointer while you drag, and a copy is created at the frame where you release, leaving the original keyframe in place.
+
+### Reversing Keyframes {#reversing-keyframes}
+
+Click the **Reverse Keys** button (the turn-back arrow next to **Create 360° Orbit**) to make the camera travel its path backwards. Keyframe positions don't change; only their frames do, and the button needs at least two keyframes on the timeline:
+
+- **Loop enabled** - The keyframe on frame 0 stays where it is and the others are mirrored around the end of the timeline, so the loop still wraps without a snap. With 240 frames, a keyframe on frame 20 moves to frame 220. Use this to turn a [360° orbit](#creating-a-360-orbit) the other way
+- **Loop disabled** - The first and last keyframes swap places and those between them are mirrored, so the animation runs from its old end back to its old start over the same frames
+
+Keyframes past the end of the timeline don't play, so they are left as they are. Reversing is a single edit that one **Undo** reverts.
 
 ### Updating Camera Position/Rotation
 
