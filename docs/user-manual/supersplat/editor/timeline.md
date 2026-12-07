@@ -15,6 +15,7 @@ The Timeline panel includes the following controls:
 - **Previous/Next Frame buttons** - Step one frame backward or forward. Hold <kbd>Shift</kbd> while clicking to jump to the previous or next keyframe instead
 - **Add Key button (`+`)** - Create a new keyframe at the current timeline position
 - **Remove Key button (`-`)** - Delete the keyframe at the current playhead position
+- **Create 360° Orbit button** - Replace the keyframes with a looping orbit around the camera's focal point. See [Creating a 360° Orbit](#creating-a-360-orbit)
 - **Timeline slider** - Scrub through the animation by dragging the playhead (which displays the current frame number)
 - **FPS setting** - Set the frames per second for the animation
 - **Total Frames** - Set the length of the animation in frames
@@ -34,6 +35,21 @@ To create a camera animation keyframe:
 3. Click the `+` (Add Keyframe) button on the Timeline (or press <kbd>Enter</kbd>)
 
 The keyframe will appear as a yellow diamond on the timeline at the current frame position. Keyframes store the camera's position and rotation at that moment in time.
+
+## Creating a 360° Orbit {#creating-a-360-orbit}
+
+The **Create 360° Orbit** button (the circular arrow next to the Add and Remove Key buttons) creates a looping camera animation that circles your subject in one click, keeping it centered:
+
+1. Set the camera's focal point on the subject by double-clicking it (see [Camera Controls](camera-controls.md))
+2. Orbit the camera to the view the animation should start from. Its height above the focal point and its distance from it set the size of the circle
+3. Set **Total Frames** to the length of the orbit. At 30 FPS, 240 frames is an 8-second turn
+4. Click **Create 360° Orbit**
+
+SuperSplat adds 12 keyframes evenly spaced around a full circle, all looking at the focal point and keeping the current field of view, and turns on the Loop toggle. The last keyframe is placed before the end of the timeline (with 240 frames, at frames 0, 20, ... 220), so the camera turns from it back to the first without a snap. If you look almost straight down at the focal point, the circle is widened so the camera still travels around the subject.
+
+If the timeline already has keyframes, SuperSplat asks before replacing them. The whole orbit is a single edit: one **Undo** (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) brings back the previous keyframes. The Loop toggle stays on after an undo.
+
+The orbit is an ordinary set of keyframes, so you can edit it like any other: drag keyframes to change the timing, or lengthen the timeline and click the button again for a slower turn.
 
 ## Importing Camera Poses as Keyframes {#importing-camera-poses-as-keyframes}
 
