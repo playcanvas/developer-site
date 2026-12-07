@@ -42,7 +42,7 @@ The small icon strip beside the View Cube decides what you see and what a select
 | Control | Shortcut | Default | Description |
 |---|---|---|---|
 | **Centers** / **Rings** | <kbd>M</kbd> | Centers | The editing mode: selections pick Gaussians by their center points or by their footprints. Switching mode also turns **Markers** on. |
-| **Markers** | <kbd>Tab</kbd> | Off | Shows the center or ring markers on the unselected Gaussians. When off, the scene renders plainly and selected Gaussians keep their indicators. |
+| **Markers** | <kbd>Tab</kbd> | Off | Shows center or ring markers for selected and unselected Gaussians. See [Markers and Selection Display](color-and-appearance.md#appearance) for how the selection looks when markers are off. |
 | **X-Ray** | <kbd>N</kbd> | On | Selects through all depths. Turn it off to select only the visible surface. |
 
 Press and hold **Centers** or **Rings** for that marker's size and its **Splat Colors** switch, or press and hold **Markers** for **Markers Only**, **Tint Selection**, and **Outline Selection**. See [Selection Mode and X-Ray](editing-splats.md#selection-mode-and-x-ray) and [Markers and Selection Display](color-and-appearance.md#appearance).
