@@ -65,9 +65,9 @@
     "@slorber/remark-comment": "^1.0.0",
     "clsx": "^2.1.1",
     "docusaurus-plugin-copy-page-button": "^0.8.7",
-    "js-yaml": "^5.5.0",
+    "js-yaml": "^5.5.1",
     "leva": "^0.10.1",
-    "motion": "^14.14.0",
+    "motion": "^15.0.2",
     "playcanvas": "^2.24.3",
     "prism-react-renderer": "^2.4.1",
     "prismjs": "^1.30.0",
@@ -87,7 +87,7 @@
   "devDependencies": {
     "@docusaurus/types": "^3.10.2",
     "markdownlint-cli2": "^0.24.2",
-    "marked": "^18.3.0"
+    "marked": "^18.4.1"
   },
   "browserslist": {
     "production": [
