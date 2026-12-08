@@ -41,7 +41,7 @@ description: "pc-model要素のリファレンス: GLBコンテナアセット�
 | `position` | Vector3 | `"0 0 0"` | ローカル空間の位置を "X Y Z" で指定 |
 | `rotation` | Vector3 | `"0 0 0"` | ローカル空間の回転を "X Y Z" のオイラー角（度）で指定 |
 | `scale` | Vector3 | `"1 1 1"` | ローカル空間のスケールを "X Y Z" で指定 |
-| `tags` | String | - | カンマ区切りのタグのリスト |
+| `tags` | String | - | カンマ区切りのタグのリスト。`"enemy, flying"`のように指定します。タグ内のスペースは保持されるため、`"enemy flying"`は1つのタグです |
 
 </div>
 
@@ -102,7 +102,7 @@ console.log(anim.clips); // ['Walk', 'Idle']
 
 ```html live-example
 <pc-app>
-    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.1/scripts/esm/camera-controls.mjs"></pc-asset>
+    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/scripts/esm/camera-controls.mjs"></pc-asset>
     <pc-asset src="https://developer.playcanvas.com/assets/t-rex.glb" id="t-rex"></pc-asset>
     <pc-material id="floor" diffuse="#3a3f4b"></pc-material>
     <pc-scene>

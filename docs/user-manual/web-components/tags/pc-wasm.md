@@ -3,7 +3,7 @@ title: <pc-wasm>
 description: "Reference for the pc-wasm element: load WebAssembly modules such as Ammo, Basis, and DracoDecoderModule from glue, wasm, and fallback paths."
 ---
 
-The `<pc-wasm>` tag loads a WebAssembly module the engine needs before the application starts — `Ammo` for physics, `Basis` or `DracoDecoderModule` for compressed assets.
+The `<pc-wasm>` tag configures a WebAssembly module the engine needs — `Ammo` for physics, `Basis` or `DracoDecoderModule` for compressed assets. `Ammo` loads before the application starts; the two decoders load in the background, on the engine's own workers.
 
 :::note[Usage]
 
@@ -17,7 +17,7 @@ The `<pc-wasm>` tag loads a WebAssembly module the engine needs before the appli
 
 | Attribute | Type | Default | Description |
 | --- | --- | --- | --- |
-| `fallback` | String | - | Path to fallback (asm.js) code when WebAssembly is not supported. The Draco decoder ignores it |
+| `fallback` | String | - | Path to fallback (asm.js) code when WebAssembly is not supported. Not used by `DracoDecoderModule`, whose workers need WebAssembly |
 | `glue` | String | - | Path to the JavaScript glue code for the module |
 | `name` | String | - | Module name used to reference it in scripts |
 | `wasm` | String | - | Path to the WebAssembly (.wasm) file |
@@ -37,14 +37,22 @@ attributes before appending the element to the document.
 
 ## Readiness
 
-The element initializes asynchronously and becomes ready once its module has loaded or failed to
-load: it fires the standard `ready` event and can be awaited with `whenReady('pc-wasm')` — see
-[Programmatic Access](../programmatic-access.md). (`Basis` is the exception: it is ready as soon
-as its transcoder starts loading.) Readiness means the load settled, not that it succeeded; a
-module that fails also fires [`error`](#events). You will rarely need to wait for the element,
-though: a `<pc-app>` waits for every `<pc-wasm>` among its children to settle before creating its
-graphics device, so by the time the app is ready each module has either loaded or reported its
-failure. A `<pc-wasm>` nested any deeper still loads, but the app does not wait for it.
+The element initializes asynchronously: it fires the standard `ready` event and can be awaited
+with `whenReady('pc-wasm')` — see [Programmatic Access](../programmatic-access.md). When it
+becomes ready depends on the module:
+
+* **`Basis` and `DracoDecoderModule`** are loaded by the engine's own workers, in the background.
+  The element hands them its URLs and is ready at once, so the application boots without waiting
+  for the download, which runs alongside the app's other assets. The engine sets these workers up
+  once per page, so the first setup wins: a second `<pc-wasm>` for the same decoder, or a later
+  setup call from your own code, has no effect.
+* **Any other module**, such as `Ammo`, loads on the main thread, and the element becomes ready
+  once the module has loaded or failed to load. Readiness means the load settled, not that it
+  succeeded; a module that fails also fires [`error`](#events). You will rarely need to wait for
+  the element, though: a `<pc-app>` waits for every such `<pc-wasm>` among its children to settle
+  before creating its graphics device, so by the time the app is ready each module has either
+  loaded or reported its failure. A `<pc-wasm>` nested any deeper still loads, but the app does
+  not wait for it.
 
 Readiness is deliberately sticky. A WebAssembly module configures engine-global state that never
 unloads, so removing the element does not return it to a pending state, and re-inserting it does
@@ -62,12 +70,12 @@ Listen to this event using [`addEventListener()`](https://developer.mozilla.org/
 
 | Event | Description |
 | --- | --- |
-| `error` | An [`ErrorEvent`](https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent) fired when the module fails to load — from a mistyped URL, say, or a server that refuses it — with the engine's error in `message`. It fires once per element, and the element still becomes ready. A `Basis` module never fires it. |
+| `error` | An [`ErrorEvent`](https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent) fired when the module fails to load — from a mistyped URL, say, or a server that refuses it — with the engine's error in `message`. It fires once per element, and the element still becomes ready. `Basis` and `DracoDecoderModule` never fire it. A Draco decoder that fails to load fails the models that need it instead, and their [`<pc-asset>`](../pc-asset#events) fires `error`. |
 
 The event does not bubble, so listen on the element itself or with a capture-phase listener on
 `<pc-app>`.
 
-A module that fails to load does not stop the application. The element logs
+A main-thread module that fails to load does not stop the application. The element logs
 `pc-wasm failed to load module '<name>' - <error>` to the console, and the containing `<pc-app>`
 boots without the module — a failed `Ammo` leaves the app running without physics. The engine
 never tries to load a failed module again, so every `<pc-wasm>` for that module fails with it: one
@@ -107,12 +115,12 @@ Loading the `Ammo` physics module. The box only falls because the module is decl
 
 You can programmatically create and manipulate `<pc-wasm>` elements using the [WasmElement API](https://api.playcanvas.com/web-components/classes/WasmElement.html).
 
-The element exposes no engine object of its own. A module that loads is instantiated through the engine's `WasmModule` under its `name` (`Basis` goes through the engine's Basis initializer instead). Ammo's glue script defines the global `Ammo`, so scripts can use it directly; reach other modules through `WasmModule.getInstance(name, callback)`. Both depend on the load succeeding, which readiness does not tell you: after a failed load the element is still ready, but `Ammo` stays undefined and `getInstance` never calls its callback. Code that needs a module must handle that outcome — listen for the element's [`error`](#events) event and carry on without the module, running without physics for a failed `Ammo`, rather than wait on `getInstance`.
+The element exposes no engine object of its own. A main-thread module that loads is instantiated through the engine's `WasmModule` under its `name`. The two decoders go through the engine's own initializers instead, `basisInitialize` and `dracoInitialize`, and are never instantiated on the main thread, so an application that wants its own decoder setup (more workers, say) should call that initializer itself rather than declare a `<pc-wasm>` for it. Ammo's glue script defines the global `Ammo`, so scripts can use it directly; reach other modules through `WasmModule.getInstance(name, callback)`. Both depend on the load succeeding, which readiness does not tell you: after a failed load the element is still ready, but `Ammo` stays undefined and `getInstance` never calls its callback. Code that needs a module must handle that outcome — listen for the element's [`error`](#events) event and carry on without the module, running without physics for a failed `Ammo`, rather than wait on `getInstance`.
 
 ## See Also
 
 * [`<pc-rigid-body>`](../pc-rigid-body) — physics, the usual reason to load Ammo
 * [`<pc-collision>`](../pc-collision) — collision shapes for physics
-* [`<pc-app>`](../pc-app) — waits for every module before it boots
+* [`<pc-app>`](../pc-app) — waits for main-thread modules such as Ammo before it boots
 
 Examples: [Basic Physics](https://playcanvas.github.io/web-components/examples/#basic-physics.html), [Vehicle Physics](https://playcanvas.github.io/web-components/examples/#vehicle-physics.html) and [Video Texture](https://playcanvas.github.io/web-components/examples/#video-texture.html).

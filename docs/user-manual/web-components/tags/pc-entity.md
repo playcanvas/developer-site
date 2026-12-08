@@ -24,7 +24,7 @@ The `<pc-entity>` tag defines an entity: a named point in the scene with a posit
 | `position` | Vector3 | `"0 0 0"` | Local-space position as "X Y Z" values |
 | `rotation` | Vector3 | `"0 0 0"` | Local-space rotation as "X Y Z" Euler angles in degrees |
 | `scale` | Vector3 | `"1 1 1"` | Local-space scale as "X Y Z" values |
-| `tags` | String | - | Comma-separated list of tags |
+| `tags` | String | - | Comma-separated list of tags, as in `"enemy, flying"`. Spaces within a tag are kept, so `"enemy flying"` is one tag |
 
 </div>
 

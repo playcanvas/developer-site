@@ -41,7 +41,7 @@ Because the element's own transform belongs to the host, `position`, `rotation` 
 | `position` | Vector3 | `"0 0 0"` | Local-space position as "X Y Z" values |
 | `rotation` | Vector3 | `"0 0 0"` | Local-space rotation as "X Y Z" Euler angles in degrees |
 | `scale` | Vector3 | `"1 1 1"` | Local-space scale as "X Y Z" values |
-| `tags` | String | - | Comma-separated list of tags |
+| `tags` | String | - | Comma-separated list of tags, as in `"enemy, flying"`. Spaces within a tag are kept, so `"enemy flying"` is one tag |
 
 </div>
 
@@ -102,7 +102,7 @@ A GLB with a skeletal animation, played by the [`<pc-anim>`](../pc-anim) nested 
 
 ```html live-example
 <pc-app>
-    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.1/scripts/esm/camera-controls.mjs"></pc-asset>
+    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/scripts/esm/camera-controls.mjs"></pc-asset>
     <pc-asset src="https://developer.playcanvas.com/assets/t-rex.glb" id="t-rex"></pc-asset>
     <pc-material id="floor" diffuse="#3a3f4b"></pc-material>
     <pc-scene>

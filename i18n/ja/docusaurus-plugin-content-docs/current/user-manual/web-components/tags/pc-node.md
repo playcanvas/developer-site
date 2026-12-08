@@ -31,7 +31,7 @@ description: "pc-node要素のリファレンス: 読み込まれたモデルの
 | `position` | Vector3 | *オーサリング値* | ノードのローカル位置を「X Y Z」値でオーバーライドします |
 | `rotation` | Vector3 | *オーサリング値* | ノードのローカル回転を度単位の「X Y Z」オイラー角でオーバーライドします |
 | `scale` | Vector3 | *オーサリング値* | ノードのローカルスケールを「X Y Z」値でオーバーライドします |
-| `tags` | String | *オーサリング値* | ノードのタグをオーバーライドします。カンマ区切りのリストで指定します |
+| `tags` | String | *オーサリング値* | ノードのタグをオーバーライドします。`"enemy, flying"`のようなカンマ区切りのリストで指定します。タグ内のスペースは保持されるため、`"enemy flying"`は1つのタグです |
 
 </div>
 
@@ -114,7 +114,7 @@ pc-node 'Wheel' is ambiguous in model 'car' - specify index: [0] Body/Wheel_FL/W
 
 ```html live-example
 <pc-app>
-    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.1/scripts/esm/camera-controls.mjs"></pc-asset>
+    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/scripts/esm/camera-controls.mjs"></pc-asset>
     <pc-asset src="https://developer.playcanvas.com/assets/playcanvas-cube.glb" id="cube"></pc-asset>
     <pc-material id="repaint" name="Repaint" diffuse="#4a9eff"></pc-material>
     <pc-scene>

@@ -17,7 +17,9 @@ The `<pc-scene>` tag defines the scene an application renders: the root of its e
 
 | Attribute | Type | Default | Description |
 | --- | --- | --- | --- |
-| `exposure` | Number | `"1"` | Overall brightness multiplier applied to the rendered image. Ignored while the scene uses physical light units, which are switched on from JavaScript with the engine scene's `physicalUnits` |
+| `ambient-light` | Color | `"0 0 0"` | Color of the light that reaches every surface from all directions, as space-separated RGB values, hex code, or [named color](https://github.com/playcanvas/web-components/blob/main/src/colors.ts). Used only while no `<pc-sky lighting>` lights the scene. See [Ambient Light](#ambient-light) |
+| `ambient-luminance` | Number | `"0"` | Illuminance of the ambient light in lux, which scales `ambient-light` while `physical-units` is set |
+| `exposure` | Number | `"1"` | Overall brightness multiplier applied to the rendered image. Ignored while `physical-units` is set, where each camera's `aperture`, `shutter` and `sensitivity` set the exposure instead |
 | `fog` | Enum | `"none"` | Fog type: `"none"` \| `"linear"` \| `"exp"` \| `"exp2"` |
 | `fog-color` | Color | `"0 0 0"` | Fog color as space-separated RGB values, hex code, or [named color](https://github.com/playcanvas/web-components/blob/main/src/colors.ts) |
 | `fog-density` | Number | `"0"` | Fog density for exponential fog types |
@@ -30,11 +32,51 @@ The `<pc-scene>` tag defines the scene an application renders: the root of its e
 | `gsplat-use-fog` | Boolean | `"true"` | Whether the scene's fog applies to Gaussian splats |
 | `gsplat-use-tonemap` | Boolean | `"true"` | Whether the camera's tone mapping and the scene's `exposure` apply to Gaussian splats. Set `"false"` to render splats with their stored colors, which suits captures that are already display-ready. Fog still applies |
 | `gravity` | Vector3 | `"0 -9.81 0"` | Gravity applied to rigid bodies as "X Y Z" values |
+| `lighting-cookies-enabled` | Boolean | `"false"` | Whether clustered lighting, the engine's default, draws the cookies of [`<pc-light>`](../pc-light) elements that have a `cookie-asset`. See [Cookies](../pc-light#cookies) |
 | `lighting-max-lights` | Number | `"255"` | Maximum number of lights clustered lighting uses in a frame. The engine clamps the value to between 1 and the most the device supports (up to 65535), and lights over the limit are left out of the frame. Values above 255 double the memory of the light grid |
+| `physical-units` | Boolean | `"false"` | Whether the scene is lit and exposed in physical units: lights by their `luminance` in place of `intensity`, the sky by its `luminance`, and each camera by its `aperture`, `shutter` and `sensitivity` in place of `exposure`. See [Physical Units](#physical-units) |
 
 </div>
 
 The scene applies these settings before any script's `initialize()` runs, both when the application boots and when a `<pc-scene>` is inserted into a running one, so scripts see the element's values from the start. The time scales that slow down or pause the application and its physics are attributes of [`<pc-app>`](../pc-app).
+
+## Ambient Light
+
+Faces that no light reaches render black, unless something fills them in. A [`<pc-sky>`](../pc-sky) with `lighting` does that from its image. Without one, `ambient-light` adds a flat color from every direction:
+
+```html
+<pc-scene ambient-light="0.3 0.35 0.5">
+```
+
+A `<pc-sky lighting>` replaces the ambient light: while the sky lights the scene, the engine takes the ambient term from the sky's image and ignores `ambient-light`. Hiding the sky with `enabled="false"` does not change that, because the image still lights the scene. A `<pc-sky>` without `lighting` leaves the ambient light in use.
+
+## Physical Units
+
+By default, brightness is relative: a light's `intensity` and the sky's `intensity` multiply against each other, and `exposure` scales the result. With `physical-units`, every value is a real-world quantity instead, so light levels can be taken from measurements or light-fixture data sheets:
+
+| Element | Attribute | Unit |
+| --- | --- | --- |
+| [`<pc-light>`](../pc-light) | `luminance` | Lumens for `omni` and `spot` lights, and lux (the illuminance it casts) for a `directional` light, in place of `intensity` |
+| [`<pc-sky>`](../pc-sky) | `luminance` | Candelas per square meter, in place of `intensity`, for both the skybox and the lighting it gives the scene |
+| [`<pc-camera>`](../pc-camera) | `aperture`, `shutter`, `sensitivity` | f-stops, seconds and ISO, which together set the camera's exposure in place of `exposure` |
+| `<pc-scene>` | `ambient-luminance` | Lux, which scales `ambient-light` |
+
+None of these does anything until `physical-units` is set. Every `luminance` defaults to 0, so switching to physical units without setting them turns the lights off and the sky black. A daylight scene, with the values the engine's own physical units example uses:
+
+```html
+<pc-scene physical-units>
+    <pc-sky asset="sky" luminance="6000" lighting></pc-sky>
+    <pc-entity name="camera" position="0 2 8">
+        <!-- f/16, 1/1000 s and ISO 1000, which are the defaults -->
+        <pc-camera aperture="16" shutter="0.001" sensitivity="1000"></pc-camera>
+    </pc-entity>
+    <pc-entity name="sun" rotation="45 30 0">
+        <pc-light luminance="100000"></pc-light>
+    </pc-entity>
+</pc-scene>
+```
+
+Exposure works as it does on a real camera: a smaller aperture (a higher f-number), a faster shutter or a lower sensitivity lets in less light.
 
 ## Events
 

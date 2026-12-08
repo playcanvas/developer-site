@@ -17,6 +17,9 @@ description: "pc-camera要素のリファレンス: エンジンのカメラComp
 
 | 属性 | タイプ | デフォルト | 説明 |
 | --- | --- | --- | --- |
+| `aperture` | Number | `"16"` | F値で表す絞り。[`<pc-scene>`](../pc-scene)に`physical-units`が設定されている間、`shutter`、`sensitivity`とともにカメラの露出を決めます。[物理単位](../pc-scene#physical-units)を参照 |
+| `aspect-ratio` | Number | `"1.7777777777777777"` | ビューの幅を高さで割った値（デフォルトは16:9）。`aspect-ratio-mode`が`"manual"`の間だけ使用されます |
+| `aspect-ratio-mode` | Enum | `"auto"` | アスペクト比をどこから取るか: `"auto"` \| `"manual"`。`"auto"`はカメラの描画先から毎フレーム取得します。`"manual"`は`aspect-ratio`を使用するため、キャンバスの形が変わっても投影は固定されたままです |
 | `clear-color` | Color | `"0.75 0.75 0.75 1"` | スペース区切りのRGBA値、16進数コード、または[名前付きカラー](https://github.com/playcanvas/web-components/blob/main/src/colors.ts)としての背景色 |
 | `clear-color-buffer` | Boolean | `"true"` | カメラがカラーバッファをクリアするかどうかを制御します |
 | `clear-depth` | Number | `"1"` | デプスバッファをクリアする際の深度値 |
@@ -40,6 +43,8 @@ description: "pc-camera要素のリファレンス: エンジンのカメラComp
 | `rect` | Vector4 | `"0 0 1 1"` | "X Y Width Height"値としてのビューポート矩形 |
 | `scene-color-map` | Boolean | `"false"` | 透明なオブジェクトを描画する前のシーンの色のコピーをカメラがレンダリングし、透過を持つglTFマテリアルなどの屈折するマテリアルがサンプリングできるようにするかどうか。毎フレーム画面全体をコピーするコストがかかるため、デフォルトではオフです。`cameraFrame`スクリプトを通して描画されるカメラは、代わりにそのスクリプトの`rendering.sceneColorMap`からこの設定を受け取るため、この属性は効果がありません |
 | `scissor-rect` | Vector4 | `"0 0 1 1"` | "X Y Width Height"値としてのシザー矩形 |
+| `sensitivity` | Number | `"1000"` | ISOで表す感度。[`<pc-scene>`](../pc-scene)に`physical-units`が設定されている間、`aperture`、`shutter`とともにカメラの露出を決めます |
+| `shutter` | Number | `"0.001"` | 秒単位のシャッター速度（`"0.001"`は1/1000秒）。[`<pc-scene>`](../pc-scene)に`physical-units`が設定されている間、`aperture`、`sensitivity`とともにカメラの露出を決めます |
 | `tonemap` | Enum | `"linear"` | トーンマッピング: `"none"` \| `"aces"` \| `"aces2"` \| `"agx"` \| `"agx-punchy"` \| `"filmic"` \| `"hejl"` \| `"linear"` \| `"neutral"`。`agx`はカラーグレーディングに適したニュートラルでフラットな見た目になり、`agx-punchy`はそのコントラストと彩度を高めます |
 
 </div>

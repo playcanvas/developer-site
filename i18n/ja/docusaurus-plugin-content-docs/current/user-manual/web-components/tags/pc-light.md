@@ -17,13 +17,23 @@ description: "pc-light要素のリファレンス: ライトの種類、色、�
 
 | 属性 | タイプ | デフォルト | 説明 |
 | --- | --- | --- | --- |
+| `affect-specularity` | Boolean | `"true"` | ライトが照らす表面にスペキュラハイライトを加えるかどうか。ハイライトを加えずに明るくするだけのフィルライトには`"false"`を設定します |
 | `cascade-blend` | Number | `"0"` | 各シャドウカスケードを次のカスケードへブレンドする割合。0（ブレンドなし）から1。`num-cascades`が1より大きい`directional`ライトで使用されます |
 | `cascade-distribution` | Number | `"0.5"` | カメラの視錐台をカスケード間で分割する方法。0（等間隔）から1（対数的で、カメラ近傍に解像度を集中）。`num-cascades`が1より大きい`directional`ライトで使用されます |
 | `cast-shadows` | Boolean | `"false"` | ライトが影を落とすかどうか |
 | `color` | Color | `"1 1 1"` | スペース区切りのRGB値、16進数コード、または[名前付き色](https://github.com/playcanvas/web-components/blob/main/src/colors.ts)としてのライトの色 |
+| `cookie-angle` | Number | `"0"` | `spot`ライトの投影上でのクッキーの回転（度単位） |
+| `cookie-asset` | [Asset ID](../attributes.md#asset-and-material-ids) | - | ライトがクッキーとして投影するテクスチャで、光に形や色を与えます。デフォルトのクラスターライティングでは、[`<pc-scene>`](../pc-scene)に`lighting-cookies-enabled`が設定されている間だけクッキーが描画されます。[クッキー](#cookies)を参照 |
+| `cookie-channel` | Enum | `"rgb"` | クッキーを読み取るテクスチャのチャンネル: `"r"` \| `"g"` \| `"b"` \| `"a"` \| `"rgb"`。1つのチャンネルは光に色を付けずに形だけを与え、`"rgb"`は光に色を付けます |
+| `cookie-falloff` | Boolean | `"true"` | クッキーを持つ`spot`ライトが、引き続きコーンの縁に向かって減衰するかどうか。`"false"`にすると、スライドプロジェクターのようにテクスチャを投影し、距離によってのみ減衰します |
+| `cookie-intensity` | Number | `"1"` | クッキーが光の形にどれだけ強く影響するか。0（まったく影響しない）から1 |
+| `cookie-offset` | Vector2 | - | `spot`ライトの投影上でのクッキーのオフセット。テクスチャ座標での"X Y"値 |
+| `cookie-scale` | Vector2 | - | `spot`ライトの投影上でのクッキーのスケール（"X Y"値）。未設定の場合、テクスチャはスケールされません |
 | `enabled` | Boolean | `"true"` | コンポーネントの有効状態 |
+| `falloff-mode` | Enum | `"linear"` | `omni`と`spot`ライトが距離に応じてどう減衰するか: `"linear"` \| `"inverse-squared"`。`"linear"`は`range`でゼロになるように減衰し、`"inverse-squared"`は現実の光と同じように減衰して`range`で打ち切られます |
 | `inner-cone-angle` | Number | `"40"` | 内側コーン角度（度単位、スポットライト用）。この内側ではライトが最大の強さになります。`outer-cone-angle`より小さく保ってください。スポットをデフォルトの40度より狭くするには、両方を下げる必要があります |
-| `intensity` | Number | `"1"` | ライトの強度乗数 |
+| `intensity` | Number | `"1"` | ライトの強度乗数。シーンが物理単位を使用している間は使われず、代わりに`luminance`が使われます |
+| `luminance` | Number | `"0"` | 物理単位での明るさ。[`<pc-scene>`](../pc-scene)に`physical-units`が設定されている間、`intensity`の代わりに使用されます。`omni`と`spot`ライトではルーメン単位の光束、`directional`ライトではルクス単位の照度です。[物理単位](../pc-scene#physical-units)を参照 |
 | `normal-offset-bias` | Number | `"0"` | シャドウレンダリング用の法線オフセットバイアス |
 | `num-cascades` | Number | `"1"` | シャドウカスケードの数。1（カスケードなし）から4の整数。`directional`ライトで使用されます |
 | `outer-cone-angle` | Number | `"45"` | 外側コーン角度（度単位、スポットライト用）。ここでライトは完全に減衰します |
@@ -38,10 +48,12 @@ description: "pc-light要素のリファレンス: ライトの種類、色、�
 | `shadow-resolution` | Number | `"1024"` | シャドウマップの解像度 |
 | `shadow-samples` | Number | `"16"` | PCSSシャドウのサンプル数 |
 | `shadow-type` | Enum | `"pcf3-32f"` | 影のフィルタリング: `"pcf1-16f"` \| `"pcf1-32f"` \| `"pcf3-16f"` \| `"pcf3-32f"` \| `"pcf5-16f"` \| `"pcf5-32f"` \| `"vsm-16f"` \| `"vsm-32f"` \| `"pcss-32f"` |
+| `shadow-update-mode` | Enum | `"realtime"` | シャドウマップをいつレンダリングするか: `"realtime"` \| `"this-frame"` \| `"none"`。`"realtime"`は毎フレームレンダリングします。`"this-frame"`は一度だけレンダリングしてから`"none"`に切り替わります。`"none"`はレンダリングを止めて最後にレンダリングしたマップを保持するため、静的なシーンを照らすライトはそのコストを省けます。属性をもう一度設定すると、同じ値であっても再び一度レンダリングされます |
 | `shape` | Enum | `"punctual"` | 光源の形状: `"punctual"` \| `"rect"` \| `"disk"` \| `"sphere"`。エリア形状は`omni`と`spot`ライトに適用され、サイズはエンティティのスケールで決まり、[`<pc-app>`](../pc-app)の`area-light-luts`で読み込むルックアップテーブルが必要です。[エリアライト](#area-lights)を参照 |
 | `type` | Enum | `"directional"` | ライトのタイプ: `"directional"` \| `"omni"` \| `"spot"` |
 | `volumetric-scattering` | Number | `"1"` | ライトが[ボリュメトリックフォグ](../../graphics/posteffects/cameraframe/volumetric-fog.md#omni-and-spot-lights)の中でどれだけ強く散乱するかを、その寄与への乗数として指定します。`"0"`にするとライトはフォグに含まれません。`omni`と`spot`ライトにのみ、カメラのボリュメトリックフォグでローカルライトが有効になっている間に適用されます |
 | `vsm-bias` | Number | `"0.0025"` | バリアンスシャドウマップのバイアス |
+| `vsm-blur-mode` | Enum | `"gaussian"` | バリアンスシャドウマップをぼかすフィルター: `"box"` \| `"gaussian"`。`"box"`のほうが軽く、`"gaussian"`のほうが滑らかです |
 | `vsm-blur-size` | Number | `"11"` | バリアンスシャドウマップのぼかしサイズ（1〜25） |
 
 </div>
@@ -114,6 +126,23 @@ description: "pc-light要素のリファレンス: ライトの種類、色、�
 
 [Area Lightsのサンプル](https://playcanvas.github.io/web-components/examples/#area-lights.html)は、`rect`のスポットで天井パネルを、`sphere`のオムニでランタンの電球を作っており、`intensity`と`range`が形状のサイズとどう相互作用するかを見るのに最も手早い方法です。
 
+## クッキー {#cookies}
+
+クッキーとは、ステージライトの前に置くゴボのように、ライトが投影するテクスチャです。窓枠の影、木の葉の模様、色付きのスライドなどを映せます。`cookie-asset`にはテクスチャの[`<pc-asset>`](../pc-asset)を指定します。エンジンがデフォルトで使用するクラスターライティングでは、シーンが`lighting-cookies-enabled`でクッキーを有効にするまで、クッキーは描画されません。
+
+```html
+<pc-app>
+    <pc-asset id="window" src="textures/window-cookie.png"></pc-asset>
+    <pc-scene lighting-cookies-enabled>
+        <pc-entity name="lamp" position="0 4 0">
+            <pc-light type="spot" outer-cone-angle="35" cookie-asset="window" cookie-channel="r"></pc-light>
+        </pc-entity>
+    </pc-scene>
+</pc-app>
+```
+
+`spot`ライトは2Dテクスチャをコーン全体に投影し、`cookie-angle`、`cookie-scale`、`cookie-offset`でその上での配置を決めます。`omni`ライトには代わりにキューブマップが必要で、種類の合わないテクスチャは無視されます。`cookie-channel`は、クッキーが何をもたらすかを選びます。1つのチャンネル（`"r"`、`"g"`、`"b"`、`"a"`のいずれか）はグレースケールのマスクとして光の形だけを決め、`"rgb"`は光に色も付けます。`cookie-falloff="false"`にすると、スポットライトはコーンの縁に向かって減衰しなくなるため、テクスチャ全体が均一な強さで映ります。`cookie-asset`を変更すると実行中のライトのテクスチャが差し替わり、削除するとクッキーがなくなります。
+
 ## 例 {#example}
 
 ライトの `color`、`intensity`、`type` の値を編集して、シーンが更新される様子を確認してみましょう:
@@ -154,7 +183,7 @@ description: "pc-light要素のリファレンス: ライトの種類、色、�
 
 ## 関連項目 {#see-also}
 
-* [`<pc-scene>`](../pc-scene) — すべてのライトの寄与をスケールする露出
+* [`<pc-scene>`](../pc-scene) — すべてのライトに適用される露出、物理単位、クッキー
 * [`<pc-sky>`](../pc-sky) — 直接光が届かない部分を埋める画像ベースのライティング
 * [`<pc-render>`](../pc-render) — ライトが当たるものの`cast-shadows`と`receive-shadows`
 
