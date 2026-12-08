@@ -64,16 +64,18 @@ Press and hold **Centers** or **Rings** on the mode strip to open its options. A
 | Rings | **Ring Thickness** | 4 | Thickness of the ring outlines (1–50). |
 | | **Splat Colors** | On | Draw unselected rings in the colors of their Gaussians instead of the unselected color. |
 
-Selected markers always use the selected color.
+Selected markers use the selected color. With **Markers** off, the selection is shown with its tint or outline. If both are off, the selection uses its center dots or rings.
 
 ### Markers Options
 
 Press and hold **Markers** on the mode strip to open its options. A short press toggles the markers, like <kbd>Tab</kbd>.
 
+![Markers options with Tint Selection on](/img/user-manual/supersplat/editor/color-and-appearance/markers-options.webp)
+
 | Control | Default | Description |
 |---|---|---|
 | **Markers Only** | Off | Hide the Gaussians themselves while the markers are shown, leaving only the dots or rings. |
-| **Tint Selection** | Off | Tint the selected Gaussians with the selected color. |
+| **Tint Selection** | On | Tint the selected Gaussians with the selected color. |
 | **Outline Selection** | Off | Draw an outline around the silhouette of the selection in the selected color. |
 
 ### Viewport Colors

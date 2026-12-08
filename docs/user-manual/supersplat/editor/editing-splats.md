@@ -24,9 +24,9 @@ The mode, Markers, and X-Ray settings are remembered between sessions.
 
 ### Markers
 
-The center dots and rings are called markers. Press <kbd>Tab</kbd> (or click **Markers** on the mode strip) to show or hide them on the unselected Gaussians. Markers are off by default, so you see the plain rendered splat; switching mode turns them on. Hiding the markers does not change how selection works, and selected Gaussians keep their indicators: a dot or ring in the selection color (yellow by default).
+The center dots and rings are called markers. Press <kbd>Tab</kbd> (or click **Markers** on the mode strip) to toggle marker visibility. Markers are off by default. Switching mode turns them on. This changes how the viewport displays the splat and preserves your selection.
 
-A marker's color shows its selection state. Selected markers always use the selection color. Unselected center dots use the unselected color (blue by default), while unselected rings take the colors of their Gaussians. With X-Ray off, unselected markers are drawn only on the Gaussians a selection could reach from the current view, so you can see what a drag would pick before you make it. Selected markers are always drawn. Marker size, colors, and the selection tint and outline are set from the mode strip's press-and-hold menus; see [Markers and Selection Display](color-and-appearance.md#appearance).
+A marker's color shows its selection state. Selected markers always use the selection color. Unselected center dots use the unselected color (blue by default), while unselected rings take the colors of their Gaussians. With X-Ray off, unselected markers are drawn only on the Gaussians a selection could reach from the current view, so you can see what a drag would pick before you make it. Marker size, colors, and the selection tint and outline are set from the mode strip's press-and-hold menus; see [Markers and Selection Display](color-and-appearance.md#appearance).
 
 Locked and deleted Gaussians cannot be selected. Fully transparent Gaussians can, which makes it possible to clean up invisible leftovers that still cost memory and rendering time.
 

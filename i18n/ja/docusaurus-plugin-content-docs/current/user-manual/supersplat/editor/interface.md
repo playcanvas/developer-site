@@ -42,7 +42,7 @@ SuperSplat Editorのインターフェースは以下のようになります。
 | コントロール | ショートカット | デフォルト | 説明 |
 |---|---|---|---|
 | **Centers** / **Rings** | <kbd>M</kbd> | Centers | 編集モードです。選択でガウシアンを中心点で拾うか、フットプリントで拾うかを切り替えます。モードを切り替えると**Markers**もオンになります。 |
-| **Markers** | <kbd>Tab</kbd> | オフ | 未選択のガウシアンに中心点またはリングのマーカーを表示します。オフのときはシーンがそのままレンダリングされ、選択されたガウシアンにはインジケーターが表示されたままです。 |
+| **Markers** | <kbd>Tab</kbd> | オフ | 選択・未選択のガウシアンに中心点またはリングのマーカーを表示します。オフの場合の選択範囲の表示については、[マーカーと選択範囲の表示](color-and-appearance.md#appearance)を参照してください。 |
 | **X-Ray** | <kbd>N</kbd> | オン | すべての深度を貫通して選択します。オフにすると可視サーフェスだけを選択します。 |
 
 **Centers**または**Rings**を長押しすると、そのマーカーのサイズと**Splat Colors**スイッチが表示されます。**Markers**を長押しすると、**Markers Only**、**Tint Selection**、**Outline Selection**が表示されます。[選択モードとX-Ray](editing-splats.md#selection-mode-and-x-ray)と[マーカーと選択範囲の表示](color-and-appearance.md#appearance)を参照してください。
