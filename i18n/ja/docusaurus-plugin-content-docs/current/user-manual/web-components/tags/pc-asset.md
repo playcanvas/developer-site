@@ -22,6 +22,7 @@ description: "pc-asset要素のリファレンス: URLで読み込むアセッ�
 | `anisotropy` | Number | `"1"` | `texture` および `textureatlas` アセットの場合: 異方性フィルタリングの最大レベル。浅い視野角での品質が向上します |
 | `atlas` | [Asset ID](../attributes.md#asset-and-material-ids) | - | `sprite` アセットの場合: このスプライトが読み込む `textureatlas` `<pc-asset>` の `id`。アトラスはスプライトより前に宣言する必要があります |
 | `data` | String | - | インラインのJSONアセットデータ。テクスチャアトラス（フレーム定義）やスプライトで使用されます |
+| `encoding` | Enum | - | `texture` アセットの場合: 画像のピクセルが保持するパックHDRエンコーディング — `"rgbe"` \| `"rgbp"`。どのテクスチャオプションも設定していない箇所には、そのエンコーディングに必要なサンプリング設定も補います。[パックHDRテクスチャ](#packed-hdr-textures)を参照 |
 | `flip-y` | Boolean | `"false"` | `texture` および `textureatlas` アセットの場合: アップロード時に画像データを垂直方向に反転するかどうか。エンジンが画像を`ImageBitmap`にデコードする環境では効果がありません。`ImageBitmap`は反転されずにアップロードされるためで、WebGPUでは常に、WebGL 2ではSafari以外のすべてのブラウザが該当します |
 | `frame-keys` | String | - | `sprite` アセットの場合: スプライトを構成するアトラスのフレームキーを、スペースまたはカンマ区切りで指定したリスト |
 | `id` | String | - | 他のタグがこのアセットを参照するために使用する一意の識別子 |
@@ -60,6 +61,18 @@ description: "pc-asset要素のリファレンス: URLで読み込むアセッ�
 <!-- タイリングする地面のテクスチャ。浅い角度でもシャープに -->
 <pc-asset id="ground" src="assets/textures/gravel.jpg" anisotropy="16"></pc-asset>
 ```
+
+### パックHDRテクスチャ {#packed-hdr-textures}
+
+HDR画像は、その値をカラーチャンネルにパックすることで、通常の画像フォーマットに格納できます。RGBEはアルファチャンネルに共有の指数を、RGBPは共有の乗数を格納します。ロスレスWebPに格納したRGBEのスカイは、同じ`.hdr`ファイルのおよそ半分のサイズになります。ただし、ピクセルがパックされていることはファイルのどこにも記されていないため、`encoding`で宣言します:
+
+```html
+<pc-asset id="sky" src="assets/skies/shanghai-4k.webp" encoding="rgbe"></pc-asset>
+```
+
+パックされたピクセルは1つずつサンプリングしないと正しくデコードされないため、`encoding`はエンジンが`.hdr`ファイルに適用する設定も補います。`nearest`フィルタリング、ミップマップなし、`srgb`なし、クランプした`address-v`です。補うのは、どの属性や`data`キーも設定していないオプションだけです。デコードを壊す明示的な設定（リニアフィルター、ミップマップ、`srgb`）はそのまま保持され、コンソールに警告が出ます。明示的な`address-v`は、どのアドレスモードでも正しくデコードされるため、警告なしで保持されます。`.hdr`ファイルは中身を自ら示すため、`encoding`は不要です。
+
+`encoding`は`texture`アセットにのみ適用され、それ以外のタイプでは警告が出ます。認識できない値は、通常の色をHDRとしてデコードしてしまわないよう、警告を出して何も書き込みません。`src`と同様、アセットの作成時に一度だけ読み取られます。
 
 ### タイプの推論 {#type-inference}
 
@@ -109,7 +122,7 @@ document.querySelector('pc-app').addEventListener('error', (event) => {
 ```html live-example
 <pc-app>
     <!-- スクリプトアセット: タイプは.mjs拡張子から推論されます -->
-    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.1/scripts/esm/camera-controls.mjs"></pc-asset>
+    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/scripts/esm/camera-controls.mjs"></pc-asset>
     <!-- コンテナアセット: タイプは.glb拡張子から推論されます -->
     <pc-asset src="https://developer.playcanvas.com/assets/playcanvas-cube.glb" id="cube"></pc-asset>
     <pc-scene>

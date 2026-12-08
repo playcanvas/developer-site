@@ -90,6 +90,25 @@ again and takes the device back.
 The one time the element's size does not drive the drawing buffer is while an XR session is
 presenting — the session owns the buffer for its duration.
 
+## Boot Order
+
+`<pc-app>` builds the scene its markup declares before it starts the application, the way the engine loads a scene of its own:
+
+1. It loads its main-thread [`<pc-wasm>`](../pc-wasm) modules, such as `Ammo`, and creates the graphics device and the application.
+2. It creates every entity the document declares, building the hierarchy.
+3. It preloads every [`<pc-asset>`](../pc-asset) that is not `lazy`.
+4. It instantiates the content of every preloaded [`<pc-model>`](../pc-model) and adds every component, in document order. Script instances are created here, but not yet initialized.
+5. It starts the application: every script runs `initialize()`, and once all of them have, every script runs `postInitialize()`.
+6. It becomes ready.
+
+A script can therefore rely on everything the document declares beside it. In `initialize()`, the other entities exist with all their components and script instances, and in `postInitialize()`, every other script has initialized.
+
+The flip side is that page code awaiting `<pc-app>` runs after the scripts have initialized. To give a script a value it reads in `initialize()`, declare it as an attribute in the markup (see [Passing Data to Scripts with Attributes](../scripting.md#passing-data-to-scripts-with-attributes)) rather than setting it once the app is ready. Component and [`<pc-script-instance>`](../pc-script-instance) elements become ready earlier, in step 4, as their engine objects are created.
+
+A preloaded `<pc-model>` is ready, and fires its `load` event, before the application starts. A script class registered after the start gets its instance when it arrives, and the content of a model whose asset has not loaded is built when it does; their scripts initialize then. For elements added to a running application, see [When Scripts Initialize](../scripting.md#when-scripts-initialize).
+
+With the release build of the engine, an exception thrown by a script's constructor, `initialize()` or `postInitialize()` as the application starts stops it from starting, as it does in any engine application: the console reports the error as an unhandled promise rejection, no frame is rendered, and the element never becomes ready. The engine's debug build catches an exception from `initialize()` or `postInitialize()` and disables that script instead, so the rest of the scene carries on.
+
 ## Loading bar
 
 While the application boots and preloads its assets, `<pc-app>` shows a loading bar along the top of

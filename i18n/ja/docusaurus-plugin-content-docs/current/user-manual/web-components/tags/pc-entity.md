@@ -24,7 +24,7 @@ description: "pc-entity要素のリファレンス: 名前、変換、階層の�
 | `position` | Vector3 | `"0 0 0"` | 「X Y Z」値としてのローカル空間位置 |
 | `rotation` | Vector3 | `"0 0 0"` | 度単位の「X Y Z」オイラー角としてのローカル空間回転 |
 | `scale` | Vector3 | `"1 1 1"` | 「X Y Z」値としてのローカル空間スケール |
-| `tags` | String | - | コンマ区切りのタグのリスト |
+| `tags` | String | - | コンマ区切りのタグのリスト。`"enemy, flying"`のように指定します。タグ内のスペースは保持されるため、`"enemy flying"`は1つのタグです |
 
 </div>
 

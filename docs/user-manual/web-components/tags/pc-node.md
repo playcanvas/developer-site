@@ -31,7 +31,7 @@ For worked examples of the common adjustments — hiding, re-posing, reskinning,
 | `position` | Vector3 | *authored* | Overrides the node's local position as "X Y Z" values |
 | `rotation` | Vector3 | *authored* | Overrides the node's local rotation as "X Y Z" Euler angles in degrees |
 | `scale` | Vector3 | *authored* | Overrides the node's local scale as "X Y Z" values |
-| `tags` | String | *authored* | Overrides the node's tags, as a comma-separated list |
+| `tags` | String | *authored* | Overrides the node's tags, as a comma-separated list such as `"enemy, flying"`. Spaces within a tag are kept, so `"enemy flying"` is one tag |
 
 </div>
 
@@ -114,7 +114,7 @@ This GLB instantiates two mesh nodes — `play` (the orange shell, its logo cut 
 
 ```html live-example
 <pc-app>
-    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.1/scripts/esm/camera-controls.mjs"></pc-asset>
+    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/scripts/esm/camera-controls.mjs"></pc-asset>
     <pc-asset src="https://developer.playcanvas.com/assets/playcanvas-cube.glb" id="cube"></pc-asset>
     <pc-material id="repaint" name="Repaint" diffuse="#4a9eff"></pc-material>
     <pc-scene>

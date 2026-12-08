@@ -17,6 +17,9 @@ The `<pc-camera>` tag adds a camera to an entity: the viewpoint the scene is ren
 
 | Attribute | Type | Default | Description |
 | --- | --- | --- | --- |
+| `aperture` | Number | `"16"` | Aperture in f-stops. With `shutter` and `sensitivity`, sets the camera's exposure while `physical-units` is set on [`<pc-scene>`](../pc-scene). See [Physical Units](../pc-scene#physical-units) |
+| `aspect-ratio` | Number | `"1.7777777777777777"` | Width of the view divided by its height (16:9 by default). Used only while `aspect-ratio-mode` is `"manual"` |
+| `aspect-ratio-mode` | Enum | `"auto"` | Where the aspect ratio comes from: `"auto"` \| `"manual"`. `"auto"` takes it from what the camera renders to, every frame; `"manual"` uses `aspect-ratio`, which keeps the projection fixed when the canvas changes shape |
 | `clear-color` | Color | `"0.75 0.75 0.75 1"` | Background color as space-separated RGBA values, hex code, or [named color](https://github.com/playcanvas/web-components/blob/main/src/colors.ts) |
 | `clear-color-buffer` | Boolean | `"true"` | Controls whether the camera clears the color buffer |
 | `clear-depth` | Number | `"1"` | The depth value the depth buffer is cleared to |
@@ -40,6 +43,8 @@ The `<pc-camera>` tag adds a camera to an entity: the viewpoint the scene is ren
 | `rect` | Vector4 | `"0 0 1 1"` | Viewport rectangle as "X Y Width Height" values |
 | `scene-color-map` | Boolean | `"false"` | Whether the camera renders a copy of the scene's color, taken before its transparent objects draw, for refractive materials to sample, such as glTF materials with transmission. Off by default, because the copy costs a full-screen copy every frame. A camera rendered through the `cameraFrame` script takes this from that script's `rendering.sceneColorMap` instead, so the attribute has no effect on it |
 | `scissor-rect` | Vector4 | `"0 0 1 1"` | Scissor rectangle as "X Y Width Height" values |
+| `sensitivity` | Number | `"1000"` | Sensitivity in ISO. With `aperture` and `shutter`, sets the camera's exposure while `physical-units` is set on [`<pc-scene>`](../pc-scene) |
+| `shutter` | Number | `"0.001"` | Shutter speed in seconds (`"0.001"` is 1/1000 s). With `aperture` and `sensitivity`, sets the camera's exposure while `physical-units` is set on [`<pc-scene>`](../pc-scene) |
 | `tonemap` | Enum | `"linear"` | Tone mapping: `"none"` \| `"aces"` \| `"aces2"` \| `"agx"` \| `"agx-punchy"` \| `"filmic"` \| `"hejl"` \| `"linear"` \| `"neutral"`. `agx` gives a neutral, flat look that suits color grading, and `agx-punchy` raises its contrast and saturation |
 
 </div>

@@ -17,7 +17,9 @@ description: "pc-scene要素のリファレンス: pc-app内のシーンコン�
 
 | 属性 | タイプ | デフォルト | 説明 |
 | --- | --- | --- | --- |
-| `exposure` | Number | `"1"` | レンダリングされる画像全体の明るさの倍率。シーンが物理単位を使用している間は無視されます。物理単位はJavaScriptからエンジンのシーンの`physicalUnits`で有効にします |
+| `ambient-light` | Color | `"0 0 0"` | あらゆる方向からすべての表面に届く光の色。スペース区切りのRGB値、16進数コード、または[名前付きカラー](https://github.com/playcanvas/web-components/blob/main/src/colors.ts)で指定します。`<pc-sky lighting>`がシーンを照らしていない間だけ使用されます。[環境光](#ambient-light)を参照 |
+| `ambient-luminance` | Number | `"0"` | ルクス単位での環境光の照度。`physical-units`が設定されている間、`ambient-light`をスケールします |
+| `exposure` | Number | `"1"` | レンダリングされる画像全体の明るさの倍率。`physical-units`が設定されている間は無視され、代わりに各カメラの`aperture`、`shutter`、`sensitivity`が露出を決めます |
 | `fog` | Enum | `"none"` | フォグの種類：`"none"` \| `"linear"` \| `"exp"` \| `"exp2"` |
 | `fog-color` | Color | `"0 0 0"` | スペース区切りのRGB値、16進数コード、または[名前付きカラー](https://github.com/playcanvas/web-components/blob/main/src/colors.ts)としてのフォグの色 |
 | `fog-density` | Number | `"0"` | 指数フォグタイプの場合のフォグの密度 |
@@ -30,11 +32,51 @@ description: "pc-scene要素のリファレンス: pc-app内のシーンコン�
 | `gsplat-use-fog` | Boolean | `"true"` | シーンのフォグをGaussian splatに適用するかどうか |
 | `gsplat-use-tonemap` | Boolean | `"true"` | カメラのトーンマッピングとシーンの`exposure`をGaussian splatに適用するかどうか。`"false"`にすると、スプラットは保存されている色のままレンダリングされます。これはすでに表示用に仕上がっているキャプチャに適しています。フォグは引き続き適用されます |
 | `gravity` | Vector3 | `"0 -9.81 0"` | 「X Y Z」値としてリジッドボディに適用される重力 |
+| `lighting-cookies-enabled` | Boolean | `"false"` | エンジンのデフォルトであるクラスターライティングが、`cookie-asset`を持つ[`<pc-light>`](../pc-light)要素のクッキーを描画するかどうか。[クッキー](../pc-light#cookies)を参照 |
 | `lighting-max-lights` | Number | `"255"` | クラスターライティングが1フレームで使用するライトの最大数。エンジンはこの値を1からデバイスがサポートする最大値（最大65535）までの範囲に収め、上限を超えたライトはそのフレームから除外されます。255を超える値はライトグリッドのメモリを2倍にします |
+| `physical-units` | Boolean | `"false"` | シーンを物理単位で照らし、露出を決めるかどうか。ライトは`intensity`の代わりに`luminance`で、スカイは`luminance`で、各カメラは`exposure`の代わりに`aperture`、`shutter`、`sensitivity`で決まります。[物理単位](#physical-units)を参照 |
 
 </div>
 
 シーンはこれらの設定を、どのスクリプトの`initialize()`よりも前に適用します。アプリケーションの起動時も、実行中のアプリケーションに`<pc-scene>`を挿入したときも同様なので、スクリプトは最初から要素の値を参照できます。アプリケーションとその物理を遅くしたり一時停止したりするタイムスケールは、[`<pc-app>`](../pc-app)の属性です。
+
+## 環境光 {#ambient-light}
+
+どのライトも届かない面は、何かが補わない限り黒くレンダリングされます。`lighting`を持つ[`<pc-sky>`](../pc-sky)は、その画像でこれを補います。スカイがない場合は、`ambient-light`があらゆる方向から均一な色を加えます:
+
+```html
+<pc-scene ambient-light="0.3 0.35 0.5">
+```
+
+`<pc-sky lighting>`は環境光に取って代わります。スカイがシーンを照らしている間、エンジンは環境光の項をスカイの画像から取り、`ambient-light`を無視します。`enabled="false"`でスカイを隠しても、画像は引き続きシーンを照らすため、これは変わりません。`lighting`のない`<pc-sky>`なら、環境光はそのまま使用されます。
+
+## 物理単位 {#physical-units}
+
+デフォルトでは、明るさは相対的です。ライトの`intensity`とスカイの`intensity`は互いに対する倍率で、その結果を`exposure`がスケールします。`physical-units`を設定すると、すべての値が現実世界の量になるため、光の強さを測定値や照明器具のデータシートから取れます。
+
+| 要素 | 属性 | 単位 |
+| --- | --- | --- |
+| [`<pc-light>`](../pc-light) | `luminance` | `omni`と`spot`ライトではルーメン、`directional`ライトではルクス（ライトが落とす照度）。`intensity`の代わりに使用されます |
+| [`<pc-sky>`](../pc-sky) | `luminance` | カンデラ毎平方メートル。スカイボックスと、それがシーンに与えるライティングの両方で、`intensity`の代わりに使用されます |
+| [`<pc-camera>`](../pc-camera) | `aperture`、`shutter`、`sensitivity` | F値、秒、ISO。これらが合わさって、`exposure`の代わりにカメラの露出を決めます |
+| `<pc-scene>` | `ambient-luminance` | ルクス。`ambient-light`をスケールします |
+
+`physical-units`が設定されるまで、これらはどれも効果がありません。`luminance`のデフォルトはいずれも0なので、これらを設定せずに物理単位に切り替えると、ライトは消え、スカイは黒くなります。エンジン自身の物理単位のサンプルと同じ値を使った、昼光のシーンです:
+
+```html
+<pc-scene physical-units>
+    <pc-sky asset="sky" luminance="6000" lighting></pc-sky>
+    <pc-entity name="camera" position="0 2 8">
+        <!-- f/16、1/1000秒、ISO 1000。いずれもデフォルト値です -->
+        <pc-camera aperture="16" shutter="0.001" sensitivity="1000"></pc-camera>
+    </pc-entity>
+    <pc-entity name="sun" rotation="45 30 0">
+        <pc-light luminance="100000"></pc-light>
+    </pc-entity>
+</pc-scene>
+```
+
+露出は実際のカメラと同じように働きます。絞りを小さくする（F値を大きくする）、シャッターを速くする、感度を下げる、のいずれでも、取り込む光が少なくなります。
 
 ## イベント {#events}
 

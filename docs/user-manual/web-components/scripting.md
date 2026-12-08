@@ -228,6 +228,23 @@ If the same script attribute is set both as a per-property attribute and in the 
 
 The engine's [Script Attributes](../scripting/script-attributes/index.md) page covers declaring attributes in the script itself.
 
+## When Scripts Initialize
+
+Scripts initialize in the engine's order: every script in a hierarchy runs `initialize()`, and then every one runs `postInitialize()`. So in `initialize()` a script can find the entities, components and scripts declared beside it, and in `postInitialize()` it can rely on every other script having initialized. That holds both for the scene the document declares and for elements you add later.
+
+**At boot**, `<pc-app>` builds the whole scene before it starts the application, and the scripts initialize as it starts, before the app becomes ready. See [Boot Order](tags/pc-app.md#boot-order).
+
+**When you add a [`<pc-entity>`](tags/pc-entity.md) or [`<pc-model>`](tags/pc-model.md) to a running application**, it is built along with everything declared under it before its entity joins the scene: the entities, the content of every model whose asset has loaded, and every component with its script instances. Joining the scene enables the hierarchy at once, as `addChild()` does for one built through the engine, so its scripts run `initialize()` and then `postInitialize()` before the call that inserted it returns. That holds however the subtree arrives: built with `createElement()`, parsed by `innerHTML` or `insertAdjacentHTML()`, or cloned from a [`<template>`](templates.md). Two things follow:
+
+* **Configure before inserting.** A script initializes with the attributes its element has when it is inserted. An attribute set afterwards is a change to a live script, which arrives after `initialize()` has run.
+* **Refer to what is already there, or arrives with it.** An `entity:` reference can name an entity in the same insertion or one already in the document, but not one that a later insertion adds, even in the same task.
+
+Entities and models that one operation inserts side by side, such as the top-level elements of a cloned template or of `innerHTML`, are all built before any of them joins the scene, so each can refer to the others. They then join one after the other, in document order, each as a hierarchy of its own: the scripts of the first have initialized and post-initialized before the second joins, and until it joins, `findByName()` on the scene graph does not find the second. To have their scripts initialize together, put them under one entity.
+
+Some things cannot be built with the rest, and their scripts initialize when they can: a script class registered later, the content of a model whose asset has not loaded yet, and a component element added on its own to an entity already in the scene.
+
+With the release build of the engine, a script that throws in `initialize()` cuts the enabling of its hierarchy short: the entities after it in the subtree are never enabled, and their scripts never initialize. At boot, it stops the application from starting at all (see [Boot Order](tags/pc-app.md#boot-order)).
+
 ## Accessing Scripts from JavaScript
 
 `<pc-script-instance>` elements become *ready* once their script instance has been created. Use `whenReady()` (or the element's `ready()` promise) to wait for that, then access the live [`Script`](https://api.playcanvas.com/engine/classes/Script.html) instance via the `script` property. See [Programmatic Access](programmatic-access.md) for the full `whenReady` API:

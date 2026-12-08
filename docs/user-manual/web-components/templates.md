@@ -29,7 +29,7 @@ Give a template exactly one top-level element — a [`<pc-entity>`](tags/pc-enti
 * **The lifecycle owner.** Removing the root tears down the entire engine hierarchy it created — one call disposes of the whole instance.
 * **The name-resolution scope.** Bare-name [entity references](attributes.md#entity-references) inside the clone resolve within their nearest enclosing entity-fronting element before looking anywhere else, so a single root keeps every internal reference inside the instance.
 
-A template with several top-level elements still renders, but then no single element owns the instance, and references in one subtree can no longer reach the others without going through the document. One root, always.
+A template with several top-level elements still renders, but then no single element owns the instance, and references in one subtree can no longer reach the others without going through the document. Its scripts no longer initialize together either: each top-level element joins the scene as a hierarchy of its own, so the scripts of the first have run `initialize()` and `postInitialize()` before the next joins (see [When Scripts Initialize](scripting.md#when-scripts-initialize)). One root, always.
 
 :::note[A pc-node Root Is a Special Case]
 
@@ -66,7 +66,7 @@ crate.remove();
 
 Step 2 is the one that trips people up. `template.content` is a [`DocumentFragment`](https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment), and so is its clone — a container that hands its children to the new parent when appended and comes back empty. Query the fragment for the root element *before* appending, and keep that element; after step 4, the fragment has nothing left in it.
 
-Configuring in step 3 — position, rotation, script attributes, anything — happens while the clone is disconnected, so the attributes are simply the initial state the instance boots with. No half-configured instance ever exists in the scene, and no engine object is created only to be immediately reconfigured.
+Configuring in step 3 — position, rotation, script attributes, anything — happens while the clone is disconnected, so the attributes are simply the initial state the instance boots with. No half-configured instance ever exists in the scene, and no engine object is created only to be immediately reconfigured. It is also the only chance to give a script a value for its `initialize()`: appending to a running application builds the whole instance and runs its scripts' `initialize()` and `postInitialize()` before `appendChild()` returns, so an attribute set after step 4 reaches a script that has already initialized.
 
 Configure the clone with attributes, not properties. Until it is appended, a clone of template content is a plain HTML element, so assigning a property such as `crate.position` gives that element an ordinary property of its own. Once the element upgrades, that property hides the one the library defines, and the value never reaches the entity. Properties work from step 4 on.
 
@@ -110,7 +110,7 @@ That global reach is exactly right for shared resources: the crate template abov
 
 ## Readiness Is Per Element
 
-Appending a clone starts asynchronous initialization, and readiness is tracked [per element](programmatic-access.md#reaching-engine-objects): the root becoming ready means its `Entity` exists — not that its descendant components do. Await the specific elements you are about to touch:
+Appending a clone to a running application builds it on the spot: by the time `appendChild()` returns, its entities, components and scripts exist. Not everything can be built that soon, though. A clone appended while the application is still booting gets only its entities until the boot builds the rest, a `<pc-model>` gets its content only once its asset has loaded, and a script instance only once its class is registered. Readiness is tracked [per element](programmatic-access.md#reaching-engine-objects) for exactly this reason: the root becoming ready means its `Entity` exists — not that its descendant components do. Await the specific elements you are about to touch:
 
 ```javascript
 const body = crate.querySelector('pc-rigid-body');

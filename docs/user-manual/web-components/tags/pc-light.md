@@ -17,13 +17,23 @@ The `<pc-light>` tag adds a light to an entity: a directional light such as the 
 
 | Attribute | Type | Default | Description |
 | --- | --- | --- | --- |
+| `affect-specularity` | Boolean | `"true"` | Whether the light adds specular highlights to the surfaces it lights. Set `"false"` for a fill light that should brighten without adding highlights |
 | `cascade-blend` | Number | `"0"` | Fraction of each shadow cascade blended into the next, from 0 (no blending) to 1. Used by `directional` lights with `num-cascades` above 1 |
 | `cascade-distribution` | Number | `"0.5"` | How the camera frustum is split between cascades, from 0 (linear) to 1 (logarithmic, concentrating resolution near the camera). Used by `directional` lights with `num-cascades` above 1 |
 | `cast-shadows` | Boolean | `"false"` | Whether the light casts shadows |
 | `color` | Color | `"1 1 1"` | Light color as space-separated RGB values, hex code, or [named color](https://github.com/playcanvas/web-components/blob/main/src/colors.ts) |
+| `cookie-angle` | Number | `"0"` | Rotation of the cookie on a `spot` light's projection, in degrees |
+| `cookie-asset` | [Asset ID](../attributes.md#asset-and-material-ids) | - | Texture the light projects as a cookie, shaping or coloring its light. Clustered lighting, the default, draws cookies only while `lighting-cookies-enabled` is set on [`<pc-scene>`](../pc-scene). See [Cookies](#cookies) |
+| `cookie-channel` | Enum | `"rgb"` | Texture channels the cookie is read from: `"r"` \| `"g"` \| `"b"` \| `"a"` \| `"rgb"`. One channel shapes the light without tinting it; `"rgb"` colors it |
+| `cookie-falloff` | Boolean | `"true"` | Whether a `spot` light with a cookie still fades towards the edge of its cone. Set `"false"` to project the texture like a slide projector, fading only with distance |
+| `cookie-intensity` | Number | `"1"` | How strongly the cookie shapes the light, from 0 (not at all) to 1 |
+| `cookie-offset` | Vector2 | - | Offset of the cookie on a `spot` light's projection as "X Y" values, in texture coordinates |
+| `cookie-scale` | Vector2 | - | Scale of the cookie on a `spot` light's projection as "X Y" values. Unset, the texture is not scaled |
 | `enabled` | Boolean | `"true"` | Enabled state of the component |
+| `falloff-mode` | Enum | `"linear"` | How `omni` and `spot` lights fade with distance: `"linear"` \| `"inverse-squared"`. `"linear"` fades to nothing at `range`; `"inverse-squared"` fades as real light does, cut off at `range` |
 | `inner-cone-angle` | Number | `"40"` | Inner cone angle in degrees (for spot lights), inside which the light is at full strength. Keep it below `outer-cone-angle`: narrowing a spot below the default 40 degrees means lowering both |
-| `intensity` | Number | `"1"` | Light intensity multiplier |
+| `intensity` | Number | `"1"` | Light intensity multiplier. Not used while the scene uses physical units, where `luminance` takes its place |
+| `luminance` | Number | `"0"` | Brightness in physical units, used in place of `intensity` while `physical-units` is set on [`<pc-scene>`](../pc-scene): luminous power in lumens for `omni` and `spot` lights, and illuminance in lux for a `directional` light. See [Physical Units](../pc-scene#physical-units) |
 | `normal-offset-bias` | Number | `"0"` | Normal offset bias for shadow rendering |
 | `num-cascades` | Number | `"1"` | Number of shadow cascades, an integer from 1 (no cascades) to 4. Used by `directional` lights |
 | `outer-cone-angle` | Number | `"45"` | Outer cone angle in degrees (for spot lights), at which the light has faded to nothing |
@@ -38,10 +48,12 @@ The `<pc-light>` tag adds a light to an entity: a directional light such as the 
 | `shadow-resolution` | Number | `"1024"` | Shadow map resolution |
 | `shadow-samples` | Number | `"16"` | Number of PCSS shadow samples |
 | `shadow-type` | Enum | `"pcf3-32f"` | Shadow filtering: `"pcf1-16f"` \| `"pcf1-32f"` \| `"pcf3-16f"` \| `"pcf3-32f"` \| `"pcf5-16f"` \| `"pcf5-32f"` \| `"vsm-16f"` \| `"vsm-32f"` \| `"pcss-32f"` |
+| `shadow-update-mode` | Enum | `"realtime"` | When the shadow map is rendered: `"realtime"` \| `"this-frame"` \| `"none"`. `"realtime"` renders it every frame. `"this-frame"` renders it once and then switches to `"none"`, which stops rendering it and keeps the map last rendered, so a light over a static scene can skip the cost. Setting the attribute again, even to the same value, renders it once more |
 | `shape` | Enum | `"punctual"` | Light source shape: `"punctual"` \| `"rect"` \| `"disk"` \| `"sphere"`. The area shapes apply to `omni` and `spot` lights, take their size from the entity's scale, and need the lookup tables loaded by `area-light-luts` on [`<pc-app>`](../pc-app) — see [Area Lights](#area-lights) |
 | `type` | Enum | `"directional"` | Light type: `"directional"` \| `"omni"` \| `"spot"` |
 | `volumetric-scattering` | Number | `"1"` | How strongly the light scatters into [volumetric fog](../../graphics/posteffects/cameraframe/volumetric-fog.md#omni-and-spot-lights), as a multiplier on its contribution; `"0"` leaves the light out of the fog. Applies only to `omni` and `spot` lights, while the camera's volumetric fog has its local lights switched on |
 | `vsm-bias` | Number | `"0.0025"` | Variance shadow map bias |
+| `vsm-blur-mode` | Enum | `"gaussian"` | Filter that blurs a variance shadow map: `"box"` \| `"gaussian"`. `"box"` is cheaper, `"gaussian"` smoother |
 | `vsm-blur-size` | Number | `"11"` | Variance shadow map blur size (1-25) |
 
 </div>
@@ -114,6 +126,23 @@ The tables come from the engine repository's `examples/assets/json/area-light-lu
 
 The [Area Lights example](https://playcanvas.github.io/web-components/examples/#area-lights.html) builds ceiling panels from `rect` spots and lantern bulbs from `sphere` omnis, which is the quickest way to see how `intensity` and `range` interact with a shape's size.
 
+## Cookies
+
+A cookie is a texture a light projects, like a gobo in front of a stage light: the shadow of a window frame, the pattern of leaves, a colored slide. `cookie-asset` names the texture's [`<pc-asset>`](../pc-asset). Clustered lighting, which the engine uses by default, draws no cookies until the scene switches them on with `lighting-cookies-enabled`:
+
+```html
+<pc-app>
+    <pc-asset id="window" src="textures/window-cookie.png"></pc-asset>
+    <pc-scene lighting-cookies-enabled>
+        <pc-entity name="lamp" position="0 4 0">
+            <pc-light type="spot" outer-cone-angle="35" cookie-asset="window" cookie-channel="r"></pc-light>
+        </pc-entity>
+    </pc-scene>
+</pc-app>
+```
+
+A `spot` light projects a 2D texture across its cone, and `cookie-angle`, `cookie-scale` and `cookie-offset` place it there. An `omni` light needs a cubemap instead, and ignores a texture of the wrong kind. `cookie-channel` picks what the cookie contributes: one channel (`"r"`, `"g"`, `"b"` or `"a"`) only shapes the light, a grayscale mask, while `"rgb"` also tints it. With `cookie-falloff="false"`, a spot light stops fading towards the edge of its cone, so the whole texture shows at even strength. Changing `cookie-asset` swaps the texture on a running light, and removing it drops the cookie.
+
 ## Example
 
 Try editing the light `color`, `intensity` or `type` values and watch the scene update:
@@ -154,7 +183,7 @@ The `component` property is the engine [LightComponent](https://api.playcanvas.c
 
 ## See Also
 
-* [`<pc-scene>`](../pc-scene) — exposure, which scales every light's contribution
+* [`<pc-scene>`](../pc-scene) — exposure, physical units and cookies, which apply to every light
 * [`<pc-sky>`](../pc-sky) — image-based lighting to fill in what direct lights miss
 * [`<pc-render>`](../pc-render) — `cast-shadows` and `receive-shadows` on what the light hits
 

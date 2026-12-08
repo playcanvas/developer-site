@@ -22,6 +22,7 @@ The `<pc-asset>` tag declares an asset for the application to load — a model, 
 | `anisotropy` | Number | `"1"` | For `texture` and `textureatlas` assets: maximum anisotropic filtering level, which improves quality at oblique viewing angles |
 | `atlas` | [Asset ID](../attributes.md#asset-and-material-ids) | - | For `sprite` assets: the `id` of the `textureatlas` `<pc-asset>` this sprite reads from. The atlas must be declared before the sprite |
 | `data` | String | - | Inline JSON asset data. Used by texture atlases (frame definitions) and sprites |
+| `encoding` | Enum | - | For `texture` assets: the packed HDR encoding the image's pixels hold — `"rgbe"` \| `"rgbp"`. Also fills in the sampling the encoding needs wherever no texture option sets it. See [Packed HDR Textures](#packed-hdr-textures) |
 | `flip-y` | Boolean | `"false"` | For `texture` and `textureatlas` assets: whether the image data is flipped vertically at upload. Has no effect wherever the engine decodes images to an `ImageBitmap`, which it uploads unflipped: that is always on WebGPU, and on WebGL 2 in every browser except Safari |
 | `frame-keys` | String | - | For `sprite` assets: space- or comma-separated list of atlas frame keys that make up the sprite |
 | `id` | String | - | Unique identifier used by other tags to reference this asset |
@@ -60,6 +61,18 @@ They also apply to a texture that has already loaded, which makes them convenien
 <!-- Tiling ground texture, sharp at grazing angles -->
 <pc-asset id="ground" src="assets/textures/gravel.jpg" anisotropy="16"></pc-asset>
 ```
+
+### Packed HDR Textures
+
+An HDR image can be stored in an ordinary image format by packing its values into the color channels: RGBE puts a shared exponent in the alpha channel, and RGBP a shared multiplier. Stored in a lossless WebP, an RGBE sky is roughly half the size of the same `.hdr` file. Nothing in the file says the pixels are packed, though, so declare it with `encoding`:
+
+```html
+<pc-asset id="sky" src="assets/skies/shanghai-4k.webp" encoding="rgbe"></pc-asset>
+```
+
+Packed pixels only decode correctly if they are sampled one at a time, so `encoding` also fills in what the engine applies to an `.hdr` file: `nearest` filtering, no mipmaps, no `srgb`, and a clamped `address-v`. It fills only the options that no attribute or `data` key sets. An explicit setting that would corrupt the decode (a linear filter, mipmaps or `srgb`) is kept, with a console warning; an explicit `address-v` is kept silently, because any address mode decodes correctly. An `.hdr` file says what it holds itself and needs no `encoding`.
+
+`encoding` applies only to `texture` assets, and warns on any other type. An unrecognized value warns and writes nothing, rather than decoding ordinary color as HDR. Like `src`, it is read once, when the asset is created.
 
 ### Type Inference
 
@@ -109,7 +122,7 @@ Two assets: a script (an engine helper loaded straight from a CDN) and a GLB mod
 ```html live-example
 <pc-app>
     <!-- Script asset: type inferred from the .mjs extension -->
-    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.1/scripts/esm/camera-controls.mjs"></pc-asset>
+    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/scripts/esm/camera-controls.mjs"></pc-asset>
     <!-- Container asset: type inferred from the .glb extension -->
     <pc-asset src="https://developer.playcanvas.com/assets/playcanvas-cube.glb" id="cube"></pc-asset>
     <pc-scene>

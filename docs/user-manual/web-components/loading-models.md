@@ -64,7 +64,7 @@ Models are often shipped with Draco-compressed meshes to cut their download size
 
 The two files are a [Draco](https://google.github.io/draco/) decoder build: the glue script and the `.wasm` binary. They are not part of the engine's npm package, so you serve them yourself: take them from a [Draco release](https://github.com/google/draco/releases) or copy the set vendored in the [Web Components examples](https://github.com/playcanvas/web-components/tree/main/examples/modules/draco), then point the attributes at wherever you put them.
 
-`<pc-app>` waits for every `<pc-wasm>` among its children before it starts, so by the time your scene runs the decoder is in place. Without it, the model fails to load, and the console shows the engine trying to fetch a `draco.wasm.js` from next to your page instead.
+Nothing waits for the decoder. `<pc-wasm>` hands the two URLs to the engine, which downloads the decoder and compiles it on a worker alongside the app's other assets, and decodes the meshes there as each model arrives. Without the element, the model fails to load, and the console shows the engine trying to fetch a `draco.wasm.js` from next to your page instead. A decoder that fails to download, from a mistyped path say, fails every model that needs it, and their `<pc-asset>` fires `error`.
 
 The same mechanism supplies `Basis` for transcoding compressed textures, which models using `KHR_texture_basisu` need.
 

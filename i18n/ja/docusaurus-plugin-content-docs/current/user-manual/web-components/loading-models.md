@@ -64,7 +64,7 @@ document.querySelector('pc-model').addEventListener('error', (event) => {
 
 この2つのファイルは[Draco](https://google.github.io/draco/)デコーダーのビルドで、glueスクリプトと`.wasm`バイナリです。エンジンのnpmパッケージには含まれていないため、自分で配信します。[Dracoのリリース](https://github.com/google/draco/releases)から取得するか、[Web Componentsのサンプル](https://github.com/playcanvas/web-components/tree/main/examples/modules/draco)に同梱されている一式をコピーし、置いた場所を属性で指定してください。
 
-`<pc-app>`は子要素のすべての`<pc-wasm>`を待ってから起動するため、シーンが動き出す時点でデコーダーは配置済みです。これがないとモデルの読み込みは失敗し、代わりにエンジンがページと同じ場所から`draco.wasm.js`を取得しようとする様子がコンソールに表示されます。
+デコーダーを待つものは何もありません。`<pc-wasm>`は2つのURLをエンジンに渡し、エンジンはアプリの他のアセットと並行してワーカー上でデコーダーをダウンロード・コンパイルし、各モデルが届くたびにそこでメッシュをデコードします。この要素がないとモデルの読み込みは失敗し、代わりにエンジンがページと同じ場所から`draco.wasm.js`を取得しようとする様子がコンソールに表示されます。パスの誤りなどでデコーダーのダウンロードに失敗すると、それを必要とするすべてのモデルが失敗し、それらの`<pc-asset>`が`error`を発生させます。
 
 圧縮テクスチャのトランスコードに使う`Basis`も同じ仕組みで供給します。`KHR_texture_basisu`を使うモデルにはこれが必要です。
 
