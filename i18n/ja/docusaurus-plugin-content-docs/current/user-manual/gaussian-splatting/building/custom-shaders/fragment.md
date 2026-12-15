@@ -33,7 +33,7 @@ fn modifySplatColor(gaussianUV: vec2f, color: ptr<function, vec4f>);
 </TabItem>
 </Tabs>
 
-フォワードパスでガウス減衰と不透明度のディザを評価した後、色にアルファを乗算して出力する直前に呼び出されます。
+フォワードパスでガウス減衰と不透明度のディザーを評価した後、色にアルファを乗算して出力する直前に呼び出されます。
 
 - `gaussianUV` — ガウス分布の範囲内でのフラグメントの位置。スプラットの中心で `(0,0)`、クリップされる境界で長さ 1 です。`dot(gaussianUV, gaussianUV)` は減衰に使用する正規化された半径の二乗を返します。
 - `color` — `rgb` はスプラットの色、`a` は最終的なフラグメントのアルファです。どちらも変更できます。アルファの変更はブレンドの重みに影響し、独自の減衰やピクセルごとのフェードを実現できます。
@@ -42,8 +42,8 @@ fn modifySplatColor(gaussianUV: vec2f, color: ptr<function, vec4f>);
 
 チャンク内では次の入力も使用できます。
 
-- `gl_FragCoord` (GLSL) / `pcPosition` (WGSL) — ピクセル単位のフレームバッファ内のフラグメント位置
-- `screen_size` — エンジンが提供する `vec4` / `vec4f` ユニフォーム。`xy` はキャンバスの描画バッファのピクセルサイズ、`zw` はその逆数です。`viewport_size` との違いは[組み込みシェーダーユニフォーム](/user-manual/graphics/shaders/built-in-uniforms)を参照してください。
+- `gl_FragCoord` (GLSL) / `pcPosition` (WGSL) — ピクセル単位のフレームバッファー内のフラグメント位置
+- `screen_size` — エンジンが提供する `vec4` / `vec4f` ユニフォーム。`xy` はキャンバスの描画バッファーのピクセルサイズ、`zw` はその逆数です。`viewport_size` との違いは[組み込みシェーダーユニフォーム](/user-manual/graphics/shaders/built-in-uniforms)を参照してください。
 - チャンクで宣言し、マテリアルパラメーターで設定する独自のユニフォームとテクスチャ
 
 ## 使用例

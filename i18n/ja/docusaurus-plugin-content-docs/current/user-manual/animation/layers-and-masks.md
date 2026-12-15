@@ -23,7 +23,7 @@ upperBody.assignAnimation('Aim', aimTrack);
 upperBody.assignAnimation('Shoot', shootTrack, 1, false);
 ```
 
-ステートグラフのデータにも複数のレイヤーを含められます。`layers`の各エントリーは、ステートと遷移に加えて`weight`と`blendType`を受け取ります。
+ステートグラフのデータにも複数のレイヤーを含められます。`layers`の各エントリは、ステートと遷移に加えて`weight`と`blendType`を受け取ります。
 
 ```javascript
 layers: [
@@ -268,7 +268,7 @@ app.on('update', () => {
 - マスクを`null`に置き換えると、レイヤーがフェードインしているときは、アーム全体が点検の動作をします。
 - `ANIM_LAYER_OVERWRITE`を`ANIM_LAYER_ADDITIVE`に変更すると、手首は待機の動作を置き換えるのではなく、それに点検の動きを加えます。
 
-Layer Masksのサンプルは、キャラクターの全身のレイヤーの上に上半身のレイヤーを再生します。サンプルブラウザのコントロールパネルで、各レイヤーのステートを切り替えたり、上半身のレイヤーのブレンドタイプを変えたり、そのマスクのオンとオフを切り替えたり、各レイヤーがどれだけ影響するかを設定したりできます。
+Layer Masksのサンプルは、キャラクターの全身のレイヤーの上に上半身のレイヤーを再生します。サンプルブラウザーのコントロールパネルで、各レイヤーのステートを切り替えたり、上半身のレイヤーのブレンドタイプを変えたり、そのマスクのオンとオフを切り替えたり、各レイヤーがどれだけ影響するかを設定したりできます。
 
 <EngineExample id="animation/layer-masks" title="Layer Masks" controls />
 

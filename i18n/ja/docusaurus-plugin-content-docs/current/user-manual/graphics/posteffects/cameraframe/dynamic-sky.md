@@ -123,7 +123,7 @@ cameraFrame.update();
 ヘイズは、カメラのフォグ、つまり [`Scene#fog`](https://api.playcanvas.com/engine/classes/Scene.html#fog) または [`CameraComponent#fog`](https://api.playcanvas.com/engine/classes/CameraComponent.html#fog) の代わりになります。ヘイズが有効な間、エフェクトはカメラに独自のフォグを与え、ヘイズが無効になるとカメラのフォグを元に戻します。他のカメラは自身のフォグを保ちます。
 
 - [`StandardMaterial`](https://api.playcanvas.com/engine/classes/StandardMaterial.html) など、ライティングされるマテリアルにヘイズがかかります。
-- パーティクルとガウシアンスプラットは、そのカメラではフォグなしでレンダリングされます。
+- パーティクルとGaussian Splatは、そのカメラではフォグなしでレンダリングされます。
 - マテリアルは、[`useFog`](https://api.playcanvas.com/engine/classes/StandardMaterial.html#usefog) を `false` に設定するか、`DYNAMIC_SKY_NO_HAZE` 定義を設定すると、ヘイズの対象から外れ、フォグなしでレンダリングされます。
 
 ```javascript
@@ -234,7 +234,7 @@ export { SkyHaze };
 
 - ボリューメトリックな雲は XR ではサポートされていません。[XR](#xr) を参照してください。
 - 空は、カメラフレームの[ボリューメトリックフォグ](/user-manual/graphics/posteffects/cameraframe/volumetric-fog/)と連携しません。雲はフォグに影を落とさず、フォグは空の光で照らされません。
-- ヘイズはパーティクルとガウシアンスプラットには届きません。これらは、ヘイズのあるカメラではフォグなしでレンダリングされます。
+- ヘイズはパーティクルとGaussian Splatには届きません。これらは、ヘイズのあるカメラではフォグなしでレンダリングされます。
 
 ## 例 {#examples}
 

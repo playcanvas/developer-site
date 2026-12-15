@@ -3,7 +3,7 @@ title: メッシュ
 description: メッシュが保持するもの、メッシュの入手方法、共有のされ方について説明します。
 ---
 
-[`Mesh`](https://api.playcanvas.com/engine/classes/Mesh.html)はジオメトリを保持します。頂点バッファ、省略可能なインデックスバッファ、そしてそれらを三角形、ライン、ポイントとしてどう描画するかを記述するプリミティブです。メッシュ自体はマテリアルも位置も持たないため、同じメッシュを異なる場所で異なるマテリアルを使って何度でも描画できます。
+[`Mesh`](https://api.playcanvas.com/engine/classes/Mesh.html)はジオメトリを保持します。頂点バッファー、省略可能なインデックスバッファー、そしてそれらを三角形、ライン、ポイントとしてどう描画するかを記述するプリミティブです。メッシュ自体はマテリアルも位置も持たないため、同じメッシュを異なる場所で異なるマテリアルを使って何度でも描画できます。
 
 ## メッシュの入手方法
 
@@ -21,7 +21,7 @@ app.root.addChild(box);
 
 ### 読み込んだモデル {#loaded-models}
 
-GLBはコンテナアセットとして読み込まれ、そのレンダーアセットがメッシュを保持します。`asset.resource.instantiateRenderEntity()`は、それぞれのメッシュに対してRenderコンポーネントを持つエンティティの階層を作成します。[Render Asset](https://playcanvas.github.io/#/graphics/render-asset)のサンプルを参照してください。
+GLBはコンテナーアセットとして読み込まれ、そのレンダーアセットがメッシュを保持します。`asset.resource.instantiateRenderEntity()`は、それぞれのメッシュに対してRenderコンポーネントを持つエンティティの階層を作成します。[Render Asset](https://playcanvas.github.io/#/graphics/render-asset)のサンプルを参照してください。
 
 GLBのジオメトリはDracoまたはmeshoptで圧縮できますが、読み込むにはデコーダーが必要です。[圧縮メッシュ](compressed-meshes.md)を参照してください。
 

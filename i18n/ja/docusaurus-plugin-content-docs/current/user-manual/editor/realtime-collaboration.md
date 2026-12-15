@@ -33,7 +33,7 @@ CHAT ボタンを選択すると、チャットパネルが展開され、Editor
 
 <StepVideo src="/video/user-manual/editor/realtime-collaboration/chat.mp4" poster="/img/user-manual/editor/realtime-collaboration/chat.webp" label="Chat" width={1976} height={816} />
 
-チャットメッセージのブラウザ通知は、[設定](interface/settings/editor.md)で切り替えることができます。
+チャットメッセージのブラウザー通知は、[設定](interface/settings/editor.md)で切り替えることができます。
 
 :::tip
 

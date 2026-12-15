@@ -73,7 +73,7 @@ minimapCamera.camera.layers = minimapCamera.camera.layers.filter(id => id !== ui
 
 ### インターフェースの上の3D {#3d-over-ui}
 
-3Dモデルをインターフェースの上に描画する方法は2つあります。1つは、イメージエレメントが表示するテクスチャにモデルをレンダリングする方法で、モデルはインターフェースの描画順とマスクに従います。[3Dをイメージにレンダリングする](/user-manual/user-interface/image-elements/#render-to-texture)を参照してください。もう1つは、深度バッファをクリアするレイヤーをUIレイヤーの後に用意してモデルをそこに置き、シーンにモデルが隠されないようにする方法です。
+3Dモデルをインターフェースの上に描画する方法は2つあります。1つは、イメージエレメントが表示するテクスチャにモデルをレンダリングする方法で、モデルはインターフェースの描画順とマスクに従います。[3Dをイメージにレンダリングする](/user-manual/user-interface/image-elements/#render-to-texture)を参照してください。もう1つは、深度バッファーをクリアするレイヤーをUIレイヤーの後に用意してモデルをそこに置き、シーンにモデルが隠されないようにする方法です。
 
 ```javascript
 const overUi = new Layer({ name: 'Over UI', clearDepthBuffer: true });

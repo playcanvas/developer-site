@@ -52,7 +52,7 @@ PlayCanvasアプリケーションは、デフォルトのレイヤーのセッ�
 ![Default Layers](/img/user-manual/graphics/layers/default-layers.webp)
 
 1. **World (Opaque)** - 透明でないコンポーネントとほとんどの不透明なコンポーネントのメッシュをレンダリングするために使用されます。
-1. **Depth (Opaque)** - シーンのカラーまたはDepthバッファをキャプチャするために使用されます。[Depth Layer](/user-manual/graphics/cameras/depth-layer)を参照してください。
+1. **Depth (Opaque)** - シーンのカラーまたはDepthバッファーをキャプチャするために使用されます。[Depth Layer](/user-manual/graphics/cameras/depth-layer)を参照してください。
 1. **Skybox (Opaque)** - スカイボックスをレンダリングするために使用されます。World(Opaque)の後にレンダリングされるようになっており、オーバードローを減らすためです。
 1. **World (Transparent)** - 透明なコンポーネントと他の透明なコンポーネントメッシュをレンダリングするために使用されます。
 1. **Immediate (Opaque)** - インスタントモードメッシュをレンダリングするために使用されます。例:`app.renderLine()`。

@@ -2,7 +2,7 @@
 title: 'タグによる物理レイキャスティング'
 tags: [input, physics, raycast]
 thumb: /img/tutorials/physics-raycasting-by-tag/thumbnail.webp
-description: Entity のタグで物理 raycast のヒットをフィルタし、誤ったコライダーを無視して意図したオブジェクトだけをピッキングします。
+description: Entity のタグで物理 raycast のヒットをフィルターし、誤ったコライダーを無視して意図したオブジェクトだけをピッキングします。
 ---
 
 import Link from '@docusaurus/Link';

@@ -9,7 +9,7 @@ PlayCanvasには、完全に不透明ではないサーフェスをレンダリ�
 
 ## アルファブレンディング
 
-[`blendType`](https://api.playcanvas.com/engine/classes/Material.html#blendtype)に`BLEND_NORMAL`などのブレンドモードを設定すると、サーフェスはフレームバッファに既に存在する内容と混合されます。
+[`blendType`](https://api.playcanvas.com/engine/classes/Material.html#blendtype)に`BLEND_NORMAL`などのブレンドモードを設定すると、サーフェスはフレームバッファーに既に存在する内容と混合されます。
 
 ```javascript
 material.blendType = BLEND_NORMAL;
@@ -74,7 +74,7 @@ material.update();
 
 ## 不透明度のディザリング
 
-[`opacityDither`](https://api.playcanvas.com/engine/classes/StandardMaterial.html#opacitydither)は、不透明度をブレンドする代わりに、一定の割合のフラグメントを破棄するスクリーンスペースのディザパターンに変換します。
+[`opacityDither`](https://api.playcanvas.com/engine/classes/StandardMaterial.html#opacitydither)は、不透明度をブレンドする代わりに、一定の割合のフラグメントを破棄するスクリーンスペースのディザーパターンに変換します。
 
 ```javascript
 material.blendType = BLEND_NONE;

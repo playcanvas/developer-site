@@ -7,7 +7,7 @@ description: 無料のリグ付きキャラクターをエディターにイン�
 
 import StepVideo from '@site/src/components/StepVideo';
 
-このチュートリアルでは、リグ付きのキャラクターとそのアニメーションを PlayCanvas エディターにインポートし、キャラクターをシーンに追加して、その場で走らせます。完成するとこのようになります。
+このチュートリアルでは、リグ付きのキャラクターとそのアニメーションを PlayCanvas Editorにインポートし、キャラクターをシーンに追加して、その場で走らせます。完成するとこのようになります。
 
 <StepVideo src="/video/tutorials/importing-first-model-and-animation/preview.mp4" poster="/img/tutorials/importing-first-model-and-animation/preview.webp" width={960} height={540} label="起動したシーンでその場で走る Knight キャラクター" />
 
@@ -55,7 +55,7 @@ KayKit_Adventurers_2.0_FREE/
 エディターはファイルを新しい `Knight.glb` フォルダーにインポートし、次のアセットを作成します。
 
 - **Knight** : テンプレートアセットです。キャラクターのエンティティヒエラルキー全体を保持しており、キャラクターをシーンに追加するときに使います。
-- **Knight.glb** : インポートしたモデルデータを保持するコンテナアセットです。
+- **Knight.glb** : インポートしたモデルデータを保持するコンテナーアセットです。
 - **knight** : マテリアルアセットです。
 - **knight_texture.png** : テクスチャアセットです。テクスチャが GLB ファイルに埋め込まれていたため、インポート時にマテリアルにも割り当てられています。
 - キャラクターのメッシュの各パーツのレンダーアセット ( **Knight_Body** や **Knight_Helmet** など) 。
@@ -104,9 +104,9 @@ KayKit_Adventurers_2.0_FREE/
 
 インポートによって、 **Running_A.glb** 、 **Walking_A.glb** 、 **Jump_Full_Long.glb** など、ファイル内の各クリップのアニメーションアセットが作成されます。
 
-このファイルには、アニメーションを表示するためのマネキンキャラクターも含まれています。これは必要ないので、そのアセットは削除して構いません。Assets パネルを **Details** ビュー (リストのアイコン) に切り替えると、各アセットの種類を確認できます。 **Character_Material** 、6 つの **Mannequin_** レンダーアセット、 **Rig_Medium_MovementBasic** テンプレート、 **Rig_Medium_MovementBasic.glb** コンテナを選択します。複数選択するには <kbd>Ctrl</kbd>-click （macOS では <kbd>Cmd</kbd>-click）します。次に <kbd>Delete</kbd> を押して **Delete** を選択します。アニメーションアセットと **Model (source)** アセットは残してください。
+このファイルには、アニメーションを表示するためのマネキンキャラクターも含まれています。これは必要ないので、そのアセットは削除して構いません。Assets パネルを **Details** ビュー (リストのアイコン) に切り替えると、各アセットの種類を確認できます。 **Character_Material** 、6 つの **Mannequin_** レンダーアセット、 **Rig_Medium_MovementBasic** テンプレート、 **Rig_Medium_MovementBasic.glb** コンテナーを選択します。複数選択するには <kbd>Ctrl</kbd>-click （macOS では <kbd>Cmd</kbd>-click）します。次に <kbd>Delete</kbd> を押して **Delete** を選択します。アニメーションアセットと **Model (source)** アセットは残してください。
 
-<StepVideo src="/video/tutorials/importing-first-model-and-animation/delete-extra-assets.mp4" poster="/img/tutorials/importing-first-model-and-animation/delete-extra-assets.webp" label="Details ビューでマネキンのマテリアル、レンダー、テンプレート、コンテナのアセットを選択して削除する" />
+<StepVideo src="/video/tutorials/importing-first-model-and-animation/delete-extra-assets.mp4" poster="/img/tutorials/importing-first-model-and-animation/delete-extra-assets.webp" label="Details ビューでマネキンのマテリアル、レンダー、テンプレート、コンテナーのアセットを選択して削除する" />
 
 アニメーションをプレビューするには、Assets パネルでアニメーションを選択します。Inspector で再生するにはキャラクターが必要です。 **Preview Asset** の鉛筆 (編集) ボタンを選択し、`Knight.glb` フォルダーを開いて **Knight** テンプレートを選びます。
 

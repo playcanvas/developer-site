@@ -34,7 +34,7 @@ app.stats.user.delete('activeEnemies');
 app.stats.user.clear();
 ```
 
-Mapへの参照は読み取り専用ですが、エントリーは変更できます。アプリケーションごとに独立したMapがあり、すべてのビルドで利用できます。エンジンは値をリセットしません。値を加算する前にエントリーを初期化し、フレームごとの合計は`frameupdate`でリセットしてください。単位はアプリケーション側で定義します。オーバーレイに表示するには、MiniStatsに`user.activeEnemies`などのパスを設定します。[ユーザーカウンター](/user-manual/optimization/mini-stats/#user-counters)を参照してください。
+Mapへの参照は読み取り専用ですが、エントリは変更できます。アプリケーションごとに独立したMapがあり、すべてのビルドで利用できます。エンジンは値をリセットしません。値を加算する前にエントリを初期化し、フレームごとの合計は`frameupdate`でリセットしてください。単位はアプリケーション側で定義します。オーバーレイに表示するには、MiniStatsに`user.activeEnemies`などのパスを設定します。[ユーザーカウンター](/user-manual/optimization/mini-stats/#user-counters)を参照してください。
 
 ## 指標と対応ビルド {#metrics-and-build-availability}
 
@@ -106,12 +106,12 @@ MiniStatsもGPUタイマーの作成時にプロファイリングを有効に�
 | getter | リソース |
 | ------ | -------- |
 | `vramTextureBytes` | テクスチャ |
-| `vramVertexBufferBytes` | 頂点バッファ |
-| `vramIndexBufferBytes` | インデックスバッファ |
-| `vramUniformBufferBytes` | ユニフォームバッファ |
-| `vramStorageBufferBytes` | ストレージバッファ |
+| `vramVertexBufferBytes` | 頂点バッファー |
+| `vramIndexBufferBytes` | インデックスバッファー |
+| `vramUniformBufferBytes` | ユニフォームバッファー |
+| `vramStorageBufferBytes` | ストレージバッファー |
 
-追跡対象のバッファが確保されていない場合、ユニフォームバッファやストレージバッファの値はゼロになることがあります。ストレージバッファを持たないバックエンドでは、そのメモリ量はゼロです。
+追跡対象のバッファーが確保されていない場合、ユニフォームバッファーやストレージバッファーの値はゼロになることがあります。ストレージバッファーを持たないバックエンドでは、そのメモリ量はゼロです。
 
 推定値はアプリケーションのグラフィックスデバイスに属し、そのデバイスは複数のアプリケーションで共有される場合があります。物理GPUメモリ全体の使用量や容量を表すものではなく、追跡されないドライバーのオーバーヘッドやJavaScriptメモリは含みません。MiBで報告するには、`1024 * 1024`で割ります。
 

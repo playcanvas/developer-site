@@ -1,11 +1,11 @@
 ---
 title: アンビエントオクルージョン(AO)
-description: DCCツールでアンビエントオクルージョンテクスチャをベイクしアップロードし、拡散とスペキュラのアンビエントライティングに乗算します。
+description: DCCツールでアンビエントオクルージョンテクスチャをベイクしアップロードし、拡散とスペキュラーのアンビエントライティングに乗算します。
 ---
 
 アンビエントオクルージョンは、環境によるオクルージョンに基づいて、どれくらいの光が表面に到達するかを予測する技法です。
 
-PlayCanvasでは、アンビエントライティングは拡散とスペキュラの両方のAOマップで乗算されます。
+PlayCanvasでは、アンビエントライティングは拡散とスペキュラーの両方のAOマップで乗算されます。
 
 ![Ambient Occlusion comparison: without/with](/img/user-manual/graphics/lighting/ambient-occlusion/model-ao-comparison.webp)  
 *Left: without AO; Right: with Global AO*
@@ -30,7 +30,7 @@ VRayを使用した3D's Maxでは、**VRayDirt**タイプと**Ambient Occlusion*
 
 AO Textureは非常に詳細な情報を格納する必要はなく、視覚的にはテクスチャ圧縮アーティファクトの悪影響はあまりありません。そのため、JPEGは経済的で適切な形式です。
 
-## エディタにアップロード
+## エディターにアップロード
 
 Editorでテクスチャをアップロードし、マテリアルのAmbient Occlusionスロットに適用するだけです。
 

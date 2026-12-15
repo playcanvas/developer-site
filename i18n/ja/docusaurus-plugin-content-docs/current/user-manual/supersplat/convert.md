@@ -1,11 +1,11 @@
 ---
 title: 変換
-description: "superspl.at/convertでブラウザ上でスプラットを変換、トランスフォーム、フィルタ、デシメート、結合したり、大きなスプラットからStreamed SOGを作成したりします。splat-transform CLIのウェブフロントエンドです。"
+description: "superspl.at/convertでブラウザー上でスプラットを変換、トランスフォーム、フィルター、デシメート、結合したり、大きなスプラットからStreamed SOGを作成したりします。splat-transform CLIのウェブフロントエンドです。"
 ---
 
-[Convertページ](https://superspl.at/convert)は、フォーマット間でスプラットを変換し、トランスフォーム、フィルタ、デシメートを行い、複数のスプラットを1つに結合するブラウザベースのツールです。インストールもコマンドラインも不要です。[splat-transform](/user-manual/splat-transform/) CLIのウェブフロントエンドであり、ヘッダーには使用しているsplat-transformのリリースが表示されます。
+[Convertページ](https://superspl.at/convert)は、フォーマット間でスプラットを変換し、トランスフォーム、フィルター、デシメートを行い、複数のスプラットを1つに結合するブラウザーベースのツールです。インストールもコマンドラインも不要です。[splat-transform](/user-manual/splat-transform/) CLIのウェブフロントエンドであり、ヘッダーには使用しているsplat-transformのリリースが表示されます。
 
-Convertは**完全にブラウザ内で動作**します。スプラットはサーバーにアップロードされません。すべてあなたのコンピュータ上で処理され、結果もそこに保存されます。
+Convertは**完全にブラウザー内で動作**します。スプラットはサーバーにアップロードされません。すべてあなたのコンピューター上で処理され、結果もそこに保存されます。
 
 ページには2つのタブがあります：
 
@@ -50,10 +50,10 @@ Convertは**完全にブラウザ内で動作**します。スプラットはサ
 | **Compressed PLY** | `.compressed.ply` | 量子化されたPLY。標準のPLYより小さくなります。 |
 | **SuperSplat Optimized** | `.sog` | ランタイム利用に最適な圧縮。 |
 | **Spreadsheet** | `.csv` | スプレッドシートやデータ分析向けに、ガウシアンごとのデータをCSVに書き出します。 |
-| **Embedded Viewer** | `.html` | スプラットとビューアを含む自己完結型の`.html`ファイル。ダブルクリックでローカルから開けます。 |
+| **Embedded Viewer** | `.html` | スプラットとビューアーを含む自己完結型の`.html`ファイル。ダブルクリックでローカルから開けます。 |
 | **Voxel Collision Bundle** | `.voxel.zip` | [Studio](/user-manual/supersplat/studio/collision)でシーンをウォーカブルにするためのボクセルコリジョンデータ。 |
 
-SOG、Embedded Viewer、Voxel Collision Bundleの出力はGPUで作成されるため、Chrome 113以降やEdge 113以降など、WebGPUに対応したブラウザが必要です。
+SOG、Embedded Viewer、Voxel Collision Bundleの出力はGPUで作成されるため、Chrome 113以降やEdge 113以降など、WebGPUに対応したブラウザーが必要です。
 
 ### デシメート
 
@@ -61,19 +61,19 @@ SOG、Embedded Viewer、Voxel Collision Bundleの出力はGPUで作成される�
 
 ### アクション
 
-アクションはスプラットのデータをトランスフォームまたはフィルタします。各入力ファイルに専用のアクションがあり、**Output Actions**は結合した結果を書き出す前に適用されます。**Add Action**をクリックして追加します。アクションは追加した順に上から下へ実行されます。アクションを削除するには、その閉じるボタンをクリックします。
+アクションはスプラットのデータをトランスフォームまたはフィルターします。各入力ファイルに専用のアクションがあり、**Output Actions**は結合した結果を書き出す前に適用されます。**Add Action**をクリックして追加します。アクションは追加した順に上から下へ実行されます。アクションを削除するには、その閉じるボタンをクリックします。
 
 **トランスフォームアクション：**
 
-| アクション | パラメータ | デフォルト |
+| アクション | パラメーター | デフォルト |
 |--------|-----------|---------|
 | **Translate** | `X`、`Y`、`Z` | `0, 0, 0` |
 | **Rotate (degrees)** | `X`、`Y`、`Z` | `0, 0, 0` |
 | **Scale** | `Factor` | `1`（最小`0.001`） |
 
-**フィルタアクション：**
+**フィルターアクション：**
 
-| アクション | パラメータ | デフォルト |
+| アクション | パラメーター | デフォルト |
 |--------|-----------|---------|
 | **Remove NaN/Inf** | _（なし）_ | — |
 | **SH Bands** | `Max Band`：`0`（DCのみ）、`1`、`2`、`3`（フル） | `3` |
@@ -82,24 +82,24 @@ SOG、Embedded Viewer、Voxel Collision Bundleの出力はGPUで作成される�
 
 ### 変換の実行
 
-**Convert & Save…**をクリックして保存先を選ぶと、変換が始まります。ファイルを直接保存できないブラウザでは、ボタンが**Convert & Download**になり、結果は準備ができるとダウンロードされます。
+**Convert & Save…** をクリックして保存先を選ぶと、変換が始まります。ファイルを直接保存できないブラウザーでは、ボタンが**Convert & Download**になり、結果は準備ができるとダウンロードされます。
 
 処理中は、進行状況とsplat-transformからのメッセージのログが表示されます。完了すると、**Data Summary**に**Total Gaussians**、**Columns**の数、各列の最小値、最大値、平均値が表示されます。
 
 ## Streamed SOG {#streamed-sog}
 
-[superspl.at/convert/streamed-sog](https://superspl.at/convert/streamed-sog)の**Streamed SOG**タブは、大きなスプラットから[Streamed SOG](/user-manual/supersplat/publishing/streaming)を作成します。ビューアがストリーミングするレベルオブディテールを作成し、[アップロード](/user-manual/supersplat/publishing/upload)したり自分でホストしたりできるStreamed SOGとして書き出します。処理はあなたのコンピュータのGPUで行われ、何もアップロードされません。
+[superspl.at/convert/streamed-sog](https://superspl.at/convert/streamed-sog)の**Streamed SOG**タブは、大きなスプラットから[Streamed SOG](/user-manual/supersplat/publishing/streaming)を作成します。ビューアーがストリーミングするレベルオブディテールを作成し、[アップロード](/user-manual/supersplat/publishing/upload)したり自分でホストしたりできるStreamed SOGとして書き出します。処理はあなたのコンピューターのGPUで行われ、何もアップロードされません。
 
-デスクトップ版のChromeまたはEdgeが必要です。WebGPUを使い、作業内容をコンピュータ上のフォルダに保存するためで、これができるのはこれらのブラウザだけです。
+デスクトップ版のChromeまたはEdgeが必要です。WebGPUを使い、作業内容をコンピューター上のフォルダーに保存するためで、これができるのはこれらのブラウザーだけです。
 
-![ソースファイルと作業フォルダを選ぶ手順と、出力オプションがあるStreamed SOGタブ](/img/user-manual/supersplat/convert/streamed-sog-ui.webp)
+![ソースファイルと作業フォルダーを選ぶ手順と、出力オプションがあるStreamed SOGタブ](/img/user-manual/supersplat/convert/streamed-sog-ui.webp)
 
 ### Streamed SOGの作成
 
 1. **1 · Source file**で、PLY、SPZ、SOG、SPLAT、KSPLATのいずれかのファイルをドロップするか、**Choose file**をクリックします。
-2. **2 · Working folder**で、フォルダをドロップするか、**Choose folder**をクリックします。作業ファイルと結果はそこに保存されるため、空き容量が十分にあるドライブを選んでください。
+2. **2 · Working folder**で、フォルダーをドロップするか、**Choose folder**をクリックします。作業ファイルと結果はそこに保存されるため、空き容量が十分にあるドライブを選んでください。
 3. **What to expect**を確認します。作成するレベルオブディテールの数、必要な空きディスク容量、おおよそのメモリ使用量と結果のサイズが表示されます。SPZとKSPLATのファイルは、準備中に展開されるため、追加のメモリが必要です。
-4. **Output**として、**Folder**か**Zip, ready to upload**を選びます。**Keep the work files**にチェックを入れると、各レベルオブディテールがPLYとして作業フォルダ内の`supersplat-temp`フォルダに残ります。
+4. **Output**として、**Folder**か**Zip, ready to upload**を選びます。**Keep the work files**にチェックを入れると、各レベルオブディテールがPLYとして作業フォルダー内の`supersplat-temp`フォルダーに残ります。
 5. **Start**をクリックします。
 
 変換は4つのステップで進み、それぞれの進行状況と残り時間の目安が表示されます：
@@ -111,13 +111,13 @@ SOG、Embedded Viewer、Voxel Collision Bundleの出力はGPUで作成される�
 | **Write streamed SOG** | レベルをエンコードしてStreamed SOGにします。 |
 | **Clean up** | 残すことを選んでいない限り、作業ファイルを削除します。 |
 
-完了すると、**Streamed SOG ready**に保存先と、レベル数、ガウシアン数、サイズ、所要時間が表示されます。zipを選んだ場合は、**Upload to SuperSplat**でアップロードページが開くので、作業フォルダからzipを選んでください。
+完了すると、**Streamed SOG ready**に保存先と、レベル数、ガウシアン数、サイズ、所要時間が表示されます。zipを選んだ場合は、**Upload to SuperSplat**でアップロードページが開くので、作業フォルダーからzipを選んでください。
 
 ### 一時停止と再開
 
 大きな変換には長い時間がかかることがあります。**Pause**をクリックすると停止し、一時停止したらタブを閉じても構いません。進行中だったステップは再開時に最初からやり直され、完了したステップはそのまま残ります。
 
-ページに戻ると、**Unfinished conversions**にそれぞれの**Resume**ボタンが表示されます。Chromeから、ソースファイルと作業フォルダへのアクセスを再度許可するよう求められる場合があります。
+ページに戻ると、**Unfinished conversions**にそれぞれの**Resume**ボタンが表示されます。Chromeから、ソースファイルと作業フォルダーへのアクセスを再度許可するよう求められる場合があります。
 
 変換をキャンセルすると、作業ファイルが削除されます。ソースファイルが変更されることはありません。
 
@@ -126,6 +126,6 @@ SOG、Embedded Viewer、Voxel Collision Bundleの出力はGPUで作成される�
 ## 関連項目
 
 - [splat-transform CLI](/user-manual/splat-transform/) — 同じアクションとフォーマットをコマンドラインで
-- [ストリーミングとパフォーマンス](/user-manual/supersplat/publishing/streaming) — ビューアがレベルオブディテールをストリーミングする仕組み
-- [ダイレクトアップロード](/user-manual/supersplat/publishing/upload) — 完成したスプラットをブラウザから離れずに公開する
+- [ストリーミングとパフォーマンス](/user-manual/supersplat/publishing/streaming) — ビューアーがレベルオブディテールをストリーミングする仕組み
+- [ダイレクトアップロード](/user-manual/supersplat/publishing/upload) — 完成したスプラットをブラウザーから離れずに公開する
 - [Studio / コリジョン](/user-manual/supersplat/studio/collision) — `.voxel.zip`の使い方

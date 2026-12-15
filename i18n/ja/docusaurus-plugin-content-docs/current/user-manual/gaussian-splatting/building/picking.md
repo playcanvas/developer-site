@@ -11,14 +11,14 @@ PlayCanvas Engine は、指定されたピクセルでレンダリングされ�
 
 ## Picker のセットアップ
 
-スプラットをピッキングするには、深度を有効にして（3番目のパラメータを `true` に設定）Picker インスタンスを作成します：
+スプラットをピッキングするには、深度を有効にして（3番目のパラメーターを `true` に設定）Picker インスタンスを作成します：
 
 ```javascript
-// ワールド位置検出のために深度バッファをサポートしたピッカーを作成
+// ワールド位置検出のために深度バッファーをサポートしたピッカーを作成
 const picker = new Picker(app, 1, 1, true);
 ```
 
-深度バッファは、クリックされたオブジェクトを識別するだけでなく、ピッキングされたポイントの3Dワールド位置を取得する場合に必要です。
+深度バッファーは、クリックされたオブジェクトを識別するだけでなく、ピッキングされたポイントの3Dワールド位置を取得する場合に必要です。
 
 また、シーンの gsplat マネージャーで ID トラッキングを有効にする必要があります。これはスプラットをレンダリングする前に行う必要があります：
 
@@ -35,7 +35,7 @@ app.scene.gsplat.enableIds = true;
 // スプラットを含むレイヤーを取得
 const worldLayer = app.scene.layers.getLayerByName('World');
 
-// ピッキングバッファをレンダリング
+// ピッキングバッファーをレンダリング
 picker.prepare(camera.camera, app.scene, [worldLayer]);
 ```
 
@@ -147,7 +147,7 @@ app.touch.on(EVENT_TOUCHSTART, (event) => {
 
 ## デバッグ
 
-[TextureRenderer](../../graphics/debug-drawing.md#texturerenderer) を使うと、ピッカーのバッファを毎フレーム表示して確認できます。
+[TextureRenderer](../../graphics/debug-drawing.md#texturerenderer) を使うと、ピッカーのバッファーを毎フレーム表示して確認できます。
 
 ```javascript
 import { TextureRenderer } from 'playcanvas';

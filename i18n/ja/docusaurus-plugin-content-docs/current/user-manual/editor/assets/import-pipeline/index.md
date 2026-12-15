@@ -22,7 +22,7 @@ PlayCanvasは、ソース (Source) アセットがアップロードされると
 * **関連アセットの検索 (Search related assets)** が有効になっている場合、パイプラインはフォルダーに関係なくターゲットアセットを更新します。
 * **関連アセットの検索 (Search related assets)** が有効になっていない場合、パイプラインはターゲットアセットをソースアセットと同じフォルダーでのみ検索します。
 
-したがって、この機能を有効にしておくと、ソース (Source)アセットとターゲット (Target) アセットをフォルダに整理し、ソース (Source)アセットを更新すると関連するすべてのアセットが更新されることが保証されます。
+したがって、この機能を有効にしておくと、ソース (Source)アセットとターゲット (Target) アセットをフォルダーに整理し、ソース (Source)アセットを更新すると関連するすべてのアセットが更新されることが保証されます。
 
 ### アセットのデフォルトをプリロードに設定 (Assets default to preload) {#assets-default-to-preload}
 
@@ -70,7 +70,7 @@ PlayCanvasは、ソース (Source) アセットがアップロードされると
 
 ### ヒエラルキーを含むモデルのインポート {#import-hierarchy}
 
-[Convert to GLB](#convert-to-glb)オプションを使用している場合にのみ利用可能です。モデルファイルがインポートされると、エンティティとしてモデル全体のフルヒエラルキーを含むTemplateアセットが作成され、エディタで直接操作することができます。この機能についての詳細は、[こちら](/user-manual/editor/assets/import-pipeline/import-hierarchy/)を参照してください。
+[Convert to GLB](#convert-to-glb)オプションを使用している場合にのみ利用可能です。モデルファイルがインポートされると、エンティティとしてモデル全体のフルヒエラルキーを含むTemplateアセットが作成され、エディターで直接操作することができます。この機能についての詳細は、[こちら](/user-manual/editor/assets/import-pipeline/import-hierarchy/)を参照してください。
 
 ### メッシュ圧縮 (Mesh Compression) {#mesh-compression}
 
@@ -80,11 +80,11 @@ Draco圧縮を使用する場合は、プロジェクトにDraco WASMモジュ�
 
 <img loading="lazy" src="/img/user-manual/editor/assets/import-pipeline/draco-import-button.webp" width="480" />
 
-### FBXフォルダの作成 (Create FBX Folder) {#create-fbx-folder}
+### FBXフォルダーの作成 (Create FBX Folder) {#create-fbx-folder}
 
-モデルファイル（GLBやFBXなど）をインポートする際、エディターはインポートによって作成されるアセット（レンダリング、テンプレート、マテリアルなど）のためにフォルダを作成します。
+モデルファイル（GLBやFBXなど）をインポートする際、エディターはインポートによって作成されるアセット（レンダリング、テンプレート、マテリアルなど）のためにフォルダーを作成します。
 
-もし現在のフォルダに既に同じ名前のモデル（ソース）ファイルまたはその名前と同じ名前のフォルダがある場合、新しいフォルダを作成する代わりに既存のアセットを上書きします。
+もし現在のフォルダーに既に同じ名前のモデル（ソース）ファイルまたはその名前と同じ名前のフォルダーがある場合、新しいフォルダーを作成する代わりに既存のアセットを上書きします。
 
 ## アニメーションインポート設定 (Animation Import Settings) {#animation-import-settings}
 

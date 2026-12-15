@@ -35,7 +35,7 @@ npx skills add playcanvas/skills
 
 ## Claude Codeプラグインをインストールする
 
-PlayCanvasは、Claude Code向けのAnthropic Directoryに掲載されています。Claude CodeまたはClaude DesktopのCodeタブで`/plugin`を実行し、**Discover**を開いて`playcanvas`を検索します。デスクトップアプリのCodeタブでは、インストール済みプラグインは**+ > Plugins**から利用できます。
+PlayCanvasは、Claude Code向けのAnthropic Directoryに掲載されています。Claude CodeまたはClaude DesktopのCodeタブで`/plugin`を実行し、**Discover**を開いて`playcanvas`を検索します。デスクトップアプリのCodeタブでは、インストール済みプラグインは **+ > Plugins** から利用できます。
 
 同じSkillsが重複して公開されないよう、クライアントごとに1つのインストール方法だけを使用してください。たとえば、Claude CodeにはAgent SkillsパッケージとClaude Codeプラグインの両方をインストールしないでください。[PlayCanvas Skillsリポジトリ](https://github.com/playcanvas/skills#native-plugins)には、Claude Code、Codex、Cursor向けのマーケットプレイスからのインストール方法も記載されています。
 

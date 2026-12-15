@@ -1,9 +1,9 @@
 ---
 title: インポートとエクスポート
-description: "SuperSplatのインポートとエクスポート形式：PLY、SOG、SPLAT、KSPLAT、SPZ、LCC/LCC2、カメラポーズ、スタンドアロンビューアです。"
+description: "SuperSplatのインポートとエクスポート形式：PLY、SOG、SPLAT、KSPLAT、SPZ、LCC/LCC2、カメラポーズ、スタンドアロンビューアーです。"
 ---
 
-インポートでは、キャプチャアプリ、トレーナー、その他のツールで作成したスプラットをEditorに読み込みます。エクスポートでは、表示中のスプラットをファイルに書き出します。Web向けの圧縮形式、アーカイブ用のフル品質PLY、自分でホストできるスタンドアロンHTMLビューアから選べます。
+インポートでは、キャプチャアプリ、トレーナー、その他のツールで作成したスプラットをEditorに読み込みます。エクスポートでは、表示中のスプラットをファイルに書き出します。Web向けの圧縮形式、アーカイブ用のフル品質PLY、自分でホストできるスタンドアロンHTMLビューアーから選べます。
 
 ## 対応ファイル形式 {#supported-file-formats}
 
@@ -22,8 +22,8 @@ SuperSplatは、複数のGaussian Splatシーン形式に加えて、タイム�
 | `.lcc` / `.lcc2` | ✅ | ❌ | XGRIDSのプロプライエタリーなマルチLOD形式。SuperSplatが読み込む詳細レベルの選択を求めます |
 | `images.txt` | ✅ | ❌ | [COLMAP再構築](https://colmap.github.io/format.html#images-txt)のカメラポーズ。このファイルをインポートすると[タイムラインキーフレーム](timeline.md#importing-camera-poses-as-keyframes)が作成されますが、スプラットシーンは読み込まれません |
 | カメラポーズ`.json` | ✅ | ❌ | INRIA JSON形式のカメラポーズ。このファイルをインポートすると[タイムラインキーフレーム](timeline.md#importing-camera-poses-as-keyframes)が作成されますが、スプラットシーンは読み込まれません |
-| `.html` | ❌ | ✅ | 圧縮スプラットデータを1つのHTMLファイルに埋め込んだ自己完結型ビューアアプリ |
-| `.zip` | ❌ | ✅ | HTMLアプリと独立したバンドルSOGファイル（`index.sog`）を含むビューアパッケージ |
+| `.html` | ❌ | ✅ | 圧縮スプラットデータを1つのHTMLファイルに埋め込んだ自己完結型ビューアーアプリ |
+| `.zip` | ❌ | ✅ | HTMLアプリと独立したバンドルSOGファイル（`index.sog`）を含むビューアーパッケージ |
 
 :::warning
 
@@ -39,16 +39,16 @@ Gaussian Splatファイルを読み込む方法は4つあります。
 
 1. **ドラッグアンドドロップ** - ファイルシステムからSuperSplatのウィンドウに1つ以上のスプラットファイル、またはフォルダー全体をドラッグアンドドロップします。ファイルをウィンドウ上にドラッグしている間は、対応形式を一覧表示する**Drop files to import**カードが表示されます。ダイアログや進行状況画面が開いている間はカードが表示されず、ドロップは拒否されます。複数ファイル形式（`.lcc`、`.lcc2`、アンバンドルSOG、Streamed SOGなど）の場合は、それらのファイルを含む親フォルダーをドラッグします。
 2. **ファイルメニュー** - `File` > `Import`を選択し、ファイルシステムから1つ以上のスプラットファイルを選択します。`File` > `Import Recent`には以前にインポートしたファイルとフォルダーが一覧表示されるため、再度探すことなく読み込み直せます。一覧の最下部にある`Clear Recent`で一覧を空にできます。
-3. **直接ファイルを開く** - ブラウザのアドレスバーからSuperSplatをアプリとしてインストールしている場合、File Explorer（Windows）またはFinder（macOS）で`.ply`、`.splat`、`.sog`、`.spz`、`.ksplat`、`.ssproj`ファイルをダブルクリックするとEditorで開けます。
-4. **URL読み込み** - 次のような形式で`load`クエリパラメータを使用します：`https://superspl.at/editor?load=<SPLAT_URL>`。例：
+3. **直接ファイルを開く** - ブラウザーのアドレスバーからSuperSplatをアプリとしてインストールしている場合、File Explorer（Windows）またはFinder（macOS）で`.ply`、`.splat`、`.sog`、`.spz`、`.ksplat`、`.ssproj`ファイルをダブルクリックするとEditorで開けます。
+4. **URL読み込み** - 次のような形式で`load`クエリパラメーターを使用します：`https://superspl.at/editor?load=<SPLAT_URL>`。例：
 
     https://superspl.at/editor?load=https://raw.githubusercontent.com/willeastcott/assets/main/biker.ply
 
     これは、XやLinkedInのようなソーシャルプラットフォームで他の人とスプラットを共有するのに特に便利です。
 
-    インポートしたスプラットには、URLパスの最後の部分が名前として付けられます。名前を自分で指定するには、`filename`パラメータを追加します（例：`?load=<SPLAT_URL>&filename=garden.ply`）。ファイル形式は`filename`から判断されるため、署名付きURLや拡張子のないURLのように、URLが形式の拡張子で終わっていない場合は必須です。複数のファイルをインポートするには、`load`（および`filename`を同じ順序で）を繰り返します。
+    インポートしたスプラットには、URLパスの最後の部分が名前として付けられます。名前を自分で指定するには、`filename`パラメーターを追加します（例：`?load=<SPLAT_URL>&filename=garden.ply`）。ファイル形式は`filename`から判断されるため、署名付きURLや拡張子のないURLのように、URLが形式の拡張子で終わっていない場合は必須です。複数のファイルをインポートするには、`load`（および`filename`を同じ順序で）を繰り返します。
 
-    URL読み込みは、複数ファイルで構成される`.lcc`、`.lcc2`、アンバンドルSOG、Streamed SOGシーンにも対応します。関連するチャンクまたはテクスチャファイルは、コンテナから参照される相対パスに配置してください。
+    URL読み込みは、複数ファイルで構成される`.lcc`、`.lcc2`、アンバンドルSOG、Streamed SOGシーンにも対応します。関連するチャンクまたはテクスチャファイルは、コンテナーから参照される相対パスに配置してください。
 
 スプラットの読み込み中は、進行状況ダイアログに読み込み中の各ファイルが表示され、続いて**Sorting**と**Uploading**の段階が表示されます。
 
@@ -109,13 +109,13 @@ PLYシーケンスをインポートするには：
 
 ![LocationとFilename行のあるエクスポートダイアログ](/img/user-manual/supersplat/editor/export-dialog.webp)
 
-- **Location** - 出力フォルダー。Editorは前回エクスポートしたフォルダーを記憶しています。別のフォルダーを選ぶには**Choose output folder…**（または**Change…**）をクリックします。File System Access APIに対応していないブラウザではこの行は表示されず、ファイルはダウンロードとして提供されます。
+- **Location** - 出力フォルダー。Editorは前回エクスポートしたフォルダーを記憶しています。別のフォルダーを選ぶには**Choose output folder…**（または**Change…**）をクリックします。File System Access APIに対応していないブラウザーではこの行は表示されず、ファイルはダウンロードとして提供されます。
 - **Filename** - 出力ファイルの名前。名前が無効な場合やフォルダー内に同名のファイルがある場合は警告が表示され（ボタンは**Overwrite**に変わります）、現在のシーンが読み込み中のファイルの上書きは拒否されます。
 - 形式ごとのオプション：
   - **PLY**：**Compress PLY**を有効にすると、フルサイズのPLYではなく`.compressed.ply`を書き出します。非圧縮PLYでは、**Classic 3DGS Layout**を有効にするとPostShotやOctaneなど従来のINRIA 3DGSプロパティ配置を想定するツール向けのレイアウトで書き出します。
   - **SOG**：球面調和関数データの圧縮に使用するクラスタリングの反復回数である**Iterations**（1～20、デフォルト10）。反復回数を増やすと、エクスポート時間は延びますが品質がわずかに向上します。
-  - **SPZ**：**Version** — **SPZ 4**（仕様の最新バージョン）がデフォルトで、古いサードパーティ製SPZリーダーとの互換性のために**SPZ 3**（レガシーgzipコンテナ）も利用できます。
-  - **Viewer App**：スタンドアロンHTMLビューアのオプションは[ビューアのセルフホスティング](/user-manual/supersplat/developers/self-hosting)で説明しています。
+  - **SPZ**：**Version** — **SPZ 4**（仕様の最新バージョン）がデフォルトで、古いサードパーティ製SPZリーダーとの互換性のために**SPZ 3**（レガシーgzipコンテナー）も利用できます。
+  - **Viewer App**：スタンドアロンHTMLビューアーのオプションは[ビューアーのセルフホスティング](/user-manual/supersplat/developers/self-hosting)で説明しています。
 
 エクスポートではシーンに含まれるすべての球面調和関数バンドがそのまま保持されます。
 

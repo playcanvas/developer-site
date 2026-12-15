@@ -66,10 +66,10 @@ macOS では、<kbd>Ctrl</kbd> の代わりに <kbd>Cmd</kbd> を、<kbd>Alt</kb
 | アセット名の変更 | 選択しているアセットの名前フィールドにフォーカスします。 | <kbd>N</kbd> または <kbd>F2</kbd> |
 | すべて選択 | エンティティを選択している場合はシーン内のすべてのエンティティを、アセットを選択している場合は Assets パネルに表示されているすべてのアセットを選択します。 | <kbd>Ctrl</kbd>+<kbd>A</kbd> |
 | エンティティ / アセットのコピー | 現在のエンティティ/アセットの選択項目をコピーします。 | <kbd>Ctrl</kbd>+<kbd>C</kbd> |
-| エンティティ / アセットの貼り付け | コピーしたエンティティ/アセットを現在選択されているエンティティ/フォルダの下に貼り付けます。 | <kbd>Ctrl</kbd>+<kbd>V</kbd> |
-| アセットの貼り付け (フォルダを維持) | コピーしたアセットを、[フォルダ構造](../assets/asset-panel.md#copy-and-paste-between-projects)を維持したまま貼り付けます。 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> |
+| エンティティ / アセットの貼り付け | コピーしたエンティティ/アセットを現在選択されているエンティティ/フォルダーの下に貼り付けます。 | <kbd>Ctrl</kbd>+<kbd>V</kbd> |
+| アセットの貼り付け (フォルダーを維持) | コピーしたアセットを、[フォルダー構造](../assets/asset-panel.md#copy-and-paste-between-projects)を維持したまま貼り付けます。 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> |
 | 削除 | 現在の選択項目を削除します。 | <kbd>Delete</kbd><br /><kbd>Ctrl</kbd>+<kbd>Backspace</kbd> |
-| 親フォルダ | Assets パネルで 1 つ上のフォルダに移動します。 | <kbd>Backspace</kbd> |
+| 親フォルダー | Assets パネルで 1 つ上のフォルダーに移動します。 | <kbd>Backspace</kbd> |
 | 選択をフレーム表示 | 3D ビューで、現在選択しているエンティティにフォーカスします。 | <kbd>F</kbd> |
 | 移動 | 3D ビューで移動ギズモをアクティブにします。 | <kbd>1</kbd> |
 | 回転 | 3D ビューで回転ギズモをアクティブにします。 | <kbd>2</kbd> |

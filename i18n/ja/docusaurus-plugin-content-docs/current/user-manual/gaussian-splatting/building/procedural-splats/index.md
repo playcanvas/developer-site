@@ -1,6 +1,6 @@
 ---
 title: プロシージャルスプラット
-description: "GSplatContainerのプロシージャルスプラット：CPUとGPUでの生成、組み込みフォーマット、GSplatFormatとプロセッサとの連携。"
+description: "GSplatContainerのプロシージャルスプラット：CPUとGPUでの生成、組み込みフォーマット、GSplatFormatとプロセッサーとの連携。"
 ---
 
 `GSplatContainer`を使用すると、ファイルからロードするのではなく、プログラムでGaussian splatデータを作成できます。これは、動的な可視化、プロシージャルエフェクト、他のデータ型をスプラットに変換する場合に便利です。
@@ -13,7 +13,7 @@ description: "GSplatContainerのプロシージャルスプラット：CPUとGPU
 
 ## 概要
 
-`GSplatContainer`は、CPUから埋めるプロシージャルスプラットデータのコンテナです。テクスチャストリームとスプラット属性の読み取り方法を定義する`GSplatFormat`と連携します。[GSplatProcessor](/user-manual/gaussian-splatting/rendering-architecture/splat-processing)を使用してGPU上でコンテナに書き込むこともできます。
+`GSplatContainer`は、CPUから埋めるプロシージャルスプラットデータのコンテナーです。テクスチャストリームとスプラット属性の読み取り方法を定義する`GSplatFormat`と連携します。[GSplatProcessor](/user-manual/gaussian-splatting/rendering-architecture/splat-processing)を使用してGPU上でコンテナーに書き込むこともできます。
 
 主な特性：
 
@@ -62,13 +62,13 @@ const format = GSplatFormat.createSimpleFormat(device);
 
 高度なユースケースでは、独自のストリームとシェーダーコードでカスタムフォーマットを作成できます。
 
-#### コンストラクタ
+#### コンストラクター
 
 ```javascript
 const format = new GSplatFormat(device, streams, options);
 ```
 
-**パラメータ：**
+**パラメーター：**
 
 - `device` - グラフィックスデバイス
 - `streams` - ストリーム記述子の配列：`{ name: string, format: number }`
@@ -155,7 +155,7 @@ const format = GSplatFormat.createSimpleFormat(device);
 const format = GSplatFormat.createDefaultFormat(device);
 ```
 
-### 2. コンテナの作成
+### 2. コンテナーの作成
 
 ```javascript
 const maxSplats = 1000;
@@ -197,7 +197,7 @@ colorTex.unlock();
 
 ### 4. 中心とバウンディングボックスの設定
 
-コンテナはソート用の中心位置とカリング用のバウンディングボックスが必要です：
+コンテナーはソート用の中心位置とカリング用のバウンディングボックスが必要です：
 
 ```javascript
 // 中心配列を入力（スプラットごとにxyz、Float32Array）
@@ -218,7 +218,7 @@ container.aabb = new BoundingBox(
 ### 5. 更新とシーンへの追加
 
 ```javascript
-// レンダリングするスプラット数でコンテナを更新（maxSplats以下可能）
+// レンダリングするスプラット数でコンテナーを更新（maxSplats以下可能）
 container.update(numSplats);
 
 // gsplatコンポーネント経由でシーンに追加
@@ -227,7 +227,7 @@ entity.addComponent('gsplat', {
 });
 ```
 
-`numSplats`は`maxSplats`以下にでき、コンテナの一部のみをレンダリングに使用できます。
+`numSplats`は`maxSplats`以下にでき、コンテナーの一部のみをレンダリングに使用できます。
 
 ## スプラットデータの更新
 
@@ -259,7 +259,7 @@ PlayCanvasは、一般的なユースケース用に`GSplatContainer`をラッ�
 | [GsplatLines](/user-manual/gaussian-splatting/building/procedural-splats/lines) | 線、矢印、バウンディングボックスを描画 |
 | [GsplatText](/user-manual/gaussian-splatting/building/procedural-splats/text) | テキストをスプラットとしてレンダリング |
 
-これらのスクリプトは、コンテナの作成とデータの入力を処理します。
+これらのスクリプトは、コンテナーの作成とデータの入力を処理します。
 
 ## ライブサンプル
 

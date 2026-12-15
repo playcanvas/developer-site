@@ -7,7 +7,7 @@ description: 遅延後にコールバックを発火するワンショットタ�
 
 import Link from '@docusaurus/Link';
 
-PlayCanvasエンジンを拡張してワンショットタイマーを作成するサンプル。Pキーで時間を一時停止します。
+PlayCanvas Engineを拡張してワンショットタイマーを作成するサンプル。Pキーで時間を一時停止します。
 
 <div className="iframe-container">
     <iframe src="https://playcanv.as/p/WsI6QA7y/" title="Timers" allow="camera; microphone; xr-spatial-tracking; fullscreen" allowfullscreen></iframe>

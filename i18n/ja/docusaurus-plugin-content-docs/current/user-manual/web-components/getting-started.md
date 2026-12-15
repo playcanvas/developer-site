@@ -1,9 +1,9 @@
 ---
 title: 開始
-description: "CDNからPlayCanvas Web Componentsを読み込むか、npmからインストールし、import mapを設定して、ブラウザで最初の3Dシーンをレンダリングします。"
+description: "CDNからPlayCanvas Web Componentsを読み込むか、npmからインストールし、import mapを設定して、ブラウザーで最初の3Dシーンをレンダリングします。"
 ---
 
-ブラウザで3Dをレンダリングするまで、ものの1分もかかりません。インストールもビルドステップも不要です。PlayCanvas Web ComponentsをCDNから直接読み込むか、既存のプロジェクトに統合する場合はnpmパッケージをインストールしてください。
+ブラウザーで3Dをレンダリングするまで、ものの1分もかかりません。インストールもビルドステップも不要です。PlayCanvas Web ComponentsをCDNから直接読み込むか、既存のプロジェクトに統合する場合はnpmパッケージをインストールしてください。
 
 :::tip[プロジェクトを作成する]
 
@@ -55,7 +55,7 @@ import TabItem from '@theme/TabItem';
 
 上記のスニペットでは利便性のために `@latest` を使用しています。本番環境では確定的なビルドのために特定のバージョンに固定することを推奨します（例: `playcanvas@2.x.y`、`@playcanvas/web-components@x.y.z`）。組み合わせて動作するバージョンを選んでください。`@playcanvas/web-components` の各リリースは対応するエンジンのバージョン範囲を持ち、`package.json` の `playcanvas` のピア依存関係として宣言しています。
 
-ライブラリのURLはインポートマップと `<script>` タグの2か所に現れるため、両方を同じバージョンに固定してください。2つのURLが異なると、ブラウザはそれらを別々のモジュールとして扱います。自分のコードがインポートマップ経由でライブラリをインポートした時点で2つ目のコピーが読み込まれ、1つ目のコピーがすでに定義したタグを登録しようとして失敗します。
+ライブラリのURLはインポートマップと `<script>` タグの2か所に現れるため、両方を同じバージョンに固定してください。2つのURLが異なると、ブラウザーはそれらを別々のモジュールとして扱います。自分のコードがインポートマップ経由でライブラリをインポートした時点で2つ目のコピーが読み込まれ、1つ目のコピーがすでに定義したタグを登録しようとして失敗します。
 
 最新の安定版はリリースノートを参照してください: [PlayCanvas Engine リリース](https://github.com/playcanvas/engine/releases) と [Web Components リリース](https://github.com/playcanvas/web-components/releases)。
 
@@ -72,7 +72,7 @@ npm install playcanvas @playcanvas/web-components
 
 その後の読み込み方法は、バンドラーでページをビルドするかどうかによって異なります。
 
-**バンドラーを使う場合**（Vite、webpack、Rollupなど）は、JavaScriptのエントリーポイントからパッケージを一度インポートします。`playcanvas` はバンドラーが解決するため、インポートマップも追加の `<script>` タグも不要です。
+**バンドラーを使う場合**（Vite、webpack、Rollupなど）は、JavaScriptのエントリポイントからパッケージを一度インポートします。`playcanvas` はバンドラーが解決するため、インポートマップも追加の `<script>` タグも不要です。
 
 ```js title="main.js"
 import '@playcanvas/web-components';
@@ -126,7 +126,7 @@ import '@playcanvas/web-components';
             }
             pc-app {
                 width: 100%;
-                height: 100vh;  /* 動的ビューポート単位に未対応のブラウザ向けフォールバック */
+                height: 100vh;  /* 動的ビューポート単位に未対応のブラウザー向けフォールバック */
                 height: 100dvh;
             }
         </style>
@@ -151,7 +151,7 @@ import '@playcanvas/web-components';
 
 `<style>`ブロックの中で1つ触れておきたいルールがあります。`<pc-app>`は`<video>`要素と同じようにサイズが決まる、ページのCSSが制御するブロックレベルのボックスで、デフォルトではわずか300×150ピクセルです。上記の`pc-app`ルールはこれをビューポート全体に引き伸ばしています。通常のページレイアウトにシーンを埋め込みたい場合は、好きなサイズを指定してください。詳細は[サイズ指定](tags/pc-app.md#sizing)を参照してください。
 
-これを `index.html` として保存し、ブラウザで開いてください。すべてCDNから読み込まれるため、Webサーバーなしでファイルをディスクから直接開けます。下のライブプレビューと同じ、ライトが当たった球体が表示されるはずです。プレビューは同じシーンを実行していて、マークアップを編集すると再実行されます。
+これを `index.html` として保存し、ブラウザーで開いてください。すべてCDNから読み込まれるため、Webサーバーなしでファイルをディスクから直接開けます。下のライブプレビューと同じ、ライトが当たった球体が表示されるはずです。プレビューは同じシーンを実行していて、マークアップを編集すると再実行されます。
 
 ```html live-example
 <pc-app>
@@ -171,13 +171,13 @@ import '@playcanvas/web-components';
 
 :::note
 
-npmからインストールした場合は、インポートマップと `<script>` タグを上のnpmタブにある `/node_modules/...` のものに置き換えてください。バンドラーを使う場合は両方を削除し、エントリースクリプトからパッケージをインポートします。
+npmからインストールした場合は、インポートマップと `<script>` タグを上のnpmタブにある `/node_modules/...` のものに置き換えてください。バンドラーを使う場合は両方を削除し、エントリスクリプトからパッケージをインポートします。
 
 :::
 
-## エディタサポート {#editor-support}
+## エディターサポート {#editor-support}
 
-このパッケージは[Custom Elements Manifest](https://github.com/webcomponents/custom-elements-manifest)を同梱しており、エディタはこれを使ってHTMLの記述時にタグと属性の補完、有効な属性値、ホバードキュメントを提供します。エディタはこれらのファイルを `node_modules` から読み込むため、ページがCDNからライブラリを読み込む場合でも、npmパッケージをインストールしておいてください。
+このパッケージは[Custom Elements Manifest](https://github.com/webcomponents/custom-elements-manifest)を同梱しており、エディターはこれを使ってHTMLの記述時にタグと属性の補完、有効な属性値、ホバードキュメントを提供します。エディターはこれらのファイルを `node_modules` から読み込むため、ページがCDNからライブラリを読み込む場合でも、npmパッケージをインストールしておいてください。
 
 **VS Code** — ワークスペースの `.vscode/settings.json` に以下を追加します。
 

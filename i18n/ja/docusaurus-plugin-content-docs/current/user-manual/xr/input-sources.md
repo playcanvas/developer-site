@@ -101,9 +101,9 @@ app.xr.input.on('add', (inputSource) => {
 });
 ```
 
-入力ソースのハンドラーにはブラウザの[`XRInputSourceEvent`](https://developer.mozilla.org/docs/Web/API/XRInputSourceEvent)が渡され、`app.xr.input`のハンドラーには入力ソースの後にそれが渡されます。毎フレーム実行するコードのために、アクションが続いている間は入力ソースの`selecting`または`squeezing`プロパティが`true`になります。
+入力ソースのハンドラーにはブラウザーの[`XRInputSourceEvent`](https://developer.mozilla.org/docs/Web/API/XRInputSourceEvent)が渡され、`app.xr.input`のハンドラーには入力ソースの後にそれが渡されます。毎フレーム実行するコードのために、アクションが続いている間は入力ソースの`selecting`または`squeezing`プロパティが`true`になります。
 
-手のピンチは、ブラウザがセレクトとして報告します。スクイーズはエンジンが追加するもので、4本の指が曲がって握りこぶしになると、エンジンがその手のスクイーズのイベントを発火します。
+手のピンチは、ブラウザーがセレクトとして報告します。スクイーズはエンジンが追加するもので、4本の指が曲がって握りこぶしになると、エンジンがその手のスクイーズのイベントを発火します。
 
 ## 利き手 {#handedness}
 
@@ -137,6 +137,6 @@ app.xr.input.on('add', (inputSource) => {
 ## 関連情報 {#see-also}
 
 - [コントローラー](/user-manual/xr/controllers/) - グリップポーズ、モデル、ボタン、サムスティック、ハプティクス
-- [ハンドトラッキング](/user-manual/xr/hand-tracking/) - トラッキングされた手のジョイントとジェスチャー
+- [ハンドトラッキング](/user-manual/xr/hand-tracking/) - トラッキングされた手のジョイントとジェスチャ
 - [ポインティングとグラブ](/user-manual/xr/pointing-and-grabbing/) - オブジェクトを指して選ぶ、つかむ、投げる操作
 - [XrInputSource](https://api.playcanvas.com/engine/classes/XrInputSource.html)と[XrInput](https://api.playcanvas.com/engine/classes/XrInput.html) - APIリファレンス

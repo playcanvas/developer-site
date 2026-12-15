@@ -189,6 +189,6 @@ this.entity.button.on('click', (event) => {
 
 `mouseenter` と `mouseleave` など、他のリッスンできるイベントもあります。完全なリストは[APIドキュメント](https://api.playcanvas.com/engine/classes/ButtonComponent.html#event:click)にあります。
 
-これらのイベントは、ElementコンポーネントでUse Inputが有効になっている場合にのみ発生するため、インスペクタでそれがチェックされていることを確認してください。
+これらのイベントは、ElementコンポーネントでUse Inputが有効になっている場合にのみ発生するため、インスペクターでそれがチェックされていることを確認してください。
 
 <img loading="lazy" src="/img/tutorials/ui/buttons/use-input-element.webp" width="300" />

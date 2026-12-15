@@ -33,7 +33,7 @@ const texture = new Texture(app.graphicsDevice, {
 });
 ```
 
-他の種類のテクスチャも同じコンストラクタを使用し、オプションで種類を選択します。
+他の種類のテクスチャも同じコンストラクターを使用し、オプションで種類を選択します。
 
 ```javascript
 // 128x128の面を6つ持つキューブマップ
@@ -55,7 +55,7 @@ const volume = new Texture(app.graphicsDevice, { width: 64, height: 64, depth: 3
 - **HDRフォーマット** - 0から1の範囲外の値のための、半精度浮動小数点（`PIXELFORMAT_RGBA16F`）、単精度浮動小数点（`PIXELFORMAT_RGBA32F`）、小さい浮動小数点（`PIXELFORMAT_RG11B10F`）、およびコンパクトな共有指数の `PIXELFORMAT_RGB9E5` です。[HDRレンダリング](./linear-workflow/hdr-rendering.md)を参照してください。
 - **整数フォーマット** - 例えば `PIXELFORMAT_R8U` や `PIXELFORMAT_RGBA32U` で、整数値を保持します。フィルタリングはできず、シェーダーではテクセル座標で読み取ります。
 - **圧縮フォーマット** - DXT、ETC、PVRTC、ASTCなどのファミリーで、使用するメモリが大幅に少なくなります。通常はテクスチャアセットから生成されます。[テクスチャ圧縮](../optimization/texture-compression.md)を参照してください。
-- **深度フォーマット** - `PIXELFORMAT_DEPTH`、`PIXELFORMAT_DEPTH16`、`PIXELFORMAT_DEPTHSTENCIL` で、レンダーターゲットの深度バッファとして使用します。
+- **深度フォーマット** - `PIXELFORMAT_DEPTH`、`PIXELFORMAT_DEPTH16`、`PIXELFORMAT_DEPTHSTENCIL` で、レンダーターゲットの深度バッファーとして使用します。
 
 すべてのフォーマットにレンダリングできるわけではありません。レンダーターゲットのページの[フォーマットの選択](./advanced-rendering/render-targets.md#choosing-a-format)を参照してください。
 
@@ -63,7 +63,7 @@ const volume = new Texture(app.graphicsDevice, { width: 64, height: 64, depth: 3
 
 データはテクスチャの作成時に `levels` オプションで指定できます。このオプションは、最上位レベルから順に各ミップレベルのデータを保持します。
 
-- **2Dテクスチャ** - 各レベルは型付き配列、または画像、キャンバス、ImageBitmap、ビデオなどのブラウザの画像ソースです。
+- **2Dテクスチャ** - 各レベルは型付き配列、または画像、キャンバス、ImageBitmap、ビデオなどのブラウザーの画像ソースです。
 - **キューブマップ** - 各レベルは6つの面の配列で、順序は +X、-X、+Y、-Y、+Z、-Z です。
 - **テクスチャ配列** - 各レベルは、レイヤーごとのエントリを持つ配列です。
 - **ボリュームテクスチャ** - 各レベルは、すべての深度スライスを順に保持する1つの型付き配列です。
@@ -85,7 +85,7 @@ const volume = new Texture(app.graphicsDevice, {
 データは後から更新することもできます。
 
 - [`lock`](https://api.playcanvas.com/engine/classes/Texture.html#lock) は、書き込むためのミップレベル（またはキューブマップの面）の型付き配列を返し、[`unlock`](https://api.playcanvas.com/engine/classes/Texture.html#unlock) がそれをアップロードします。ボリュームテクスチャの場合、型付き配列はミップレベルのすべての深度スライスを保持します。
-- [`setSource`](https://api.playcanvas.com/engine/classes/Texture.html#setsource) は、キャンバスやビデオなどのブラウザの画像ソースを設定します。
+- [`setSource`](https://api.playcanvas.com/engine/classes/Texture.html#setsource) は、キャンバスやビデオなどのブラウザーの画像ソースを設定します。
 
 ```javascript
 const pixels = texture.lock();

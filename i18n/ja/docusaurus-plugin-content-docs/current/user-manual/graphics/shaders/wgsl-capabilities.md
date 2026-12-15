@@ -3,7 +3,7 @@ title: WGSL ケイパビリティ
 description: "デバイス依存の任意の WGSL 機能：半精度型と WGSL 言語拡張、およびそれらの CAPS_* 定義。"
 ---
 
-このページでは、デバイスのサポートに依存する任意の WGSL 機能について説明します。エンジンは各ケイパビリティを `device.supports*` フラグと対応する `CAPS_*` プリプロセッサ定義で公開し、必要に応じて `enable …;` / `requires …;` ディレクティブを生成される WGSL に注入します。これらの機能は頂点・フラグメント・コンピュートシェーダーにわたって利用できます。
+このページでは、デバイスのサポートに依存する任意の WGSL 機能について説明します。エンジンは各ケイパビリティを `device.supports*` フラグと対応する `CAPS_*` プリプロセッサー定義で公開し、必要に応じて `enable …;` / `requires …;` ディレクティブを生成される WGSL に注入します。これらの機能は頂点・フラグメント・コンピュートシェーダーにわたって利用できます。
 
 ### 半精度型 {#half-precision-types}
 
@@ -43,15 +43,15 @@ output.color = vec4f(vec3f(result), 1.0);
 
 :::note
 
-`device.supportsShaderF16`がtrueの場合、エンジンは自動的に`enable f16;`ディレクティブを追加し、条件付きコンパイル用に`CAPS_SHADER_F16`を定義します。WGSLではf16とf32間の明示的な型変換が必要です。精度間の変換には`half3(vec3fValue)`や`vec3f(half3Value)`などのコンストラクタを使用してください。
+`device.supportsShaderF16`がtrueの場合、エンジンは自動的に`enable f16;`ディレクティブを追加し、条件付きコンパイル用に`CAPS_SHADER_F16`を定義します。WGSLではf16とf32間の明示的な型変換が必要です。精度間の変換には`half3(vec3fValue)`や`vec3f(half3Value)`などのコンストラクターを使用してください。
 
 :::
 
-### 診断フィルタ {#diagnostic-filters}
+### 診断フィルター {#diagnostic-filters}
 
-任意の WGSL ディレクティブがすべてデバイス依存というわけではありません。診断フィルタは拡張ではなく WGSL のコア機能であるため、`device.supports*` フラグや `CAPS_*` 定義は存在せず、エンジンもこれを一切注入しません。その結果、`derivative_uniformity` ルールは生成されるすべてのシェーダーで既定の深刻度 `error` のままになります。
+任意の WGSL ディレクティブがすべてデバイス依存というわけではありません。診断フィルターは拡張ではなく WGSL のコア機能であるため、`device.supports*` フラグや `CAPS_*` 定義は存在せず、エンジンもこれを一切注入しません。その結果、`derivative_uniformity` ルールは生成されるすべてのシェーダーで既定の深刻度 `error` のままになります。
 
-このルールは、一様な制御フローで実行されることをコンパイラが証明できない `dpdx` / `dpdy` / `fwidth`、`textureSample`、`textureSampleBias`、`textureSampleCompare` の呼び出しを拒否します。モジュールスコープのディレクティブでこれを緩められます。
+このルールは、一様な制御フローで実行されることをコンパイラーが証明できない `dpdx` / `dpdy` / `fwidth`、`textureSample`、`textureSampleBias`、`textureSampleCompare` の呼び出しを拒否します。モジュールスコープのディレクティブでこれを緩められます。
 
 ```wgsl
 diagnostic(off, derivative_uniformity);
@@ -59,11 +59,11 @@ diagnostic(off, derivative_uniformity);
 
 :::warning
 
-ブラウザのサポート状況は不均一です。上記のモジュールスコープのディレクティブはどの環境でも解析されますが、`@diagnostic(…)` の属性形式は Safari（関数スコープと文スコープ）および Firefox（文スコープ）でシェーダー作成エラーになるため、出荷するコードでは使用できません。また、現時点でこのルールを実際に強制しているのは Chrome だけです。
+ブラウザーのサポート状況は不均一です。上記のモジュールスコープのディレクティブはどの環境でも解析されますが、`@diagnostic(…)` の属性形式は Safari（関数スコープと文スコープ）および Firefox（文スコープ）でシェーダー作成エラーになるため、出荷するコードでは使用できません。また、現時点でこのルールを実際に強制しているのは Chrome だけです。
 
 :::
 
-抑制された微分は正しい値ではなく不定値を返すため、これは最後の手段です。推奨される修正方法とブラウザのサポート状況の一覧は [微分と一様な制御フロー](/user-manual/graphics/shaders/wgsl-specifics#derivatives-and-uniform-control-flow) を参照してください。
+抑制された微分は正しい値ではなく不定値を返すため、これは最後の手段です。推奨される修正方法とブラウザーのサポート状況の一覧は [微分と一様な制御フロー](/user-manual/graphics/shaders/wgsl-specifics#derivatives-and-uniform-control-flow) を参照してください。
 
 ### WGSL 言語拡張 {#wgsl-language-extensions}
 
@@ -71,62 +71,62 @@ diagnostic(off, derivative_uniformity);
 
 - **`device.supportsShaderF16`**
   - **エンジンが注入:** `enable f16;`
-  - **プリプロセッサ定義:** `CAPS_SHADER_F16`
+  - **プリプロセッサー定義:** `CAPS_SHADER_F16`
   - **シェーダー段階:** 頂点、フラグメント、コンピュート
   - **説明:** 本ページの [半精度型](#half-precision-types) および、エンジンが付与する `half` / `half2` などのエイリアス
 - **`device.supportsPrimitiveIndex`**
   - **エンジンが注入:** `enable primitive_index;`
-  - **プリプロセッサ定義:** `CAPS_PRIMITIVE_INDEX`
+  - **プリプロセッサー定義:** `CAPS_PRIMITIVE_INDEX`
   - **シェーダー段階:** フラグメント
   - **説明:** 簡略 API では、対応端末向けに `FragmentInput` の `primitiveIndex` およびグローバル `pcPrimitiveIndex`
 - **`device.supportsDualSourceBlending`**
   - **エンジンが注入:** ブレンドステートが 2 つ目のソースを参照する係数を使用するフラグメントシェーダーバリアントに `enable dual_source_blending;`
-  - **プリプロセッサ定義:** `CAPS_DUAL_SOURCE_BLENDING`
+  - **プリプロセッサー定義:** `CAPS_DUAL_SOURCE_BLENDING`
   - **シェーダー段階:** フラグメント
   - **説明:** ブレンド係数として使用できる 2 つ目のフラグメント出力を提供します。詳細は [デュアルソースブレンディング](/user-manual/graphics/advanced-rendering/dual-source-blending) を参照してください
 - **`device.supportsSubgroups`**
   - **エンジンが注入:** `enable subgroups;`
-  - **プリプロセッサ定義:** `CAPS_SUBGROUPS`
+  - **プリプロセッサー定義:** `CAPS_SUBGROUPS`
   - **シェーダー段階:** フラグメントとコンピュート
   - **説明:** サブグループ組み込み（`subgroupBroadcast` 等）。`device.supportsSubgroupUniformity` 専用の `requires` / `enable` は追加されず、subgroups 機能と合わせて扱う
 - **`device.supportsSubgroupSizeControl`**
   - **エンジンが注入:** *なし* — `enable subgroups;` は `device.supportsSubgroups` のとき既に付与されます（本機能はこれに依存）。`@subgroup_size` を使う場合は `enable subgroup_size_control;` を自前の WGSL に記述してください
-  - **プリプロセッサ定義:** `CAPS_SUBGROUP_SIZE_CONTROL`
+  - **プリプロセッサー定義:** `CAPS_SUBGROUP_SIZE_CONTROL`
   - **シェーダー段階:** コンピュート
-  - **説明:** `@subgroup_size(N)` 属性でコンピュートのエントリポイントをサブグループサイズに固定します。`N` は `device.minSubgroupSize`…`device.maxSubgroupSize` の範囲内（いずれも読み取り専用）の2のべき乗です。指定しない場合はドライバがサイズを選び、事前には分かりません。エンジンは能力の宣言のみで、`enable` は筆者が書く想定です。解説: [WebGPU 151-152](https://developer.chrome.com/blog/new-in-webgpu-151-152#subgroup-size)
+  - **説明:** `@subgroup_size(N)` 属性でコンピュートのエントリポイントをサブグループサイズに固定します。`N` は `device.minSubgroupSize`…`device.maxSubgroupSize` の範囲内（いずれも読み取り専用）の2のべき乗です。指定しない場合はドライバーがサイズを選び、事前には分かりません。エンジンは能力の宣言のみで、`enable` は筆者が書く想定です。解説: [WebGPU 151-152](https://developer.chrome.com/blog/new-in-webgpu-151-152#subgroup-size)
 - **`device.supportsSubgroupId`**
   - **エンジンが注入:** `requires subgroup_id;`
-  - **プリプロセッサ定義:** `CAPS_SUBGROUP_ID`
+  - **プリプロセッサー定義:** `CAPS_SUBGROUP_ID`
   - **シェーダー段階:** その `Shader` 定義に応じ、エンジンが WGSL へコンパイルする段階（使用する各段階向けのモジュール）
   - **説明:** ワークグループ内の `subgroup_id` / `num_subgroups` 組み込み
 - **`device.supportsLinearIndexing`**
   - **エンジンが注入:** `requires linear_indexing;`（**コンピュート** エントリのモジュールのみ。頂点・フラグメントには入れない）
-  - **プリプロセッサ定義:** `CAPS_LINEAR_INDEXING`
+  - **プリプロセッサー定義:** `CAPS_LINEAR_INDEXING`
   - **シェーダー段階:** コンピュート
   - **説明:** `global_invocation_index` / `workgroup_index`。解説: [WebGPU 147-148](https://developer.chrome.com/blog/new-in-webgpu-147-148#wgsl_linear_indexing_extension)
 - **`device.supportsStorageTextureRead`**
   - **エンジンが注入:** *なし* — ストレージテクスチャを読む場合は、WGSL 内に `requires readonly_and_readwrite_storage_textures;` を自前で記述
-  - **プリプロセッサ定義:** `CAPS_STORAGE_TEXTURE_READ`（デバイスがストレージテクスチャの読み取りに対応しているときに有効。コードパス分岐用）
+  - **プリプロセッサー定義:** `CAPS_STORAGE_TEXTURE_READ`（デバイスがストレージテクスチャの読み取りに対応しているときに有効。コードパス分岐用）
   - **シェーダー段階:** 機能を使う場合にコンピュート
   - **説明:** エンジンは能力の宣言のみ。`requires` は必ず筆者が書く想定
 - **`device.supportsUnrestrictedPointerParameters`**
   - **エンジンが注入:** `requires unrestricted_pointer_parameters;`
-  - **プリプロセッサ定義:** `CAPS_UNRESTRICTED_POINTER_PARAMETERS`
+  - **プリプロセッサー定義:** `CAPS_UNRESTRICTED_POINTER_PARAMETERS`
   - **シェーダー段階:** 頂点・フラグメント・コンピュート
-  - **説明:** `storage`・`uniform`・`workgroup` アドレス空間のポインタを関数の引数として渡せるようにします
+  - **説明:** `storage`・`uniform`・`workgroup` アドレス空間のポインターを関数の引数として渡せるようにします
 - **`device.supportsPointerCompositeAccess`**
   - **エンジンが注入:** `requires pointer_composite_access;`
-  - **プリプロセッサ定義:** `CAPS_POINTER_COMPOSITE_ACCESS`
+  - **プリプロセッサー定義:** `CAPS_POINTER_COMPOSITE_ACCESS`
   - **シェーダー段階:** 頂点・フラグメント・コンピュート
-  - **説明:** 複合型へのポインタのデリファレンスの糖衣構文。`(*p).field` や `(*p)[i]` の代わりに `p.field` や `p[i]` と書けます
+  - **説明:** 複合型へのポインターのデリファレンスの糖衣構文。`(*p).field` や `(*p)[i]` の代わりに `p.field` や `p[i]` と書けます
 - **`device.supportsPacked4x8IntegerDotProduct`**
   - **エンジンが注入:** `requires packed_4x8_integer_dot_product;`
-  - **プリプロセッサ定義:** `CAPS_PACKED_4X8_INTEGER_DOT_PRODUCT`
+  - **プリプロセッサー定義:** `CAPS_PACKED_4X8_INTEGER_DOT_PRODUCT`
   - **シェーダー段階:** 頂点・フラグメント・コンピュート
   - **説明:** 8ビットパック整数の内積向け DP4a 系の組み込み関数（`dot4U8Packed`、`dot4I8Packed`、および `pack4x{I,U}8`、`pack4x{I,U}8Clamp`、`unpack4x{I,U}8` ヘルパー）を公開します。量子化推論や整数中心のコンピュートに有用
 - **`device.supportsTextureAndSamplerLet`**
   - **エンジンが注入:** `requires texture_and_sampler_let;`
-  - **プリプロセッサ定義:** `CAPS_TEXTURE_AND_SAMPLER_LET`
+  - **プリプロセッサー定義:** `CAPS_TEXTURE_AND_SAMPLER_LET`
   - **シェーダー段階:** 頂点・フラグメント・コンピュート
   - **説明:** テクスチャ・サンプラー変数を `let` バインディングに代入できるようにします（バインドレス的な間接参照パターンへの準備）
 
@@ -150,7 +150,7 @@ fn main(
 }
 ```
 
-使用例（コンピュート）— `CAPS_SUBGROUP_SIZE_CONTROL` があるときはサブグループサイズを固定し、なければドライバに選ばせます。
+使用例（コンピュート）— `CAPS_SUBGROUP_SIZE_CONTROL` があるときはサブグループサイズを固定し、なければドライバーに選ばせます。
 
 ```wgsl
 #ifdef CAPS_SUBGROUP_SIZE_CONTROL

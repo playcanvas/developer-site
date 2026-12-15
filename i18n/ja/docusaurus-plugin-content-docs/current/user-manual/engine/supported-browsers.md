@@ -1,11 +1,11 @@
 ---
-title: サポートされているブラウザ
-description: PlayCanvasに必要な最小ブラウザバージョン。Chrome、Safari、Firefox、Edge、Opera、およびWebGL 2.0とWebGPUのサポートについて説明します。
+title: サポートされているブラウザー
+description: PlayCanvasに必要な最小ブラウザーバージョン。Chrome、Safari、Firefox、Edge、Opera、およびWebGL 2.0とWebGPUのサポートについて説明します。
 ---
 
-PlayCanvas Engineは、[WebGL 2.0](https://en.wikipedia.org/wiki/WebGL#WebGL_2)と、[ビルドターゲット](#build-target)で説明するJavaScriptの機能をサポートするブラウザが必要です。最小ブラウザバージョンは以下の通りです:
+PlayCanvas Engineは、[WebGL 2.0](https://en.wikipedia.org/wiki/WebGL#WebGL_2)と、[ビルドターゲット](#build-target)で説明するJavaScriptの機能をサポートするブラウザーが必要です。最小ブラウザーバージョンは以下の通りです:
 
-| ブラウザ                                    | バージョン | Win | macOS | Linux | Chrome OS | Android | iOS |
+| ブラウザー                                    | バージョン | Win | macOS | Linux | Chrome OS | Android | iOS |
 | ------------------------------------------- | ---------- | --- | ----- | ----- | --------- | ------- | --- |
 | [Chrome](https://www.google.com/chrome/)    | 80+        | ✔️  | ✔️    | ✔️    | ✔️        | ✔️      | ✔️  |
 | [Safari](https://www.apple.com/safari/)     | 15+        |     | ✔️    |       |           |         | ✔️  |
@@ -13,11 +13,11 @@ PlayCanvas Engineは、[WebGL 2.0](https://en.wikipedia.org/wiki/WebGL#WebGL_2)�
 | [Edge](https://www.microsoft.com/edge)      | 80+        | ✔️  | ✔️    | ✔️    |           | ✔️      | ✔️  |
 | [Opera](https://www.opera.com/)             | 67+        | ✔️  | ✔️    | ✔️    |           | ✔️      |     |
 
-iOSとiPadOSでは、Chrome、Firefox、EdgeもSafariと同じブラウザエンジンであるWebKit上に構築されているため、iOSまたはiPadOS 15以降が必要です。Opera for Androidはデスクトップ版Operaとは別のバージョン番号を使用しており、バージョン57以降が必要です。
+iOSとiPadOSでは、Chrome、Firefox、EdgeもSafariと同じブラウザーエンジンであるWebKit上に構築されているため、iOSまたはiPadOS 15以降が必要です。Opera for Androidはデスクトップ版Operaとは別のバージョン番号を使用しており、バージョン57以降が必要です。
 
 :::tip
 
-最高のパフォーマンスと[WebGPU](#webgpu)などの新機能へのアクセスのために、最新のブラウザを使用することをお勧めします。
+最高のパフォーマンスと[WebGPU](#webgpu)などの新機能へのアクセスのために、最新のブラウザーを使用することをお勧めします。
 
 :::
 
@@ -33,10 +33,10 @@ EngineはデフォルトでWebGL 2.0を使用してレンダリングします�
 
 WebGPUのサポートは現在も拡大しているため、最新の対応状況は[Can I use](https://caniuse.com/webgpu)で確認してください。
 
-## ブラウザサポートの確認 {#checking-browser-support}
+## ブラウザーサポートの確認 {#checking-browser-support}
 
-お使いのブラウザがWebGL 2.0をサポートしているか確認するには、[webglreport.com](https://webglreport.com/?v=2)にアクセスしてください。WebGPUについては、[webgpureport.org](https://webgpureport.org/)で確認できます。🎉
+お使いのブラウザーがWebGL 2.0をサポートしているか確認するには、[webglreport.com](https://webglreport.com/?v=2)にアクセスしてください。WebGPUについては、[webgpureport.org](https://webgpureport.org/)で確認できます。🎉
 
 ## ビルドターゲット {#build-target}
 
-PlayCanvas EngineはES2020 JavaScriptをターゲットとしてビルドされており、リリース版とプロファイラー版のESモジュールビルドではES2022のクラスフィールドも使用しています。上記のChrome、Edge、Firefox、Operaの最小バージョンは、WebGL 2.0ではなく、これらの言語機能によって決まります。これより古いバージョンのブラウザは、WebGL 2.0をサポートしていてもEngineを実行できません。
+PlayCanvas EngineはES2020 JavaScriptをターゲットとしてビルドされており、リリース版とプロファイラー版のESモジュールビルドではES2022のクラスフィールドも使用しています。上記のChrome、Edge、Firefox、Operaの最小バージョンは、WebGL 2.0ではなく、これらの言語機能によって決まります。これより古いバージョンのブラウザーは、WebGL 2.0をサポートしていてもEngineを実行できません。

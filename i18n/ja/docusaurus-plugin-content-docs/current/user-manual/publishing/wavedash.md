@@ -6,7 +6,7 @@ description: Editor、Engine、React、Web Componentsのプロジェクトから
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-[Wavedash](https://wavedash.com)は、ブラウザゲームを公開するためのプラットフォームです。ゲームをホストし、そのSDKでプレイヤーアカウント、実績、リーダーボード、クラウドセーブ、マルチプレイヤーロビーなどの機能を追加できます。
+[Wavedash](https://wavedash.com)は、ブラウザーゲームを公開するためのプラットフォームです。ゲームをホストし、そのSDKでプレイヤーアカウント、実績、リーダーボード、クラウドセーブ、マルチプレイヤーロビーなどの機能を追加できます。
 
 このページでは、Editor、Engine、React、Web Componentsで作成したプロジェクトを扱います。Wavedash自身の[PlayCanvasガイド](https://docs.wavedash.com/engines/playcanvas)では、Viteでビルドする Engine のプロジェクトを説明しています。
 
@@ -205,7 +205,7 @@ Developer Portalの**Builds**タブで**Publish**をクリックして公開す�
 
 ## 他のサーバーからのファイルの読み込み
 
-Wavedashはゲームを[クロスオリジン分離](https://docs.wavedash.com/platform/cross-origin-isolation)された状態で配信します。アップロードフォルダーの中身はそのまま動作します。ゲームが他のサーバーからもファイルを読み込む場合、そのサーバーは`Cross-Origin-Resource-Policy: cross-origin`と`Access-Control-Allow-Origin: *`のヘッダーを送る必要があり、送らないとブラウザがリクエストをブロックします。これはCDN、外部スクリプトやインポートマップのエントリ、ゲームが呼び出すAPIに当てはまります。Web Componentsの[開始](/user-manual/web-components/getting-started/)ページで使っているjsDelivrは、すでに両方のヘッダーを送っています。
+Wavedashはゲームを[クロスオリジン分離](https://docs.wavedash.com/platform/cross-origin-isolation)された状態で配信します。アップロードフォルダーの中身はそのまま動作します。ゲームが他のサーバーからもファイルを読み込む場合、そのサーバーは`Cross-Origin-Resource-Policy: cross-origin`と`Access-Control-Allow-Origin: *`のヘッダーを送る必要があり、送らないとブラウザーがリクエストをブロックします。これはCDN、外部スクリプトやインポートマップのエントリ、ゲームが呼び出すAPIに当てはまります。Web Componentsの[開始](/user-manual/web-components/getting-started/)ページで使っているjsDelivrは、すでに両方のヘッダーを送っています。
 
 ## SDKの機能（オプション）
 

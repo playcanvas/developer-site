@@ -2,7 +2,7 @@
 title: 'シンプルなシェイプレイキャスティング'
 tags: [input, physics, raycast]
 thumb: /img/tutorials/simple-shape-raycasting/thumbnail.webp
-description: カメラからポインタへ物理レイを飛ばし、カーソル下にある Entity やシェイプを検出します。
+description: カメラからポインターへ物理レイを飛ばし、カーソル下にある Entity やシェイプを検出します。
 ---
 
 import Link from '@docusaurus/Link';

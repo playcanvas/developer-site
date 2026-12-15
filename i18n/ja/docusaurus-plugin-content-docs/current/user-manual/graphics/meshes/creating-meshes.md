@@ -1,13 +1,13 @@
 ---
 title: メッシュの作成
-description: ジオメトリクラスや独自の頂点データからコードでメッシュを構築し、毎フレーム更新し、頂点バッファを直接扱います。
+description: ジオメトリクラスや独自の頂点データからコードでメッシュを構築し、毎フレーム更新し、頂点バッファーを直接扱います。
 ---
 
 [`Mesh`](https://api.playcanvas.com/engine/classes/Mesh.html)は、コードで次の3つの方法により作成できます。簡単なものから順に、より柔軟になります。
 
 1. `SphereGeometry`など、一般的な形状を生成する[ジオメトリクラス](#geometry-classes)から作成する。
 2. 位置、法線、テクスチャ座標など、自分で用意した[頂点データ](#setting-vertex-data)から作成する。
-3. 自分で作成した[頂点バッファとインデックスバッファ](#vertex-and-index-buffers)から作成する。
+3. 自分で作成した[頂点バッファーとインデックスバッファー](#vertex-and-index-buffers)から作成する。
 
 メッシュを描画するには、[メッシュインスタンス](mesh-instances.md#rendering-a-mesh-instance)で説明しているように、メッシュインスタンスを作成し、Renderコンポーネントに渡すか、レイヤーに追加します。
 
@@ -39,7 +39,7 @@ const mesh = Mesh.fromGeometry(app.graphicsDevice, new SphereGeometry({
 
 いずれも位置、法線、テクスチャ座標、インデックスを生成します。ほとんどのクラスは`calculateTangents: true`も受け付け、マテリアルの[法線マップ](../physical-rendering/physical-materials.md)に必要なタンジェントを追加します。
 
-[`Geometry`](https://api.playcanvas.com/engine/classes/Geometry.html)は配列を格納するだけのコンテナなので、メッシュを作成する前にデータを変更できます。次の例では、分割した平面を波打つ地形に変形し、法線を再計算します。
+[`Geometry`](https://api.playcanvas.com/engine/classes/Geometry.html)は配列を格納するだけのコンテナーなので、メッシュを作成する前にデータを変更できます。次の例では、分割した平面を波打つ地形に変形し、法線を再計算します。
 
 ```javascript
 import { Mesh, PlaneGeometry, Vec2 } from 'playcanvas';
@@ -63,7 +63,7 @@ const mesh = Mesh.fromGeometry(app.graphicsDevice, geometry);
 
 ## 頂点データの設定 {#setting-vertex-data}
 
-独自のデータからメッシュを構築するには、新しいメッシュに各頂点ストリームを設定し、[`update()`](https://api.playcanvas.com/engine/classes/Mesh.html#update)を呼び出します。`update()`は頂点バッファとインデックスバッファを作成し、データをアップロードします。次のメッシュは、テクスチャ座標を持つ1枚の四角形です。
+独自のデータからメッシュを構築するには、新しいメッシュに各頂点ストリームを設定し、[`update()`](https://api.playcanvas.com/engine/classes/Mesh.html#update)を呼び出します。`update()`は頂点バッファーとインデックスバッファーを作成し、データをアップロードします。次のメッシュは、テクスチャ座標を持つ1枚の四角形です。
 
 ```javascript
 import { Mesh, calculateNormals } from 'playcanvas';
@@ -163,12 +163,12 @@ app.on('update', (dt) => {
 メッシュを更新するときは、次の点に注意してください。
 
 - **メッシュインスタンスを作成する前に、すべての頂点ストリームを設定します。** メッシュインスタンスは、メッシュが割り当てられたときにそのメッシュが持つ頂点ストリームに合わせてシェーダーを設定するため、先に`update()`を呼び出してください。後からストリームを変更する方法は、[頂点フォーマットの変更](#changing-the-vertex-format)を参照してください。
-- **大きくなるメッシュには領域を確保します。** 更新に必要な頂点数やインデックス数がバッファの容量を超えると、新しいサイズでバッファが作り直されます。新しいバッファには前回の`update()`以降に設定した頂点ストリームしか含まれないため、その更新ではすべてのストリームを設定してください。これを避けるには、データを設定する前に`mesh.clear(false, false, maxVertices, maxIndices)`のように最大数を[`clear()`](https://api.playcanvas.com/engine/classes/Mesh.html#clear)に渡し、最大サイズの領域を確保します。最初の2つの引数は、バッファの使用方法に関する省略可能なヒントです。
+- **大きくなるメッシュには領域を確保します。** 更新に必要な頂点数やインデックス数がバッファーの容量を超えると、新しいサイズでバッファーが作り直されます。新しいバッファーには前回の`update()`以降に設定した頂点ストリームしか含まれないため、その更新ではすべてのストリームを設定してください。これを避けるには、データを設定する前に`mesh.clear(false, false, maxVertices, maxIndices)`のように最大数を[`clear()`](https://api.playcanvas.com/engine/classes/Mesh.html#clear)に渡し、最大サイズの領域を確保します。最初の2つの引数は、バッファーの使用方法に関する省略可能なヒントです。
 - **バウンディングボックスの更新にはコストがかかります。** 毎フレーム変化する大きなメッシュでは、[バウンディングボックス](#bounding-box)で説明しているように、すべての姿勢を含むバウンディングボックスを設定することを検討してください。
 
 ### 頂点フォーマットの変更 {#changing-the-vertex-format}
 
-頂点カラーやテクスチャ座標セットの追加など、メッシュが持つ頂点ストリームを変更するには、`clear()`を呼び出します。`clear()`は頂点フォーマットを破棄し、次の`update()`は設定したデータから新しい頂点バッファとインデックスバッファを作成します。そのため、すべてのストリームとインデックスを設定し直してください。メッシュインスタンスは、メッシュが割り当てられたときにその頂点ストリームに合わせてシェーダーを設定するため、すでに設定されていても、メッシュを各メッシュインスタンスにもう一度割り当ててください。エンジンのデバッグビルドは、割り当て後にメッシュの頂点ストリームが変わったメッシュインスタンスについて警告します。
+頂点カラーやテクスチャ座標セットの追加など、メッシュが持つ頂点ストリームを変更するには、`clear()`を呼び出します。`clear()`は頂点フォーマットを破棄し、次の`update()`は設定したデータから新しい頂点バッファーとインデックスバッファーを作成します。そのため、すべてのストリームとインデックスを設定し直してください。メッシュインスタンスは、メッシュが割り当てられたときにその頂点ストリームに合わせてシェーダーを設定するため、すでに設定されていても、メッシュを各メッシュインスタンスにもう一度割り当ててください。エンジンのデバッグビルドは、割り当て後にメッシュの頂点ストリームが変わったメッシュインスタンスについて警告します。
 
 ```javascript
 mesh.clear();
@@ -203,7 +203,7 @@ mesh.update();
 
 <EngineExample id="graphics/mesh-deformation" title="Mesh Deformation" />
 
-## 頂点バッファとインデックスバッファ {#vertex-and-index-buffers}
+## 頂点バッファーとインデックスバッファー {#vertex-and-index-buffers}
 
 頂点レイアウトを完全に制御するには、[`VertexBuffer`](https://api.playcanvas.com/engine/classes/VertexBuffer.html)と[`IndexBuffer`](https://api.playcanvas.com/engine/classes/IndexBuffer.html)を自分で作成してメッシュに割り当てます。これにより、バイナリファイルのインターリーブされたデータなど、最終的なレイアウトのデータを頂点ストリームごとにコピーせずにアップロードできます。
 
@@ -256,6 +256,6 @@ mesh.primitive[0] = {
 mesh.aabb = new BoundingBox(new Vec3(0, 0.75, 0), new Vec3(1, 0.75, 0));
 ```
 
-バッファを自分で割り当てる場合は`update()`を使わないため、描画内容を記述する[プリミティブ](https://api.playcanvas.com/engine/classes/Mesh.html#primitive)とバウンディングボックスも設定してください。インデックス付きのメッシュでは、インデックスバッファを`mesh.indexBuffer[0]`に割り当て、`indexed`を`true`にします。メッシュを破棄すると、割り当てたバッファも破棄されます。
+バッファーを自分で割り当てる場合は`update()`を使わないため、描画内容を記述する[プリミティブ](https://api.playcanvas.com/engine/classes/Mesh.html#primitive)とバウンディングボックスも設定してください。インデックス付きのメッシュでは、インデックスバッファーを`mesh.indexBuffer[0]`に割り当て、`indexed`を`true`にします。メッシュを破棄すると、割り当てたバッファーも破棄されます。
 
-WebGPUでは、メッシュのバッファを[コンピュートシェーダー](../shaders/compute-shaders.md)から読み書きすることもできます。`new Mesh(device, { storageVertex: true, storageIndex: true })`でメッシュを作成するか、同じオプションを`Mesh.fromGeometry()`に渡してください。
+WebGPUでは、メッシュのバッファーを[コンピュートシェーダー](../shaders/compute-shaders.md)から読み書きすることもできます。`new Mesh(device, { storageVertex: true, storageIndex: true })`でメッシュを作成するか、同じオプションを`Mesh.fromGeometry()`に渡してください。

@@ -9,11 +9,11 @@ Animationアセットは、3Dモデルで単一のアニメーションを再生
 
 ## アニメーションプレビュー
 
-インスペクタには、テンプレートまたはModelアセットとともにアニメーションをプレビューするために使用できるビューアがあります。これは、異なるキャラクターリグに適用できる単一のアニメーションがある場合に便利です。
+インスペクターには、テンプレートまたはModelアセットとともにアニメーションをプレビューするために使用できるビューアーがあります。これは、異なるキャラクターリグに適用できる単一のアニメーションがある場合に便利です。
 
 <StepVideo src="/video/user-manual/editor/assets/inspectors/animation/inspector-preview.mp4" poster="/img/user-manual/editor/assets/inspectors/animation/inspector-preview.webp" label="Asset Inspector Preview" width={1449} height={911} />
 
-また、グラフで状態を選択すると、[Anim State Graph Editor](/user-manual/animation/state-graphs/)にもビューアがあります。選択すると、グラフを使用しているシーン内のすべてのエンティティが一覧表示され、プレビューのために選択できます。
+また、グラフで状態を選択すると、[Anim State Graph Editor](/user-manual/animation/state-graphs/)にもビューアーがあります。選択すると、グラフを使用しているシーン内のすべてのエンティティが一覧表示され、プレビューのために選択できます。
 
 <StepVideo src="/video/user-manual/editor/assets/inspectors/animation/anim-state-graph-preview.mp4" poster="/img/user-manual/editor/assets/inspectors/animation/anim-state-graph-preview.webp" label="Anim State Graph Preview" width={1449} height={911} />
 

@@ -23,7 +23,7 @@ description: "pc-asset要素のリファレンス: URLで読み込むアセッ�
 | `atlas` | [Asset ID](../attributes.md#asset-and-material-ids) | - | `sprite` アセットの場合: このスプライトが読み込む `textureatlas` `<pc-asset>` の `id`。アトラスはスプライトより前に宣言する必要があります |
 | `data` | String | - | インラインのJSONアセットデータ。テクスチャアトラス（フレーム定義）やスプライトで使用されます |
 | `encoding` | Enum | - | `texture` アセットの場合: 画像のピクセルが保持するパックHDRエンコーディング — `"rgbe"` \| `"rgbp"`。どのテクスチャオプションも設定していない箇所には、そのエンコーディングに必要なサンプリング設定も補います。[パックHDRテクスチャ](#packed-hdr-textures)を参照 |
-| `flip-y` | Boolean | `"false"` | `texture` および `textureatlas` アセットの場合: アップロード時に画像データを垂直方向に反転するかどうか。エンジンが画像を`ImageBitmap`にデコードする環境では効果がありません。`ImageBitmap`は反転されずにアップロードされるためで、WebGPUでは常に、WebGL 2ではSafari以外のすべてのブラウザが該当します |
+| `flip-y` | Boolean | `"false"` | `texture` および `textureatlas` アセットの場合: アップロード時に画像データを垂直方向に反転するかどうか。エンジンが画像を`ImageBitmap`にデコードする環境では効果がありません。`ImageBitmap`は反転されずにアップロードされるためで、WebGPUでは常に、WebGL 2ではSafari以外のすべてのブラウザーが該当します |
 | `frame-keys` | String | - | `sprite` アセットの場合: スプライトを構成するアトラスのフレームキーを、スペースまたはカンマ区切りで指定したリスト |
 | `id` | String | - | 他のタグがこのアセットを参照するために使用する一意の識別子 |
 | `lazy` | Boolean | `"false"` | プリロードをスキップするかどうか。lazyなアセットは、いずれかのタグが初めて`id`で参照したとき（または`lazy`が削除されたとき）に読み込まれるため、何かが使うまでダウンロードされません |
@@ -123,7 +123,7 @@ document.querySelector('pc-app').addEventListener('error', (event) => {
 <pc-app>
     <!-- スクリプトアセット: タイプは.mjs拡張子から推論されます -->
     <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/scripts/esm/camera-controls.mjs"></pc-asset>
-    <!-- コンテナアセット: タイプは.glb拡張子から推論されます -->
+    <!-- コンテナーアセット: タイプは.glb拡張子から推論されます -->
     <pc-asset src="https://developer.playcanvas.com/assets/playcanvas-cube.glb" id="cube"></pc-asset>
     <pc-scene>
         <pc-entity name="camera" position="0 0 3">
@@ -160,7 +160,7 @@ document.querySelector('pc-app').addEventListener('error', (event) => {
 
 ## 関連項目 {#see-also}
 
-* [`<pc-model>`](../pc-model) — コンテナアセットをインスタンス化します
+* [`<pc-model>`](../pc-model) — コンテナーアセットをインスタンス化します
 * [`<pc-material>`](../pc-material) — テクスチャアセットをマップとして受け取ります
 * [`<pc-sound-slot>`](../pc-sound-slot) — オーディオアセットを再生します
 * [`<pc-script-instance>`](../pc-script-instance) — アセットとして読み込んだスクリプトを実行します

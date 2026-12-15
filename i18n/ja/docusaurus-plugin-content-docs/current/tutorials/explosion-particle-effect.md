@@ -2,7 +2,7 @@
 title: '爆発パーティクルエフェクト'
 tags: [particles, camera]
 thumb: /img/tutorials/explosion-particle-effect/thumbnail.webp
-description: カメラシェイクとパーティクルエミッタを重ね、リアルタイムで爆発の衝撃と破片を表現します。
+description: カメラシェイクとパーティクルエミッターを重ね、リアルタイムで爆発の衝撃と破片を表現します。
 ---
 
 import Link from '@docusaurus/Link';

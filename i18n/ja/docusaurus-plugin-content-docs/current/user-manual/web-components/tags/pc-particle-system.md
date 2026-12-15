@@ -1,6 +1,6 @@
 ---
 title: <pc-particle-system>
-description: "pc-particle-system要素のリファレンス: エミッター、テクスチャ、ブレンディング、シミュレーションのパラメータを定義するJSONアセットからパーティクルを放出します。"
+description: "pc-particle-system要素のリファレンス: エミッター、テクスチャ、ブレンディング、シミュレーションのパラメーターを定義するJSONアセットからパーティクルを放出します。"
 ---
 
 `<pc-particle-system>`タグはエンティティにパーティクルシステムを追加します。雪、火花、煙のようなエフェクトのエミッターで、JSONアセットで設定します。

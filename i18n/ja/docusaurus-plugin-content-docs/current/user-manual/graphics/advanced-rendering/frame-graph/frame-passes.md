@@ -20,7 +20,7 @@ classDiagram
 | クラス | 用途 |
 | ----- | ---------- |
 | [`FramePass`](https://api.playcanvas.com/engine/classes/FramePass.html) | 基底クラス。物理パスを必要としない処理、または他のフレームパスのグループ。 |
-| [`RenderPass`](render-pass.md) | レンダーターゲット、またはバックバッファへのレンダリング。 |
+| [`RenderPass`](render-pass.md) | レンダーターゲット、またはバックバッファーへのレンダリング。 |
 | [`ComputePass`](compute-pass.md) | フレーム内の特定の位置でのコンピュートシェーダーのディスパッチ。 |
 
 `RenderPass` は論理レンダーパスで、そのドローコールを自身のレンダーターゲット用の物理レンダーパスに記録します。通常、エンジンは `RenderPass` ごとに物理レンダーパスを開始し、その後に終了します。連続する `RenderPass` オブジェクトが同じレンダーターゲットにレンダリングする場合は、代わりに単一の物理レンダーパスを共有します。[フレームグラフ](index.md#the-frame-graph)を参照してください。同様に、エンジンは `ComputePass` のディスパッチを物理コンピュートパスに記録します。
@@ -54,7 +54,7 @@ flowchart TB
 - [`before`](https://api.playcanvas.com/engine/classes/FramePass.html#before) と [`after`](https://api.playcanvas.com/engine/classes/FramePass.html#after) は、パスの処理の前後に実行されます。
 - [`execute`](https://api.playcanvas.com/engine/classes/FramePass.html#execute) は処理を記録します。`RenderPass` の場合、自身のレンダーターゲット用の物理レンダーパスの中で実行されます。
 
-[`onBefore`](https://api.playcanvas.com/engine/classes/FramePass.html#onbefore) と [`onAfter`](https://api.playcanvas.com/engine/classes/FramePass.html#onafter) コールバックを使うと、サブクラスを作成せずにパスにフックできます。パスの実行直前にパラメーターを設定したり、パスが書き込むバッファをクリアしたり、実行直後にパスが書き込んだ内容を読み戻したりできます。
+[`onBefore`](https://api.playcanvas.com/engine/classes/FramePass.html#onbefore) と [`onAfter`](https://api.playcanvas.com/engine/classes/FramePass.html#onafter) コールバックを使うと、サブクラスを作成せずにパスにフックできます。パスの実行直前にパラメーターを設定したり、パスが書き込むバッファーをクリアしたり、実行直後にパスが書き込んだ内容を読み戻したりできます。
 
 ```javascript
 pass.onBefore = () => {

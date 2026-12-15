@@ -20,7 +20,7 @@ import StepVideo from '@site/src/components/StepVideo';
 | オプション | 説明 |
 | --- | --- |
 | **Profiler** | [Inspector](/user-manual/debugging/inspector/) を [Performance タブ](/user-manual/optimization/inspector-performance/#recording-the-start-of-the-application)で開き、アプリケーションの起動から記録します。Engine 2.23 以降が必要です。 |
-| **Debug** | エンジンの警告とエラーのメッセージを、ブラウザの JavaScript コンソールに出力します。 |
+| **Debug** | エンジンの警告とエラーのメッセージを、ブラウザーの JavaScript コンソールに出力します。 |
 | **Concatenate Scripts (Classic)** | 起動時に、プリロードされるクラシックスクリプトを 1 つのファイルにまとめ、シーンの読み込みを速くします。ESM スクリプトには影響しません。 |
 | **Mini stats** | 実行中のアプリケーションに [MiniStats](/user-manual/optimization/mini-stats/) のオーバーレイを表示します。 |
 | **Inspector** | 実行中のアプリケーションに [Inspector](/user-manual/debugging/inspector/) のデバッグパネルを表示します。Engine 2.23 以降が必要です。 |
@@ -62,7 +62,7 @@ import StepVideo from '@site/src/components/StepVideo';
 
 ## 他のデバイスでの実行 {#running-on-other-devices}
 
-場合によっては、起動ページを別のデバイスで実行すると便利な場合があります。例えば、モバイルデバイスでアプリケーションをテストしたいと思うかもしれません。これを行うには、そのデバイスでPlayCanvasアカウントにログインしていることを確認してください。その後、そのデバイスのブラウザで起動ページのURLにアクセスするだけです。
+場合によっては、起動ページを別のデバイスで実行すると便利な場合があります。例えば、モバイルデバイスでアプリケーションをテストしたいと思うかもしれません。これを行うには、そのデバイスでPlayCanvasアカウントにログインしていることを確認してください。その後、そのデバイスのブラウザーで起動ページのURLにアクセスするだけです。
 
 :::tip
 

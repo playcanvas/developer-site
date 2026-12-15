@@ -24,14 +24,14 @@ import StepVideo from '@site/src/components/StepVideo';
 ## インストール方法
 
 Open the [example project](https://playcanvas.com/project/1007506/overview/touchscreen-joypad-controls), right click on the folder 'touch-joypad' and click on 'Copy'.
-<StepVideo src="/video/tutorials/touchscreen-joypad-controls/copy-folder.mp4" poster="/img/tutorials/touchscreen-joypad-controls/copy-folder.webp" width={1600} height={900} label="サンプルプロジェクトの touch-joypad フォルダを右クリックして Copy を選択" />
+<StepVideo src="/video/tutorials/touchscreen-joypad-controls/copy-folder.mp4" poster="/img/tutorials/touchscreen-joypad-controls/copy-folder.webp" width={1600} height={900} label="サンプルプロジェクトの touch-joypad フォルダーを右クリックして Copy を選択" />
 
 Open your project, right click in the assets panel and click on 'Paste'
 <StepVideo src="/video/tutorials/touchscreen-joypad-controls/paste-folder.mp4" poster="/img/tutorials/touchscreen-joypad-controls/paste-folder.webp" width={1600} height={900} label="別のプロジェクトの Assets パネルを右クリックして Paste を選択" />
 
 ## ジョイスティックの追加
 
-貼り付けたフォルダで、'templates'フォルダを開きます。ここには、最も一般的な使用例に対応するために4つの事前設定されたジョイスティックのテンプレートがあります。
+貼り付けたフォルダーで、'templates'フォルダーを開きます。ここには、最も一般的な使用例に対応するために4つの事前設定されたジョイスティックのテンプレートがあります。
 
 * **Left/Right Fixed Touch Joystick** - 画面の左下/右下に固定されたジョイスティック。レトロプラットフォームゲームなど、即時の反応が期待されるゲームにお勧めです。
 * **Left/Right Half Touch Joystick** - 入力領域が画面の左側/右側で、ジョイスティックはその領域でタッチした場所に移動し、移動にはドラッグが必要です。アプリケーション内でオブジェクトを「押したり」「引いたり」する場合にお勧めです。
@@ -105,7 +105,7 @@ console.log('X: ' + joystick.x + ', Y: ' + joystick.y);
 
 ## ボタンの追加
 
-ボタンは画面上の固定位置のUIエレメントです。'templates'フォルダにボタンのテンプレートがあり、[子として追加](/user-manual/editor/templates/#adding-templates-in-your-scene)する必要があります。
+ボタンは画面上の固定位置のUIエレメントです。'templates'フォルダーにボタンのテンプレートがあり、[子として追加](/user-manual/editor/templates/#adding-templates-in-your-scene)する必要があります。
 
 <StepVideo src="/video/tutorials/touchscreen-joypad-controls/adding-button.mp4" poster="/img/tutorials/touchscreen-joypad-controls/adding-button.webp" width={1600} height={900} label="Assets パネルから Touch Button テンプレートを 2D Screen エンティティにドラッグ" />
 

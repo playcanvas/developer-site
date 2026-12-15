@@ -74,7 +74,7 @@ curl -H "Authorization: Bearer nesgdxhiqe7hylfilr6ss1rds0gq1uj8" https://playcan
 
 ### scenes {#scenes}
 
-エディタでシーンを開く場合、シーンIDはURLにあります。
+エディターでシーンを開く場合、シーンIDはURLにあります。
 
 ![Scene ID](/img/user-manual/api/scene-id.webp)
 
@@ -112,7 +112,7 @@ curl -H "Authorization: Bearer nesgdxhiqe7hylfilr6ss1rds0gq1uj8" https://playcan
 }
 ```
 
-レスポンスにはページネーションデータも含まれています。レスポンスのページネーションを制御するには、次のURLパラメータを渡すことができます。
+レスポンスにはページネーションデータも含まれています。レスポンスのページネーションを制御するには、次のURLパラメーターを渡すことができます。
 
 | 名前    | 説明                                                                                                                      |
 | ------- | -------------------------------------------------------------------------------------------------------------------------------- |

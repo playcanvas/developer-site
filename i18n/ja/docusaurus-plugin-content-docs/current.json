@@ -312,7 +312,7 @@
     "description": "The label for category SuperSplat in sidebar userManualSidebar"
   },
   "sidebar.userManualSidebar.category.Editor": {
-    "message": "エディタ",
+    "message": "エディター",
     "description": "The label for category Editor in sidebar userManualSidebar"
   },
   "sidebar.userManualSidebar.category.supersplat-publishing": {

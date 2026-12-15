@@ -11,7 +11,7 @@ GET https://playcanvas.com/api/projects/:projectId/app
 
 ## 説明
 
-プロジェクトのプライマリーアプリを取得します。
+プロジェクトのプライマリアプリを取得します。
 
 ## 例
 

@@ -5,9 +5,9 @@ description: Basis テクスチャ圧縮と Editor でのランタイムトラ�
 
 import StepVideo from '@site/src/components/StepVideo';
 
-テクスチャデータは、デバイスのビデオメモリ(またはVRAM)に格納されます。ブラウザタブのクラッシュなど、望ましくないことが発生しないように、アプリケーションが VRAM を使い果たさないようにすることが重要です。
+テクスチャデータは、デバイスのビデオメモリ(またはVRAM)に格納されます。ブラウザータブのクラッシュなど、望ましくないことが発生しないように、アプリケーションが VRAM を使い果たさないようにすることが重要です。
 
-エディタには、テクスチャに対して Basis を使用して、損失がある圧縮スキームを適用して VRAM 使用量を劇的に減らす機能があります。
+エディターには、テクスチャに対して Basis を使用して、損失がある圧縮スキームを適用して VRAM 使用量を劇的に減らす機能があります。
 
 [Basis](https://github.com/BinomialLLC/basis_universal) は「超圧縮」されたテクスチャフォーマットです。これは、ランタイムでネイティブにサポートされているハードウェア圧縮フォーマットに変換できる、プラットフォーム非依存の損失のあるブロック圧縮フォーマットです。対応するトランスコードフォーマットは、可能な場合は ASTC、DXT、ETC2、ETC、PVR、ATC の順で選択されます。
 
@@ -33,7 +33,7 @@ import StepVideo from '@site/src/components/StepVideo';
 
 ## Basis テクスチャ圧縮の使用 {#using-basis-texture-compression}
 
-テクスチャをエディタにインポートしたら、そのテクスチャを選択し、インスペクタを下にスクロールして、Compression セクションを見つけます。
+テクスチャをエディターにインポートしたら、そのテクスチャを選択し、インスペクターを下にスクロールして、Compression セクションを見つけます。
 
 1. BASIS をチェックします。
 2. Import Basis をクリックして、プロジェクトに Basis ランタイムのWASMモジュールを追加します(これは1回だけ行う必要があります)。
@@ -53,7 +53,7 @@ BasisのWASMモジュールは、プリロードダウンロードサイズに�
 
 <StepVideo src="/video/user-manual/optimization/texture-compression/disable-basis-texture-compression.mp4" poster="/img/user-manual/optimization/texture-compression/disable-basis-texture-compression.webp" label="Disabling Basis Texture Compression" width={400} height={222} />
 
-もう Basis を使用しない場合は、すべてのテクスチャから Basis 圧縮を削除し、プロジェクトから Basis フォルダを削除してください。
+もう Basis を使用しない場合は、すべてのテクスチャから Basis 圧縮を削除し、プロジェクトから Basis フォルダーを削除してください。
 
 <img loading="lazy" src="/img/user-manual/optimization/texture-compression/delete-basis-library.webp" alt="Delete Basis Module" width="400" />
 
@@ -74,7 +74,7 @@ PlayCanvas で Basis テクスチャ圧縮には、次の制限があります�
 * PVR:通常、iOS デバイスでサポートされています。
 * ETC:通常、Android デバイスでサポートされています。
 
-Legacy Texture Compression オプションを使用するには、テクスチャを選択して、インスペクタで圧縮セクションまでスクロールします。
+Legacy Texture Compression オプションを使用するには、テクスチャを選択して、インスペクターで圧縮セクションまでスクロールします。
 
 1. LEGACY をチェックします。
 2. 使いたいすべてのフォーマットをチェックします。

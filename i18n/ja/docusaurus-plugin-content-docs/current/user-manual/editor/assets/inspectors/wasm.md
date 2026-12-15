@@ -13,7 +13,7 @@ Wasmモジュールには3つの部分があります。
 
 これらのファイルは、アセットパネルにドラッグアンドドロップするか、アセットパネルコンテキストメニューから 'Upload' を選択することでプロジェクトに追加できます。
 
-PlayCanvasエディターは現在、[Emscripten](https://emscripten.org/)でコンパイルされたWasmモジュールのみをサポートしていることに注意してください。
+PlayCanvas Editorは現在、[Emscripten](https://emscripten.org/)でコンパイルされたWasmモジュールのみをサポートしていることに注意してください。
 
 ## Wasmモジュールのプロパティ
 

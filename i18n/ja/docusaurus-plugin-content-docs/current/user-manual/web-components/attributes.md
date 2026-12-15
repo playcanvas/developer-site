@@ -15,7 +15,7 @@ description: "PlayCanvas Web Componentsの属性が値を解析する方法: デ
 | 属性が存在しない（または実行時に削除された） | エンジンのデフォルト値が適用されます |
 | 属性に無効な値が設定されている | コンソール警告が問題を説明し、エンジンのデフォルト値が適用されます |
 
-各タグの属性テーブルの*デフォルト*列は、属性が存在しないときに適用される値を示します。属性を削除するとデフォルト値が復元されるため、実行時に属性を自由に切り替えることができ（例えば、ブラウザの開発者ツールから、または [`setAttribute()`](https://developer.mozilla.org/ja/docs/Web/API/Element/setAttribute) と [`removeAttribute()`](https://developer.mozilla.org/ja/docs/Web/API/Element/removeAttribute) を使って）、シーンはリアクティブに更新されます。
+各タグの属性テーブルの*デフォルト*列は、属性が存在しないときに適用される値を示します。属性を削除するとデフォルト値が復元されるため、実行時に属性を自由に切り替えることができ（例えば、ブラウザーの開発者ツールから、または [`setAttribute()`](https://developer.mozilla.org/ja/docs/Web/API/Element/setAttribute) と [`removeAttribute()`](https://developer.mozilla.org/ja/docs/Web/API/Element/removeAttribute) を使って）、シーンはリアクティブに更新されます。
 
 無効な値がエンジンに到達することはありません。代わりに、属性名と期待されるフォーマットを示すコンソール警告が表示されます。オーサリング中はコンソールを開いておけば、タイプミスがすぐに見つかります。
 

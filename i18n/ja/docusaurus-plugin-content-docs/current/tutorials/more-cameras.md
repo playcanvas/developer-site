@@ -117,7 +117,7 @@ Zoom.prototype.update = function(dt) {
 
 `camera.fov = currentFov` で、新しい値で `set()` fovカメラ属性を設定します。
 
-ズームアウトしている場合、上部と下部のキューブが画面の端に配置されていることに注意してください。これは、[PlayCanvasエディタのシーン](https://playcanvas.com/editor/scene/440116)での期待に合致しています。そこでは、キューブはカメラの[フラスタム](https://en.wikipedia.org/wiki/Frustum)の上部と下部に配置されています。
+ズームアウトしている場合、上部と下部のキューブが画面の端に配置されていることに注意してください。これは、[PlayCanvas Editorのシーン](https://playcanvas.com/editor/scene/440116)での期待に合致しています。そこでは、キューブはカメラの[フラスタム](https://en.wikipedia.org/wiki/Frustum)の上部と下部に配置されています。
 
 ## 現在のカメラ
 
@@ -233,6 +233,6 @@ CameraManager.prototype.update = function(dt) {
 
 最初に、名前で指定したカメラエンティティを見つけるための関数を作成します。この関数は、このスクリプトの親エンティティに対して `findByName()` 関数を適用します（カメラがそこに配置されているため、`this.app.root.findByName()` を使用してシーン内のすべてのエンティティを検索する必要はありません）。
 
-矢印キーとスペースキーに対応するカメラエンティティの名前を含むオブジェクトを設定します（[エディタのシーンを参照](https://playcanvas.com/editor/scene/440116)）。
+矢印キーとスペースキーに対応するカメラエンティティの名前を含むオブジェクトを設定します（[エディターのシーンを参照](https://playcanvas.com/editor/scene/440116)）。
 
 次に、キーをループして、そのうちの一つが押されるとエンティティを名前から探し、以前にスクリプトで定義した、現在のアクティブなカメラを無効にして有効にする次のカメラを探す`setCamera()` 関数を使用して現在のカメラに設定します。

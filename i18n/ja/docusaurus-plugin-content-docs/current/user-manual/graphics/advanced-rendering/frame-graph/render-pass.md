@@ -1,6 +1,6 @@
 ---
 title: レンダーパス
-description: "RenderPass はレンダーターゲットまたはバックバッファに描画します：初期化、レンダーターゲットのサイズ変更、クリア、ストアとミップマップ、パスの実装。"
+description: "RenderPass はレンダーターゲットまたはバックバッファーに描画します：初期化、レンダーターゲットのサイズ変更、クリア、ストアとミップマップ、パスの実装。"
 ---
 
 [`RenderPass`](https://api.playcanvas.com/engine/classes/RenderPass.html) は、[レンダーターゲット](/user-manual/graphics/advanced-rendering/render-targets/)に描画する[フレームパス](frame-passes.md)です。実行されると、そのドローコールはレンダーターゲット用の物理レンダーパスに記録されます。通常はパス専用の物理レンダーパスで、パスの実行直前に開始し、実行直後に終了します。あるいは、同じレンダーターゲットにレンダリングする隣接したパスと共有する物理レンダーパスです。[レンダーターゲットを共有するパス](#passes-sharing-a-render-target)を参照してください。
@@ -24,7 +24,7 @@ classDiagram
 
 ## パスのセットアップ {#setting-up-the-pass}
 
-パスを作成したら、描画先のレンダーターゲットを指定して [`init`](https://api.playcanvas.com/engine/classes/RenderPass.html#init) を呼び出します。バックバッファに描画する場合は `null` を指定します。パスは、レンダリングする前、およびクリアとストアを設定する前に初期化する必要があります。
+パスを作成したら、描画先のレンダーターゲットを指定して [`init`](https://api.playcanvas.com/engine/classes/RenderPass.html#init) を呼び出します。バックバッファーに描画する場合は `null` を指定します。パスは、レンダリングする前、およびクリアとストアを設定する前に初期化する必要があります。
 
 ```javascript
 const pass = new MyPass(app.graphicsDevice);
@@ -32,14 +32,14 @@ pass.name = 'MyPass';
 pass.init(renderTarget);
 ```
 
-パスはレンダーターゲットを所有せず、破棄もしません。アタッチメントの異なるレンダーターゲットにパスを切り替えるには、`init` を再度呼び出します。同じレイアウト（同じカラーバッファ、深度とステンシル、サンプル数）を持つレンダーターゲットであれば、[`renderTarget`](https://api.playcanvas.com/engine/classes/RenderPass.html#rendertarget) に直接割り当てることもできます。たとえば、2 つのレンダーターゲットを毎フレーム交互に使用する場合です。
+パスはレンダーターゲットを所有せず、破棄もしません。アタッチメントの異なるレンダーターゲットにパスを切り替えるには、`init` を再度呼び出します。同じレイアウト（同じカラーバッファー、深度とステンシル、サンプル数）を持つレンダーターゲットであれば、[`renderTarget`](https://api.playcanvas.com/engine/classes/RenderPass.html#rendertarget) に直接割り当てることもできます。たとえば、2 つのレンダーターゲットを毎フレーム交互に使用する場合です。
 
 ## レンダーターゲットのサイズ変更 {#resizing-the-render-target}
 
-`init` にオプションを渡すと、パスはレンダーターゲットのサイズも毎フレーム変更します。サイズは、テクスチャ、レンダーターゲット、またはバックバッファのサイズを `scaleX` と `scaleY` でスケールしたものになります。
+`init` にオプションを渡すと、パスはレンダーターゲットのサイズも毎フレーム変更します。サイズは、テクスチャ、レンダーターゲット、またはバックバッファーのサイズを `scaleX` と `scaleY` でスケールしたものになります。
 
 ```javascript
-// バックバッファの半分のサイズのレンダーターゲット
+// バックバッファーの半分のサイズのレンダーターゲット
 pass.init(renderTarget, {
     resizeSource: null,
     scaleX: 0.5,
@@ -56,7 +56,7 @@ pass.init(renderTarget, { resizeSource: sourceTexture });
 
 ## アタッチメントのクリア {#clearing-the-attachments}
 
-レンダーターゲットのアタッチメントとは、そのカラーバッファ、および深度バッファとステンシルバッファです。デフォルトでは、物理レンダーパスはそれらの内容をロードし、パスはその上に描画します。代わりに単一の値から開始するには、それらをクリアします。
+レンダーターゲットのアタッチメントとは、そのカラーバッファー、および深度バッファーとステンシルバッファーです。デフォルトでは、物理レンダーパスはそれらの内容をロードし、パスはその上に描画します。代わりに単一の値から開始するには、それらをクリアします。
 
 ```javascript
 pass.setClearColor(Color.BLACK);
@@ -64,15 +64,15 @@ pass.setClearDepth(1);
 pass.setClearStencil(0);
 ```
 
-パスがアタッチメントを完全に覆う場合、タイルベースのモバイル GPU では、クリアはロードよりも高速でもあります。その場合、GPU は以前の内容をメモリから読み込まないためです。[`setClearColor`](https://api.playcanvas.com/engine/classes/RenderPass.html#setclearcolor) は、すべてのカラーバッファか、指定されたインデックスのカラーバッファをクリアします。
+パスがアタッチメントを完全に覆う場合、タイルベースのモバイル GPU では、クリアはロードよりも高速でもあります。その場合、GPU は以前の内容をメモリから読み込まないためです。[`setClearColor`](https://api.playcanvas.com/engine/classes/RenderPass.html#setclearcolor) は、すべてのカラーバッファーか、指定されたインデックスのカラーバッファーをクリアします。
 
 ## アタッチメントのストア {#storing-the-attachments}
 
-物理レンダーパスが終了すると、パスはレンダリングした内容をレンダーターゲットのテクスチャに保持し、それらをサンプリングしたり、後続のパスでロードしたりできるようにします。保持されるのは、カラーバッファ（レンダーターゲットがマルチサンプルの場合は解決されたもの）と、深度バッファのテクスチャです。その他のアタッチメントは破棄されます。破棄されるのは、解決されるマルチサンプルカラーバッファのサンプル、ステンシル、およびレンダーターゲットが内部で作成する深度バッファです。
+物理レンダーパスが終了すると、パスはレンダリングした内容をレンダーターゲットのテクスチャに保持し、それらをサンプリングしたり、後続のパスでロードしたりできるようにします。保持されるのは、カラーバッファー（レンダーターゲットがマルチサンプルの場合は解決されたもの）と、深度バッファーのテクスチャです。その他のアタッチメントは破棄されます。破棄されるのは、解決されるマルチサンプルカラーバッファーのサンプル、ステンシル、およびレンダーターゲットが内部で作成する深度バッファーです。
 
 同じフレームの後続のパスが同じレンダーターゲットに描画し、それらをロードする場合は、フレームが自動的にストアします。単独でレンダリングするパスでは、[`setStoreColor`](https://api.playcanvas.com/engine/classes/RenderPass.html#setstorecolor)、[`setStoreDepth`](https://api.playcanvas.com/engine/classes/RenderPass.html#setstoredepth)、[`setStoreStencil`](https://api.playcanvas.com/engine/classes/RenderPass.html#setstorestencil) でストアします。
 
-ミップマップを持つカラーバッファのミップマップも、パスの終了時に生成されます。複数のパスが同じレンダーターゲットに描画する場合、ミップマップが必要になるのは最後のパスの後だけなので、それ以外のパスでは [`setGenerateMipmaps`](https://api.playcanvas.com/engine/classes/RenderPass.html#setgeneratemipmaps) でオフにします。
+ミップマップを持つカラーバッファーのミップマップも、パスの終了時に生成されます。複数のパスが同じレンダーターゲットに描画する場合、ミップマップが必要になるのは最後のパスの後だけなので、それ以外のパスでは [`setGenerateMipmaps`](https://api.playcanvas.com/engine/classes/RenderPass.html#setgeneratemipmaps) でオフにします。
 
 ```javascript
 firstPass.setGenerateMipmaps(false);

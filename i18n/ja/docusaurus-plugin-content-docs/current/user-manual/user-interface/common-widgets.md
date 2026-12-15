@@ -274,7 +274,7 @@ drag.on('drag:end', () => {
 
 ## テキストフィールド {#text-fields}
 
-UIシステムにはテキスト入力のエレメントがありません。テキストを入力させるには、キャンバスの上にHTMLの`<input>`を配置します。これにより、プレイヤーはブラウザのキーボード、テキスト選択、オートコンプリート、アクセシビリティも利用できます。[HTMLとCSS](/user-manual/user-interface/html-and-css/#over-an-element)を参照してください。キャンバス内インターフェースの他の部分と見た目をそろえたフィールドについては、[UIテキスト入力](/tutorials/ui-text-input/)チュートリアルを参照してください。
+UIシステムにはテキスト入力のエレメントがありません。テキストを入力させるには、キャンバスの上にHTMLの`<input>`を配置します。これにより、プレイヤーはブラウザーのキーボード、テキスト選択、オートコンプリート、アクセシビリティも利用できます。[HTMLとCSS](/user-manual/user-interface/html-and-css/#over-an-element)を参照してください。キャンバス内インターフェースの他の部分と見た目をそろえたフィールドについては、[UIテキスト入力](/tutorials/ui-text-input/)チュートリアルを参照してください。
 
 ## UIのアニメーション {#animating-ui}
 

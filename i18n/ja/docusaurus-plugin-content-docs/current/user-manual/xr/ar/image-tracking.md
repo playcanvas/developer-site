@@ -5,7 +5,7 @@ description: "PlayCanvasのARにおける画像トラッキング: セッショ�
 
 画像トラッキングは、ポスター、商品ラベル、本のページなど、指定した画像を現実世界の中で見つけ、その位置と回転を追跡します。印刷されたページの上にコンテンツを置いたり、ユーザーがスマートフォンをポスターに向けたときに体験を開始したりするのに使います。
 
-画像トラッキングは実験的な機能です。実装しているのはAndroidスマートフォンのChromeだけで、それも**WebXR Incubations**フラグ（`chrome://flags/#webxr-incubations`）を有効にした場合に限られます。そのため、ユーザーはブラウザの設定を変更しないと使えません。[プラットフォーム](/user-manual/xr/platforms/#ar-features)を参照してください。現時点でどのモバイルブラウザでも画像をトラッキングできるようにするには、[サードパーティのフレームワーク](/user-manual/xr/ar/third-party-frameworks/)を使用してください。
+画像トラッキングは実験的な機能です。実装しているのはAndroidスマートフォンのChromeだけで、それも**WebXR Incubations**フラグ（`chrome://flags/#webxr-incubations`）を有効にした場合に限られます。そのため、ユーザーはブラウザーの設定を変更しないと使えません。[プラットフォーム](/user-manual/xr/platforms/#ar-features)を参照してください。現時点でどのモバイルブラウザーでも画像をトラッキングできるようにするには、[サードパーティのフレームワーク](/user-manual/xr/ar/third-party-frameworks/)を使用してください。
 
 ## 画像の指定 {#providing-images}
 
@@ -20,7 +20,7 @@ await poster.decode();
 const trackedPoster = app.xr.imageTracking.add(poster, 0.4);
 ```
 
-画像には、`<img>`、`<canvas>`、ビデオフレーム、`ImageBitmap`、`Blob`、`ImageData`を使えます。セッションの実行中や、ブラウザが画像トラッキングを実装していない場合、`add()`は`null`を返します。ブラウザが実装しているかどうかは、`app.xr.imageTracking.supported`でわかります。`app.xr.imageTracking.images`は画像の一覧で、`remove()`は画像を1つ削除します。削除も、セッションとセッションの間でしか行えません。
+画像には、`<img>`、`<canvas>`、ビデオフレーム、`ImageBitmap`、`Blob`、`ImageData`を使えます。セッションの実行中や、ブラウザーが画像トラッキングを実装していない場合、`add()`は`null`を返します。ブラウザーが実装しているかどうかは、`app.xr.imageTracking.supported`でわかります。`app.xr.imageTracking.images`は画像の一覧で、`remove()`は画像を1つ削除します。削除も、セッションとセッションの間でしか行えません。
 
 次に、セッションを開始するときに画像トラッキングを要求します。
 
@@ -73,6 +73,6 @@ app.on('update', () => {
 
 ## 関連情報 {#see-also}
 
-- [サードパーティのフレームワーク](/user-manual/xr/ar/third-party-frameworks/) - WebXRのないブラウザでの画像トラッキング
+- [サードパーティのフレームワーク](/user-manual/xr/ar/third-party-frameworks/) - WebXRのないブラウザーでの画像トラッキング
 - [WebXR: AR Image Tracking](/tutorials/webxr-ar-image-tracking/) - エディターで画像をトラッキングするチュートリアル
 - [XrImageTracking](https://api.playcanvas.com/engine/classes/XrImageTracking.html)と[XrTrackedImage](https://api.playcanvas.com/engine/classes/XrTrackedImage.html) - APIリファレンス

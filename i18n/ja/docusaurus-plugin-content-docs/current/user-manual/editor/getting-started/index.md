@@ -14,10 +14,10 @@ PlayCanvas Editorを初めて使う方は、ここから始めてください。
 
 ## 始める前に {#before-you-start}
 
-Editorはウェブブラウザで動くので、インストールするものはありません。必要なのは次のものです。
+Editorはウェブブラウザーで動くので、インストールするものはありません。必要なのは次のものです。
 
 - [PlayCanvasアカウント](/user-manual/account-management/user-accounts/account-creation/)。このセクションの内容はすべて[Freeプラン](/user-manual/account-management/plans-and-billing/)で行えます。
-- キーボードとマウスを備えた、最新のデスクトップ用ウェブブラウザ。
+- キーボードとマウスを備えた、最新のデスクトップ用ウェブブラウザー。
 
 :::tip[Unityから移行する場合]
 

@@ -10,7 +10,7 @@ PlayCanvasの物理演算は、オープンソースのBullet物理エンジン�
 
 ## 物理を有効化 {#enabling-physics}
 
-物理演算はオプトインです。ammo.jsは数百キロバイトのサイズがあるため、要求しない限り何も読み込みません。配布は3つのファイルで行われます。WebAssemblyモジュールの`ammo.wasm.wasm`、そのJavaScriptグルーである`ammo.wasm.js`、そしてWebAssemblyをサポートしないブラウザ向けのasm.jsフォールバックである`ammo.js`です。ライブラリが存在するまで、物理コンポーネントは何もしないプレースホルダーです。追加しても何も起こらず、エラーも発生しません。
+物理演算はオプトインです。ammo.jsは数百キロバイトのサイズがあるため、要求しない限り何も読み込みません。配布は3つのファイルで行われます。WebAssemblyモジュールの`ammo.wasm.wasm`、そのJavaScriptグルーである`ammo.wasm.js`、そしてWebAssemblyをサポートしないブラウザー向けのasm.jsフォールバックである`ammo.js`です。ライブラリが存在するまで、物理コンポーネントは何もしないプレースホルダーです。追加しても何も起こらず、エラーも発生しません。
 
 <Tabs groupId="workflow" defaultValue="engine">
 <TabItem value="engine" label="Engine">

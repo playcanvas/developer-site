@@ -119,7 +119,7 @@ fn modifySplatColor(center: vec3f, color: ptr<function, vec4f>) {
 
 **2. フラグメントステージのチャンクで値を読み取り**、負荷の高いピクセル単位の処理の前に早期リターンします。
 
-この例は、キャンバスの描画バッファ全体に描画することを前提としています。組み込みの [`screen_size`](/user-manual/graphics/shaders/built-in-uniforms) がそのサイズを提供します。別のレンダーターゲットや部分的なビューポートを使用する場合は、座標の正規化を調整してください。
+この例は、キャンバスの描画バッファー全体に描画することを前提としています。組み込みの [`screen_size`](/user-manual/graphics/shaders/built-in-uniforms) がそのサイズを提供します。別のレンダーターゲットや部分的なビューポートを使用する場合は、座標の正規化を調整してください。
 
 <Tabs groupId="shader-language" queryString="lang">
 <TabItem value="glsl" label="GLSL">

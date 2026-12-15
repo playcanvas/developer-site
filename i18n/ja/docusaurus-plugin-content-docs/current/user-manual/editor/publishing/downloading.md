@@ -54,7 +54,7 @@ files/
 
 ### ESMスクリプト {#static-projects-with-esm-scripts}
 
-ESMのstaticダウンロードでは、`index.html`がモジュールエントリーポイントとして`js/index.mjs`を読み込みます。
+ESMのstaticダウンロードでは、`index.html`がモジュールエントリポイントとして`js/index.mjs`を読み込みます。
 
 ```text
 index.html
@@ -75,7 +75,7 @@ files/
 
 ### 混在スクリプト {#static-projects-with-classic-and-esm-scripts}
 
-混在したstaticダウンロードでは、ESM形式の構造が使用されます。生成されたモジュールエントリーポイントは、クラシックな`.js`スクリプトも読み込みます。
+混在したstaticダウンロードでは、ESM形式の構造が使用されます。生成されたモジュールエントリポイントは、クラシックな`.js`スクリプトも読み込みます。
 
 ```text
 index.html

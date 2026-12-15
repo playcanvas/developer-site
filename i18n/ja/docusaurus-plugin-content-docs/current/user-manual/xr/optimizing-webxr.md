@@ -23,7 +23,7 @@ session resolution = recommended resolution × (maxPixelRatio ÷ devicePixelRati
   | エディター | RENDERING設定で**Device Pixel Ratio**がオンの場合は`devicePixelRatio`、それ以外の場合は1 |
   | Web Components | `devicePixelRatio` |
 
-  推奨解像度でセッションを開始するには、セッションの開始前に、このプロパティにブラウザの`devicePixelRatio`を設定します。
+  推奨解像度でセッションを開始するには、セッションの開始前に、このプロパティにブラウザーの`devicePixelRatio`を設定します。
 
   ```javascript
   app.graphicsDevice.maxPixelRatio = window.devicePixelRatio;
@@ -89,7 +89,7 @@ app.xr.on('frameratechange', (frameRate) => {
 
 デスクトップコンピューター上のエミュレーターでは、ヘッドセットでのフレームレートについて何もわからないため、計測はサポートするデバイスで行ってください。セッションの実行中、ヘッドセットのディスプレイにはページではなくシーンが表示されるため、[MiniStats](/user-manual/optimization/mini-stats/)や[Inspector](/user-manual/debugging/inspector/)などのオーバーレイはヘッドセットでは見えません。
 
-- [リモートデバッグ](/user-manual/xr/testing/#remote-debugging)を使い、コンピューターのブラウザの**Performance**パネルでプロファイリングして、各フレームの時間が何に使われているかを確認します。
+- [リモートデバッグ](/user-manual/xr/testing/#remote-debugging)を使い、コンピューターのブラウザーの**Performance**パネルでプロファイリングして、各フレームの時間が何に使われているかを確認します。
 - Meta Questでは、Metaの[OVR Metrics Tool](https://developers.meta.com/horizon/documentation/native/android/ts-ovrmetricstool/)を使うと、ヘッドセットに表示されるすべてのものの上に、フレームレートとGPUの負荷を重ねて表示できます。
 - `app.xr.frameRate`や独自に計測した時間をコンソールに出力し、リモートデバッグで読み取ります。
 

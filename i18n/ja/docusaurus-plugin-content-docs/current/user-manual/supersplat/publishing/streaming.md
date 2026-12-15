@@ -20,9 +20,9 @@ description: "SuperSplatが公開済みスプラットをSOGに圧縮し、大�
 
 ## ほぼ瞬時の読み込みとガウシアンバジェット {#near-instant-loads-and-the-gaussian-budget}
 
-Streamed SOGスプラットは**段階的に**読み込まれます。ビューアは最も低いレベルオブディテールが用意でき次第シーンを表示し、ストリーミングが進むにつれて細部を補完します。これにより、非常に大規模なシーンでもほぼ瞬時に最初のフレームが表示されます。ローディングバーはストリーミングされるファイルの読み込み状況を示します。[コリジョン](/user-manual/supersplat/studio/collision)データがある場合は、シーンが表示された後もバックグラウンドで読み込みが続きます。
+Streamed SOGスプラットは**段階的に**読み込まれます。ビューアーは最も低いレベルオブディテールが用意でき次第シーンを表示し、ストリーミングが進むにつれて細部を補完します。これにより、非常に大規模なシーンでもほぼ瞬時に最初のフレームが表示されます。ローディングバーはストリーミングされるファイルの読み込み状況を示します。[コリジョン](/user-manual/supersplat/studio/collision)データがある場合は、シーンが表示された後もバックグラウンドで読み込みが続きます。
 
-ランタイムでは、ビューアが**ガウシアンバジェット** — 一度に描画されるガウシアン数の上限 — を適用するため、シーンは妥当なメモリ内に収まり、良好なフレームレートでレンダリングされます。訪問者は、ビューアの[設定パネル](/user-manual/supersplat/viewing/controls#the-settings-panel)にある**Quality**スライダーを使い、デバイスごとに用意された段階からバジェットを選びます：
+ランタイムでは、ビューアーが**ガウシアンバジェット** — 一度に描画されるガウシアン数の上限 — を適用するため、シーンは妥当なメモリ内に収まり、良好なフレームレートでレンダリングされます。訪問者は、ビューアーの[設定パネル](/user-manual/supersplat/viewing/controls#the-settings-panel)にある**Quality**スライダーを使い、デバイスごとに用意された段階からバジェットを選びます：
 
 | デバイス | Performance | Default | High | Max |
 |--------|-------------|---------|------|-----|
@@ -30,11 +30,11 @@ Streamed SOGスプラットは**段階的に**読み込まれます。ビュー�
 | スマートフォン、タブレット、ヘッドセット | 1M | 2M | 4M | 8M |
 | VRまたはARセッション中のMeta QuestとPico | 0.5M | 1M | 2M | — |
 
-スマートフォンとタブレットは**Performance**から、その他のデバイスは**Default**から始まり、ビューアは訪問者の選択を記憶します。デバイスのメモリが足りない段階は無効になります。段階が**Performance**のときは、ビューアは解像度も半分にしてレンダリングします（Meta QuestやPicoのセッションでは0.8倍）。ただし**Performance Mode**がオンのときは除きます。ビューアを自分でホストする場合は、`budget`[URLパラメータ](/user-manual/supersplat/developers/embedding#url-parameters)で、すべての段階のバジェットを設定できます。
+スマートフォンとタブレットは**Performance**から、その他のデバイスは**Default**から始まり、ビューアーは訪問者の選択を記憶します。デバイスのメモリが足りない段階は無効になります。段階が**Performance**のときは、ビューアーは解像度も半分にしてレンダリングします（Meta QuestやPicoのセッションでは0.8倍）。ただし**Performance Mode**がオンのときは除きます。ビューアーを自分でホストする場合は、`budget`[URLパラメーター](/user-manual/supersplat/developers/embedding#url-parameters)で、すべての段階のバジェットを設定できます。
 
-カメラが動くと、ビューアはこのバジェット内に収まるようにシーン全体のレベルオブディテールを上げ下げします。そのため、スマートフォンからデスクトップまで、一貫したパフォーマンスと限られたメモリ使用が得られます。VRやARのセッション中は、ディテールが距離だけで選ばれるため、頭の向きを変えても新しいディテールはストリーミングされません。
+カメラが動くと、ビューアーはこのバジェット内に収まるようにシーン全体のレベルオブディテールを上げ下げします。そのため、スマートフォンからデスクトップまで、一貫したパフォーマンスと限られたメモリ使用が得られます。VRやARのセッション中は、ディテールが距離だけで選ばれるため、頭の向きを変えても新しいディテールはストリーミングされません。
 
-この動作を確認するには、ビューアの`colorize` [URLパラメータ](/user-manual/supersplat/developers/embedding#url-parameters)をオンにします。レベルオブディテールごとに異なる色で表示されます：
+この動作を確認するには、ビューアーの`colorize` [URLパラメーター](/user-manual/supersplat/developers/embedding#url-parameters)をオンにします。レベルオブディテールごとに異なる色で表示されます：
 
 ![ストリーミングされるシーンの同じビュー。左は通常の表示、右はcolorizeをオンにした表示で、色ごとに異なるレベルオブディテールを表す](/img/user-manual/supersplat/publishing/streaming-lod-colorize.webp)
 
@@ -45,7 +45,7 @@ Streamed SOGスプラットは**段階的に**読み込まれます。ビュー�
 上級ユーザーは自動処理を省略し、事前にビルドしたStreamed SOGバンドルを用意できます：
 
 - [splat-transform](/user-manual/splat-transform/) CLIで生成し（`--decimate`でLODレベルをビルド）、できたバンドルを[直接アップロード](/user-manual/supersplat/publishing/upload)します。
-- または、Convertの[Streamed SOG](/user-manual/supersplat/convert#streamed-sog)タブでブラウザ上で作成し、そのzipをアップロードします。
+- または、Convertの[Streamed SOG](/user-manual/supersplat/convert#streamed-sog)タブでブラウザー上で作成し、そのzipをアップロードします。
 
 ## 関連項目
 

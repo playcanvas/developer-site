@@ -23,7 +23,7 @@ app.xr.on('start', () => {
 });
 ```
 
-`app.xr.views.supportedColor`は、アプリケーションのグラフィックスデバイスに対するカメラアクセスをブラウザが実装している場合に`true`になります。`availableColor`は、カメラアクセスを利用できるセッションが開始したときに`true`になります。他のオプションの機能と同じく、ブラウザやユーザーが許可しない場合、セッションはカメラアクセスなしで開始します。
+`app.xr.views.supportedColor`は、アプリケーションのグラフィックスデバイスに対するカメラアクセスをブラウザーが実装している場合に`true`になります。`availableColor`は、カメラアクセスを利用できるセッションが開始したときに`true`になります。他のオプションの機能と同じく、ブラウザーやユーザーが許可しない場合、セッションはカメラアクセスなしで開始します。
 
 カメラアクセスを許可するデバイスは多くありません。AndroidスマートフォンのChromeは許可し、Meta Questは許可しません。GoogleはAndroid XRヘッドセットについては対応を記載していません。[プラットフォーム](/user-manual/xr/platforms/#ar-features)を参照してください。Meta Quest Browserは、ヘッドセットのパススルーカメラを、[`getUserMedia()`](https://developer.mozilla.org/docs/Web/API/MediaDevices/getUserMedia)を通して通常のビデオ入力として提供します。ただし、画像をシーンと位置合わせするのに必要な、各画像のポーズは得られません。
 

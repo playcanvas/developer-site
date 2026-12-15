@@ -41,7 +41,7 @@ const material = new ShaderMaterial(shaderDesc);
 
 :::note
 
-GLSLシェーダーを記述した場合、WebGL2プラットフォームで直接サポートされます。しかし、WebGPUプラットフォームでは、GLSLシェーダーはWASMトランスパイラを使用してWGSLへのトランスパイルが必要です。このトランスパイルステップを避け、シェーダーコンパイルに関連するネイティブパフォーマンスを達成し、WASMファイルの追加ダウンロードを避けるために、WebGPUプラットフォーム向けにWGSLで同等のシェーダーを記述することを検討することをお勧めします。これは直接サポートされています。
+GLSLシェーダーを記述した場合、WebGL2プラットフォームで直接サポートされます。しかし、WebGPUプラットフォームでは、GLSLシェーダーはWASMトランスパイラーを使用してWGSLへのトランスパイルが必要です。このトランスパイルステップを避け、シェーダーコンパイルに関連するネイティブパフォーマンスを達成し、WASMファイルの追加ダウンロードを避けるために、WebGPUプラットフォーム向けにWGSLで同等のシェーダーを記述することを検討することをお勧めします。これは直接サポートされています。
 
 :::
 
@@ -359,7 +359,7 @@ fn fragmentMain(input: FragmentInput) -> FragmentOutput
 
 :::note
 
-完全な例については、エンジンのサンプルブラウザのShader Material Shadowsの例を参照してください。
+完全な例については、エンジンのサンプルブラウザーのShader Material Shadowsの例を参照してください。
 
 :::
 
@@ -433,7 +433,7 @@ fn fragmentMain(input: FragmentInput) -> FragmentOutput
 Tracing.set(TRACEID_SHADER_ALLOC, true);
 ```
 
-作成された各シェーダーはブラウザのコンソールにログとして記録され、そのソースコードを検査できます。例：
+作成された各シェーダーはブラウザーのコンソールにログとして記録され、そのソースコードを検査できます。例：
 
 ![sRGB](/img/user-manual/graphics/shaders/shader-log.png)
 

@@ -5,7 +5,7 @@ description: リリースごとのシェーダーチャンクの変更、オー�
 
 ## イントロダクション
 
-PlayCanvas エンジンのマテリアルシェーダチャンクシステムは、より柔軟なマテリアルシステムをサポートするために、大幅な変更が加えられています。詳細については、[このページ](https://github.com/playcanvas/engine/issues/4250)を参照してください。
+PlayCanvas Engineのマテリアルシェーダーチャンクシステムは、より柔軟なマテリアルシステムをサポートするために、大幅な変更が加えられています。詳細については、[このページ](https://github.com/playcanvas/engine/issues/4250)を参照してください。
 
 このページでは、既存のカスタム シェーダー チャンクの移行を支援するために、チャンクに加えられた変更点をエンジン リリース別(v1.51 以降)にリストアップしています。
 
@@ -32,7 +32,7 @@ material.chunks.APIVersion = CHUNKAPI_1_55;
 
 #### シーンの環境テクスチャが専用のユニフォームを使用するように
 
-v2.23 より前は、シーンの環境アトラスとスカイボックスは、マテリアル自身の環境テクスチャと同じユニフォーム名 `texture_envAtlas` および `texture_cubeMap` でマテリアルのシェーダーに渡されていました。エンジンは、シーン環境でライティングされるすべての `StandardMaterial` のパラメータにシーンのテクスチャをコピーしていました。v2.23 からは、レンダラーがシーンのテクスチャを `scene_envAtlas` および `scene_skybox` として公開し、マテリアルは自身が所有するテクスチャのみを公開します。ライティングの環境チャンクは、`{LIT_ENV_ATLAS}` および `{LIT_ENV_CUBEMAP}` トークンを通してテクスチャを宣言・サンプリングするようになり、シェーダージェネレーターがシェーダーバリアントごとにシーンまたはマテリアルのユニフォームへ解決します。詳細は [PR #9364](https://github.com/playcanvas/engine/pull/9364) を参照してください。
+v2.23 より前は、シーンの環境アトラスとスカイボックスは、マテリアル自身の環境テクスチャと同じユニフォーム名 `texture_envAtlas` および `texture_cubeMap` でマテリアルのシェーダーに渡されていました。エンジンは、シーン環境でライティングされるすべての `StandardMaterial` のパラメーターにシーンのテクスチャをコピーしていました。v2.23 からは、レンダラーがシーンのテクスチャを `scene_envAtlas` および `scene_skybox` として公開し、マテリアルは自身が所有するテクスチャのみを公開します。ライティングの環境チャンクは、`{LIT_ENV_ATLAS}` および `{LIT_ENV_CUBEMAP}` トークンを通してテクスチャを宣言・サンプリングするようになり、シェーダージェネレーターがシェーダーバリアントごとにシーンまたはマテリアルのユニフォームへ解決します。詳細は [PR #9364](https://github.com/playcanvas/engine/pull/9364) を参照してください。
 
 これらのチャンクのカスタムオーバーライドが `texture_envAtlas` や `texture_cubeMap` をハードコードしたままの場合、独自の `envAtlas` または `cubeMap` を持つマテリアルでは引き続き動作しますが、シーン環境でライティングされるマテリアルではテクスチャを受け取れません。サンプラーが設定されないため、シェーダーはそのユニットにたまたまバインドされているテクスチャをサンプリングします。
 
@@ -87,7 +87,7 @@ let raw: vec4f = textureSample({LIT_ENV_ATLAS}, {LIT_ENV_ATLAS}Sampler, uv);
 
 #### `uScreenSize` → `screen_size`
 
-フォワードシェーダーでは `screen_size` を使用してください。GLSL の宣言を `uniform vec4 uScreenSize;` から `uniform vec4 screen_size;` に、WGSL の宣言を `uniform uScreenSize: vec4f;` から `uniform screen_size: vec4f;` に変更し、すべての参照も更新します。値は引き続きキャンバスの描画バッファの幅、高さ、幅の逆数、高さの逆数です。
+フォワードシェーダーでは `screen_size` を使用してください。GLSL の宣言を `uniform vec4 uScreenSize;` から `uniform vec4 screen_size;` に、WGSL の宣言を `uniform uScreenSize: vec4f;` から `uniform screen_size: vec4f;` に変更し、すべての参照も更新します。値は引き続きキャンバスの描画バッファーの幅、高さ、幅の逆数、高さの逆数です。
 
 `uScreenSize` を明示的に宣言する既存のシェーダーは引き続き動作しますが、デバッグビルドでは非推奨の警告が一度表示されます。`material.shaderChunksVersion` を変更してもこの警告は消えません。ユニフォーム名を変更してください。
 
@@ -114,16 +114,16 @@ let raw: vec4f = textureSample({LIT_ENV_ATLAS}, {LIT_ENV_ATLAS}Sampler, uv);
 
 ### *Engine v2.16*
 
-#### Gaussian Splat アクセサ関数の名称変更
+#### Gaussian Splat アクセサー関数の名称変更
 
-gsplat シェーダーのアクセサ関数が、API の一貫性のために名称変更されました。すべての関数が `getXXX()` という命名パターンを使用するようになりました。
+gsplat シェーダーのアクセサー関数が、API の一貫性のために名称変更されました。すべての関数が `getXXX()` という命名パターンを使用するようになりました。
 
 | 旧 | 新 |
 | --- | --- |
 | `readCenter(source)` | `getCenter()` |
 | `readColor(source)` | `getColor()` |
 
-**注意:** `getCenter()` は、他の関数が使用する共有データを読み込むため、`getRotation()`、`getScale()`、`getColor()` よりも先に呼び出す必要があります。`source` パラメータは不要になりました。
+**注意:** `getCenter()` は、他の関数が使用する共有データを読み込むため、`getRotation()`、`getScale()`、`getColor()` よりも先に呼び出す必要があります。`source` パラメーターは不要になりました。
 
 影響を受けるチャンク:
 
@@ -567,7 +567,7 @@ struct SheenArgs
 
 ### Engine v1.57
 
-1.57 では、ほぼすべてのフロントエンドチャンクが、シェーダによって使用されるサンプラー の量を最小限に抑えるように変更されました。これはオプションの機能ですが、シェーダーが使用するサンプラーの量を減らすために、同じコーディングスタイルに従うことが推奨されます。以下のチャンクがその影響を受けます。
+1.57 では、ほぼすべてのフロントエンドチャンクが、シェーダーによって使用されるサンプラー の量を最小限に抑えるように変更されました。これはオプションの機能ですが、シェーダーが使用するサンプラーの量を減らすために、同じコーディングスタイルに従うことが推奨されます。以下のチャンクがその影響を受けます。
 
 | Chunk  |
 | --- |
@@ -636,13 +636,13 @@ void getAO() {
 
 | Chunk | Changes |
 | ---   | ---     |
-| `combineXXXX` | <ul><li>combinePS を除くすべての combine チャンクが削除されました。</li><li>その代わり、 `combinePS` は少数のプリプロセッサ定義で制御されます。</li></ul> |
+| `combineXXXX` | <ul><li>combinePS を除くすべての combine チャンクが削除されました。</li><li>その代わり、 `combinePS` は少数のプリプロセッサー定義で制御されます。</li></ul> |
 | `refractionPS` | <ul><li>2つの新しいチャンク、 `refractionCubePS` と `refractionDynamicPS` に分割されました。</li></ul> |
 | `refractionCubePS` | <ul><li>以前の`refractionPS`は、屈折にキューブマップを使用することを前提としたものです。</li></ul> |
 | `refractionDynamicPS` | <ul><li>新しいチャンクで、グラブパスを使用して動的な屈折をサポートし、カメラに`requestSceneColorMap(true);`を設定する必要があります。</li></ul> |
 | `sheenPS` | <ul><li>布 (Fabric) のシーンを提供するための新しいチャンクです。</li></ul> |
 | `sheenGlossPS` | <ul><li>布 (Fabric) の光沢度を提供するための新しいチャンクです。</li></ul> |
-| `reflectionEnvHQPS` | <ul><li>高品質のスペキュラ環境マップを反射(Reflections)と屈折(Refractions)に提供するための新しいチャンクです。</li></ul> |
+| `reflectionEnvHQPS` | <ul><li>高品質のスペキュラー環境マップを反射(Reflections)と屈折(Refractions)に提供するための新しいチャンクです。</li></ul> |
 | `thicknessPS` | <ul><li>透明または屈折性 (Transmissive) として透明 (Transparent) /屈折性 (Refractive) のマテリアルの減衰色を変更する厚み (Thickness) を提供する新しいチャンクです。</li></ul> |
 | `bakeDirLmEndPs` | <ul><li>`chunks-lightmapper.js`に移動しました（未使用）。</li></ul> |
 | `bakeLmEndPS` | <ul><li>`chunks-lightmapper.js`に移動しました（未使用）。</li></ul> |

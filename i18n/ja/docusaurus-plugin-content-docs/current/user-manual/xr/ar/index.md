@@ -80,11 +80,11 @@ button.addEventListener('click', () => {
 
 ## デバイスなしでのテスト {#testing-without-a-device}
 
-MetaのImmersive Web Emulatorは、エミュレートしたMeta Quest 3をデスクトップブラウザ上に用意します。家具の置かれた部屋をいくつかの中から選ぶことができ、ARセッションでは、選んだ部屋の中でヒットテスト、アンカー、平面、メッシュ、深度の検出を行えます。このセクションの画像と動画も、このエミュレーターで作成しています。[テストとデバッグ](/user-manual/xr/testing/)を参照してください。
+MetaのImmersive Web Emulatorは、エミュレートしたMeta Quest 3をデスクトップブラウザー上に用意します。家具の置かれた部屋をいくつかの中から選ぶことができ、ARセッションでは、選んだ部屋の中でヒットテスト、アンカー、平面、メッシュ、深度の検出を行えます。このセクションの画像と動画も、このエミュレーターで作成しています。[テストとデバッグ](/user-manual/xr/testing/)を参照してください。
 
 ## iPhoneとiPadでのAR {#ar-on-iphone-and-ipad}
 
-iPhoneとiPadでは、Safariを含むどのブラウザもWebXRのARに対応していないため、これらのページの内容は当てはまりません。iPhoneやiPadでは、サードパーティのWeb ARフレームワークを使ってARを実現できます。[サードパーティのフレームワーク](/user-manual/xr/ar/third-party-frameworks/)を参照してください。
+iPhoneとiPadでは、Safariを含むどのブラウザーもWebXRのARに対応していないため、これらのページの内容は当てはまりません。iPhoneやiPadでは、サードパーティのWeb ARフレームワークを使ってARを実現できます。[サードパーティのフレームワーク](/user-manual/xr/ar/third-party-frameworks/)を参照してください。
 
 ## 関連情報 {#see-also}
 
