@@ -47,9 +47,9 @@ import StepVideo from '@site/src/components/StepVideo';
 
 - **データのコピー (Copy Data)** - 変更がなく、切り捨てられていないチェックポイントデータ(チェックポイントGUID、ブランチID、チェックポイントメッセージなど)をJSON形式でクリップボードにコピーします。
 
-- **復元 (Restore)**(現在のエディタブランチの場合のみ)- ブランチの状態を選択したチェックポイントの状態に復元します。 ([詳細](/user-manual/editor/version-control/checkpoints/#restoring-a-checkpoint))
+- **復元 (Restore)**(現在のエディターブランチの場合のみ)- ブランチの状態を選択したチェックポイントの状態に復元します。 ([詳細](/user-manual/editor/version-control/checkpoints/#restoring-a-checkpoint))
 
-- **ハードリセット (Hard Reset)**(現在のエディタブランチの場合のみ)- 選択したチェックポイントにハードリセットを実行します。 ([詳細](/user-manual/editor/version-control/checkpoints/#restoring-a-checkpoint))
+- **ハードリセット (Hard Reset)**(現在のエディターブランチの場合のみ)- 選択したチェックポイントにハードリセットを実行します。 ([詳細](/user-manual/editor/version-control/checkpoints/#restoring-a-checkpoint))
 
 ## 拡張可能なノード
 

@@ -50,14 +50,14 @@ EntityがScript Componentを介して複数のスクリプトをアタッチし�
 
 **目的：**
 
-* これはスクリプトの主要なセットアップ、または「コンストラクタのような」フェーズです。
+* これはスクリプトの主要なセットアップ、または「コンストラクターのような」フェーズです。
 * 理想的な用途：
   * スクリプトの[ライフサイクルイベント](#lifecycle-events)を購読すること。
-  * [DOMイベント](https://developer.mozilla.org/en-US/docs/Web/Events)ハンドラを登録すること。
+  * [DOMイベント](https://developer.mozilla.org/en-US/docs/Web/Events)ハンドラーを登録すること。
   * スクリプトが内部的に管理する必要があるオブジェクトを作成すること。
   * シーン階層内の他のEntityへの参照をキャッシュすること。
 
-:::warning[コンストラクタ vs initialize]
+:::warning[コンストラクター vs initialize]
 
 スタートアップロジックには`constructor`を使用せず、代わりに`initialize()`を使用してください。`constructor`の実行順序は保証されません。
 
@@ -187,7 +187,7 @@ MyScript.prototype.postInitialize = function() {
 
 * スクリプトインスタンス、そのEntity、およびEntityの祖先がすべて有効になっている場合、毎フレーム。
 
-**パラメータ:**
+**パラメーター:**
 
 * dt (デルタタイム): 前のフレームから経過した時間を秒単位で表す数値です。これはフレームレートに依存しないロジックにとって重要です。
 
@@ -246,7 +246,7 @@ Rotator.prototype.update = function(dt) {
 * スクリプトインスタンスとそのEntityが有効になっている場合、毎フレーム。
 * 現在のフレームにおけるすべてのスクリプトインスタンスの`update()`メソッドが完了した後に呼び出されます。
 
-**パラメータ:**
+**パラメーター:**
 
 * dt (デルタタイム): `update()`と同じです。
 

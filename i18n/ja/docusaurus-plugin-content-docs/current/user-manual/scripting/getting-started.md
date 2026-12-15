@@ -48,7 +48,7 @@ export class MyScript extends Script {
 
 * PlayCanvasから`Script`クラスをインポート
 * `Script`を拡張したクラスをエクスポート
-* `/** @attribute */`でプロパティをエディタに公開
+* `/** @attribute */`でプロパティをエディターに公開
 * ファイル拡張子は`.mjs`
 
 </TabItem>
@@ -89,13 +89,13 @@ MyScript.prototype.update = function(dt) {
 * `initialize()` - スクリプト開始時に一度だけ呼ばれる
 * `update(dt)` - 毎フレーム呼ばれ、dtはデルタタイム
 * `postUpdate(dt)` - すべてのupdate後に呼ばれる
-* `enable`, `disable`, `destroy`などのイベントハンドラ
+* `enable`, `disable`, `destroy`などのイベントハンドラー
 
 詳しくは[スクリプトのライフサイクル](./script-lifecycle.md)をご覧ください。
 
 ### 属性
 
-属性を使うことで、スクリプトのプロパティをエディタで設定でき、コードを変更せずに挙動を変えられます：
+属性を使うことで、スクリプトのプロパティをエディターで設定でき、コードを変更せずに挙動を変えられます：
 
 <Tabs defaultValue="esm" groupId='script-code'>
 <TabItem value="esm" label="ESM">

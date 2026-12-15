@@ -40,16 +40,16 @@ description: "pc-material要素のリファレンス: カラー、メタルネ�
 | `bumpiness` | Number | `"1"` | ノーマルマップの強さ。0はフラット、1はマップの効果を最大に適用します |
 | `cull` | Enum | `"back"` | メッシュのどの面をカリングするか: `"none"` \| `"back"` \| `"front"` \| `"front-and-back"` |
 | `depth-bias` | Number | `"0"` | フラグメントの深度に適用されるオフセット。Zファイティングの解決に使用します |
-| `depth-test` | Boolean | `"true"` | フラグメントを深度バッファに対してテストするかどうか |
-| `depth-write` | Boolean | `"true"` | フラグメントが深度バッファに書き込むかどうか |
+| `depth-test` | Boolean | `"true"` | フラグメントを深度バッファーに対してテストするかどうか |
+| `depth-write` | Boolean | `"true"` | フラグメントが深度バッファーに書き込むかどうか |
 | `diffuse` | Color | `"1 1 1"` | マテリアルのディフューズカラー |
 | `diffuse-map` | [Asset ID](../attributes.md#asset-and-material-ids) | - | ディフューズマップとして使用するテクスチャ [`<pc-asset>`](../pc-asset) の `id` |
 | `emissive` | Color | `"0 0 0"` | マテリアルのエミッシブカラー |
 | `emissive-intensity` | Number | `"1"` | エミッシブカラーとマップに適用される乗数 |
 | `emissive-map` | [Asset ID](../attributes.md#asset-and-material-ids) | - | エミッシブマップとして使用するテクスチャ [`<pc-asset>`](../pc-asset) の `id` |
-| `enable-ggx-specular` | Boolean | `"false"` | 異方性をサポートするGGXスペキュラモデルを使用するかどうか |
+| `enable-ggx-specular` | Boolean | `"false"` | 異方性をサポートするGGXスペキュラーモデルを使用するかどうか |
 | `flat-shading` | Boolean | `"false"` | 頂点から補間された法線の代わりに各三角形の幾何法線でマテリアルをシェーディングし、面がファセット状に見えるようにするかどうか |
-| `fresnel-model` | Enum | `"schlick"` | 浅い角度でのスペキュラ反射に使用するフレネルモデル: `"none"` \| `"schlick"` |
+| `fresnel-model` | Enum | `"schlick"` | 浅い角度でのスペキュラー反射に使用するフレネルモデル: `"none"` \| `"schlick"` |
 | `gloss` | Number | `"0.25"` | マテリアルの光沢度。0（ラフ）から1（光沢）まで。`roughness`も参照してください |
 | `gloss-invert` | Boolean | `"false"` | グロスの値とマップを反転し、ラフネスとして扱うかどうか。`roughness`または`roughness-map`を設定すると自動的に有効になります |
 | `gloss-map` | [Asset ID](../attributes.md#asset-and-material-ids) | - | グロスマップとして使用するテクスチャ [`<pc-asset>`](../pc-asset) の `id` |
@@ -62,10 +62,10 @@ description: "pc-material要素のリファレンス: カラー、メタルネ�
 | `name` | String | `"Untitled"` | マテリアルの名前。参照用ではなくラベルです。他のタグは常に`id`でマテリアルを指定します |
 | `normal-map` | [Asset ID](../attributes.md#asset-and-material-ids) | - | ノーマルマップとして使用するテクスチャ [`<pc-asset>`](../pc-asset) の `id` |
 | `occlude-direct` | Boolean | `"false"` | アンビエントオクルージョンが直接光も減衰させるかどうか |
-| `occlude-specular` | Enum | `"ao"` | スペキュラ反射をオクルージョンする方法: `"none"` \| `"ao"` \| `"gloss-dependent"` |
+| `occlude-specular` | Enum | `"ao"` | スペキュラー反射をオクルージョンする方法: `"none"` \| `"ao"` \| `"gloss-dependent"` |
 | `opacity` | Number | `"1"` | マテリアルの不透明度。0（透明）から1（不透明）まで。視覚的な効果があるのは、`"none"`以外の`blend-type`を使う場合か、`alpha-test`、`alpha-to-coverage`、`opacity-dither`を使う場合だけです |
 | `opacity-dither` | Enum | `"none"` | ブレンドなしで透明度を近似する不透明度のディザリング: `"none"` \| `"bayer2"` \| `"bayer4"` \| `"bayer8"` \| `"bayer16"` \| `"bluenoise"` \| `"ignnoise"`。`alpha-dither`も参照してください |
-| `opacity-fades-specular` | Boolean | `"true"` | マテリアルが透明になるにつれてスペキュラハイライトをフェードアウトさせるかどうか |
+| `opacity-fades-specular` | Boolean | `"true"` | マテリアルが透明になるにつれてスペキュラーハイライトをフェードアウトさせるかどうか |
 | `opacity-map` | [Asset ID](../attributes.md#asset-and-material-ids) | - | オパシティマップとして使用するテクスチャ [`<pc-asset>`](../pc-asset) の `id` |
 | `parallax-mode` | Enum | `"offset"` | ハイトマップが他のマップのUVをどのようにずらすか: `"offset"` \| `"occlusion"`。`offset`はハイトマップを1回サンプリングします。`occlusion`は視線をハイトフィールド内でレイマーチングし、1ピクセルあたり複数回のサンプリングと引き換えに、にじみのない深い起伏を表現します。どちらもメッシュのシルエットは変わりません |
 | `parallax-samples` | Number | `"16"` | 視線に沿ったハイトマップのサンプリング回数の上限。`parallax-mode`が`"occlusion"`のときに使用されます |
@@ -73,13 +73,13 @@ description: "pc-material要素のリファレンス: カラー、メタルネ�
 | `roughness` | Number | - | マテリアルのラフネス。0（光沢）から1（ラフ）まで。`gloss`のエイリアスで、`gloss-invert`も設定するため、`gloss`系の属性と組み合わせないでください |
 | `roughness-map` | [Asset ID](../attributes.md#asset-and-material-ids) | - | ラフネスマップとして使用するテクスチャ [`<pc-asset>`](../pc-asset) の `id`。`gloss-map`のエイリアスで、`gloss-invert`も設定するため、`gloss`系の属性と組み合わせないでください |
 | `slope-depth-bias` | Number | `"0"` | 表面の傾きに比例して適用される深度オフセット。Zファイティングの解決に使用します |
-| `specular` | Color | `"0 0 0"` | マテリアルのスペキュラカラー。メタルネスワークフローが無効か、`use-metalness-specular-color`が有効な場合にのみ適用されます |
-| `specularity-factor` | Number | `"1"` | 正面の角度でのスペキュラ反射の強さ（0〜1）。`use-metalness-specular-color`が有効な場合にのみ適用されます |
+| `specular` | Color | `"0 0 0"` | マテリアルのスペキュラーカラー。メタルネスワークフローが無効か、`use-metalness-specular-color`が有効な場合にのみ適用されます |
+| `specularity-factor` | Number | `"1"` | 正面の角度でのスペキュラー反射の強さ（0〜1）。`use-metalness-specular-color`が有効な場合にのみ適用されます |
 | `two-sided-lighting` | Boolean | `"false"` | 裏面を法線が反転しているかのようにライティングするかどうか |
 | `use-fog` | Boolean | `"true"` | マテリアルがシーンのフォグの影響を受けるかどうか |
 | `use-lighting` | Boolean | `"true"` | マテリアルがシーンのライトの影響を受けるかどうか。無効にすると直接光は無視されますが、ディフューズカラーは引き続きシーンの環境光と環境ライティングで照らされるため、どちらもなければ黒く描画されます。フラットで自己発光した見た目には、代わりに`emissive`または`emissive-map`を使用してください |
-| `use-metalness` | Boolean | `"true"` | 旧来のスペキュラワークフローではなくメタルネスワークフローを使用するかどうか |
-| `use-metalness-specular-color` | Boolean | `"false"` | メタルネスワークフローの使用中にスペキュラカラーで反射に色付けするかどうか |
+| `use-metalness` | Boolean | `"true"` | 旧来のスペキュラーワークフローではなくメタルネスワークフローを使用するかどうか |
+| `use-metalness-specular-color` | Boolean | `"false"` | メタルネスワークフローの使用中にスペキュラーカラーで反射に色付けするかどうか |
 | `use-skybox` | Boolean | `"true"` | マテリアルがシーンのスカイボックスによってライティングされるかどうか |
 | `use-tonemap` | Boolean | `"true"` | カメラのトーンマッピングをマテリアルに適用するかどうか |
 

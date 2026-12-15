@@ -3,19 +3,19 @@ title: グラフィックス
 description: "PlayCanvasレンダリングの概要：WebGLとWebGPUバックエンド、PBR、ライティング、HDR、ポストエフェクト、主要なグラフィックス機能です。"
 ---
 
-PlayCanvasは、ウェブ上で高性能な3Dレンダリングを提供する高度なグラフィックスエンジンを搭載しています。このエンジンは、[WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API)と[WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API)の両方をサポートし、すべてのモダンブラウザでの互換性を確保しつつ、最先端のグラフィックス機能を提供します。
+PlayCanvasは、ウェブ上で高性能な3Dレンダリングを提供する高度なグラフィックスエンジンを搭載しています。このエンジンは、[WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API)と[WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API)の両方をサポートし、すべてのモダンブラウザーでの互換性を確保しつつ、最先端のグラフィックス機能を提供します。
 
 ## グラフィックスエンジン バックエンド
 
-PlayCanvasエンジンは、複数のグラフィックスバックエンドをサポートしています。
+PlayCanvas Engineは、複数のグラフィックスバックエンドをサポートしています。
 
 * **WebGPU** - ドライバーオーバーヘッドを低減し、コンピュートシェーダーをサポートする次世代グラフィックスAPI
-* **WebGL 2.0** - すべてのブラウザとデバイスで[広くサポートされている](https://caniuse.com/webgl2)成熟したAPI
+* **WebGL 2.0** - すべてのブラウザーとデバイスで[広くサポートされている](https://caniuse.com/webgl2)成熟したAPI
 * **Null** - Nodeなどのヘッドレス環境でエンジンを実行する場合に使用します。
 
 :::note[自動フォールバック]
 
-エンジンは、ブラウザのサポート状況に基づいて、WebGPUからWebGLへシームレスにフォールバックします。
+エンジンは、ブラウザーのサポート状況に基づいて、WebGPUからWebGLへシームレスにフォールバックします。
 
 :::
 

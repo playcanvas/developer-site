@@ -64,7 +64,7 @@ description: "pc-gsplat要素のリファレンス: Gaussian splat Assetをレ�
 
 ## 例 {#example}
 
-実物のぬいぐるみをスキャンしたガウシアンスプラットです。ドラッグで軌道回転、スクロールでズームできます。上で推奨した `<pc-app>` の属性にも注目してください:
+実物のぬいぐるみをスキャンしたGaussian Splatです。ドラッグで軌道回転、スクロールでズームできます。上で推奨した `<pc-app>` の属性にも注目してください:
 
 ```html live-example
 <pc-app antialias="false" max-pixel-ratio="1">
@@ -94,6 +94,6 @@ description: "pc-gsplat要素のリファレンス: Gaussian splat Assetをレ�
 
 * [`<pc-asset>`](../pc-asset) — `gsplat`アセットとして宣言するスプラットファイル
 * [`<pc-app>`](../pc-app) — スプラットに推奨するデバイス設定
-* [Webコンポーネントの使用](../../gaussian-splatting/building/your-first-app/web-components.md) — はじめてのスプラットアプリを順を追って作る
+* [Web Componentsの使用](../../gaussian-splatting/building/your-first-app/web-components.md) — はじめてのスプラットアプリを順を追って作る
 
 サンプル: [Basic Splat](https://playcanvas.github.io/web-components/examples/#basic-splat.html)、[Splat Annotations](https://playcanvas.github.io/web-components/examples/#splat-annotations.html)、[Splat Flipbook](https://playcanvas.github.io/web-components/examples/#splat-flipbook.html)、[Splat Streaming](https://playcanvas.github.io/web-components/examples/#splat-streaming.html)

@@ -25,7 +25,7 @@ PlayCanvas は、カスタムシェーダーの作成を簡素化し、WebGL (GL
 
 ## クロスプラットフォームシェーダーのサポート
 
-カスタムシェーダーがすべてのデバイスとブラウザで動作するようにするには、シェーダーの [GLSL](/user-manual/graphics/shaders/glsl-specifics/) と [WGSL](/user-manual/graphics/shaders/wgsl-reflection/) の両方のバージョンを提供する必要があります。
+カスタムシェーダーがすべてのデバイスとブラウザーで動作するようにするには、シェーダーの [GLSL](/user-manual/graphics/shaders/glsl-specifics/) と [WGSL](/user-manual/graphics/shaders/wgsl-reflection/) の両方のバージョンを提供する必要があります。
 
 - **GLSL** (OpenGL Shading Language): WebGL で使用されます
 - **WGSL** (WebGPU Shading Language): WebGPU で使用されます
@@ -181,7 +181,7 @@ this.material = new ShaderMaterial({
 
 [ShaderMaterial コンストラクター](https://api.playcanvas.com/engine/classes/ShaderMaterial.html#constructor)は、GLSL と WGSL の両方のシェーダーコードを受け取ります。PlayCanvas は、使用されているグラフィックス API に基づいて適切なバージョンを自動的に選択します。`attributes` オブジェクトは、シェーダーが期待する頂点属性を指定します。
 
-## シェーダーパラメータの設定
+## シェーダーパラメーターの設定
 
 ```javascript
 // Set the initial time parameter

@@ -1,9 +1,9 @@
 ---
 title: 2D
-description: スプライト、テクスチャアトラス、Sprite EditorでPlayCanvasエンジン上に2Dゲームを構築します。
+description: スプライト、テクスチャアトラス、Sprite EditorでPlayCanvas Engine上に2Dゲームを構築します。
 ---
 
-PlayCanvasエンジンは、3Dゲームやアプリを素早く簡単に作成するために設計されています。しかし、2Dゲームを作成するための多数の優れた機能もサポートしています。PlayCanvasの2D機能により、3Dエンジンの強力な利点を2Dゲームにも活用できます。
+PlayCanvas Engineは、3Dゲームやアプリを素早く簡単に作成するために設計されています。しかし、2Dゲームを作成するための多数の優れた機能もサポートしています。PlayCanvasの2D機能により、3Dエンジンの強力な利点を2Dゲームにも活用できます。
 
 ## 基本的な機能
 

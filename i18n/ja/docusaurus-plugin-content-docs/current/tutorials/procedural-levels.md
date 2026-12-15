@@ -2,7 +2,7 @@
 title: プログラムでのステージの生成
 tags: [procedural]
 thumb: /img/tutorials/procedural-levels/thumbnail.webp
-description: エディタで作ったタイルの Entity をグリッド上にランダム選択で複製し、ランタイムでシンプルなプロシージャルレベルを組み立てます。
+description: エディターで作ったタイルの Entity をグリッド上にランダム選択で複製し、ランタイムでシンプルなプロシージャルレベルを組み立てます。
 ---
 
 import Tabs from '@theme/Tabs';
@@ -16,7 +16,7 @@ import TabItem from '@theme/TabItem';
 
 [チュートリアルプロジェクト](https://playcanvas.com/project/405864)のエディターからお試しください。
 
-以下のスクリプトは非常にシンプルなステージ（レベル）生成プログラムです。エディタで設定された2つのエンティティ、「Grass（草）」と「House（家）」をタイルとして使用し、グリッドベースのレベルを作成します。レベルは、タイルの中からランダムに1つ選択し、そのタイルを複製して新しいエンティティを作成し、新しいエンティティを正しいグリッド位置に配置することで作成されます。
+以下のスクリプトは非常にシンプルなステージ（レベル）生成プログラムです。エディターで設定された2つのエンティティ、「Grass（草）」と「House（家）」をタイルとして使用し、グリッドベースのレベルを作成します。レベルは、タイルの中からランダムに1つ選択し、そのタイルを複製して新しいエンティティを作成し、新しいエンティティを正しいグリッド位置に配置することで作成されます。
 
 <Tabs defaultValue="esm" groupId='script-code'>
 <TabItem value="esm" label="ESM">
@@ -93,7 +93,7 @@ Generate.attributes.add('numTilesY', {
 // initialize code called once per entity
 Generate.prototype.initialize = function() {
     // ワールドタイルとして使用する2つのテンプレートを作成しました
-    // エディタの階層構造では、テンプレートを非表示にしておきます。
+    // エディターの階層構造では、テンプレートを非表示にしておきます。
     // 私たちが生成したワールドは表示したくないからです。
     var templates = this.app.root.findByName('Templates');
     var grass = templates.findByName('Grass');

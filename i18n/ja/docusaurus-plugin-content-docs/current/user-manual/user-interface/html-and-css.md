@@ -6,7 +6,7 @@ description: エンジン、エディター、React、Web Componentsで、キャ
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-インターフェースは、キャンバスの中に描画しなくてもかまいません。キャンバスの上にHTMLとCSSを重ねると、インターフェースで、ブラウザのテキストレンダリングとレイアウト、テキスト入力とオートコンプリートを備えたフォームコントロール、アクセシビリティ、CSSアニメーション、あらゆるWebフォントと絵文字を利用できます。PlayCanvasアプリケーションでは、この2つを組み合わせることがよくあります。たとえば、メニューと設定画面をHTMLで作り、HUDをキャンバス内に作ります。
+インターフェースは、キャンバスの中に描画しなくてもかまいません。キャンバスの上にHTMLとCSSを重ねると、インターフェースで、ブラウザーのテキストレンダリングとレイアウト、テキスト入力とオートコンプリートを備えたフォームコントロール、アクセシビリティ、CSSアニメーション、あらゆるWebフォントと絵文字を利用できます。PlayCanvasアプリケーションでは、この2つを組み合わせることがよくあります。たとえば、メニューと設定画面をHTMLで作り、HUDをキャンバス内に作ります。
 
 ## HTMLを使う場面 {#when-to-use-html}
 
@@ -14,7 +14,7 @@ HTMLは、メニュー、設定、フォーム、チャット、テキスト入�
 
 ## キャンバスの上にHTMLを重ねる {#layering}
 
-キャンバスの上に、キャンバスと同じ位置とサイズのコンテナを置き、その中にHTMLを入れます。
+キャンバスの上に、キャンバスと同じ位置とサイズのコンテナーを置き、その中にHTMLを入れます。
 
 <Tabs groupId="workflow" defaultValue="engine">
 <TabItem value="engine" label="Engine">
@@ -90,7 +90,7 @@ export class HtmlOverlay extends Script {
 </TabItem>
 <TabItem value="react" label="React">
 
-`<Application>`の隣にHTMLをレンダリングし、両方がいっぱいに広がるコンテナに入れます。
+`<Application>`の隣にHTMLをレンダリングし、両方がいっぱいに広がるコンテナーに入れます。
 
 ```jsx
 import { useState } from 'react';
@@ -181,7 +181,7 @@ app.on('update', () => {
 });
 ```
 
-これは、タグのコンテナがキャンバスを覆い、タグがその左上隅に置かれていることを前提としています。キャンバス内のエレメントで同じことを行う方法は、[キャラクターの上のラベル](/user-manual/user-interface/world-space-ui/#labels-over-characters)を参照してください。エンジンの`annotations`スクリプトは、この方法でモデル上にラベル付きのホットスポットを作成します。
+これは、タグのコンテナーがキャンバスを覆い、タグがその左上隅に置かれていることを前提としています。キャンバス内のエレメントで同じことを行う方法は、[キャラクターの上のラベル](/user-manual/user-interface/world-space-ui/#labels-over-characters)を参照してください。エンジンの`annotations`スクリプトは、この方法でモデル上にラベル付きのホットスポットを作成します。
 
 <EngineExample id="misc/annotations" title="Annotations" />
 
@@ -205,7 +205,7 @@ function placeOver(element, html) {
 
 ## パフォーマンス {#performance}
 
-ブラウザは、キャンバスと並行して、HTMLを独自にレイアウトし描画します。テキストやスタイルを毎フレーム変更すると時間がかかり、幅や高さの変更のようにレイアウトが変わる場合には特にコストが大きくなります。キャラクターに追従するラベルのように毎フレーム動くHTMLでは、`transform`だけを変更します。ブラウザはページを再レイアウトせずにこれを適用できます。また、キャンバスの上にある大きな半透明のHTMLは、モバイルデバイスでは合成にも時間がかかります。
+ブラウザーは、キャンバスと並行して、HTMLを独自にレイアウトし描画します。テキストやスタイルを毎フレーム変更すると時間がかかり、幅や高さの変更のようにレイアウトが変わる場合には特にコストが大きくなります。キャラクターに追従するラベルのように毎フレーム動くHTMLでは、`transform`だけを変更します。ブラウザーはページを再レイアウトせずにこれを適用できます。また、キャンバスの上にある大きな半透明のHTMLは、モバイルデバイスでは合成にも時間がかかります。
 
 ## アクセシビリティ {#accessibility}
 
@@ -213,13 +213,13 @@ function placeOver(element, html) {
 
 ## キャンバス内のHTML {#html-in-the-canvas}
 
-Chrome 157以降でデフォルトで有効になっているブラウザAPIのHTML-in-Canvasは、HTMLをテクスチャに描画します。このテクスチャは、ワールド空間のパネルなど、シーンの中で使えます。他のブラウザはまだ対応していないため、フォールバックを用意しておきます。使い方は[HTML-in-Canvas](/user-manual/graphics/advanced-rendering/html-in-canvas/)を参照してください。
+Chrome 157以降でデフォルトで有効になっているブラウザーAPIのHTML-in-Canvasは、HTMLをテクスチャに描画します。このテクスチャは、ワールド空間のパネルなど、シーンの中で使えます。他のブラウザーはまだ対応していないため、フォールバックを用意しておきます。使い方は[HTML-in-Canvas](/user-manual/graphics/advanced-rendering/html-in-canvas/)を参照してください。
 
 <EngineExample id="misc/html-texture" title="HTML Texture" />
 
 ## ツール向けのPCUI {#pcui}
 
-ゲームではなくエディターやツールには、PlayCanvasエディターの構築に使われているHTMLコンポーネントライブラリ、[PCUI](/user-manual/pcui/)があります。パネル、インスペクター、ツリービュー、入力フィールドなどを、素のJavaScriptまたはReactで利用できます。
+ゲームではなくエディターやツールには、PlayCanvas Editorの構築に使われているHTMLコンポーネントライブラリ、[PCUI](/user-manual/pcui/)があります。パネル、インスペクター、ツリービュー、入力フィールドなどを、素のJavaScriptまたはReactで利用できます。
 
 ## 関連情報 {#see-also}
 

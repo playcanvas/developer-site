@@ -19,7 +19,7 @@ PlayCanvas React へようこそ！ このセクションでは、最初の 3D R
 
 - **Node.js** 22.23.2以降がシステムにインストールされている
 - **React** の基本的な知識がある - React が初めての場合は [React ドキュメント](https://react.dev/learn) を参照してください
-- テキストエディタまたは IDE（[Visual Studio Code](https://code.visualstudio.com/) を推奨）
+- テキストエディターまたは IDE（[Visual Studio Code](https://code.visualstudio.com/) を推奨）
 
 ## クイックスタート
 

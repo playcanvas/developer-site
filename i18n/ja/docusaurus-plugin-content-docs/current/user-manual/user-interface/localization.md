@@ -34,14 +34,14 @@ import TabItem from '@theme/TabItem';
 ```
 
 - `header.version`は1でなければなりません。これがないファイルは受け付けられず、コンソールにエラーが出力されます。
-- `data`はロケールごとに1つのエントリーを持つので、1つのファイルに1つの言語を入れることも、複数の言語を入れることもできます。
+- `data`はロケールごとに1つのエントリを持つので、1つのファイルに1つの言語を入れることも、複数の言語を入れることもできます。
 - メッセージは文字列です。数値によって変わるテキストの場合は、その言語の複数形ごとに1つずつ文字列を並べた配列になります。
 
 エディターでは、設定パネルの**LOCALIZATION**セクションにある**CREATE NEW ASSET**で、この形式のファイルを作成できます。
 
 ### 複数形 {#plural-forms}
 
-言語によって複数形の数は異なります。複数形のメッセージでは、その言語が使う形を[Unicodeの複数形カテゴリー](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html)の順（zero、one、two、few、many、other）に並べます。エンジンは次の言語の複数形に対応しています。
+言語によって複数形の数は異なります。複数形のメッセージでは、その言語が使う形を[Unicodeの複数形カテゴリ](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html)の順（zero、one、two、few、many、other）に並べます。エンジンは次の言語の複数形に対応しています。
 
 | 複数形 | 言語 |
 | --- | --- |
@@ -133,7 +133,7 @@ export function Localization({ urls }) {
 
 ## ロケールの選択 {#choosing-the-locale}
 
-ロケールは`app.i18n.locale`で、デフォルトは`en-US`です。ブラウザから自動的に設定されることはないため、アプリケーションは`en-US`で始まり、ロケールを選ぶまでそのままです。これはエディターから公開したアプリケーションでも同じです。プレイヤーの選択か、ブラウザの言語から設定してください。
+ロケールは`app.i18n.locale`で、デフォルトは`en-US`です。ブラウザーから自動的に設定されることはないため、アプリケーションは`en-US`で始まり、ロケールを選ぶまでそのままです。これはエディターから公開したアプリケーションでも同じです。プレイヤーの選択か、ブラウザーの言語から設定してください。
 
 ```javascript
 app.i18n.locale = navigator.language;
@@ -261,7 +261,7 @@ latinFont.addLocalizedAssetId('ja-JP', japaneseFont.id);
 
 ## 数値と日付のフォーマット {#formatting}
 
-数値、価格、日付の表記はロケールごとに異なります。ブラウザの[`Intl`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl)オブジェクトと現在のロケールを使ってフォーマットしてください。
+数値、価格、日付の表記はロケールごとに異なります。ブラウザーの[`Intl`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl)オブジェクトと現在のロケールを使ってフォーマットしてください。
 
 ```javascript
 const price = new Intl.NumberFormat(app.i18n.locale, { style: 'currency', currency: 'EUR' }).format(4.5);

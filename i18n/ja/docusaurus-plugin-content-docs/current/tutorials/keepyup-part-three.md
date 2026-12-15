@@ -258,7 +258,7 @@ export class Input extends Script {
 ### 入力のスクリプトの仕組み {#how-the-input-script-works}
 
 - **`initialize`** は、マウスが押されたときとタッチされたときに知らせてもらうよう登録します。`on` の前の `?.` は、タッチスクリーンのないデバイスではタッチの行をスキップします。
-- **`onMouseDown`** と **`onTouchStart`** は、それぞれ画面上の位置を `tap` に渡します。タッチの場合は、同じタップに対してブラウザが2つ目の見せかけのマウスイベントを送らないようにも指示します。
+- **`onMouseDown`** と **`onTouchStart`** は、それぞれ画面上の位置を `tap` に渡します。タッチの場合は、同じタップに対してブラウザーが2つ目の見せかけのマウスイベントを送らないようにも指示します。
 - **`tap`** は、カメラの [`screenToWorld`](https://api.playcanvas.com/engine/classes/CameraComponent.html#screentoworld) 関数を使って、タップの下にある3Dワールド内の点を、カメラからボールまでと同じ距離で求めます。その点がボールの中心から `hitRadius` 以内にあれば、そこでボールをキックします。
 
 ## 進み具合を確認する {#check-your-progress}

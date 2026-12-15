@@ -1,13 +1,13 @@
 ---
 title: プラットフォーム
-description: "WebXRを通してPlayCanvasのXRアプリケーションを実行できるヘッドセット、スマートフォン、ブラウザ: VRとARのサポート、ハンドトラッキング、各デバイスのAR機能、WebGPUでのWebXR、WebXRがないデバイス。"
+description: "WebXRを通してPlayCanvasのXRアプリケーションを実行できるヘッドセット、スマートフォン、ブラウザー: VRとARのサポート、ハンドトラッキング、各デバイスのAR機能、WebGPUでのWebXR、WebXRがないデバイス。"
 ---
 
-PlayCanvasのXRアプリケーションは、ブラウザがWebXRをサポートしていればどこでも動作します。どのセッションタイプと[機能](/user-manual/xr/#features)を使えるかはデバイスとそのブラウザによって異なり、ブラウザには頻繁に機能が追加されます。このページでは主なプラットフォームを、2026年11月時点で各メーカーがドキュメントに記載している内容に基づいて紹介します。一覧に頼るのではなく、[セッション](/user-manual/xr/sessions/#checking-availability)で説明しているように、必ずコードで利用可能かどうかを確認してください。
+PlayCanvasのXRアプリケーションは、ブラウザーがWebXRをサポートしていればどこでも動作します。どのセッションタイプと[機能](/user-manual/xr/#features)を使えるかはデバイスとそのブラウザーによって異なり、ブラウザーには頻繁に機能が追加されます。このページでは主なプラットフォームを、2026年11月時点で各メーカーがドキュメントに記載している内容に基づいて紹介します。一覧に頼るのではなく、[セッション](/user-manual/xr/sessions/#checking-availability)で説明しているように、必ずコードで利用可能かどうかを確認してください。
 
-## デバイスとブラウザ {#devices-and-browsers}
+## デバイスとブラウザー {#devices-and-browsers}
 
-| プラットフォーム | ブラウザ | VR | AR | ハンドトラッキング |
+| プラットフォーム | ブラウザー | VR | AR | ハンドトラッキング |
 | --- | --- | --- | --- | --- |
 | Meta Quest 3、3S、2、Pro | Meta Quest Browser | ✅ | ✅ | ✅ |
 | Apple Vision Pro | Safari | ✅ | ❌ | ✅ |
@@ -15,7 +15,7 @@ PlayCanvasのXRアプリケーションは、ブラウザがWebXRをサポート
 | Google Play Services for ARに対応したAndroidスマートフォンとタブレット | Chrome | ✅ | ✅ | ❌ |
 | SteamVRやMeta Quest LinkなどのOpenXRランタイムを介したPC VRヘッドセット | WindowsのChromeとEdge | ✅ | ❌ | ✅ |
 | Pico 4 Ultra | Pico Browser | ✅ | ✅ | ✅ |
-| Magic Leap 2 | Magic Leapのブラウザ | ✅ | ✅ | ✅ |
+| Magic Leap 2 | Magic Leapのブラウザー | ✅ | ✅ | ✅ |
 
 Apple Vision Proでは、ユーザーの主な入力は視線とピンチです。ユーザーは対象を見て、ピンチしてセレクトします。各ピンチは、視線に沿ったレイを持つ一時的な入力ソースになります。Androidスマートフォンでは、VRはGoogle Cardboardなどのスマートフォンホルダー向けの分割画面表示になり、ARの入力は画面のタップです。[入力ソース](/user-manual/xr/input-sources/)を参照してください。
 
@@ -44,9 +44,9 @@ Picoは、次期システムソフトウェアであるPICO OS 6について、�
 
 ## WebGPUでのWebXR {#webxr-with-webgpu}
 
-グラフィックスデバイスにWebGPUを使用するアプリケーションは、WebGPUでのWebXRをサポートするブラウザでのみセッションを開始できます。
+グラフィックスデバイスにWebGPUを使用するアプリケーションは、WebGPUでのWebXRをサポートするブラウザーでのみセッションを開始できます。
 
-| ブラウザ | WebGPUでのWebXR |
+| ブラウザー | WebGPUでのWebXR |
 | --- | --- |
 | Meta Quest Browser | バージョン156以降 |
 | Apple Vision ProのSafari | Safari 26.2以降 |
@@ -56,12 +56,12 @@ Picoは、次期システムソフトウェアであるPICO OS 6について、�
 
 ## WebXRがない環境 {#without-webxr}
 
-iPhoneとiPadでは、Safariを含むすべてのブラウザにWebXRがないため、PlayCanvasアプリケーションはVRやARのセッションを開始できません。iOSでのARについては、[AR](/user-manual/xr/ar/)セクションを参照してください。MacのSafariとFirefoxにもWebXRはありません。
+iPhoneとiPadでは、Safariを含むすべてのブラウザーにWebXRがないため、PlayCanvasアプリケーションはVRやARのセッションを開始できません。iOSでのARについては、[AR](/user-manual/xr/ar/)セクションを参照してください。MacのSafariとFirefoxにもWebXRはありません。
 
 それでも、ページはこれらのデバイスで動作するようにしてください。[はじめに](/user-manual/xr/using-webxr/#your-first-vr-scene)の例のようにXRを開始するボタンを非表示にし、代わりに画面上でシーンを見られるようにします。
 
 ## 関連情報 {#see-also}
 
 - [テストとデバッグ](/user-manual/xr/testing/) - デバイスでのテストと、デバイスなしでのテスト
-- [Can I use WebXR](https://caniuse.com/webxr) - WebXR Device APIのブラウザサポート状況
+- [Can I use WebXR](https://caniuse.com/webxr) - WebXR Device APIのブラウザーサポート状況
 - [Meta Quest Browser](https://developers.meta.com/horizon/documentation/web/)、[Android XR](https://developer.android.com/develop/xr/develop-with-webxr)、[Apple WebKit](https://webkit.org/blog/)、[Google ARCore](https://developers.google.com/ar/develop/webxr/requirements) - 各メーカーのWebXRドキュメントとリリースノート

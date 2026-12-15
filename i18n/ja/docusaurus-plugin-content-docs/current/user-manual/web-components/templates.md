@@ -3,7 +3,7 @@ title: テンプレートによる再利用可能なシーン
 description: "pc-*のサブツリーをネイティブHTMLテンプレートに一度だけ宣言し、必要な数のライブインスタンスとしてクローンする: プレハブパターンをステップバイステップで。"
 ---
 
-シーンでは同じ構造が何度も繰り返されます: スポーンする木箱、発射する弾、リストに追加する行。すべてのコピーを手で書いたり、JavaScriptで要素を1つずつ組み立てたりする代わりに、サブツリーをネイティブHTMLの [`<template>`](https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/template) 要素の中に一度だけ宣言し、必要になったらクローンしてください。ブラウザはテンプレートの内容を不活性なまま保持し、Web Componentsのライフサイクルは、クローンがページに追加された瞬間にそれをライブなエンジン階層に変えます。専用のプレハブAPIを学ぶ必要はありません。プラットフォームのプリミティブ*そのもの*がAPIです。
+シーンでは同じ構造が何度も繰り返されます: スポーンする木箱、発射する弾、リストに追加する行。すべてのコピーを手で書いたり、JavaScriptで要素を1つずつ組み立てたりする代わりに、サブツリーをネイティブHTMLの [`<template>`](https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/template) 要素の中に一度だけ宣言し、必要になったらクローンしてください。ブラウザーはテンプレートの内容を不活性なまま保持し、Web Componentsのライフサイクルは、クローンがページに追加された瞬間にそれをライブなエンジン階層に変えます。専用のプレハブAPIを学ぶ必要はありません。プラットフォームのプリミティブ*そのもの*がAPIです。
 
 ## テンプレートを宣言する {#declaring-a-template}
 
@@ -227,5 +227,5 @@ if (!crate.isConnected) return; // 初期化中に削除された - 何もする
 
 * [Physics Cluster](https://playcanvas.github.io/web-components/examples/#physics-cluster.html) — 最小のケース: 1つのテンプレートから`importNode()`で重力井戸へクローンされた40個の球。
 * [UI Layout](https://playcanvas.github.io/web-components/examples/#ui-layout.html) — [`<pc-layout-group>`](tags/pc-layout-group.md) にクローンされるタイル。新しく加わったものは自動的にレイアウトされます。
-* [Scroll View](https://playcanvas.github.io/web-components/examples/#scroll-view.html) — スクロール可能なコンテンツにクローンされ、自身のボタンで削除されるリストエントリー。
+* [Scroll View](https://playcanvas.github.io/web-components/examples/#scroll-view.html) — スクロール可能なコンテンツにクローンされ、自身のボタンで削除されるリストエントリ。
 * [AR Wiener Storm](https://playcanvas.github.io/web-components/examples/#ar-wiener-storm.html) — フルコース: ジョイントで結ばれた物理駆動の [`<pc-model>`](tags/pc-model.md) プレハブ。ベア名の参照が各クローンを内部で配線し、準備完了の待機は破棄と競争します。

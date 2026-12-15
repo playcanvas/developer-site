@@ -118,9 +118,9 @@ UiController.prototype.initialize = function() {
 </TabItem>
 </Tabs>
 
-まず、Google SDKの統合ファイルを追加していきます。これは、[Flappy Birdプロジェクト](https://playcanvas.com/project/877568/overview/google-h5-ads-demo)から「Google H5 Games Ads」フォルダをコピーして、チュートリアルプロジェクトのフォークに貼り付けることで行います。
+まず、Google SDKの統合ファイルを追加していきます。これは、[Flappy Birdプロジェクト](https://playcanvas.com/project/877568/overview/google-h5-ads-demo)から「Google H5 Games Ads」フォルダーをコピーして、チュートリアルプロジェクトのフォークに貼り付けることで行います。
 
-<StepVideo src="/video/tutorials/google-afg/copy-afg-folder.mp4" poster="/img/tutorials/google-afg/copy-afg-folder.webp" width={858} height={344} label="Flappy Bird プロジェクトの Google H5 Games Ads フォルダを右クリックして Copy を選択" />
+<StepVideo src="/video/tutorials/google-afg/copy-afg-folder.mp4" poster="/img/tutorials/google-afg/copy-afg-folder.webp" width={858} height={344} label="Flappy Bird プロジェクトの Google H5 Games Ads フォルダーを右クリックして Copy を選択" />
 
 そして、フォークされたチュートリアルプロジェクトに貼り付けます。
 

@@ -2,7 +2,7 @@
 title: WebXR UI インタラクション
 tags: [vr, ar, input, ui]
 thumb: /img/tutorials/webxr-ray-input/thumbnail.webp
-description: WebXRのレーザーポインターや視線でスクリーン空間のUIを指し、デスクトップ、モバイル、ヘッドセットのブラウザでクリックを処理します。
+description: WebXRのレーザーポインターや視線でスクリーン空間のUIを指し、デスクトップ、モバイル、ヘッドセットのブラウザーでクリックを処理します。
 ---
 
 <div className="iframe-container">
@@ -11,7 +11,7 @@ description: WebXRのレーザーポインターや視線でスクリーン空�
 
 *VR/AR対応のデバイスやヘッドセットがある場合は、VR/ARボタンをクリックしてください。*
 
-これは、レーザーポインターや視線、タッチスクリーンなどのUIとXR入力ソース (Input Source)との間のインタラクションを提供するWebXR体験です。WebXR対応ブラウザを備えた任意のデバイス（デスクトップ、モバイル、Meta QuestなどのVR/ARヘッドセット）をサポートしています。
+これは、レーザーポインターや視線、タッチスクリーンなどのUIとXR入力ソース (Input Source)との間のインタラクションを提供するWebXR体験です。WebXR対応ブラウザーを備えた任意のデバイス（デスクトップ、モバイル、Meta QuestなどのVR/ARヘッドセット）をサポートしています。
 
 [チュートリアル](https://playcanvas.com/project/460449/overview/webvr-ray-input)プロジェクトのソースを見てみましょう。
 

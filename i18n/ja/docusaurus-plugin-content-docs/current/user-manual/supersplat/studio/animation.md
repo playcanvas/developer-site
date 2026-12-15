@@ -66,10 +66,10 @@ description: "SuperSplat Studioのタイムラインで公開済みスプラッ�
 
 ## EditorとStudioでのアニメーション
 
-Editorの[タイムライン](/user-manual/supersplat/editor/timeline)でカメラのキーフレームを作成し、スプラットと一緒にアニメーションを公開することもできます。どちらも同じアニメーションを編集するため、最後に保存したほうが有効になります。**Override Animation**を有効にしてEditorから再公開すると、Studioで作成したアニメーションは置き換えられます。すでに公開済みのスプラットでは、公開されたビューアで結果をすぐに確認できるStudioのほうが手早く作業できます。
+Editorの[タイムライン](/user-manual/supersplat/editor/timeline)でカメラのキーフレームを作成し、スプラットと一緒にアニメーションを公開することもできます。どちらも同じアニメーションを編集するため、最後に保存したほうが有効になります。**Override Animation**を有効にしてEditorから再公開すると、Studioで作成したアニメーションは置き換えられます。すでに公開済みのスプラットでは、公開されたビューアーで結果をすぐに確認できるStudioのほうが手早く作業できます。
 
 ## 関連項目
 
 - [Cameras](/user-manual/supersplat/studio/cameras) — 開始カメラと視野角
-- [ビューアの操作](/user-manual/supersplat/viewing/controls) — 訪問者がアニメーションを再生、一時停止、スクラブする方法
+- [ビューアーの操作](/user-manual/supersplat/viewing/controls) — 訪問者がアニメーションを再生、一時停止、スクラブする方法
 - [Experience Settings](/user-manual/supersplat/developers/experience-settings) — このページで編集する`animTracks`と`startMode`フィールド

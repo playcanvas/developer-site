@@ -6,7 +6,7 @@ description: エレメントの入力を有効にし、すべての環境でマ�
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-エレメントは、アプリケーションの[`ElementInput`](https://api.playcanvas.com/engine/classes/ElementInput.html)を通じて、マウス、タッチ、XRコントローラーに反応します。`ElementInput`はブラウザの入力イベントをリッスンし、ポインターの下にあるエレメントを特定して、そのエレメントのコンポーネントでイベントを発生させます。このページでは、インタラクティブなすべてのエレメントに共通するイベントを扱います。[ボタン](/user-manual/user-interface/buttons/)はこれらのイベントにホバーと押下の状態を加え、[スクロールビュー](/user-manual/user-interface/scroll-views/)はこれらのイベントを使ってドラッグを行います。
+エレメントは、アプリケーションの[`ElementInput`](https://api.playcanvas.com/engine/classes/ElementInput.html)を通じて、マウス、タッチ、XRコントローラーに反応します。`ElementInput`はブラウザーの入力イベントをリッスンし、ポインターの下にあるエレメントを特定して、そのエレメントのコンポーネントでイベントを発生させます。このページでは、インタラクティブなすべてのエレメントに共通するイベントを扱います。[ボタン](/user-manual/user-interface/buttons/)はこれらのイベントにホバーと押下の状態を加え、[スクロールビュー](/user-manual/user-interface/scroll-views/)はこれらのイベントを使ってドラッグを行います。
 
 ## UI入力の有効化 {#enabling-ui-input}
 
@@ -69,7 +69,7 @@ Elementコンポーネントでは、次のイベントが発生します。
 | `touchmove` | エレメント上で始まったタッチが移動したとき。移動先がどこでも発生します |
 | `touchleave` | エレメント上で始まったタッチがエレメントの外に出たとき。タッチごとに1回発生します |
 | `touchend` | エレメント上で始まったタッチが終わったとき。終わった場所がどこでも発生します |
-| `touchcancel` | エレメント上で始まったタッチがブラウザによってキャンセルされたとき |
+| `touchcancel` | エレメント上で始まったタッチがブラウザーによってキャンセルされたとき |
 | `selectstart`, `selectend`, `selectmove`, `selectenter`, `selectleave` | XRのコントローラーや手がエレメントを指したり、セレクトしたりしたとき。[XRのUI](/user-manual/user-interface/xr/#pointing-and-selecting)を参照してください |
 
 ## イベントのリッスン {#listening-for-events}
@@ -181,12 +181,12 @@ card.component.on('mouseleave', () => card.setAttribute('opacity', '0.6'));
 </TabItem>
 </Tabs>
 
-すべてのハンドラーはイベントオブジェクトを受け取ります。`event.element`はイベントが発生したエレメントで、ハンドラーがその祖先のエレメントに登録されている場合も同じです。`event.event`は、そのイベントの元になったブラウザのイベントです。
+すべてのハンドラーはイベントオブジェクトを受け取ります。`event.element`はイベントが発生したエレメントで、ハンドラーがその祖先のエレメントに登録されている場合も同じです。`event.event`は、そのイベントの元になったブラウザーのイベントです。
 
 | イベントオブジェクト | 対象のイベント | プロパティ |
 | --- | --- | --- |
 | [`ElementMouseEvent`](https://api.playcanvas.com/engine/classes/ElementMouseEvent.html) | `mouse*`と、マウスによる`click` | `x`と`y`（キャンバスの左上からのポインターの位置、CSSピクセル単位）、`dx`と`dy`（前回のイベントからの移動量）、`button`、`wheelDelta`（-1、0、1のいずれか）、`ctrlKey`、`altKey`、`shiftKey`、`metaKey` |
-| [`ElementTouchEvent`](https://api.playcanvas.com/engine/classes/ElementTouchEvent.html) | `touch*`と、タッチによる`click` | このタッチの`x`と`y`、`touch`（ブラウザのタッチ）、`touches`と`changedTouches`（ブラウザのタッチイベントと同じもの） |
+| [`ElementTouchEvent`](https://api.playcanvas.com/engine/classes/ElementTouchEvent.html) | `touch*`と、タッチによる`click` | このタッチの`x`と`y`、`touch`（ブラウザーのタッチ）、`touches`と`changedTouches`（ブラウザーのタッチイベントと同じもの） |
 | [`ElementSelectEvent`](https://api.playcanvas.com/engine/classes/ElementSelectEvent.html) | `select*`と、XRのセレクトによる`click` | `inputSource`（コントローラーまたは手） |
 
 3つとも、`element`、`camera`（エレメントがヒットしたときのカメラ）、`event`も持っています。
@@ -205,7 +205,7 @@ menu.element.on('click', (event) => {
 
 ## UIの入力がゲームに届かないようにする {#blocking-game-input}
 
-例えばプレイヤーがクリックしたときに弾を撃つなど、マウスやタッチのデバイスを直接読み取るゲームコードは、UIの上で行われたクリックも検知してしまいます。これも`stopPropagation()`で対処できます。このメソッドはバブリングを止めるだけでなく、ブラウザのイベントそのものも止めるので、`ElementInput`のリスナーの後に実行されるはずだったブラウザのリスナーには、そのイベントが届きません。マウスとタッチのデバイスは同じブラウザのイベントをリッスンしているため、`ElementInput`がそれらより前に作成されていれば、これによってHUD上での押下が`app.mouse`に届かなくなり、`app.mouse.wasPressed()`にも反映されません。
+例えばプレイヤーがクリックしたときに弾を撃つなど、マウスやタッチのデバイスを直接読み取るゲームコードは、UIの上で行われたクリックも検知してしまいます。これも`stopPropagation()`で対処できます。このメソッドはバブリングを止めるだけでなく、ブラウザーのイベントそのものも止めるので、`ElementInput`のリスナーの後に実行されるはずだったブラウザーのリスナーには、そのイベントが届きません。マウスとタッチのデバイスは同じブラウザーのイベントをリッスンしているため、`ElementInput`がそれらより前に作成されていれば、これによってHUD上での押下が`app.mouse`に届かなくなり、`app.mouse.wasPressed()`にも反映されません。
 
 ```javascript
 // HUD内の入力が有効なエレメントでの押下は、app.mouseにもapp.touchにも届かない
@@ -240,7 +240,7 @@ HUD自体のグループエレメントでは、入力をオフのままにし�
 
 ## タッチスクリーン {#touch-screens}
 
-タップの後、ブラウザはマウスしか扱わないページのために、エミュレートしたマウスイベントをページに送ります。`ElementInput`は、同じエレメントでのタッチによるクリックに続く、エミュレートされた`click`を無視しますが、それ以外のエミュレートされたイベントは届きます。タップされたエレメントは、`mouseenter`、`mousedown`、`mouseup`も受け取ります。また、ダイアログを閉じるボタンのように、タップされたエレメントがそのタップで非表示になると、エミュレートされたクリックはその後ろにあったものに当たります。ブラウザにマウスイベントをエミュレートさせないようにするには、キャンバスの`touchend`イベントをキャンセルします。これはどの環境でも使えます。
+タップの後、ブラウザーはマウスしか扱わないページのために、エミュレートしたマウスイベントをページに送ります。`ElementInput`は、同じエレメントでのタッチによるクリックに続く、エミュレートされた`click`を無視しますが、それ以外のエミュレートされたイベントは届きます。タップされたエレメントは、`mouseenter`、`mousedown`、`mouseup`も受け取ります。また、ダイアログを閉じるボタンのように、タップされたエレメントがそのタップで非表示になると、エミュレートされたクリックはその後ろにあったものに当たります。ブラウザーにマウスイベントをエミュレートさせないようにするには、キャンバスの`touchend`イベントをキャンセルします。これはどの環境でも使えます。
 
 ```javascript
 app.graphicsDevice.canvas.addEventListener('touchend', (event) => {

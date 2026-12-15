@@ -6,7 +6,7 @@ description: Editorを使わず、npmとビルドツール、またはインポ�
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-PlayCanvas Engineでアプリケーションを構築する際に、エディタを使用せずに構築することが可能です。Engineを直接使用して構築されたアプリケーションの例をいくつか示します。
+PlayCanvas Engineでアプリケーションを構築する際に、エディターを使用せずに構築することが可能です。Engineを直接使用して構築されたアプリケーションの例をいくつか示します。
 
 * [glTF Viewer](https://playcanvas.com/viewer) \[[GitHub](https://github.com/playcanvas/model-viewer)\]
 * [SuperSplat](https://playcanvas.com/supersplat/editor) \[[GitHub](https://github.com/playcanvas/supersplat)\]
@@ -38,14 +38,14 @@ npm create playcanvas@latest my-app -- -f engine
 
 これは、ほとんどの開発者に適した推奨されるセットアップです。
 
-ビルドツールは、アプリケーションを幅広いブラウザで実行できる最適化されたパッケージにバンドルできます。[webpack](https://webpack.js.org/)、[Rollup](https://rollupjs.org/)、[esbuild](https://esbuild.github.io/)など、多くのビルドツールがあり、PlayCanvasはそれらすべてで動作します。ここでは、モダンなウェブプロジェクト向けに、より高速で無駄のない開発体験を提供することを目指す人気のビルドツールである[Vite](https://vitejs.dev/)を使用します。
+ビルドツールは、アプリケーションを幅広いブラウザーで実行できる最適化されたパッケージにバンドルできます。[webpack](https://webpack.js.org/)、[Rollup](https://rollupjs.org/)、[esbuild](https://esbuild.github.io/)など、多くのビルドツールがあり、PlayCanvasはそれらすべてで動作します。ここでは、モダンなウェブプロジェクト向けに、より高速で無駄のない開発体験を提供することを目指す人気のビルドツールである[Vite](https://vitejs.dev/)を使用します。
 
 まず、JavaScriptとTypeScriptのどちらで開発するかを選択します。
 
 <Tabs>
   <TabItem value="javascript" label="JavaScript" default>
 
-1. ターミナル/コマンドプロンプトを開き、アプリ用のフォルダを作成してその中に`cd`します。
+1. ターミナル/コマンドプロンプトを開き、アプリ用のフォルダーを作成してその中に`cd`します。
 2. `playcanvas`と`vite`をインストールします。
 
     ```sh
@@ -158,7 +158,7 @@ npm create playcanvas@latest my-app -- -f engine
     npx vite
     ```
 
-    これにより、`http://localhost:5173`でサーバーが起動します。ブラウザでこのURLにアクセスすると、以下が表示されます。
+    これにより、`http://localhost:5173`でサーバーが起動します。ブラウザーでこのURLにアクセスすると、以下が表示されます。
 
     <video autoPlay muted loop controls playsInline src='/video/engine-standalone-spinning-cube.mp4' style={{width: '100%', height: 'auto'}} />
 
@@ -171,7 +171,7 @@ npm create playcanvas@latest my-app -- -f engine
   </TabItem>
   <TabItem value="typescript" label="TypeScript">
 
-1. ターミナル/コマンドプロンプトを開き、アプリ用のフォルダを作成してその中に`cd`します。
+1. ターミナル/コマンドプロンプトを開き、アプリ用のフォルダーを作成してその中に`cd`します。
 2. `playcanvas`と`vite`をインストールします。
 
     ```sh
@@ -277,7 +277,7 @@ npm create playcanvas@latest my-app -- -f engine
     npx vite
     ```
 
-    これにより、サーバーが`http://localhost:5173`で起動します。ブラウザでこのURLにアクセスすると、以下が表示されます。
+    これにより、サーバーが`http://localhost:5173`で起動します。ブラウザーでこのURLにアクセスすると、以下が表示されます。
 
     <video autoPlay muted loop controls playsInline src='/video/engine-standalone-spinning-cube.mp4' style={{width: '100%', height: 'auto'}} />
 
@@ -298,14 +298,14 @@ npm create playcanvas@latest my-app -- -f engine
 import * as pc from 'playcanvas';
 ```
 
-インポートマップは、「playcanvas」をブラウザによって動的にロードできるCDNでホストされたエンジンのビルドに解決できます。これは、オプション1で説明したビルド手順をスキップできることを意味します。
+インポートマップは、「playcanvas」をブラウザーによって動的にロードできるCDNでホストされたエンジンのビルドに解決できます。これは、オプション1で説明したビルド手順をスキップできることを意味します。
 
 まず、JavaScriptとTypeScriptのどちらで開発するかを選択します。
 
 <Tabs>
   <TabItem value="javascript" label="JavaScript" default>
 
-1. Terminal/Command Promptを開き、アプリのフォルダを作成し、その中に`cd`します。
+1. Terminal/Command Promptを開き、アプリのフォルダーを作成し、その中に`cd`します。
 2. `index.html`を作成し、以下を貼り付けます。
 
     ```html title="index.html"
@@ -409,7 +409,7 @@ import * as pc from 'playcanvas';
     npx serve
     ```
 
-    これにより、`http://localhost:3000` でサーバーが起動します。ブラウザでこのURLにアクセスすると、次の表示が表示されます:
+    これにより、`http://localhost:3000` でサーバーが起動します。ブラウザーでこのURLにアクセスすると、次の表示が表示されます:
 
     <video autoPlay muted loop controls playsInline src='/video/engine-standalone-spinning-cube.mp4' style={{width: '100%', height: 'auto'}} />
 
@@ -532,7 +532,7 @@ import * as pc from 'playcanvas';
     npx serve
     ```
 
-    これにより、`http://localhost:3000` でサーバーが起動します。ブラウザでこのURLにアクセスすると、次の表示が表示されます:
+    これにより、`http://localhost:3000` でサーバーが起動します。ブラウザーでこのURLにアクセスすると、次の表示が表示されます:
 
     <video autoPlay muted loop controls playsInline src='/video/engine-standalone-spinning-cube.mp4' style={{width: '100%', height: 'auto'}} />
 

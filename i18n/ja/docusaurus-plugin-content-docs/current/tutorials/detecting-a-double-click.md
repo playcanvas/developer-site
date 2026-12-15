@@ -2,7 +2,7 @@
 title: 'ダブルクリックの検出'
 tags: [input, mouse]
 thumb: /img/tutorials/detecting-a-double-click/thumbnail.webp
-description: タイミングロジックでダブルクリックを検出し、デスクトップブラウザでカメラ移動やアクションのトリガーに使います。
+description: タイミングロジックでダブルクリックを検出し、デスクトップブラウザーでカメラ移動やアクションのトリガーに使います。
 ---
 
 import Link from '@docusaurus/Link';

@@ -1,9 +1,9 @@
 ---
-title: Webコンポーネントの使用
-description: "ステップバイステップ：pc-app、pc-scene、pc-asset、splat要素とパフォーマンス重視の設定でスプラットビューアを構築します。"
+title: Web Componentsの使用
+description: "ステップバイステップ：pc-app、pc-scene、pc-asset、splat要素とパフォーマンス重視の設定でスプラットビューアーを構築します。"
 ---
 
-[PlayCanvas Webコンポーネント](/user-manual/web-components)を使用して、簡単なGaussian splatアプリケーションをステップバイステップで構築しましょう。回転できるインタラクティブな3Dの猫のオモチャのスプラットがあるシーンを作成します。
+[PlayCanvas Web Components](/user-manual/web-components)を使用して、簡単なGaussian splatアプリケーションをステップバイステップで構築しましょう。回転できるインタラクティブな3Dの猫のオモチャのスプラットがあるシーンを作成します。
 
 ## 開始点
 
@@ -121,6 +121,6 @@ import CodePenEmbed from '@site/src/components/CodePenEmbed';
 
 :::tip 自分で試してみよう
 
-上記の最終HTMLコードをHTMLファイルにコピーし、ブラウザで開いて、初めてのスプラットアプリが動作するのを見てみましょう！その後、PlayCanvas Engineの全てのパワーを使って、好きなように拡張してください！
+上記の最終HTMLコードをHTMLファイルにコピーし、ブラウザーで開いて、初めてのスプラットアプリが動作するのを見てみましょう！その後、PlayCanvas Engineの全てのパワーを使って、好きなように拡張してください！
 
 :::

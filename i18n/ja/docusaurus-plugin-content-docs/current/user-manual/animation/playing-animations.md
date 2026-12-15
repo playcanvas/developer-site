@@ -15,7 +15,7 @@ Animコンポーネントは、クリップがアニメーションさせる階�
 <Tabs groupId="workflow" defaultValue="engine">
 <TabItem value="engine" label="Engine">
 
-GLBをコンテナアセットとして読み込み、そのエンティティを作成して、それらのルートにコンポーネントを追加します。アプリケーションには、Animコンポーネントシステムとコンテナハンドラーを登録しておきます。
+GLBをコンテナーアセットとして読み込み、そのエンティティを作成して、それらのルートにコンポーネントを追加します。アプリケーションには、Animコンポーネントシステムとコンテナーハンドラーを登録しておきます。
 
 ```javascript
 const asset = new Asset('robot-arm', 'container', {
@@ -92,7 +92,7 @@ function RobotArm() {
 <Tabs groupId="workflow" defaultValue="engine">
 <TabItem value="engine" label="Engine">
 
-コンテナのアニメーションはアニメーションアセットで、そのリソースがクリップ、つまり[`AnimTrack`](https://api.playcanvas.com/engine/classes/AnimTrack.html)オブジェクトです。[`assignAnimation()`](https://api.playcanvas.com/engine/classes/AnimComponent.html#assignanimation)は、クリップのステートを作成します。
+コンテナーのアニメーションはアニメーションアセットで、そのリソースがクリップ、つまり[`AnimTrack`](https://api.playcanvas.com/engine/classes/AnimTrack.html)オブジェクトです。[`assignAnimation()`](https://api.playcanvas.com/engine/classes/AnimComponent.html#assignanimation)は、クリップのステートを作成します。
 
 ```javascript
 for (const animation of asset.resource.animations) {

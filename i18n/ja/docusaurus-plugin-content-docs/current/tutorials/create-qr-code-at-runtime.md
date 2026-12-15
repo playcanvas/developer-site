@@ -2,7 +2,7 @@
 title: '実行時のQRコード生成'
 tags: [ui, scripts]
 thumb: /img/tutorials/create-qr-code-at-runtime/thumbnail.webp
-description: 小さなライブラリでブラウザ上でランタイムに QR コードを生成し、UI やテクスチャに表示します。
+description: 小さなライブラリでブラウザー上でランタイムに QR コードを生成し、UI やテクスチャに表示します。
 ---
 
 import Link from '@docusaurus/Link';

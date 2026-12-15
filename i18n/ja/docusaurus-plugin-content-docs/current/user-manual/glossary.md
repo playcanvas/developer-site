@@ -3,7 +3,7 @@ title: 用語集
 description: Entity、Component、Asset、Scene、Material、Scriptなど、主要なPlayCanvas用語の定義です。
 ---
 
-以下、PlayCanvas エンジンおよびツールで使用する用語の概要です。
+以下、PlayCanvas Engineおよびツールで使用する用語の概要です。
 
 ## アニメーション (Animation) {#animation}
 
@@ -11,7 +11,7 @@ description: Entity、Component、Asset、Scene、Material、Scriptなど、主�
 
 ## アプリケーション (Application) {#application}
 
-`Application` クラスは、PlayCanvasアプリケーションの実行に必要なすべての重要なシステムとリソースを管理するコアコンテナです。以下の要素を調整する中央ハブとして機能します。
+`Application` クラスは、PlayCanvasアプリケーションの実行に必要なすべての重要なシステムとリソースを管理するコアコンテナーです。以下の要素を調整する中央ハブとして機能します。
 
 * シーンヒエラルキーとシーン設定を含む `Scene`
 * エンティティの動作を処理する `ComponentSystem`s
@@ -36,11 +36,11 @@ Application はスクリプト関数 (`initialize`, `update` など) から `thi
 
 ## アセットパイプライン (Asset Pipeline) {#asset-pipeline}
 
-アセットパイプラインは、アップロードされた[Source Asset](#source-asset)(例:FBXシーンファイル)を、PlayCanvasサーバー上で実行されるプロセスで、一つまたは複数の[Target Asset](#target-asset)(例:モデルファイル、マテリアル、およびテクスチャ)に変換します。このパイプラインは、アップロードされたファイルを最適化されたバージョンに変換して、ゲームで使用できるようにするために設計されています。アセットをパイプラインを通して処理するには、ダッシュボードまたは PlayCanvasエディターからアップロードするだけです。
+アセットパイプラインは、アップロードされた[Source Asset](#source-asset)(例:FBXシーンファイル)を、PlayCanvasサーバー上で実行されるプロセスで、一つまたは複数の[Target Asset](#target-asset)(例:モデルファイル、マテリアル、およびテクスチャ)に変換します。このパイプラインは、アップロードされたファイルを最適化されたバージョンに変換して、ゲームで使用できるようにするために設計されています。アセットをパイプラインを通して処理するには、ダッシュボードまたは PlayCanvas Editorからアップロードするだけです。
 
 ## 属性 (Attribute) {#attribute}
 
-属性 (Attribute) とは、[Component](#component) のプロパティのことです。属性は、ユーザーインタフェースコントロール(ピッカー、チェックボックス、スライダーなど)を介して、PlayCanvasエディターのインタフェースに表示されます。これらのコントロールを使って属性を微調整することができ、Editor の 'Launch' ボタンからゲームを起動した後、更新は接続されたゲームにリアルタイムでライブストリーム配信されます。
+属性 (Attribute) とは、[Component](#component) のプロパティのことです。属性は、ユーザーインタフェースコントロール(ピッカー、チェックボックス、スライダーなど)を介して、PlayCanvas Editorのインタフェースに表示されます。これらのコントロールを使って属性を微調整することができ、Editor の 'Launch' ボタンからゲームを起動した後、更新は接続されたゲームにリアルタイムでライブストリーム配信されます。
 
 ## コリジョン (Collision) {#collision}
 
@@ -50,7 +50,7 @@ Application はスクリプト関数 (`initialize`, `update` など) から `thi
 
 コンポーネント (Component) とは、[Entity](#entity) のプロパティや機能を記述します。PlayCanvas Engine では、長い継承クラスのチェーンを使ってゲームオブジェクトを定義する代わりに、Entity が定義され、次に複数のコンポーネントが追加されます。
 
-コンポーネントは、PlayCanvasエディターの Component メニューから Entity に追加できます。または、それぞれの `ComponentSystem` オブジェクト経由でランタイムで追加することができます。
+コンポーネントは、PlayCanvas Editorの Component メニューから Entity に追加できます。または、それぞれの `ComponentSystem` オブジェクト経由でランタイムで追加することができます。
 
 ## キューブマップ (Cubemap) {#cubemap}
 
@@ -58,11 +58,11 @@ Application はスクリプト関数 (`initialize`, `update` など) から `thi
 
 ## DOM {#dom}
 
-DOM (Document Object Model) とは、HTML ドキュメントを表す方法です。Web ブラウザは、ユーザーがブラウザに表示される HTML ページをクエリおよび変更するために使用できるインターフェイスを提供します。
+DOM (Document Object Model) とは、HTML ドキュメントを表す方法です。Web ブラウザーは、ユーザーがブラウザーに表示される HTML ページをクエリおよび変更するために使用できるインターフェイスを提供します。
 
 ## エンティティ (Entity) {#entity}
 
-エンティティは、[PlayCanvasエンジン](#playcanvas-engine)でアプリケーションを構築するための要素の一つです。多くの場合、エンティティはゲームやアプリケーションの単一のオブジェクトを表すものですが、単一のオブジェクトは複数のエンティティで構成されることもあります。
+エンティティは、[PlayCanvas Engine](#playcanvas-engine)でアプリケーションを構築するための要素の一つです。多くの場合、エンティティはゲームやアプリケーションの単一のオブジェクトを表すものですが、単一のオブジェクトは複数のエンティティで構成されることもあります。
 
 すべての Entity には、位置、回転、スケールがあります。変換は親ノードから継承し、子ノードに供給されます。
 
@@ -75,7 +75,7 @@ Framework とは、コアPlayCanvas Engine上に構築された、ゲーム開�
 * 入力処理とデバイス抽象化
 * オーディオ管理と3D空間オーディオ
 * グラフィックスパイプライン管理
-* ライブリンク機能のためのPlayCanvasエディターとの統合
+* ライブリンク機能のためのPlayCanvas Editorとの統合
 
 Frameworkは一般的なゲーム開発タスクを簡素化し、インタラクティブな3Dアプリケーションを構築するための構造化されたアプローチを提供します。詳細については、[API Reference](https://api.playcanvas.com) を参照してください。
 
@@ -85,15 +85,15 @@ Gizmo とは、エンティティの属性を編集するためにマウスで�
 
 ## ヒエラルキー (Hierarchy) {#hierarchy}
 
-ヒエラルキー (Hierarchy) は、[Scene](#scene) 内の [Entities](#entity) のツリー構造を表示する [PlayCanvasエディター](#playcanvas-editor) のパネルです。エンティティ間の親子関係を表示し、エンティティの整理、選択、名前変更、並び替えを可能にします。ヒエラルキーは、子エンティティが親の変換を継承する変換継承構造を反映します。
+ヒエラルキー (Hierarchy) は、[Scene](#scene) 内の [Entities](#entity) のツリー構造を表示する [PlayCanvas Editor](#playcanvas-editor) のパネルです。エンティティ間の親子関係を表示し、エンティティの整理、選択、名前変更、並び替えを可能にします。ヒエラルキーは、子エンティティが親の変換を継承する変換継承構造を反映します。
 
 ## High Dynamic Range {#high-dynamic-range}
 
 High Dynamic Range(HDR)は、通常の0〜1範囲外の色情報を指します。標準の範囲では、0は黒で、1はディスプレイデバイスで表示できる最も明るい色です。現実世界では、太陽は周囲を取り囲む空よりもずっと明るくなることがあります。
 
-## インスペクタ (Inspector) {#inspector}
+## インスペクター (Inspector) {#inspector}
 
-インスペクタ (Inspector) は、現在選択されている [Entity](#entity) または [Asset](#asset) のプロパティと [Components](#component) を表示する [PlayCanvasエディター](#playcanvas-editor) のパネルです。属性の編集、コンポーネントの追加や削除、設定の構成のためのインターフェイスを提供します。インスペクタは変更をリアルタイムで更新し、開発中に即座にフィードバックを提供します。
+インスペクター (Inspector) は、現在選択されている [Entity](#entity) または [Asset](#asset) のプロパティと [Components](#component) を表示する [PlayCanvas Editor](#playcanvas-editor) のパネルです。属性の編集、コンポーネントの追加や削除、設定の構成のためのインターフェイスを提供します。インスペクターは変更をリアルタイムで更新し、開発中に即座にフィードバックを提供します。
 
 ## ライト (Light) {#light}
 
@@ -101,7 +101,7 @@ High Dynamic Range(HDR)は、通常の0〜1範囲外の色情報を指します�
 
 ## マテリアル (Material) {#material}
 
-マテリアル (Material) は、表面がレンダリング時にどのように表示されるかを定義する [Asset](#asset) です。マテリアルは、様々なパラメータを通じて3Dモデル表面の視覚的プロパティを制御します：
+マテリアル (Material) は、表面がレンダリング時にどのように表示されるかを定義する [Asset](#asset) です。マテリアルは、様々なパラメーターを通じて3Dモデル表面の視覚的プロパティを制御します：
 
 * **アルベド/ディフューズ**: ベース色とテクスチャ
 * **ノーマル/バンプ**: 表面の詳細とテクスチャ
@@ -110,17 +110,17 @@ High Dynamic Range(HDR)は、通常の0〜1範囲外の色情報を指します�
 * **エミッション**: 自己発光プロパティ
 * **オパシティ**: 透明度とアルファブレンディング
 
-マテリアルは詳細な表面外観のために [Texture](#texture) アセットを参照でき、物理ベースレンダリング（PBR）と従来のライティングモデルの両方をサポートします。[PlayCanvasエディター](#playcanvas-editor) では、マテリアルはアセットパネルで選択するか、3Dビューでモデル上のマテリアルを直接クリックして編集できます。
+マテリアルは詳細な表面外観のために [Texture](#texture) アセットを参照でき、物理ベースレンダリング（PBR）と従来のライティングモデルの両方をサポートします。[PlayCanvas Editor](#playcanvas-editor) では、マテリアルはアセットパネルで選択するか、3Dビューでモデル上のマテリアルを直接クリックして編集できます。
 
-## PlayCanvasエディター (PlayCanvas Editor) {#playcanvas-editor}
+## PlayCanvas Editor {#playcanvas-editor}
 
-PlayCanvasエディターとは、[Scenes](#scene) を編集するために開発チームのメンバーが使用するビジュアル編集ツールです。PlayCanvasエディターは、[Entities](#entity) および [Components](#component) を操作し、[Assets](#asset) を管理し、ゲームやアプリケーションの様々な側面を設定するために使用されます。階層管理、アセット整理、リアルタイムプレビュー機能のための直感的なインターフェイスパネルを提供します。
+PlayCanvas Editorとは、[Scenes](#scene) を編集するために開発チームのメンバーが使用するビジュアル編集ツールです。PlayCanvas Editorは、[Entities](#entity) および [Components](#component) を操作し、[Assets](#asset) を管理し、ゲームやアプリケーションの様々な側面を設定するために使用されます。階層管理、アセット整理、リアルタイムプレビュー機能のための直感的なインターフェイスパネルを提供します。
 
 ## PlayCanvas Engine {#playcanvas-engine}
 
 PlayCanvas Engine とは、インタラクティブな 3D アプリケーションまたはゲームを作成するために必要なすべての機能を提供する JavaScript ライブラリです。
 
-PlayCanvas Engine で作成したプログラムは、サードパーティのプラグインなしに直接最新のWebブラウザで実行されます。
+PlayCanvas Engine で作成したプログラムは、サードパーティのプラグインなしに直接最新のWebブラウザーで実行されます。
 
 ## プロジェクト (Project) {#project}
 
@@ -170,4 +170,4 @@ Transformation Matrixは、線形変換のセットを表す数学的行列で�
 
 ## ビューポート (Viewport) {#viewport}
 
-ビューポート (Viewport) は、[Scene](#scene) を視覚的に表示し、操作することができる [PlayCanvasエディター](#playcanvas-editor) の3Dビューパネルです。ゲーム世界のリアルタイムレンダリングビューを提供し、さまざまなツールと [Gizmos](#gizmo) を使用して [Entities](#entity) をナビゲート、選択、操作することができます。ビューポートは、さまざまな開発ニーズに対応するため、複数のカメラ角度とレンダリングモードをサポートしています。
+ビューポート (Viewport) は、[Scene](#scene) を視覚的に表示し、操作することができる [PlayCanvas Editor](#playcanvas-editor) の3Dビューパネルです。ゲーム世界のリアルタイムレンダリングビューを提供し、さまざまなツールと [Gizmos](#gizmo) を使用して [Entities](#entity) をナビゲート、選択、操作することができます。ビューポートは、さまざまな開発ニーズに対応するため、複数のカメラ角度とレンダリングモードをサポートしています。

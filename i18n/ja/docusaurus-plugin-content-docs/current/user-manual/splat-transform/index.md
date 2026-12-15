@@ -1,9 +1,9 @@
 ---
 title: SplatTransform
-description: "SplatTransformのCLIとライブラリ：スプラット形式の相互変換、データの変換とフィルタ、シーンのマージ、ストリーミングLODの生成、コリジョン用のボクセル化、画像レンダリングを行います。"
+description: "SplatTransformのCLIとライブラリ：スプラット形式の相互変換、データの変換とフィルター、シーンのマージ、ストリーミングLODの生成、コリジョン用のボクセル化、画像レンダリングを行います。"
 ---
 
-[SplatTransform](https://github.com/playcanvas/splat-transform) は、Gaussian splatsの変換と編集のためのオープンソースライブラリおよびCLIツールです。フォーマット間の変換、変換の適用、データのフィルタリング、コリジョンボリュームの生成、スプラット統計の分析など、SplatTransformは開発者がGaussian splatワークフローを正確に制御するためのツールを提供します。このライブラリはプラットフォームに依存せず、Node.jsとブラウザの両方の環境で動作します。
+[SplatTransform](https://github.com/playcanvas/splat-transform) は、Gaussian splatsの変換と編集のためのオープンソースライブラリおよびCLIツールです。フォーマット間の変換、変換の適用、データのフィルタリング、コリジョンボリュームの生成、スプラット統計の分析など、SplatTransformは開発者がGaussian splatワークフローを正確に制御するためのツールを提供します。このライブラリはプラットフォームに依存せず、Node.jsとブラウザーの両方の環境で動作します。
 
 :::note Open Source
 
@@ -13,7 +13,7 @@ SplatTransform は、[MITライセンスの下でGitHubにてオープンソー�
 
 :::tip ウェブUIが欲しい場合
 
-[SuperSplat Convertページ](/user-manual/supersplat/convert)（[superspl.at/convert](https://superspl.at/convert)）はsplat-transformのウェブフロントエンドです。WebAssembly経由でブラウザ内で同じ変換とトランスフォームを実行します — インストール不要です。単発の変換にはウェブUIを、スクリプト化されたバッチワークフローには下記のCLIを使うのがよいでしょう。
+[SuperSplat Convertページ](/user-manual/supersplat/convert)（[superspl.at/convert](https://superspl.at/convert)）はsplat-transformのウェブフロントエンドです。WebAssembly経由でブラウザー内で同じ変換とトランスフォームを実行します — インストール不要です。単発の変換にはウェブUIを、スクリプト化されたバッチワークフローには下記のCLIを使うのがよいでしょう。
 
 :::
 
@@ -21,9 +21,9 @@ SplatTransform は、[MITライセンスの下でGitHubにてオープンソー�
 
 SplatTransformは、開発者がGaussian splatsを扱う際に直面する問題を解決します：
 
-🔄 **幅広いフォーマットサポート** — PLY、SPZ、glTFからSOG、Streamed SOGまで一般的なスプラットフォーマット間で変換でき、CSV、スタンドアロンHTMLビューア、WebP画像にもエクスポート可能（[全一覧](/user-manual/splat-transform/cli-reference#supported-formats)）  
+🔄 **幅広いフォーマットサポート** — PLY、SPZ、glTFからSOG、Streamed SOGまで一般的なスプラットフォーマット間で変換でき、CSV、スタンドアロンHTMLビューアー、WebP画像にもエクスポート可能（[全一覧](/user-manual/splat-transform/cli-reference#supported-formats)）  
 🛠️ **強力な変換機能** — スプラットを正確に平行移動、回転、拡大縮小  
-🧹 **スマートフィルタリング** — NaN/Inf の除去、値・ボックス・球・球面調和バンド・フローター寄与によるフィルタリング、シード点周辺の連結クラスタのみを保持  
+🧹 **スマートフィルタリング** — NaN/Inf の除去、値・ボックス・球・球面調和バンド・フローター寄与によるフィルタリング、シード点周辺の連結クラスターのみを保持  
 📐 **デシメーションと並べ替え** — 1億以上のガウシアンにスケールするメモリ制限付きのマージベースデシメーション（均一または誤差適応型）による単純化と、空間局所性のためのMortonコードによる並べ替え  
 🧱 **コリジョン生成** — シーンをスパースオクツリーにボクセル化し、ランタイム物理エンジン用の`.collision.glb`メッシュを出力  
 🖼️ **画像レンダリング** — 設定可能なカメラビューからシーンをロスレスWebPにレンダリング（パノラマ、デフォーカス、モーションブラー対応）。カメラアニメーションを連番フレームとしてレンダリングすることも可能  
@@ -76,7 +76,7 @@ splat-transform scene.ply -s 0.5 -t 0,1,0 --filter-nan scene.sog
 - [Streamed SOGの生成](/user-manual/splat-transform/streamed-sog) — 単一のPLYからマルチLODのStreamed SOGを構築します。
 - [コリジョンメッシュ生成](/user-manual/splat-transform/collision) — スプラットシーンからボクセル/コリジョンデータを生成します。
 - [画像のレンダリング](/user-manual/splat-transform/image-rendering) — ビュー、パノラマ、被写界深度、モーションブラー、カメラアニメーションをWebPにレンダリングします。
-- [ライブラリの使用](/user-manual/splat-transform/library) — Node.jsまたはブラウザからsplat-transformをプログラムで利用します。完全なTypeDocリファレンスは [api.playcanvas.com/splat-transform](https://api.playcanvas.com/splat-transform/) にあります。
+- [ライブラリの使用](/user-manual/splat-transform/library) — Node.jsまたはブラウザーからsplat-transformをプログラムで利用します。完全なTypeDocリファレンスは [api.playcanvas.com/splat-transform](https://api.playcanvas.com/splat-transform/) にあります。
 - [Docker バックエンド](/user-manual/splat-transform/docker) — バックエンドでsplat-transformを実行します（GPU/Vulkanのセットアップを含む）。
 
 ファイルフォーマット自体の仕様は、[Splat ファイル形式](/user-manual/gaussian-splatting/formats/)と[ボクセルフォーマット](/user-manual/splat-transform/voxel-format)の仕様にあります。Streamed SOG出力をPlayCanvasアプリで読み込むには、[LODストリーミング](/user-manual/gaussian-splatting/building/lod-streaming)を参照してください。
@@ -112,20 +112,20 @@ splat-transform input.ply output/meta.json
 # SOG (バンドル版) から PLY に変換
 splat-transform scene.sog restored.ply
 
-# SOG (非バンドル版フォルダ) から PLY に変換
+# SOG (非バンドル版フォルダー) から PLY に変換
 splat-transform output/meta.json restored.ply
 
-# スタンドアロンHTMLビューアに変換（バンドル版、単一ファイル）
+# スタンドアロンHTMLビューアーに変換（バンドル版、単一ファイル）
 splat-transform input.ply output.html
 
-# 非バンドル版HTMLビューアに変換（CSS、JS、SOGファイルを分離）
+# 非バンドル版HTMLビューアーに変換（CSS、JS、SOGファイルを分離）
 splat-transform --unbundled input.ply output.html
 
-# カスタム設定でHTMLビューアに変換
+# カスタム設定でHTMLビューアーに変換
 splat-transform --viewer-settings settings.json input.ply output.html
 ```
 
-フォルダ全体を変換するには、ファイルごとにsplat-transformを1回ずつ呼び出します：
+フォルダー全体を変換するには、ファイルごとにsplat-transformを1回ずつ呼び出します：
 
 ```bash
 # 既存のKSPLATアセットをPlayCanvas SOGに変換
@@ -227,7 +227,7 @@ splat-transform input.ply --stats -s 0.5 --stats output.ply
 splat-transform scene.ply --filter-nan -V opacity,gt,0.05 quality_analysis.csv
 ```
 
-情報ブロックの `gaussian` 判定は、スプラットデータではない読み取り可能なコンテナ（例えば通常のポイントクラウドPLY）の場合は `false` になります。続いて統計情報として、各カラムの min、max、median、mean、stdDev、nanCount、infCount とヒストグラムが、LODごとに1つのテーブルとして出力されます。各LODは `fillRatio` も報告します。これはシーンの頑健な（p1–p99）断面積に対するスプラットの合計フットプリント面積で、おおよそ平均オーバードローレイヤー数に相当します。健全なシーンは1〜数百程度のスコアになりますが、フィルでGPUを圧倒するような退化した、または悪意のあるシーンは桁違いに高いスコアになるため、この値は自動的な公開ゲーティングに適しています。スケールが `+Infinity` の場合は比率が無限大になり、JSONでは `null` としてシリアライズされます — これは不合格として扱ってください。JSON形式は同じ情報フィールドに加えて、LODごとのカラム型 `stats` 配列を含みます。統計は単一のストリーミングパスで計算されます。median は1024ビンのヒストグラムから近似され（誤差はカラムの範囲の約1/1000以内）、その他のフィールドはすべて正確な値です。
+情報ブロックの `gaussian` 判定は、スプラットデータではない読み取り可能なコンテナー（例えば通常のポイントクラウドPLY）の場合は `false` になります。続いて統計情報として、各カラムの min、max、median、mean、stdDev、nanCount、infCount とヒストグラムが、LODごとに1つのテーブルとして出力されます。各LODは `fillRatio` も報告します。これはシーンの頑健な（p1–p99）断面積に対するスプラットの合計フットプリント面積で、おおよそ平均オーバードローレイヤー数に相当します。健全なシーンは1〜数百程度のスコアになりますが、フィルでGPUを圧倒するような退化した、または悪意のあるシーンは桁違いに高いスコアになるため、この値は自動的な公開ゲーティングに適しています。スケールが `+Infinity` の場合は比率が無限大になり、JSONでは `null` としてシリアライズされます — これは不合格として扱ってください。JSON形式は同じ情報フィールドに加えて、LODごとのカラム型 `stats` 配列を含みます。統計は単一のストリーミングパスで計算されます。median は1024ビンのヒストグラムから近似され（誤差はカラムの範囲の約1/1000以内）、その他のフィールドはすべて正確な値です。
 
 ### ジェネレーター (Beta) {#generators-beta}
 

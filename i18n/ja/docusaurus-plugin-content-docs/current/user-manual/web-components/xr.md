@@ -12,20 +12,20 @@ XR のサポートを有効にするには、以下が必要です。
 1. WebGL 2 で描画する `<pc-app>`（下記参照）。
 2. XR 専用スクリプト ([Engine NPM package](https://www.npmjs.com/package/playcanvas) で提供)。
 3. XR スクリプトがアタッチされたカメラリグ。
-4. XR の開始用の UI（WebXR のセッション開始にはユーザーのジェスチャーが必要です）。
+4. XR の開始用の UI（WebXR のセッション開始にはユーザーのジェスチャが必要です）。
 5. セキュアコンテキスト — 本番では HTTPS（開発中は `http://localhost`）でページを提供してください。
 
-`<pc-app>` はデフォルトでは WebGPU で描画しますが、エンジンが WebGPU で XR セッションをホストできるのは、ブラウザが WebXR と WebGPU の橋渡しである `XRGPUBinding` を公開している場合だけです。公開していない場合（執筆時点では Chrome がその一例です）、エンジンは XR を利用不可と報告します。そのため、XR を提供するページには WebGL 2 バックエンドを指定してください。
+`<pc-app>` はデフォルトでは WebGPU で描画しますが、エンジンが WebGPU で XR セッションをホストできるのは、ブラウザーが WebXR と WebGPU の橋渡しである `XRGPUBinding` を公開している場合だけです。公開していない場合（執筆時点では Chrome がその一例です）、エンジンは XR を利用不可と報告します。そのため、XR を提供するページには WebGL 2 バックエンドを指定してください。
 
 ```html
 <pc-app backend="webgl2">
 ```
 
-`<iframe>` に埋め込まれたページでは、フレームが `allow="xr-spatial-tracking"` でそれを許可している必要もあります。許可がないと、ブラウザはページから XR を隠します。
+`<iframe>` に埋め込まれたページでは、フレームが `allow="xr-spatial-tracking"` でそれを許可している必要もあります。許可がないと、ブラウザーはページから XR を隠します。
 
 ### XR スクリプト {#xr-scripts}
 
-エンジンは、`scripts/esm/xr` フォルダに一連の XR スクリプトを同梱しています。[`<pc-asset>`](tags/pc-asset.md) 要素を使用して指定します。
+エンジンは、`scripts/esm/xr` フォルダーに一連の XR スクリプトを同梱しています。[`<pc-asset>`](tags/pc-asset.md) 要素を使用して指定します。
 
 ```html
 <pc-asset src="/node_modules/playcanvas/scripts/esm/xr/xr-controllers.mjs"></pc-asset>
@@ -52,9 +52,9 @@ CDN から XR スクリプトを読み込む場合は、[Getting Started ガイ�
 * [`xr-session.mjs`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-session.mjs) - WebXR セッションのライフサイクルを管理します。アプリイベント（デフォルトでは `ar:start` と `vr:start`）に応じて AR または VR セッションを開始し、`xr:end` イベントまたは <kbd>Esc</kbd>キーで終了し、カメラリグのトランスフォーム、AR の透過、クリーンアップを自動的に処理します。
 * [`xr-controllers.mjs`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-controllers.mjs) - 検出された XR コントローラー（手を含む）の XR コントローラーモデル（GLB）を動的にダウンロードし、レンダリングします。
 * [`xr-navigation.mjs`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-navigation.mjs) - リグを移動させます。ポイントして選択することによるテレポート、左スティックによるスムーズな移動、そして右スティックによるスナップまたはスムーズな回転とスナップでの上下移動です。テレポートの着地点は、コードでスクリプトの `castRay` を割り当てて地面を自分で判定しない限り、スクリプトの `ground-height`（デフォルトは 0）にある平面です。
-* [`xr-menu.mjs`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-menu.mjs) - ヘッドセット内メニューを表示します（ハンドトラッキングでは手のひらを上に向けるジェスチャー、またはコントローラーのボタンで表示）。メニュー項目はアプリイベントを発火します — 「Exit XR」ボタンに最適です。
+* [`xr-menu.mjs`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-menu.mjs) - ヘッドセット内メニューを表示します（ハンドトラッキングでは手のひらを上に向けるジェスチャ、またはコントローラーのボタンで表示）。メニュー項目はアプリイベントを発火します — 「Exit XR」ボタンに最適です。
 
-このフォルダには5つ目のスクリプト [`xr-manipulation.mjs`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-manipulation.mjs) もあり、ユーザーが両手でシーンをつかんで動かしたり、回したり、拡大縮小したりできるようにします。これはリグではなく、シーンのコンテンツを保持するターゲットのエンティティに作用します。
+このフォルダーには5つ目のスクリプト [`xr-manipulation.mjs`](https://github.com/playcanvas/engine/blob/main/scripts/esm/xr/xr-manipulation.mjs) もあり、ユーザーが両手でシーンをつかんで動かしたり、回したり、拡大縮小したりできるようにします。これはリグではなく、シーンのコンテンツを保持するターゲットのエンティティに作用します。
 
 ### カメラのセットアップ {#camera-setup}
 
@@ -92,7 +92,7 @@ XR スクリプトは、カメラエンティティの*親*にアタッチする
 
 ### XR の開始用 UI {#ui-for-entering-xr}
 
-最後に、ユーザーが XR モードを開始できるように、UI を追加する必要があります。これは WebXR 固有の要件であり、XR セッションをアクティブ化するにはユーザーのジェスチャーが必要です。2つのシンプルなボタンを作成しましょう。
+最後に、ユーザーが XR モードを開始できるように、UI を追加する必要があります。これは WebXR 固有の要件であり、XR セッションをアクティブ化するにはユーザーのジェスチャが必要です。2つのシンプルなボタンを作成しましょう。
 
 ```html
 <button id="enterAR">ARに入る</button>
@@ -142,7 +142,7 @@ app.xr.on('available', (type, available) => {
 
 ### カメラ要素のAPI {#the-camera-element-api}
 
-最小限のケースでは、[`<pc-camera>`](tags/pc-camera.md) の要素APIを使って、スクリプトなしでXRセッションを直接開始・終了できます。WebXRはユーザーのジェスチャーに応じてのみセッションを開始するため、`startXr` はクリックハンドラーの中から呼び出してください。
+最小限のケースでは、[`<pc-camera>`](tags/pc-camera.md) の要素APIを使って、スクリプトなしでXRセッションを直接開始・終了できます。WebXRはユーザーのジェスチャに応じてのみセッションを開始するため、`startXr` はクリックハンドラーの中から呼び出してください。
 
 ```javascript
 import { whenReady } from '@playcanvas/web-components';

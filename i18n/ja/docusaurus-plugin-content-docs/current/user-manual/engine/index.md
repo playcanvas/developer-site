@@ -5,7 +5,7 @@ description: "すべてのPlayCanvas製品の土台となる、ウェブ向け�
 
 import Link from '@docusaurus/Link';
 
-PlayCanvas Engineは、ウェブ向けのオープンソース3Dエンジンです。最新のブラウザであれば、デスクトップでもモバイルでもWebGPUまたはWebGL 2でレンダリングでき、[Editor](../editor/index.md)、[PlayCanvas React](../react/index.mdx)、[Web Components](../web-components/index.md)もこのエンジンの上に構築されています。
+PlayCanvas Engineは、ウェブ向けのオープンソース3Dエンジンです。最新のブラウザーであれば、デスクトップでもモバイルでもWebGPUまたはWebGL 2でレンダリングでき、[Editor](../editor/index.md)、[PlayCanvas React](../react/index.mdx)、[Web Components](../web-components/index.md)もこのエンジンの上に構築されています。
 
 <div className="iframe-container">
     <iframe src="https://playcanvas.com/examples/iframe/graphics_water.html" title="ヤシの木が立つ熱帯の島々と、波打つターコイズ色の海" allow="fullscreen" allowFullScreen loading="lazy"></iframe>
@@ -114,7 +114,7 @@ app.on('update', (dt) => {
 });
 ```
 
-最初の数行は、どのEngineアプリでも同じです。[`createGraphicsDevice`](https://api.playcanvas.com/engine/functions/createGraphicsDevice.html)はWebGPUを要求し、ブラウザが対応していない場合はWebGL 2にフォールバックします。[`AppBase`](https://api.playcanvas.com/engine/classes/AppBase.html)はアプリケーション本体で、フレームループを実行しますが、動かすのは登録したコンポーネントシステムだけなので、バンドラーはそれ以外をビルドから除外できます。シーン内のすべては`app.root`の下の階層に置かれた[エンティティ](../ecs/entities.md)で、コンポーネントが各エンティティに能力を与えます。ここでは、カメラ、影を落とす太陽、そしてそれぞれ専用の[マテリアル](../graphics/physical-rendering/physical-materials.md)で描画される441個のボックスです。`update`イベントは毎フレーム、前のフレームからの経過時間をコードに渡し、コードはそれを使ってボックスを波打たせます。次のような変更を試してみてください。
+最初の数行は、どのEngineアプリでも同じです。[`createGraphicsDevice`](https://api.playcanvas.com/engine/functions/createGraphicsDevice.html)はWebGPUを要求し、ブラウザーが対応していない場合はWebGL 2にフォールバックします。[`AppBase`](https://api.playcanvas.com/engine/classes/AppBase.html)はアプリケーション本体で、フレームループを実行しますが、動かすのは登録したコンポーネントシステムだけなので、バンドラーはそれ以外をビルドから除外できます。シーン内のすべては`app.root`の下の階層に置かれた[エンティティ](../ecs/entities.md)で、コンポーネントが各エンティティに能力を与えます。ここでは、カメラ、影を落とす太陽、そしてそれぞれ専用の[マテリアル](../graphics/physical-rendering/physical-materials.md)で描画される441個のボックスです。`update`イベントは毎フレーム、前のフレームからの経過時間をコードに渡し、コードはそれを使ってボックスを波打たせます。次のような変更を試してみてください。
 
 - `time * 3`の`3`を大きくして波を速くする。`0.5`を大きくすると、波の輪の間隔が狭まります。
 - `orange`と`purple`を好きな2色に変える。
@@ -125,13 +125,13 @@ app.on('update', (dt) => {
 
 ## 作れるもの {#what-you-can-build}
 
-Engineのアプリはブラウザで動くため、作ったものはどんなデバイスからでも、リンクひとつで誰にでも届けられます。開発者がこのエンジンで作っているものの一例を紹介します。
+Engineのアプリはブラウザーで動くため、作ったものはどんなデバイスからでも、リンクひとつで誰にでも届けられます。開発者がこのエンジンで作っているものの一例を紹介します。
 
 <div className="row path-cards">
   <div className="col col--4">
     <Link className="card path-card showcase-card" to="https://playcanvas.com/examples/#/demos/catapult">
       <div className="card__image"><img src="/img/user-manual/engine/showcases/catapult.webp" alt="草の斜面から谷の兵士たちへ燃える岩を放つカタパルト" width="960" height="540" loading="lazy" /></div>
-      <div className="card__body"><h3>ゲーム</h3><p>インストール不要で、リンクからすぐに遊べるブラウザゲームやモバイルゲーム。この攻城ゲームは、すべてエンジンで作られています。</p></div>
+      <div className="card__body"><h3>ゲーム</h3><p>インストール不要で、リンクからすぐに遊べるブラウザーゲームやモバイルゲーム。この攻城ゲームは、すべてエンジンで作られています。</p></div>
       <div className="card__footer">デモをプレイ →</div>
     </Link>
   </div>
@@ -172,18 +172,18 @@ Engineのアプリはブラウザで動くため、作ったものはどんな�
   </div>
 </div>
 
-[サンプルブラウザ](https://playcanvas.com/examples/)には、ボリュメトリックフォグやダイナミックスカイから、数千人のキャラクターがアニメーションする群衆まで、編集できるソースコード付きのライブサンプルが250以上あります。
+[サンプルブラウザー](https://playcanvas.com/examples/)には、ボリュメトリックフォグやダイナミックスカイから、数千人のキャラクターがアニメーションする群衆まで、編集できるソースコード付きのライブサンプルが250以上あります。
 
 <small>モデル: Elinによる[Tropical Island](https://sketchfab.com/3d-models/tropical-island-f91862f8c38b481aa19edccac851eefb)（ページ上部のデモ）、AlexJJによる[Catapult](https://sketchfab.com/3d-models/atapult-1c33623dbe0049b98be97a750f27b51b)、Dazによる[Low Poly Lumberjack](https://sketchfab.com/3d-models/low-poly-lumberjack-a93a29105fc44bf594f8100b7726bcec)、Shopifyによる[Materials Variants Shoe](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe)（いずれも[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。スケートパークのスプラットは[Christoph Schindelar](https://superspl.at/user?id=schindelar3d)によるものです。</small>
 
 ## PlayCanvas Engineを使用する理由 {#why-the-playcanvas-engine}
 
-- **1つのコードベースでWebGPUとWebGL 2に対応。** WebGPUを要求すると、まだ対応していないブラウザではWebGL 2にフォールバックし、APIも見た目も変わりません。それぞれが動作する環境は[サポートされているブラウザ](supported-browsers.md)を参照してください。
+- **1つのコードベースでWebGPUとWebGL 2に対応。** WebGPUを要求すると、まだ対応していないブラウザーではWebGL 2にフォールバックし、APIも見た目も変わりません。それぞれが動作する環境は[サポートされているブラウザー](supported-browsers.md)を参照してください。
 - **必要なものはすべて内蔵。** 剛体の[物理演算](../physics/index.md)、ステートベースの[アニメーション](../animation/index.md)、ポジショナルサウンド、2Dと3Dの[ユーザーインターフェース](../user-interface/index.md)、ARとVRのための[WebXR](../xr/index.md)、[Gaussian Splat](../gaussian-splatting/index.md)、そしてマウス、キーボード、タッチ、ゲームパッドの入力が、すべて組み込まれています。パッケージには、カメラ操作、キャラクターコントローラー、XR、ポストエフェクトなどの[すぐに使えるスクリプト](https://github.com/playcanvas/engine/tree/main/scripts/esm)も同梱されています。
 - **軽量な設計。** エンジンはESモジュールとして公開されており、`AppBase`は登録したコンポーネントシステムとリソースハンドラーだけを動かすため、バンドラーはアプリで使わないものを除外できます。
 - **高速なアセット読み込み。** モデルはDracoジオメトリ圧縮とBasisテクスチャ圧縮を使った[glTF 2.0](../assets/supported-formats.md)ファイルから読み込まれ、大規模なGaussian Splatのシーンはカメラの動きに合わせて[詳細度（LOD）ごとにストリーミング](../gaussian-splatting/building/lod-streaming.md)されます。
-- **TypeScript対応。** npmパッケージには完全なTypeScript型定義が同梱されているため、TypeScriptでもJavaScriptでも、エディタがすべてのクラス、メソッド、プロパティを補完し、チェックできます。
-- **JavaScriptが動く場所ならどこでも。** ブラウザだけでなく、マルチプレイヤーサーバー、アセットツール、ユニットテストのために[Node.jsでヘッドレスに実行](running-in-node.md)することもできます。
+- **TypeScript対応。** npmパッケージには完全なTypeScript型定義が同梱されているため、TypeScriptでもJavaScriptでも、エディターがすべてのクラス、メソッド、プロパティを補完し、チェックできます。
+- **JavaScriptが動く場所ならどこでも。** ブラウザーだけでなく、マルチプレイヤーサーバー、アセットツール、ユニットテストのために[Node.jsでヘッドレスに実行](running-in-node.md)することもできます。
 - **オープンソースで、本番環境での実績あり。** エンジンは[GitHub](https://github.com/playcanvas/engine)でMITライセンスのもとオープンに開発されており、個人・商用を問わず無料で利用できます。PlayCanvas Editorや[SuperSplat](../supersplat/index.md)、そしてEditor、PlayCanvas React、Web Componentsで作られたすべてのアプリを支えています。
 
 ## 1つのエンジン、4つの使い方 {#one-engine-four-ways-to-use-it}
@@ -201,7 +201,7 @@ PlayCanvasのすべての製品はこのエンジンを動かしているので�
   <div className="col col--6">
     <Link className="card path-card" to="/user-manual/editor/">
       <div className="card__header"><h3>🛠️ Editorでビジュアルに構築する</h3></div>
-      <div className="card__body"><p>ブラウザベースのエディターでチームと一緒にシーンを組み立て、同じEngine APIを呼び出すスクリプトをアタッチできます。</p></div>
+      <div className="card__body"><p>ブラウザーベースのエディターでチームと一緒にシーンを組み立て、同じEngine APIを呼び出すスクリプトをアタッチできます。</p></div>
       <div className="card__footer">PlayCanvas Editor →</div>
     </Link>
   </div>
@@ -245,7 +245,7 @@ PlayCanvasのすべての製品はこのエンジンを動かしているので�
 - [Node.jsでエンジンを実行する](running-in-node.md) — サーバー、ツール、テスト向けにヘッドレスのアプリを実行します。
 - [バージョニングとリリース](versioning.md) — バージョン番号、npmタグ、受け取るアップデートの制御方法。
 - [エンジンマイグレーション](migrations.md) — 破壊的変更と、コードを更新する方法。
-- [サポートされているブラウザ](supported-browsers.md) — WebGL 2とWebGPUに必要なブラウザの最小バージョン。
+- [サポートされているブラウザー](supported-browsers.md) — WebGL 2とWebGPUに必要なブラウザーの最小バージョン。
 - [AI を活用した開発](developing-with-ai.md) — Engineプロジェクトにコーディングエージェントをセットアップし、その変更を検証します。
 - [アドオンライブラリ](libraries/index.md) — エンジンと組み合わせて使う、Spineアニメーション、3D Tilesのストリーミング、トゥイーン、loaders.gl。
 - [サンプル](https://playcanvas.com/examples/) — 編集できるソースコード付きの250以上のライブサンプル。

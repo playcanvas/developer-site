@@ -1,6 +1,6 @@
 ---
 title: <pc-anim-clip>
-description: "pc-anim-clip要素のリファレンス: pc-animコンポーネント上に名前付きアニメーションクリップを1つ宣言します。トラックは囲んでいるモデルのコンテナ、または別のcontainer・animation・animclipアセットから取得します。"
+description: "pc-anim-clip要素のリファレンス: pc-animコンポーネント上に名前付きアニメーションクリップを1つ宣言します。トラックは囲んでいるモデルのコンテナー、または別のcontainer・animation・animclipアセットから取得します。"
 ---
 
 `<pc-anim-clip>`タグは、[`<pc-anim>`](../pc-anim)コンポーネント上に名前付きのアニメーションクリップを1つ宣言します。いくつか並べれば、コンポーネントが切り替える`idle`・`run`・`jump`といったクリップライブラリになります。
@@ -16,7 +16,7 @@ description: "pc-anim-clip要素のリファレンス: pc-animコンポーネン
 
 `name`は2つの役割を兼ねます。クリップを再生するときに使う名前であり、*かつ*クリップの供給元から探すトラックの名前です。その供給元は、囲んでいるモデルか、指定したアセットのいずれかになります。
 
-**囲んでいるモデル。** `asset`がない場合、トラックは親の[`<pc-anim>`](../pc-anim)が直下に置かれている[`<pc-model>`](../pc-model)のコンテナから取得されます。これが通常のケースです。複数のアニメーションを含めてエクスポートされたGLBの各アニメーションを、クリップとして宣言します。
+**囲んでいるモデル。** `asset`がない場合、トラックは親の[`<pc-anim>`](../pc-anim)が直下に置かれている[`<pc-model>`](../pc-model)のコンテナーから取得されます。これが通常のケースです。複数のアニメーションを含めてエクスポートされたGLBの各アニメーションを、クリップとして宣言します。
 
 ```html
 <pc-model name="hero" asset="hero-glb">
@@ -151,6 +151,6 @@ document.querySelector('pc-anim').transition('wave');
 ## 関連項目 {#see-also}
 
 * [`<pc-anim>`](../pc-anim) — クリップが属するコンポーネント
-* [`<pc-asset>`](../pc-asset) — クリップのトラックの元になるコンテナまたはアニメーションアセット
+* [`<pc-asset>`](../pc-asset) — クリップのトラックの元になるコンテナーまたはアニメーションアセット
 
 サンプル: [Robot Arm](https://playcanvas.github.io/web-components/examples/#robot-arm.html)、[Third Person Controller](https://playcanvas.github.io/web-components/examples/#third-person-controller.html)

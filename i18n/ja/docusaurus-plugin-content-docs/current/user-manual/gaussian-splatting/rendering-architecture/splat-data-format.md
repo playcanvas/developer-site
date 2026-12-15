@@ -161,20 +161,20 @@ if (texture) {
 - カスタムストリームを持つカスタムフォーマットの作成
 - カスタムデータを読み取るシェーダーコードの作成
 
-## ワークバッファフォーマット
+## ワークバッファーフォーマット
 
-ワークバッファには、レンダリング中の中間スプラットデータを格納するための独自のフォーマットがあります。コピーおよびレンダリング操作中のカスタマイズのために追加ストリームを追加できます。
+ワークバッファーには、レンダリング中の中間スプラットデータを格納するための独自のフォーマットがあります。コピーおよびレンダリング操作中のカスタマイズのために追加ストリームを追加できます。
 
-詳細については[ワークバッファフォーマット](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-format)を参照してください：
+詳細については[ワークバッファーフォーマット](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-format)を参照してください：
 
-- ワークバッファへの追加ストリームの追加
+- ワークバッファーへの追加ストリームの追加
 - `setWorkBufferModifier()`によるコピー操作のカスタマイズ
 - カスタムデータの書き込みと読み取り
 
 ## 関連項目
 
 - [GSplatFormat API](https://api.playcanvas.com/engine/classes/GSplatFormat.html)
-- [ワークバッファフォーマット](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-format) - コピー操作のカスタマイズ
-- [ワークバッファレンダリング](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-rendering) - レンダリング操作のカスタマイズ
+- [ワークバッファーフォーマット](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-format) - コピー操作のカスタマイズ
+- [ワークバッファーレンダリング](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-rendering) - レンダリング操作のカスタマイズ
 - [プロシージャルスプラット](/user-manual/gaussian-splatting/building/procedural-splats/) - プログラムによるスプラットの作成
 - [スプラットレンダリングアーキテクチャ](/user-manual/gaussian-splatting/rendering-architecture)

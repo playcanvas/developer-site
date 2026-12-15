@@ -23,11 +23,11 @@ if (device.supportsCompute) {
 
 ## WGSL 言語拡張
 
-ブラウザが任意の WGSL 機能（例: [線形ワーカー / 呼び出しインデックス](https://developer.chrome.com/blog/new-in-webgpu-147-148#wgsl_linear_indexing_extension)、サブグループ、半精度 float）を公開している場合、エンジンは対応する `device.supports*` フラグと `CAPS_*` プリプロセッサ定義を設定します。一覧と注意点は [WGSL 言語拡張](/user-manual/graphics/shaders/wgsl-capabilities#wgsl-language-extensions) を参照してください。
+ブラウザーが任意の WGSL 機能（例: [線形ワーカー / 呼び出しインデックス](https://developer.chrome.com/blog/new-in-webgpu-147-148#wgsl_linear_indexing_extension)、サブグループ、半精度 float）を公開している場合、エンジンは対応する `device.supports*` フラグと `CAPS_*` プリプロセッサー定義を設定します。一覧と注意点は [WGSL 言語拡張](/user-manual/graphics/shaders/wgsl-capabilities#wgsl-language-extensions) を参照してください。
 
 ## コンピュートシェーダーの作成
 
-コンピュートシェーダーは、WGSL の `cshader` ソースを使用して `Shader` クラスで作成します。使用するリソース（ユニフォーム、ストレージバッファ、テクスチャ、ストレージテクスチャ）を簡略化された WGSL 構文（`@group`/`@binding` なし）で宣言すると、エンジンがソースからそれらを反映し、バインドグループを自動的に構築します。リソース宣言構文の詳細は [WGSL リフレクション](/user-manual/graphics/shaders/wgsl-reflection) を参照してください。
+コンピュートシェーダーは、WGSL の `cshader` ソースを使用して `Shader` クラスで作成します。使用するリソース（ユニフォーム、ストレージバッファー、テクスチャ、ストレージテクスチャ）を簡略化された WGSL 構文（`@group`/`@binding` なし）で宣言すると、エンジンがソースからそれらを反映し、バインドグループを自動的に構築します。リソース宣言構文の詳細は [WGSL リフレクション](/user-manual/graphics/shaders/wgsl-reflection) を参照してください。
 
 ### 基本的なシェーダー定義
 
@@ -92,18 +92,18 @@ const updateShader = new Shader(device, {
 
 ## コンピュートインスタンスの作成
 
-`Compute`クラスは、関連するパラメータを持つコンピュートシェーダーの実行可能なインスタンスを表します：
+`Compute`クラスは、関連するパラメーターを持つコンピュートシェーダーの実行可能なインスタンスを表します：
 
 ```javascript
 const compute = new Compute(device, shader, 'MyComputeInstance');
 ```
 
-## パラメータの設定 {#setting-parameters}
+## パラメーターの設定 {#setting-parameters}
 
 `setParameter`を使用してリソースをバインドし、ユニフォーム値を設定します。リソースは名前によってシェーダーの宣言に対応付けられます：
 
 ```javascript
-// ストレージバッファをバインド
+// ストレージバッファーをバインド
 compute.setParameter('data', storageBuffer);
 
 // テクスチャをバインド
@@ -116,9 +116,9 @@ compute.setParameter('tint', [1.0, 0.5, 0.0, 1.0]);
 
 コンピュートシェーダーが宣言するすべてのユニフォームとリソースには、コンピュートインスタンスで値を設定する必要があります。コンピュートシェーダーはグラフィックスデバイスのスコープにグローバルに設定された値を使用しません。また、デバッグビルドでは、値が設定されていない宣言済みのユニフォームやリソースが報告されます。
 
-## ストレージバッファの作成
+## ストレージバッファーの作成
 
-ストレージバッファは、コンピュートシェーダーが読み書きできるデータを保持します：
+ストレージバッファーは、コンピュートシェーダーが読み書きできるデータを保持します：
 
 ```javascript
 const storageBuffer = new StorageBuffer(
@@ -132,7 +132,7 @@ const storageBuffer = new StorageBuffer(
 const data = new Float32Array([...]);
 storageBuffer.write(0, data);
 
-// バッファをクリア
+// バッファーをクリア
 storageBuffer.clear();
 ```
 
@@ -175,7 +175,7 @@ device.computeDispatch([compute1, compute2], 'BatchedDispatch');
 
 :::note
 
-`device.computeDispatch` は現在のフレームのコマンドエンコーダに記録されるため、**レンダリングフレーム内**（通常は `app.on('update', ...)` ハンドラ内）で呼び出す必要があります。フレーム外（`setTimeout` や切り離された Promise など）から呼び出すと信頼できず、ディスパッチが暗黙的にスキップされることがあります。
+`device.computeDispatch` は現在のフレームのコマンドエンコーダーに記録されるため、**レンダリングフレーム内**（通常は `app.on('update', ...)` ハンドラー内）で呼び出す必要があります。フレーム外（`setTimeout` や切り離された Promise など）から呼び出すと信頼できず、ディスパッチが暗黙的にスキップされることがあります。
 
 :::
 
@@ -245,7 +245,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 
 ## 間接ディスパッチ
 
-間接ディスパッチは、あるコンピュートシェーダーが別のコンピュートシェーダーのディスパッチパラメータを生成することを可能にし、CPUへの読み戻しなしで完全にGPU駆動のワークロードを実現します。これは以下の場合に便利です：
+間接ディスパッチは、あるコンピュートシェーダーが別のコンピュートシェーダーのディスパッチパラメーターを生成することを可能にし、CPUへの読み戻しなしで完全にGPU駆動のワークロードを実現します。これは以下の場合に便利です：
 
 - GPUで決定される可変ワークロードサイズ
 - タイル数が動的に計算されるタイルベースの処理
@@ -253,7 +253,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 
 ### ディスパッチスロットの予約
 
-デバイスは間接ディスパッチパラメータ用の組み込みバッファを提供します。毎フレームスロットを予約してください：
+デバイスは間接ディスパッチパラメーター用の組み込みバッファーを提供します。毎フレームスロットを予約してください：
 
 ```javascript
 const slot = device.getIndirectDispatchSlot();
@@ -261,9 +261,9 @@ const slot = device.getIndirectDispatchSlot();
 
 各スロットは、x、y、zワークグループ数を表す3つの32ビット符号なし整数を保持します。最大スロット数は`device.maxIndirectDispatchCount`で制御されます（デフォルト：256）。
 
-### ディスパッチパラメータの書き込み
+### ディスパッチパラメーターの書き込み
 
-コンピュートシェーダー内で間接バッファを宣言し（自動的に反映されます）、予約したスロットにディスパッチパラメータを書き込みます。間接ディスパッチレイアウトに一致する構造体を定義します：
+コンピュートシェーダー内で間接バッファーを宣言し（自動的に反映されます）、予約したスロットにディスパッチパラメーターを書き込みます。間接ディスパッチレイアウトに一致する構造体を定義します：
 
 ```wgsl
 struct DispatchIndirectArgs {
@@ -280,7 +280,7 @@ fn main() {
     // ワークロードサイズを動的に計算
     let workloadSize = calculateWorkload();
 
-    // ディスパッチパラメータをスロットに書き込み
+    // ディスパッチパラメーターをスロットに書き込み
     indirectBuffer[uniform.slot].x = workloadSize;
     indirectBuffer[uniform.slot].y = 1u;
     indirectBuffer[uniform.slot].z = 1u;
@@ -289,48 +289,48 @@ fn main() {
 
 ### 間接ディスパッチの使用
 
-`setupIndirectDispatch`を使用して、2番目のコンピュートシェーダーがバッファからディスパッチパラメータを読み取るように設定します：
+`setupIndirectDispatch`を使用して、2番目のコンピュートシェーダーがバッファーからディスパッチパラメーターを読み取るように設定します：
 
 ```javascript
 // このフレームのスロットを予約
 const slot = device.getIndirectDispatchSlot();
 
-// 最初のパス：コンピュートシェーダーがディスパッチパラメータを書き込む
+// 最初のパス：コンピュートシェーダーがディスパッチパラメーターを書き込む
 prepareCompute.setParameter('indirectBuffer', device.indirectDispatchBuffer);
 prepareCompute.setParameter('slot', slot);
 prepareCompute.setupDispatch(1, 1, 1);
 device.computeDispatch([prepareCompute]);
 
-// 2番目のパス：バッファからのパラメータを使用してディスパッチ
+// 2番目のパス：バッファーからのパラメーターを使用してディスパッチ
 processCompute.setupIndirectDispatch(slot);
 device.computeDispatch([processCompute]);
 ```
 
 :::note
 
-デバイスの組み込み間接バッファを使用する場合、スロットは現在のフレームでのみ有効なため、`setupIndirectDispatch`を毎フレーム呼び出す必要があります。
+デバイスの組み込み間接バッファーを使用する場合、スロットは現在のフレームでのみ有効なため、`setupIndirectDispatch`を毎フレーム呼び出す必要があります。
 
 :::
 
-### カスタム間接バッファ
+### カスタム間接バッファー
 
-レンダリングフレーム外での複雑なスケジューリングなどの高度なユースケースでは、独自のストレージバッファを提供できます：
+レンダリングフレーム外での複雑なスケジューリングなどの高度なユースケースでは、独自のストレージバッファーを提供できます：
 
 ```javascript
-// 間接ディスパッチ用のカスタムバッファを作成
+// 間接ディスパッチ用のカスタムバッファーを作成
 const customBuffer = new StorageBuffer(device, 3 * 4, BUFFERUSAGE_INDIRECT);
 
-// 間接ディスパッチにカスタムバッファを使用
+// 間接ディスパッチにカスタムバッファーを使用
 compute.setupIndirectDispatch(0, customBuffer);
 ```
 
-カスタムバッファを使用する場合、そのライフタイムと内容を自分で管理します。フレーム検証は行われません。
+カスタムバッファーを使用する場合、そのライフタイムと内容を自分で管理します。フレーム検証は行われません。
 
-Engine 2.23以降では、デバイスの復旧時にコンピュートリソースが再作成されますが、ストレージバッファの内容は再度書き込むか再生成する必要があります。中断された読み取りへの対応や明示的なリソースの破棄については、[デバイスロストと復旧](../advanced-rendering/device-loss.md)を参照してください。
+Engine 2.23以降では、デバイスの復旧時にコンピュートリソースが再作成されますが、ストレージバッファーの内容は再度書き込むか再生成する必要があります。中断された読み取りへの対応や明示的なリソースの破棄については、[デバイスロストと復旧](../advanced-rendering/device-loss.md)を参照してください。
 
 ## CPUへのデータの読み戻し
 
-ストレージバッファからCPUに結果を読み戻すには：
+ストレージバッファーからCPUに結果を読み戻すには：
 
 ```javascript
 const resultData = new Float32Array(numElements);
@@ -342,7 +342,7 @@ storageBuffer.read(0, undefined, resultData).then((data) => {
 
 `read()`はGPU操作が非同期であるためPromiseを返します。データはGPUがコンピュートシェーダーの実行を完了した後に利用可能になり、これは数フレーム後になる場合があります。
 
-時間に厳しい読み取りの場合、4番目のパラメータとして`immediate: true`を渡すことができます：
+時間に厳しい読み取りの場合、4番目のパラメーターとして`immediate: true`を渡すことができます：
 
 ```javascript
 storageBuffer.read(0, undefined, resultData, true).then((data) => {
@@ -350,11 +350,11 @@ storageBuffer.read(0, undefined, resultData, true).then((data) => {
 });
 ```
 
-デフォルト（`immediate: false`）では、読み取りはGPUコマンドバッファが自然に送信される次のイベント処理サイクルまで延期されます。`immediate: true`では、コマンドバッファが即座に送信され、読み取りがすぐに実行されます。
+デフォルト（`immediate: false`）では、読み取りはGPUコマンドバッファーが自然に送信される次のイベント処理サイクルまで延期されます。`immediate: true`では、コマンドバッファーが即座に送信され、読み取りがすぐに実行されます。
 
 :::warning
 
-`immediate: true`を使用すると、コマンドバッファの早期送信を強制するため、パフォーマンスに影響があります。低レイテンシの読み取りが不可欠な場合にのみ使用してください。
+`immediate: true`を使用すると、コマンドバッファーの早期送信を強制するため、パフォーマンスに影響があります。低レイテンシの読み取りが不可欠な場合にのみ使用してください。
 
 :::
 
@@ -438,9 +438,9 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 
 ターゲットの一部にのみレンダリングするカメラ（[`rect`](https://api.playcanvas.com/engine/classes/CameraComponent.html#rect)を参照）は、マップのうち自身のビューポートだけをカバーします。マップの残りの部分には、同じターゲットにレンダリングする他のカメラのビューなど、そのカメラがレンダリングしなかった内容が含まれます。カメラのビューだけを処理するには、上の例のように呼び出しをビューポートに対応付け、ビューポートのサイズでディスパッチします。このサイズは、カメラのrectにターゲットのサイズを掛けたものと一致します。
 
-## プリプロセッサ
+## プリプロセッサー
 
-コンピュートシェーダーは、頂点シェーダーやフラグメントシェーダーと同じ[シェーダープリプロセッサ](/user-manual/graphics/shaders/preprocessor)をサポートしており、`#define`、`#ifdef`、`#if`、`#include`などが含まれます。
+コンピュートシェーダーは、頂点シェーダーやフラグメントシェーダーと同じ[シェーダープリプロセッサー](/user-manual/graphics/shaders/preprocessor)をサポートしており、`#define`、`#ifdef`、`#if`、`#include`などが含まれます。
 
 ### 組み込みインクルード
 
@@ -490,7 +490,7 @@ const shader = new Shader(device, {
 });
 ```
 
-`{WORKGROUP_SIZE}`プレースホルダーはコンパイル前に`64`に置き換えられます。通常の定義とインジェクション定義の詳細については、[プリプロセッサドキュメント](/user-manual/graphics/shaders/preprocessor)を参照してください。
+`{WORKGROUP_SIZE}`プレースホルダーはコンパイル前に`64`に置き換えられます。通常の定義とインジェクション定義の詳細については、[プリプロセッサードキュメント](/user-manual/graphics/shaders/preprocessor)を参照してください。
 
 ## サンプル
 
@@ -512,7 +512,7 @@ const shader = new Shader(device, {
 
 <EngineExample id="compute/texture-gen" title="Texture Generation" />
 
-- Vertex Update - メッシュ頂点バッファのリアルタイム変更
+- Vertex Update - メッシュ頂点バッファーのリアルタイム変更
 
 <EngineExample id="compute/vertex-update" title="Vertex Update" />
 

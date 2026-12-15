@@ -1,6 +1,6 @@
 ---
 title: ライブラリの使用
-description: "splat-transform をプログラムで使用します：Node.jsおよびブラウザでGaussian splatデータを読み取り、処理、書き込みするためのチャンクソースパイプライン。"
+description: "splat-transform をプログラムで使用します：Node.jsおよびブラウザーでGaussian splatデータを読み取り、処理、書き込みするためのチャンクソースパイプライン。"
 ---
 
 [splat-transform](/user-manual/splat-transform/) は、Gaussian splatデータの読み取り、処理、書き込みのためのプログラマティックAPIを公開しています。シーンは遅延評価されるチャンク化された `ChunkSource` を通じて流れるため、常駐メモリはシーンサイズではなくチャンクサイズによって制限されます — これはCLIが数億のガウシアンを持つシーンを処理するために使用しているのと同じパイプラインです。
@@ -35,9 +35,9 @@ import {
 | `getInputFormat` | ファイル名から入力フォーマットを検出 |
 | `getOutputFormat` | ファイル名から出力フォーマットを検出 |
 | `ChunkSource` | ストリーミングのコントラクト：1つのシーンに対するチャンク化された読み取り |
-| `createChunkDataPool` | パイプライン全体で共有されるプールされた読み取りバッファ |
+| `createChunkDataPool` | パイプライン全体で共有されるプールされた読み取りバッファー |
 | `processSource`, `processSourceBridged` | 一連の処理アクションをソースに適用 |
-| `selectLod`, `stackLods`, `concatSource`, `bakeTransform` | 構造コンビネータ（遅延ビュー） |
+| `selectLod`, `stackLods`, `concatSource`, `bakeTransform` | 構造コンビネーター（遅延ビュー） |
 | `decimateSource` | 正確なターゲット数へのチャンクネイティブでメモリ制限付きのデシメーション。あらゆる場所で均一な割合で削減（CLIの `--decimate`） |
 | `decimateSourceAdaptive` | 同様のデシメーションを、局所的な誤差に応じて削減量を配分して実行（CLIの `--decimate-adaptive`） |
 | `sortMortonInterleaved`, `sortMortonColumns` | インターリーブまたはカラム形式の位置から、インデックス配列をMorton（Z順序）順にソート |
@@ -45,7 +45,7 @@ import {
 | `writeSource` | ソースを任意の単一シーン出力フォーマットにストリーミング書き込み |
 | `writeLodSource` | マルチLODソースからStreamed SOG（`lod-meta.json` + チャンク化ユニット）を書き込み |
 | `writeImage` | ソースをロスレスWebP画像、またはカメラトラックに沿ったフレームシーケンスにレンダリング（GPUが必要） |
-| `loadCameraTrack` | SuperSplatエディターの `document.json`、ビューアの `settings.json`、またはフレームリストから `writeImage` 用のカメラトラックを構築 |
+| `loadCameraTrack` | SuperSplat Editorの `document.json`、ビューアーの `settings.json`、またはフレームリストから `writeImage` 用のカメラトラックを構築 |
 | `computeStats` | ソースまたはテーブルのLODごと・カラムごとのストリーミング統計 |
 
 DataTable 互換（セカンダリ；各エントリはシーン全体をメモリに実体化します）：
@@ -60,7 +60,7 @@ DataTable 互換（セカンダリ；各エントリはシーン全体をメモ�
 
 `DataTable` をその他のフォーマットに書き込むには、`dataTableToChunkSource` でブリッジし、その結果を `writeSource` に渡します。
 
-`@playcanvas/splat-transform/viewer-settings` サブパスは、HTML出力に埋め込まれるSuperSplat Viewerの設定API（型、共有デフォルト、検証）を再エクスポートします。これにより、独自にビューアへの依存関係を追加しなくても、正確なビューアのバージョンに合わせてビューア設定を作成できます。
+`@playcanvas/splat-transform/viewer-settings` サブパスは、HTML出力に埋め込まれるSuperSplat Viewerの設定API（型、共有デフォルト、検証）を再エクスポートします。これにより、独自にビューアーへの依存関係を追加しなくても、正確なビューアーのバージョンに合わせてビューアー設定を作成できます。
 
 ## ファイルシステム抽象化
 
@@ -68,13 +68,13 @@ DataTable 互換（セカンダリ；各エントリはシーン全体をメモ�
 
 **読み取り:**
 
-- `UrlReadFileSystem` - URLからの読み取り（ブラウザ/Node.js）
-- `MemoryReadFileSystem` - インメモリバッファからの読み取り
+- `UrlReadFileSystem` - URLからの読み取り（ブラウザー/Node.js）
+- `MemoryReadFileSystem` - インメモリバッファーからの読み取り
 - `ZipReadFileSystem` - ZIPアーカイブからの読み取り（4 GiBを超えるZIP64アーカイブを含む）
 
 **書き込み:**
 
-- `MemoryFileSystem` - インメモリバッファへの書き込み
+- `MemoryFileSystem` - インメモリバッファーへの書き込み
 - `ZipFileSystem` - ZIPアーカイブへの書き込み（4 GiBまたは65,535エントリを超える場合はZIP64レコードを使用）
 
 ## 例: 読み取りと処理
@@ -100,7 +100,7 @@ const [source] = await readFile({
     fileSystem
 });
 
-// アクションを適用：変換は遅延合成され、フィルタはチャンクごとにストリーミングされます
+// アクションを適用：変換は遅延合成され、フィルターはチャンクごとにストリーミングされます
 const pool = createChunkDataPool();
 const processed = await processSourceBridged(source, [
     { kind: 'scale', value: 0.5 },
@@ -123,7 +123,7 @@ await processed.close();
 const outputBuffer = memFs.results.get('output.ply');
 ```
 
-まだ `DataTable` APIを使用しているコンシューマは、`materializeToDataTable(source, pool)` と `dataTableToChunkSource(dataTable)` でどちらの方向にも橋渡しできます — どちらもシーン全体を実体化するため、大きな入力ではソースのまま処理することを推奨します。
+まだ `DataTable` APIを使用しているコンシューマーは、`materializeToDataTable(source, pool)` と `dataTableToChunkSource(dataTable)` でどちらの方向にも橋渡しできます — どちらもシーン全体を実体化するため、大きな入力ではソースのまま処理することを推奨します。
 
 ## 処理アクション
 
@@ -150,7 +150,7 @@ type ProcessAction =
 
 :::note
 
-`filterFloaters` と `filterCluster` は GPU デバイスが必要です — `ProcessOptions` 引数を介して `createDevice` を渡してください。`processSource` はストリーミング処理し、DataTableブリッジを必要とするアクション（`decimate` とGPUボクセルフィルタ）ではスローします；`processSourceBridged` はすべてのアクションを処理し、必要な実行のみを実体化します。`decimate` アクションは均一な割合で削減します。適応型のデシメーションには `decimateSourceAdaptive` を直接呼び出してください。
+`filterFloaters` と `filterCluster` は GPU デバイスが必要です — `ProcessOptions` 引数を介して `createDevice` を渡してください。`processSource` はストリーミング処理し、DataTableブリッジを必要とするアクション（`decimate` とGPUボクセルフィルター）ではスローします；`processSourceBridged` はすべてのアクションを処理し、必要な実行のみを実体化します。`decimate` アクションは均一な割合で削減します。適応型のデシメーションには `decimateSourceAdaptive` を直接呼び出してください。
 
 :::
 

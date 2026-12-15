@@ -11,7 +11,7 @@ CLI ではなく SuperSplat の Web UI を介してボクセルコリジョン�
 
 同じボクセル化パスから2つの出力が生成されます：
 
-- **`.voxel.json` / `.voxel.bin`** — レイキャストおよびブロードフェーズのコリジョンクエリ用のスパースボクセルオクツリー (SVO)。これはランタイムコリジョン検出のために [SuperSplat ビューア](/user-manual/supersplat/developers/viewer/) で使用されるフォーマットです。ディスク上の構造は[ボクセルフォーマット](/user-manual/splat-transform/voxel-format)仕様で規定されています。
+- **`.voxel.json` / `.voxel.bin`** — レイキャストおよびブロードフェーズのコリジョンクエリ用のスパースボクセルオクツリー (SVO)。これはランタイムコリジョン検出のために [SuperSplat Viewer](/user-manual/supersplat/developers/viewer/) で使用されるフォーマットです。ディスク上の構造は[ボクセルフォーマット](/user-manual/splat-transform/voxel-format)仕様で規定されています。
 - **`.collision.glb`** — ボクセルグリッドから構築された三角形メッシュ（`--collision-mesh` を渡した場合のみ）。
 
 典型的なパイプラインは4つのステージで構成され、後者の2つはシーンタイプに応じて任意です：
@@ -28,13 +28,13 @@ input splat ──► filter-cluster ──► voxelize ──► fill ──►
 splat-transform input.ply --filter-cluster --seed-pos 0,1,0 output.voxel.json
 ```
 
-| 入力 | クラスタフィルタ結果 |
+| 入力 | クラスターフィルター結果 |
 | --- | --- |
 | ![original](/img/user-manual/splat-transform/input.webp) | ![filtered](/img/user-manual/splat-transform/filter-cluster.webp) |
 
 :::tip 単独での使用
 
-`--filter-cluster` は汎用フィルタであり、ボクセル出力なしでシーンの注目領域だけを抽出するためにそれ自体で使用できます。`.ply` や `.sog` などのスプラットフォーマットに直接パイプできます：
+`--filter-cluster` は汎用フィルターであり、ボクセル出力なしでシーンの注目領域だけを抽出するためにそれ自体で使用できます。`.ply` や `.sog` などのスプラットフォーマットに直接パイプできます：
 
 ```bash
 splat-transform input.ply --filter-cluster --seed-pos 0,1,0 cluster.ply
@@ -42,17 +42,17 @@ splat-transform input.ply --filter-cluster --seed-pos 0,1,0 cluster.ply
 
 :::
 
-### クラスタオプション
+### クラスターオプション
 
 ```none
 -C, --filter-cluster [res,op,min]
 ```
 
-| パラメータ | デフォルト | 説明 |
+| パラメーター | デフォルト | 説明 |
 | --- | --- | --- |
 | `res` | `1.0` | 粗いクラスタリンググリッドのボクセルサイズ（ワールド単位）。大きい = 高速、ギャップに寛容。 |
 | `op` | `0.999` | ボクセルが固体と見なされる不透明度のしきい値。 |
-| `min` | `0.1` | スプラットを保持するためにクラスタボクセル中心で必要なガウシアンの最小寄与。 |
+| `min` | `0.1` | スプラットを保持するためにクラスターボクセル中心で必要なガウシアンの最小寄与。 |
 
 ## ステップ 2: ボクセル化
 
@@ -100,7 +100,7 @@ splat-transform input.ply output.voxel.json --voxel-external-fill --seed-pos 0,1
 --voxel-external-fill [size]
 ```
 
-| パラメータ | デフォルト | 説明 |
+| パラメーター | デフォルト | 説明 |
 | --- | --- | --- |
 | `size` | `1.6` | 外部をフラッドフィルする前に小さな壁の隙間を密閉するために使用される膨張距離（ワールド単位）。フィルが漏れるノイズのある穴が壁にある場合は増やします。 |
 
@@ -118,7 +118,7 @@ splat-transform input.ply output.voxel.json --voxel-floor-fill
 --voxel-floor-fill [size]
 ```
 
-| パラメータ | デフォルト | 説明 |
+| パラメーター | デフォルト | 説明 |
 | --- | --- | --- |
 | `size` | `1.6` | パッチング対象を、半径 `2*size` 内が床で囲まれている XZ カラムに制限します。大きな空の外部領域はそのまま残されるため、誤って空をフィルすることはありません。 |
 
@@ -150,7 +150,7 @@ splat-transform input.ply output.voxel.json --voxel-carve --seed-pos 0,1,0
 --voxel-carve [h,r]
 ```
 
-| パラメータ | デフォルト | 説明 |
+| パラメーター | デフォルト | 説明 |
 | --- | --- | --- |
 | `h` | `1.6` | カプセルの高さ（ワールド単位）、おおよそエージェントの高さ。`0` でカービング無効。 |
 | `r` | `0.2` | カプセルの半径（ワールド単位）、おおよそエージェントの半径。 |
@@ -161,7 +161,7 @@ splat-transform input.ply output.voxel.json --voxel-carve --seed-pos 0,1,0
 --collision-mesh [smooth|faces]
 ```
 
-| パラメータ | デフォルト | 説明 |
+| パラメーター | デフォルト | 説明 |
 | --- | --- | --- |
 | shape | `smooth` | `smooth` = 同一平面マージを伴うマーチングキューブメッシュ（三角形数が少なく、自然な輪郭）。`faces` = 水密の軸並列ボクセル面（三角形数は多いが、ボクセルボリュームに正確に一致）。 |
 
@@ -185,7 +185,7 @@ splat-transform input.ply output.voxel.json --voxel-carve --seed-pos 0,1,0
 - `--voxel-external-fill` — サニティチェック；シードが外部から到達可能になる場合、フィルはスキップされます。
 - `--voxel-carve` — カプセルのフラッド起点。
 
-| フラグ | パラメータ | デフォルト | 説明 |
+| フラグ | パラメーター | デフォルト | 説明 |
 | --- | --- | --- | --- |
 | `--seed-pos` | `x,y,z` | `0,0,0` | `--filter-cluster`、`--voxel-external-fill`、`--voxel-carve` で使用されるワールド空間のシードポイント。 |
 
@@ -220,11 +220,11 @@ splat-transform input.ply \
 - **`--voxel-external-fill` が壁を通り抜ける。** その `size` を増やすか、`--voxel-opacity` を下げて薄い壁を固体としてマークします。
 - **カービングが隣の部屋に漏れる。** 壁が薄すぎるか隙間があります。より高い解像度のために `--voxel-size` を下げるか、`--voxel-external-fill` のサイズを増やしてください。
 - **コリジョンメッシュが密すぎる。** `--collision-mesh smooth`（デフォルト）を使用するか、`--voxel-size` を大きくしてください。
-- **`--filter-cluster` が間違ったクラスタを選択する。** `--seed-pos` を希望するクラスタ内に移動するか、その `res` を増やして意図的なギャップを橋渡しします。
+- **`--filter-cluster` が間違ったクラスターを選択する。** `--seed-pos` を希望するクラスター内に移動するか、その `res` を増やして意図的なギャップを橋渡しします。
 
 ## 関連項目
 
 - [ボクセルフォーマット](/user-manual/splat-transform/voxel-format) — `.voxel.json` / `.voxel.bin` 出力のディスク上のフォーマット。
 - [CLIリファレンス](/user-manual/splat-transform/cli-reference#voxel-output-options) — ボクセル出力オプションを含む完全なオプションリファレンス。
-- [Docker バックエンド](/user-manual/splat-transform/docker) — コンテナで GPU 専用のボクセル/コリジョン機能を実行する方法。
+- [Docker バックエンド](/user-manual/splat-transform/docker) — コンテナーで GPU 専用のボクセル/コリジョン機能を実行する方法。
 - [Studio → コリジョン](/user-manual/supersplat/studio/collision) — SuperSplat の Web UI を介してボクセルコリジョンをアップロードまたは生成する方法。

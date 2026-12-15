@@ -3,7 +3,7 @@ title: PlayCanvasの利用実績
 description: 世界中の開発者がPlayCanvasで構築したゲームとインタラクティブ体験のショーケースです。
 ---
 
-以下は、PlayCanvasで作成されたWebGLブラウザゲームやエクスペリエンスの中から、最高のものをいくつか紹介したショーケースビデオです。
+以下は、PlayCanvasで作成されたWebGLブラウザーゲームやエクスペリエンスの中から、最高のものをいくつか紹介したショーケースビデオです。
 
 PlayCanvasのユーザーによって作成された素晴らしいゲームやエクスペリエンスについては、[PlayCanvas Awesome List](https://github.com/playcanvas/awesome-playcanvas)で確認できます!
 

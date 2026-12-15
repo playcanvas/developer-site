@@ -45,9 +45,9 @@ meshSplat.buildFromEntity(sourceEntity, {
 
 エンティティのメッシュ階層からスプラットをビルドします。
 
-**パラメータ：**
+**パラメーター：**
 
-| パラメータ | 型 | デフォルト | 説明 |
+| パラメーター | 型 | デフォルト | 説明 |
 |-----------|------|---------|-------------|
 | `entity` | Entity | - | メッシュを抽出するエンティティ |
 | `options.splatSize` | number | 0.01 | 各スプラットのサイズとそれらの間隔 |
@@ -60,7 +60,7 @@ meshSplat.buildFromEntity(sourceEntity, {
 
 ### clear()
 
-すべてのスプラットを削除し、内部コンテナを破棄します。
+すべてのスプラットを削除し、内部コンテナーを破棄します。
 
 ```javascript
 meshSplat.clear();
@@ -94,7 +94,7 @@ console.log(`Generated ${meshSplat.splatCount} splats`);
 
 これは、エンティティのトランスフォーム（位置、回転、スケール）を使用してシーン内にスプラット表現を配置できることを意味します。
 
-## コンテナの共有
+## コンテナーの共有
 
 生成された`GSplatContainer`は複数のgsplatコンポーネント間で共有できます：
 
@@ -102,7 +102,7 @@ console.log(`Generated ${meshSplat.splatCount} splats`);
 // スプラットをビルド
 meshSplat.buildFromEntity(sourceEntity, { splatSize: 0.05 });
 
-// コンテナを取得
+// コンテナーを取得
 const container = meshSplat.entity.gsplat.resource;
 
 // 他のエンティティと共有

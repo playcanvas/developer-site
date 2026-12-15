@@ -1,6 +1,6 @@
 ---
 title: <pc-model>
-description: "pc-model要素のリファレンス: GLBコンテナアセットから3Dモデルをインスタンス化し、要素が作成する安定したエンティティ上にコンポーネントや子エンティティをホストします。"
+description: "pc-model要素のリファレンス: GLBコンテナーアセットから3Dモデルをインスタンス化し、要素が作成する安定したエンティティ上にコンポーネントや子エンティティをホストします。"
 ---
 
 `<pc-model>`タグは、GLBファイルから3Dモデルをインスタンス化するエンティティを定義するために使用されます。
@@ -29,13 +29,13 @@ description: "pc-model要素のリファレンス: GLBコンテナアセット�
 
 ## 属性 {#attributes}
 
-`<pc-model>`は[`<pc-entity>`](../pc-entity)のすべての属性（インラインの`onclick`・`onpointer*`ハンドラを含む）を取り、さらに`asset`を加えます。
+`<pc-model>`は[`<pc-entity>`](../pc-entity)のすべての属性（インラインの`onclick`・`onpointer*`ハンドラーを含む）を取り、さらに`asset`を加えます。
 
 <div className="attribute-table">
 
 | 属性 | タイプ | デフォルト | 説明 |
 | --- | --- | --- | --- |
-| `asset` | [Asset ID](../attributes.md#asset-and-material-ids) | - | コンテナアセットID (`container`型のアセットを参照する必要があります) |
+| `asset` | [Asset ID](../attributes.md#asset-and-material-ids) | - | コンテナーアセットID (`container`型のアセットを参照する必要があります) |
 | `enabled` | Boolean | `"true"` | モデルの有効状態 |
 | `name` | String | - | ホストエンティティの名前 |
 | `position` | Vector3 | `"0 0 0"` | ローカル空間の位置を "X Y Z" で指定 |
@@ -51,12 +51,12 @@ description: "pc-model要素のリファレンス: GLBコンテナアセット�
 
 | イベント | 説明 |
 | --- | --- |
-| `load` | コンテナアセットのインスタンス化が完了するたびに発生します。`asset`の変更後の再インスタンス化も含みます。 |
-| `error` | コンテナアセットの読み込みが失敗したときに発生する[`ErrorEvent`](https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent)。プリロードされたアセットのように、モデルがアセットを探した時点ですでに失敗していた場合、`message`はそのことだけを伝えます。エンジン自身のエラーは[`<pc-asset>`](../pc-asset#events)の`error`イベントにあります。 |
+| `load` | コンテナーアセットのインスタンス化が完了するたびに発生します。`asset`の変更後の再インスタンス化も含みます。 |
+| `error` | コンテナーアセットの読み込みが失敗したときに発生する[`ErrorEvent`](https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent)。プリロードされたアセットのように、モデルがアセットを探した時点ですでに失敗していた場合、`message`はそのことだけを伝えます。エンジン自身のエラーは[`<pc-asset>`](../pc-asset#events)の`error`イベントにあります。 |
 
 どちらのイベントもバブリングしないため、要素自身でリッスンしてください。あるいは、ページ上のすべてのモデルを監視するには、祖先要素でキャプチャフェーズのリスナーを使用します。
 
-ホストはピッキング対象として登録されるため、`<pc-model>`も[`<pc-entity>`](../pc-entity)と同じ9つの[ポインターイベント](../pc-entity#events)（`click`・`pointercancel`・`pointerdown`・`pointerenter`・`pointerleave`・`pointermove`・`pointerout`・`pointerover`・`pointerup`）を発生させ、インラインのハンドラ属性も同じように使えます。ラッパーや[`<pc-node>`](../pc-node)なしで、モデル全体がクリック可能になります。
+ホストはピッキング対象として登録されるため、`<pc-model>`も[`<pc-entity>`](../pc-entity)と同じ9つの[ポインターイベント](../pc-entity#events)（`click`・`pointercancel`・`pointerdown`・`pointerenter`・`pointerleave`・`pointermove`・`pointerout`・`pointerover`・`pointerup`）を発生させ、インラインのハンドラー属性も同じように使えます。ラッパーや[`<pc-node>`](../pc-node)なしで、モデル全体がクリック可能になります。
 
 ```html
 <pc-model asset="t-rex" onclick="this.setAttribute('scale', '2 2 2')"></pc-model>
@@ -75,7 +75,7 @@ if (!model.contentEntity) {
 
 ## アニメーション {#animation}
 
-コンテナのアニメーションは、モデルの直下に[`<pc-anim>`](../pc-anim)を置くと再生されます。ファイルに入っていたものを得るには空のタグ1つで十分です。コンテナ内のすべてのアニメーションが、それぞれのトラック名を名前としてクリップになり、最初のものが再生を始めます。
+コンテナーのアニメーションは、モデルの直下に[`<pc-anim>`](../pc-anim)を置くと再生されます。ファイルに入っていたものを得るには空のタグ1つで十分です。コンテナー内のすべてのアニメーションが、それぞれのトラック名を名前としてクリップになり、最初のものが再生を始めます。
 
 ```html
 <pc-model asset="robot">
@@ -94,7 +94,7 @@ const anim = await whenReady('pc-anim');
 console.log(anim.clips); // ['Walk', 'Idle']
 ```
 
-パッケージ名でインポートするには、ページのimport mapに`@playcanvas/web-components`が必要です。[プログラムによるアクセス](../programmatic-access.md)を参照してください。アニメーションを含まないコンテナはモデル名を含む警告をログに出力し、名前に`.`を含むトラックはそれ自身の警告とともにスキップされるため、コードを書かずにコンソールで同じことを確認できます。
+パッケージ名でインポートするには、ページのimport mapに`@playcanvas/web-components`が必要です。[プログラムによるアクセス](../programmatic-access.md)を参照してください。アニメーションを含まないコンテナーはモデル名を含む警告をログに出力し、名前に`.`を含むトラックはそれ自身の警告とともにスキップされるため、コードを書かずにコンソールで同じことを確認できます。
 
 ## 例 {#example}
 
@@ -183,7 +183,7 @@ Car
 
 各行が1つのノードです。名前、その名前を他のノードと共有している場合は`[index]`、括弧内に持っているコンポーネントのタイプ、そして波括弧内にrenderコンポーネントのマテリアルが並びます。したがって上の2つのホイールには`<pc-node name="Wheel" index="0">`と`<pc-node name="Wheel" index="1">`で到達でき、`Wing1`はエンジンが階層を構築する際に2つ目の`Wing`兄弟をリネームして区別したものです。
 
-`hierarchy()`はプレーンなデータツリーのルートノードを返します。インスタンス化されたものが何もない間 — コンテナアセットの読み込み前、読み込みが失敗した後、要素がドキュメントから外れた後 — は`null`を返します。各ノードは次を持ちます。
+`hierarchy()`はプレーンなデータツリーのルートノードを返します。インスタンス化されたものが何もない間 — コンテナーアセットの読み込み前、読み込みが失敗した後、要素がドキュメントから外れた後 — は`null`を返します。各ノードは次を持ちます。
 
 | プロパティ | タイプ | 説明 |
 | --- | --- | --- |
@@ -201,7 +201,7 @@ Car
 
 ## 関連項目 {#see-also}
 
-* [`<pc-asset>`](../pc-asset) — モデルがインスタンス化するコンテナアセット
+* [`<pc-asset>`](../pc-asset) — モデルがインスタンス化するコンテナーアセット
 * [`<pc-node>`](../pc-node) — インスタンス化された階層の内側に手を伸ばします
 * [`<pc-anim>`](../pc-anim) — GLBが持つアニメーションを再生します
 * [モデルの読み込み](../loading-models.md) — モデルを読み込み、マークアップから調整する方法

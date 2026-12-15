@@ -85,7 +85,7 @@ end_header
 ### 非圧縮かつ完全
 
 - 品質劣化のない完全な精度データを含む
-- すべての Gaussian Splat パラメータを元の形式で保持する
+- すべての Gaussian Splat パラメーターを元の形式で保持する
 - 劣化なく再処理や最適化を可能にする
 
 ### アーカイブとバックアップ
@@ -107,9 +107,9 @@ PLY フォーマットは、3DGS エコシステムの共通語として機能�
 ### ユニバーサルな互換性
 
 - **トレーニングソフトウェア**：Brush、nerfstudio、Postshot
-- **エディタ**：[SuperSplat Editor](/user-manual/supersplat/editor/)
+- **エディター**：[SuperSplat Editor](/user-manual/supersplat/editor/)
 - **コンバーター**：[SplatTransform](/user-manual/splat-transform/)、[SuperSplat Convert](/user-manual/supersplat/convert)
-- **ビューア**：[SuperSplat Viewer](/user-manual/supersplat/developers/viewer/)、[Model Viewer](https://github.com/playcanvas/model-viewer)
+- **ビューアー**：[SuperSplat Viewer](/user-manual/supersplat/developers/viewer/)、[Model Viewer](https://github.com/playcanvas/model-viewer)
 
 ### クロスプラットフォームワークフロー
 

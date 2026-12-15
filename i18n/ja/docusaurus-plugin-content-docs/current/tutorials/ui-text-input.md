@@ -40,7 +40,7 @@ HTML入力要素を使用することで、Webページ上でのユーザーが�
 ## インストール方法
 
 Open the [example project](https://playcanvas.com/project/1005906/overview/ui-text-input), right click on the folder 'ui-input' and click on 'Copy'.
-<StepVideo src="/video/tutorials/ui-text-input/copy-folder.mp4" poster="/img/tutorials/ui-text-input/copy-folder.webp" width={1600} height={900} label="サンプルプロジェクトの ui-input フォルダを右クリックして Copy を選択" />
+<StepVideo src="/video/tutorials/ui-text-input/copy-folder.mp4" poster="/img/tutorials/ui-text-input/copy-folder.webp" width={1600} height={900} label="サンプルプロジェクトの ui-input フォルダーを右クリックして Copy を選択" />
 
 Open your project, right click in the assets panel and click on 'Paste'
 <StepVideo src="/video/tutorials/ui-text-input/paste-folder.mp4" poster="/img/tutorials/ui-text-input/paste-folder.webp" width={1600} height={900} label="別のプロジェクトの Assets パネルを右クリックして Paste を選択" />

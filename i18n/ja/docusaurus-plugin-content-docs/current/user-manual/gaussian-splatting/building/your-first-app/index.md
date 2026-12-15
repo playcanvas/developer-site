@@ -43,4 +43,4 @@ description: "初めてのPlayCanvas splatアプリを構築する道筋：Engin
 - **内容：** `<pc-app>`、`<pc-entity>`、`<pc-gsplat>`タグを使用した宣言的HTML
 - **ファイル：** 単一のHTMLファイル
 - **長所：** ビルドツール不要、慣れ親しんだHTML構文、迅速なプロトタイピング
-- **短所：** Webコンポーネントの機能に限定される
+- **短所：** Web Componentsの機能に限定される

@@ -14,4 +14,4 @@ description: エンジンと組み合わせて使うライブラリ - Spineの�
 
 これらのライブラリは `playcanvas` npmパッケージには含まれていません。それぞれ個別にインストールされ、個別にバージョン管理されているため、対応するエンジンのバージョンは各ページやリポジトリで確認してください。
 
-[エンジンのサンプル](https://playcanvas.com/examples)の **Integrations** カテゴリーで、これらのライブラリを使用した例を確認できます。
+[エンジンのサンプル](https://playcanvas.com/examples)の **Integrations** カテゴリで、これらのライブラリを使用した例を確認できます。
