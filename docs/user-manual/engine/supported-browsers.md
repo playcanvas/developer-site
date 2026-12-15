@@ -23,7 +23,11 @@ We recommend using an up-to-date browser for the best performance and access to 
 
 ## WebGPU
 
-The Engine renders with WebGL 2.0 by default. An application can request [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) instead when it creates its graphics device with [`createGraphicsDevice`](https://api.playcanvas.com/engine/functions/createGraphicsDevice.html), and the Engine falls back to WebGL 2.0 when WebGPU isn't available. WebGPU is available in:
+WebGPU support is no longer in beta. Since Engine 2.8.0, all of the Engine's built-in shaders have WGSL versions, the shading language WebGPU uses.
+
+The Engine renders with WebGL 2.0 by default. An application can request [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) instead when it creates its graphics device with [`createGraphicsDevice`](https://api.playcanvas.com/engine/functions/createGraphicsDevice.html), and the Engine falls back to WebGL 2.0 when WebGPU isn't available. In the Editor, turn on **Enable WebGPU** in the project's [Device & API](../editor/interface/settings/rendering.md#device-and-api) settings.
+
+WebGPU is available in:
 
 * **Chrome** 113+ on Windows, macOS and ChromeOS, 121+ on Android, and 144+ on Linux with Intel Gen12+ GPUs
 * **Edge** 113+ on Windows and macOS, and 144+ on Linux with Intel Gen12+ GPUs
@@ -31,7 +35,7 @@ The Engine renders with WebGL 2.0 by default. An application can request [WebGPU
 * **Firefox** 141+ on Windows, and 147+ on macOS with Apple silicon
 * **Opera** 99+ on Windows and macOS
 
-WebGPU support is still expanding, so check [Can I use](https://caniuse.com/webgpu) for the latest coverage.
+Browser support for WebGPU is still expanding, so check [Can I use](https://caniuse.com/webgpu) for the latest coverage.
 
 ## Checking Browser Support
 
