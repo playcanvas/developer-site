@@ -30,10 +30,10 @@ Authorization: Bearer {accessToken}
 
 | 名前          | タイプ      | 必須  | デフォルト | 説明                                                            |
 | ----------- | -------- | :-: | :---: | ------------------------------------------------------------- |
-| `projectId` | `number` | ✔️  | —     | The id of the project.                                        |
-| `branchId`  | `string` | ✔️  | —     | The id of the branch.                                         |
-| `skip`      | `number` |     | `0`   | Number of assets to skip before listing. Used for pagination. |
-| `limit`     | `number` |     | `16`  | Maximum number of assets to list. Maximum 100000.             |
+| `projectId` | `number` | ✔️  | —     | プロジェクトID。 |
+| `branchId`  | `string` | ✔️  | —     | ブランチID。 |
+| `skip`      | `number` |     | `0`   | 一覧の前にスキップするアセットの数。ページネーションに使用します。 |
+| `limit`     | `number` |     | `16`  | 一覧に含めるアセットの最大数。上限は100000です。 |
 
 ## レスポンススキーマ
 
@@ -78,10 +78,10 @@ Authorization: Bearer {accessToken}
 
 | コード | 説明       |
 | ---- | ----------------- |
-| 401  | Unauthorized      |
-| 403  | Forbidden         |
-| 404  | Project not found |
-| 429  | Too many requests |
+| 401  | 認証されていません |
+| 403  | アクセスが禁止されています |
+| 404  | プロジェクトが見つかりません |
+| 429  | リクエストが多すぎます |
 
 ## レート制限
 

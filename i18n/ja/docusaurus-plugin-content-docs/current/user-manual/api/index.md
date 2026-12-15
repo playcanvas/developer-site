@@ -62,9 +62,9 @@ curl -H "Authorization: Bearer nesgdxhiqe7hylfilr6ss1rds0gq1uj8" https://playcan
 
 ## パラメーター {#parameters}
 
-さまざまなルートは、いくつかのパラメータを受け入れます。GETリクエストの場合、パラメータがURLの一部でない場合、HTTPクエリ文字列パラメータとして渡すことができます。POST、PUT、DELETEリクエストに含まれない場合は、Content-Typeが 'application/json' のJSONとしてエンコードする必要があります。
+多くのルートはパラメーターを受け付けます。GETリクエストでは、URLに含まれないパラメーターをHTTPクエリ文字列パラメーターとして渡せます。POST、PUT、DELETEリクエストでは、URLに含まれないパラメーターを、Content-Typeが 'application/json' のJSONとしてエンコードする必要があります。
 
-各エンドポイントで使用される共通のパラメータがいくつかあります:
+多くのエンドポイントで共通して使われるパラメーターがいくつかあります。
 
 ### project_id {#project_id}
 
@@ -118,13 +118,13 @@ curl -H "Authorization: Bearer nesgdxhiqe7hylfilr6ss1rds0gq1uj8" https://playcan
 | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | `limit` | 応答に含めるアイテムの最大数。                                                                          |
 | `skip`  | 元の結果セットからスキップする項目の数。                                                                        |
-| `sort`  | 結果セットをソートするために使用するフィールドの名前。 |
+| `sort`  | 結果セットをソートするために使用するフィールドの名前。使用できる値は、各リクエストのドキュメントを参照してください。 |
 | `order` | 昇順で結果を取得したい場合は1を渡し、降順にするには-1を渡します。                                            |
 
 たとえば、最初の16件のアイテムをスキップして、32件のアイテムを取得するには、次のリクエストを送信します。
 
 ```none
-https://playcanvas.com/api/items?limit=32&amp;skip=16
+https://playcanvas.com/api/items?limit=32&skip=16
 ```
 
 ### エラー {#errors}
@@ -141,20 +141,20 @@ https://playcanvas.com/api/items?limit=32&amp;skip=16
 
 ## レート制限 {#rate-limiting}
 
-Calls to the REST API have a rate limit. Check your actual limits by querying [this endpoint](https://playcanvas.com/api/ratelimits). There are different rate limits depending on the request:
+REST APIの呼び出しにはレート制限があります。実際の制限は[このエンドポイント](https://playcanvas.com/api/ratelimits)に問い合わせて確認できます。レート制限はリクエストによって異なります。
 
-| Rate Limit Type | 説明               | Limit for free accounts | Limit for personal/org accounts |
-| --------------- | ------------------------- | ----------------------- | ------------------------------- |
-| 法線 (Normal)          | The normal rate limit     | 120 requests/minute     | 240 requests/minute             |
-| Strict          | The strict rate limit     | 5 requests/minute       | 10 requests/minute              |
-| アセット (Asset)          | The assets rate limit     | 60 requests/minute      | 120 requests/minute             |
+| レート制限の種類  | 説明                   | 上限（Freeプラン） | 上限（Personal・Organizationプラン） |
+| ----------------- | ---------------------- | ------------------ | ------------------------------------ |
+| 通常 (Normal)     | 通常のレート制限       | 120リクエスト/分   | 240リクエスト/分                     |
+| 厳格 (Strict)     | 厳格なレート制限       | 5リクエスト/分     | 10リクエスト/分                      |
+| アセット (Assets) | アセット用のレート制限 | 60リクエスト/分    | 120リクエスト/分                     |
 
-APIの呼び出し回数を調整するために、次のヘッダがレスポンスに含まれます。
+APIを呼び出す頻度を調整できるように、レスポンスには次のヘッダーが含まれます。
 
-| 名前                    | 説明                                                                                                             |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `X-RateLimit-Limit`     | The number of requests allowed in a minute.                                                                             |
-| `X-RateLimit-Remaining` | The remaining number of requests that you are allowed to make this minute.                                              |
-| `X-RateLimit-Reset`     | The time at which the current rate limit window resets in [UTC epoch seconds](https://en.wikipedia.org/wiki/Unix_time). |
+| 名前                    | 説明                                                                                                   |
+| ----------------------- | ------------------------------------------------------------------------------------------------------ |
+| `X-RateLimit-Limit`     | 1分間に許可されるリクエスト数。                                                                        |
+| `X-RateLimit-Remaining` | 現在の1分間に送信できる残りのリクエスト数。                                                            |
+| `X-RateLimit-Reset`     | 現在のレート制限ウィンドウがリセットされる時刻。[UTCのエポック秒](https://en.wikipedia.org/wiki/Unix_time)で表します。 |
 
 レート制限を超過すると、 `429 Too Many Requests`ステータスコードを受け取ります。制限が解除されるまで、新しいリクエストを続けることはできません。

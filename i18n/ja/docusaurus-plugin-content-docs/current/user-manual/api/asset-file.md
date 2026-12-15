@@ -30,9 +30,9 @@ Authorization: Bearer {accessToken}
 
 | 名前         | タイプ      | 必須  | デフォルト | 説明                         |
 | ---------- | -------- | :-: | :---: | -------------------------- |
-| `assetId`  | `number` | ✔️  | —     | The id of the asset.       |
-| `branchId` | `string` | ✔️  | —     | The id of the branch.      |
-| `filename` | `string` | ✔️  | —     | The filename of the asset. |
+| `assetId`  | `number` | ✔️  | —     | アセットID。 |
+| `branchId` | `string` | ✔️  | —     | ブランチID。 |
+| `filename` | `string` | ✔️  | —     | アセットのファイル名。 |
 
 ## レスポンススキーマ
 
@@ -48,10 +48,10 @@ Authorization: Bearer {accessToken}
 
 | コード | 説明                |
 | ---- | -------------------------- |
-| 401  | Unauthorized               |
-| 403  | Forbidden                  |
-| 404  | Project or Asset not found |
-| 429  | Too many requests          |
+| 401  | 認証されていません |
+| 403  | アクセスが禁止されています |
+| 404  | プロジェクトまたはアセットが見つかりません |
+| 429  | リクエストが多すぎます |
 
 ## レート制限
 

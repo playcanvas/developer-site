@@ -31,9 +31,9 @@ curl -H "Authorization: Bearer {accessToken}" -X PUT -F 'pow2={pow2}' -F 'file=@
 
 | 名前        | タイプ       | 必須  | デフォルト   | 説明                                                                                    |
 | --------- | --------- | :-: | :-----: | ------------------------------------------------------------------------------------- |
-| `assetId` | `number`  | ✔️  | —       | The id of the asset.                                                                  |
-| `file`    | `file`    | ✔️  | —       | Data to update asset file with.                                                       |
-| `pow2`    | `boolean` |     | `false` | Only used for textures. Resize the texture to power of two dimensions (true / false). |
+| `assetId` | `number`  | ✔️  | —       | アセットID。 |
+| `file`    | `file`    | ✔️  | —       | アセットファイルの更新に使用するデータ。 |
+| `pow2`    | `boolean` |     | `false` | テクスチャでのみ使用します。テクスチャのサイズを2のべき乗にリサイズするかどうか（true / false）。 |
 
 ## レスポンススキーマ
 
@@ -74,11 +74,11 @@ curl -H "Authorization: Bearer {accessToken}" -X PUT -F 'pow2={pow2}' -F 'file=@
 
 | コード | 説明                |
 | ---- | -------------------------- |
-| 401  | Unauthorized               |
-| 403  | Forbidden                  |
-| 404  | Project or Asset not found |
-| 429  | Too many requests          |
+| 401  | 認証されていません |
+| 403  | アクセスが禁止されています |
+| 404  | プロジェクトまたはアセットが見つかりません |
+| 429  | リクエストが多すぎます |
 
 ## レート制限
 
-This route uses an [assets](/user-manual/api#rate-limiting) rate limit.
+このルートは[アセット](/user-manual/api#rate-limiting)のレート制限を使用します。

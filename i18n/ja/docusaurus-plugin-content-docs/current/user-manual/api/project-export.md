@@ -25,8 +25,8 @@ curl -H "Authorization: Bearer {accessToken}" -H "Content-Type: application/json
 
 | 名前          | タイプ      | 必須  | デフォルト   | 説明                     |
 | ----------- | -------- | :-: | :-----: | ---------------------- |
-| `projectId` | `number` | ✔️  | —       | The id of the project. |
-| `branch_id` | `string` |     | メインブランチ | The id of the branch.  |
+| `projectId` | `number` | ✔️  | —       | プロジェクトID。 |
+| `branch_id` | `string` |     | メインブランチ | ブランチID。 |
 
 ## レスポンススキーマ
 
@@ -54,12 +54,12 @@ curl -H "Authorization: Bearer {accessToken}" -H "Content-Type: application/json
 
 | コード | 説明       |
 | ---- | ----------------- |
-| 401  | Unauthorized      |
-| 403  | Forbidden         |
-| 404  | Project not found |
-| 404  | Owner not found   |
-| 429  | Too many requests |
+| 401  | 認証されていません |
+| 403  | アクセスが禁止されています |
+| 404  | プロジェクトが見つかりません |
+| 404  | 所有者が見つかりません |
+| 429  | リクエストが多すぎます |
 
 ## レート制限
 
-このルートは[strict](/user-manual/api#rate-limiting)なレート制限を使用します。
+このルートは[厳格](/user-manual/api#rate-limiting)なレート制限を使用します。

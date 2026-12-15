@@ -39,9 +39,9 @@ Content-Type: application/json
 
 | 名前            | タイプ      | 必須  | デフォルト | 説明                                                                                       |
 | ------------- | -------- | :-: | :---: | ---------------------------------------------------------------------------------------- |
-| `projectId`   | `number` | ✔️  | —     | The id of the project.                                                                   |
-| `branchId`    | `string` | ✔️  | —     | The id of the branch.                                                                    |
-| `description` | `string` | ✔️  | —     | A description for the checkpoint. Must be non-empty and cannot exceed 10,000 characters. |
+| `projectId`   | `number` | ✔️  | —     | プロジェクトID。 |
+| `branchId`    | `string` | ✔️  | —     | ブランチID。 |
+| `description` | `string` | ✔️  | —     | チェックポイントの説明。空にはできず、10,000文字を超えることはできません。 |
 
 ## レスポンススキーマ
 
@@ -90,11 +90,11 @@ Content-Type: application/json
 
 | コード | 説明        |
 | ---- | ------------------ |
-| 400  | Invalid request    |
-| 401  | Unauthorized       |
-| 403  | Forbidden          |
-| 404  | Project not found / Branch not found |
-| 429  | Too many requests  |
+| 400  | 無効なリクエスト |
+| 401  | 認証されていません |
+| 403  | アクセスが禁止されています |
+| 404  | プロジェクトが見つかりません / ブランチが見つかりません |
+| 429  | リクエストが多すぎます |
 
 ## レート制限
 

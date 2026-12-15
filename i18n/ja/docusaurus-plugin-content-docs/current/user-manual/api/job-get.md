@@ -23,7 +23,7 @@ curl -H "Authorization: Bearer {accessToken}" "https://playcanvas.com/api/jobs/{
 
 | 名前   | タイプ      | 必須  | デフォルト | 説明                 |
 | ---- | -------- | :-: | :---: | ------------------ |
-| `id` | `number` | ✔️  | —     | The id of the job. |
+| `id` | `number` | ✔️  | —     | ジョブID。 |
 
 ## レスポンススキーマ
 
@@ -46,10 +46,10 @@ curl -H "Authorization: Bearer {accessToken}" "https://playcanvas.com/api/jobs/{
 
 | コード | 説明       |
 | ---- | ----------------- |
-| 401  | Unauthorized      |
-| 403  | Forbidden         |
-| 404  | Job not found     |
-| 429  | Too many requests |
+| 401  | 認証されていません |
+| 403  | アクセスが禁止されています |
+| 404  | ジョブが見つかりません |
+| 429  | リクエストが多すぎます |
 
 ## レート制限
 

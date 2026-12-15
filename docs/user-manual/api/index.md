@@ -124,7 +124,7 @@ As you can notice the response in this case also contains pagination data. To co
 So for example to get 32 items after the first 16 items you would send this request:
 
 ```none
-https://playcanvas.com/api/items?limit=32&amp;skip=16
+https://playcanvas.com/api/items?limit=32&skip=16
 ```
 
 ### Errors {#errors}
