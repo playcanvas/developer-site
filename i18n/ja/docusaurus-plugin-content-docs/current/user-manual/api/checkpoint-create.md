@@ -90,11 +90,11 @@ Content-Type: application/json
 
 | コード | 説明        |
 | ---- | ------------------ |
-| 400  | 無効なリクエスト |
-| 401  | 認証されていません |
-| 403  | アクセスが禁止されています |
-| 404  | プロジェクトが見つかりません / ブランチが見つかりません |
-| 429  | リクエストが多すぎます |
+| 400  | Invalid request |
+| 401  | Unauthorized |
+| 403  | Forbidden |
+| 404  | Project not found / Branch not found |
+| 429  | Too many requests |
 
 ## レート制限
 

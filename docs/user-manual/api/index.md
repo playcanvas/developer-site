@@ -151,10 +151,9 @@ Calls to the REST API have a rate limit. Check your actual limits by querying [t
 
 The response will contain the following headers to help you regulate how often you call the API:
 
-| Name                    | Description                                                                                                             |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `X-RateLimit-Limit`     | The number of requests allowed in a minute.                                                                             |
-| `X-RateLimit-Remaining` | The remaining number of requests that you are allowed to make this minute.                                              |
-| `X-RateLimit-Reset`     | The time at which the current rate limit window resets in [UTC epoch seconds](https://en.wikipedia.org/wiki/Unix_time). |
+| Name               | Description                                                                                                                                                                                                             |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RateLimit-Policy` | The rate limit that applies to the request and its window in seconds. For example, `120;w=60` means 120 requests per minute.                                                                                           |
+| `RateLimit`        | The state of the current window: `limit` is the number of requests allowed, `remaining` is the number you can still make, and `reset` is the number of seconds until the window resets. For example, `limit=120, remaining=119, reset=45`. |
 
-If you exceed the rate limit you will get a `429 Too Many Requests` status code. You will have to wait for the current window to reset in order to continue making requests.
+If you exceed the rate limit you will get a `429 Too Many Requests` status code, with a `Retry-After` header that gives the number of seconds until the window resets. Unlike other errors, the body of this response is plain text rather than JSON. You will have to wait for the current window to reset in order to continue making requests.

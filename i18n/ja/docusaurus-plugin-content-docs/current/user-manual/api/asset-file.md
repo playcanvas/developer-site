@@ -48,10 +48,10 @@ Authorization: Bearer {accessToken}
 
 | コード | 説明                |
 | ---- | -------------------------- |
-| 401  | 認証されていません |
-| 403  | アクセスが禁止されています |
-| 404  | プロジェクトまたはアセットが見つかりません |
-| 429  | リクエストが多すぎます |
+| 401  | Unauthorized |
+| 403  | Forbidden |
+| 404  | Project or Asset not found |
+| 429  | Too many requests |
 
 ## レート制限
 
