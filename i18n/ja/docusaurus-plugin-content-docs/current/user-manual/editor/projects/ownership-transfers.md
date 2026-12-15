@@ -23,7 +23,7 @@ description: ユーザー間および組織間の所有権譲渡リクエスト�
 
 1. [playcanvas.com/editor](https://playcanvas.com/editor)で[プロジェクトダッシュボード](/user-manual/editor/projects/dashboard/)を開きます。
 2. 譲渡したいプロジェクトを見つけます。
-3. プロジェクトの**⋮**メニューを開きます。
+3. プロジェクトの **⋮** メニューを開きます。
 4. **Transfer ownership**を選択します。
 
 ### 譲渡ダイアログ

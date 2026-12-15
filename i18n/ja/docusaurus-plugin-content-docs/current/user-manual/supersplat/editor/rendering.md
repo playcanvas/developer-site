@@ -17,7 +17,7 @@ Editorは、ライブの**Render Window**、静止画エクスポート、[Timel
 
 1. [SuperSplat Editor](https://superspl.at/editor)でスプラットを開きます。
 2. 目的のビューになるようにカメラを配置し（画像の場合）、または[Timeline](timeline.md)でカメラアニメーションを設定します（ビデオの場合）。
-3. メニューバーの`Render`メニューをクリックし、**Render Window**を開いて出力サイズ・レンズ効果・サンプリングを設定するか、**Image...**または**Video...**から直接書き出します。
+3. メニューバーの`Render`メニューをクリックし、**Render Window**を開いて出力サイズ・レンズ効果・サンプリングを設定するか、**Image...** または **Video...** から直接書き出します。
 
 ## Render Window {#render-window}
 

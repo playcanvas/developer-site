@@ -82,7 +82,7 @@ SOG、Embedded Viewer、Voxel Collision Bundleの出力はGPUで作成される�
 
 ### 変換の実行
 
-**Convert & Save…**をクリックして保存先を選ぶと、変換が始まります。ファイルを直接保存できないブラウザーでは、ボタンが**Convert & Download**になり、結果は準備ができるとダウンロードされます。
+**Convert & Save…** をクリックして保存先を選ぶと、変換が始まります。ファイルを直接保存できないブラウザーでは、ボタンが**Convert & Download**になり、結果は準備ができるとダウンロードされます。
 
 処理中は、進行状況とsplat-transformからのメッセージのログが表示されます。完了すると、**Data Summary**に**Total Gaussians**、**Columns**の数、各列の最小値、最大値、平均値が表示されます。
 
