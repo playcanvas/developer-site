@@ -155,6 +155,49 @@ app.start();
 
 各入力デバイスは、ここで設定しない限りアプリケーション上で`null`のままです。
 
+## 1つのグラフィックスデバイスを対象にする {#targeting-one-graphics-device}
+
+EngineはWebGPUまたはWebGL 2でレンダリングし、その両方のシェーダーとコードを含んでいます。WebGPU用のWGSLシェーダーと、WebGL用のGLSLシェーダーです。アプリケーションがどちらか一方でしか動作しない場合は、ビルドツールで**パッケージ条件**を設定することで、もう一方をバンドルから除外できます。
+
+* `playcanvas-webgpu`はWebGPUだけをバンドルします。
+* `playcanvas-webgl`はWebGL 2だけをバンドルします。
+
+条件を設定しない場合、バンドルには両方が含まれ、アプリケーションはどちらでも動作します。条件はコードを取り除くだけなので、設定しないままでも常に安全です。
+
+ビルドツールの設定に条件を追加します。
+
+| ビルドツール | 設定 |
+| ------------ | ---- |
+| [Vite](https://vite.dev/config/shared-options.html#resolve-conditions) | `resolve.conditions: ['playcanvas-webgpu', ...defaultClientConditions]`（`defaultClientConditions`は`vite`からインポート） |
+| [esbuild](https://esbuild.github.io/api/#conditions) | `conditions: ['playcanvas-webgpu']` |
+| [Rollup](https://github.com/rollup/plugins/tree/master/packages/node-resolve#exportconditions) | `nodeResolve({ exportConditions: ['playcanvas-webgpu'] })` |
+| [Rolldown](https://rolldown.rs/reference/config-options#resolve-conditionnames) | `resolve.conditionNames: ['playcanvas-webgpu']` |
+| [webpack](https://webpack.js.org/configuration/resolve/#resolveconditionnames) | `resolve.conditionNames: ['playcanvas-webgpu', '...']` |
+
+WebGL 2を対象にするには、`playcanvas-webgpu`の代わりに`playcanvas-webgl`を使用します。上のViteとwebpackの設定のように、ビルドツールのデフォルトの条件はリストに残してください。Engineは`development`条件を使ってデバッグビルドを選びます。
+
+たとえばViteでは次のようにします。
+
+```javascript title="vite.config.js"
+import { defineConfig, defaultClientConditions } from 'vite';
+
+export default defineConfig({
+    resolve: {
+        conditions: ['playcanvas-webgpu', ...defaultClientConditions]
+    }
+});
+```
+
+条件を設定すると、`createGraphicsDevice`はそのプラットフォームのデバイスだけを作成します。`playcanvas-webgpu`ではWebGL 2にフォールバックしないため、WebGPUに対応していないブラウザでは失敗します。アプリケーションが実行時にWebGPUかWebGL 2かを選ぶ場合は、条件を設定しないでください。
+
+Engineのデバッグビルドは、`playcanvas-webgpu`でバンドルしたアプリケーションでWebGL 2デバイスを作成した場合など、もう一方のプラットフォームのデバイスを作成するとエラーをログに出力します。
+
+:::note
+
+`playcanvas/build/`にある単一ファイルのビルドは条件の影響を受けず、常に両方のプラットフォームを含みます。
+
+:::
+
 ## バンドルを小さく保つ {#keeping-the-bundle-small}
 
 * **`playcanvas`からインポートします。** パッケージ名は、ビルドツールがツリーシェイキングできるモジュール単位のビルドに解決されます。`playcanvas/build/`にある単一ファイルのビルドは、インポートマップからなど、ビルドツールを使わずに利用するためのものです。

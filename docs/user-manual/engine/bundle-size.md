@@ -153,6 +153,49 @@ The other properties of `AppOptions` add features in the same way: what you don'
 
 Each input device stays `null` on the application unless you set it here.
 
+## Targeting One Graphics Device
+
+The Engine renders with WebGPU or WebGL 2, and holds shaders and code for both: WGSL shaders for WebGPU and GLSL shaders for WebGL. If your application runs on only one of them, you can leave the other out of your bundle by setting a **package condition** in your build tool:
+
+* `playcanvas-webgpu` bundles WebGPU only.
+* `playcanvas-webgl` bundles WebGL 2 only.
+
+Without a condition, your bundle holds both, and your application runs on either. The condition only removes code, so leaving it unset is always safe.
+
+Add the condition to the configuration of your build tool:
+
+| Build tool | Setting |
+| ---------- | ------- |
+| [Vite](https://vite.dev/config/shared-options.html#resolve-conditions) | `resolve.conditions: ['playcanvas-webgpu', ...defaultClientConditions]`, with `defaultClientConditions` imported from `vite` |
+| [esbuild](https://esbuild.github.io/api/#conditions) | `conditions: ['playcanvas-webgpu']` |
+| [Rollup](https://github.com/rollup/plugins/tree/master/packages/node-resolve#exportconditions) | `nodeResolve({ exportConditions: ['playcanvas-webgpu'] })` |
+| [Rolldown](https://rolldown.rs/reference/config-options#resolve-conditionnames) | `resolve.conditionNames: ['playcanvas-webgpu']` |
+| [webpack](https://webpack.js.org/configuration/resolve/#resolveconditionnames) | `resolve.conditionNames: ['playcanvas-webgpu', '...']` |
+
+Use `playcanvas-webgl` in place of `playcanvas-webgpu` to target WebGL 2. Keep the default conditions of your build tool in the list, as the Vite and webpack settings above do: the Engine uses the `development` condition to pick its debug build.
+
+For example, in Vite:
+
+```javascript title="vite.config.js"
+import { defineConfig, defaultClientConditions } from 'vite';
+
+export default defineConfig({
+    resolve: {
+        conditions: ['playcanvas-webgpu', ...defaultClientConditions]
+    }
+});
+```
+
+With a condition set, `createGraphicsDevice` creates only devices of that platform. Under `playcanvas-webgpu` it doesn't fall back to WebGL 2, so it fails in browsers without WebGPU support. If your application picks WebGPU or WebGL 2 at runtime, leave the condition unset.
+
+The debug build of the Engine logs an error when you create a device of the other platform, such as a WebGL 2 device in an application bundled with `playcanvas-webgpu`.
+
+:::note
+
+The single-file builds in `playcanvas/build/` aren't affected by the condition, and always hold both platforms.
+
+:::
+
 ## Keeping the Bundle Small
 
 * **Import from `playcanvas`.** The package name resolves to the per-module build that build tools can tree shake. The single-file builds in `playcanvas/build/` are meant for use without a build tool, such as from an import map.
