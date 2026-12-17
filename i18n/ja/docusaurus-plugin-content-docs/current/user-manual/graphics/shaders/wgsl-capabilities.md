@@ -129,6 +129,11 @@ diagnostic(off, derivative_uniformity);
   - **プリプロセッサ定義:** `CAPS_TEXTURE_AND_SAMPLER_LET`
   - **シェーダー段階:** 頂点・フラグメント・コンピュート
   - **説明:** テクスチャ・サンプラー変数を `let` バインディングに代入できるようにします（バインドレス的な間接参照パターンへの準備）
+- **`device.supportsAtomicVec2uMinMax`**
+  - **エンジンが注入:** `enable atomic_vec2u_min_max;`
+  - **プリプロセッサ定義:** `CAPS_ATOMIC_VEC2U_MIN_MAX`
+  - **シェーダー段階:** 頂点・フラグメント・コンピュート
+  - **説明:** ストレージバッファー内の`atomic<vec2u>`値に対する、64ビット符号なし整数のアトミックな最小値・最大値の操作を`atomicStoreMin`と`atomicStoreMax`で行います。下記の[64ビットのアトミックな最小値と最大値](#atomic-vec2u-min-max)を参照してください
 
 使用例（コンピュート）— `CAPS_LINEAR_INDEXING` があるときは線形のワークグループ番号を使い、なければ従来の方法で求めます。
 
@@ -171,3 +176,35 @@ fn main(@builtin(global_invocation_id) global_id: vec3u) {
 すべての `enable …;` ディレクティブは、モジュールスコープのあらゆる宣言より前に置く必要があります。エンジンは自身のディレクティブ（`enable subgroups;` など）をシェーダーソースの前に付加するため、`enable subgroup_size_control;` はチャンクの先頭、つまり `const`・`struct`・`var`・`fn` のいずれよりも前に記述してください。`enable` ディレクティブどうしの順序は問いません。
 
 :::
+
+### 64ビットのアトミックな最小値と最大値 {#atomic-vec2u-min-max}
+
+`device.supportsAtomicVec2uMinMax`がtrueの場合、シェーダーは、ストレージバッファーに`atomic<vec2u>`値として格納した64ビット符号なし整数の最小値または最大値をアトミックに取れます。2つの成分で1つの64ビット値を表し、成分0が下位32ビット、成分1が上位32ビットを保持します。代表的な用途は、ソフトウェアラスタライズ用の可視性バッファーです。上位ビットに深度、下位ビットにIDを入れると、1回のアトミック操作で、ピクセルの最も近い深度と、そこに見えるもののIDの両方を保持できます。
+
+この機能には次の制限があります。
+
+- `atomic<vec2u>`に使える組み込み関数は`atomicStoreMin`と`atomicStoreMax`だけです。どちらも値を返しません。
+- `atomicLoad`は使えません。値は、同じバッファーを`array<vec2u>`としてバインドする後続のパスで読み取るか、[CPUに読み戻して](/user-manual/graphics/shaders/compute-shaders#reading-data-back-to-cpu)ください。
+- 値は`read_write`アクセスのストレージバッファーに置く必要があります。`atomic<vec2u>`は`workgroup`メモリには置けません。
+- WebGPUの機能なので、WebGL2ではフラグは常にfalseです。[WebGPU 157-160](https://developer.chrome.com/blog/new-in-webgpu-157-160#64-bit-atomic)の概要を参照してください。
+
+次のコンピュートシェーダーは、点を可視性バッファーに描画し、各ピクセルで最も近い点を残します。
+
+```wgsl
+uniform pointCount: u32;
+uniform width: u32;
+var<storage, read> points: array<vec4f>; // xy: ピクセル座標、z: 深度（大きいほど近い）
+var<storage, read_write> visibility: array<atomic<vec2u>>;
+
+@compute @workgroup_size(64, 1, 1)
+fn main(@builtin(global_invocation_id) global_id: vec3u) {
+    let i = global_id.x;
+    if (i >= uniform.pointCount) { return; }
+    let p = points[i];
+    let pixel = u32(p.y) * uniform.width + u32(p.x);
+    // 深度を上位ビットに入れる。bitcastは負でないfloatの順序を保つ
+    atomicStoreMax(&visibility[pixel], vec2u(i, bitcast<u32>(p.z)));
+}
+```
+
+可視性バッファーは1ピクセルあたり8バイトの`StorageBuffer`で、`BUFFERUSAGE_COPY_DST`を指定して作成し、点を描画する前に`clear()`でクリアします。シェーダーは、[リバースZ](/user-manual/graphics/cameras/projection#reverse-z)の深度のように近い点ほど大きくなる深度で`atomicStoreMax`を使うので、クリアしたバッファーの0はどの点よりも遠くなります。後続のパスはバッファーを`var<storage, read> visibility: array<vec2u>;`として宣言し、ピクセルで最も近い点のインデックスを`visibility[pixel].x`から読み取ります。

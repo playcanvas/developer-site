@@ -23,7 +23,7 @@ if (device.supportsCompute) {
 
 ## WGSL 言語拡張
 
-ブラウザが任意の WGSL 機能（例: [線形ワーカー / 呼び出しインデックス](https://developer.chrome.com/blog/new-in-webgpu-147-148#wgsl_linear_indexing_extension)、サブグループ、半精度 float）を公開している場合、エンジンは対応する `device.supports*` フラグと `CAPS_*` プリプロセッサ定義を設定します。一覧と注意点は [WGSL 言語拡張](/user-manual/graphics/shaders/wgsl-capabilities#wgsl-language-extensions) を参照してください。
+ブラウザが任意の WGSL 機能（例: [線形ワーカー / 呼び出しインデックス](https://developer.chrome.com/blog/new-in-webgpu-147-148#wgsl_linear_indexing_extension)、サブグループ、半精度 float、[64ビットのアトミックな最小値と最大値](/user-manual/graphics/shaders/wgsl-capabilities#atomic-vec2u-min-max)）を公開している場合、エンジンは対応する `device.supports*` フラグと `CAPS_*` プリプロセッサ定義を設定します。一覧と注意点は [WGSL 言語拡張](/user-manual/graphics/shaders/wgsl-capabilities#wgsl-language-extensions) を参照してください。
 
 ## コンピュートシェーダーの作成
 
@@ -328,7 +328,7 @@ compute.setupIndirectDispatch(0, customBuffer);
 
 Engine 2.23以降では、デバイスの復旧時にコンピュートリソースが再作成されますが、ストレージバッファの内容は再度書き込むか再生成する必要があります。中断された読み取りへの対応や明示的なリソースの破棄については、[デバイスロストと復旧](../advanced-rendering/device-loss.md)を参照してください。
 
-## CPUへのデータの読み戻し
+## CPUへのデータの読み戻し {#reading-data-back-to-cpu}
 
 ストレージバッファからCPUに結果を読み戻すには：
 
