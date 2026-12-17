@@ -28,7 +28,7 @@ llms/           # Hand-written llms.txt indexes for AI agents (mirrors their pub
 
 ## Writing Style
 
-Follow the [Writing Standards](.github/CONTRIBUTING.md#writing-standards).
+Follow the [Writing Standards](.github/CONTRIBUTING.md#writing-standards). For Japanese pages, also follow the [Japanese Style Guide](i18n/ja/STYLE.md).
 
 ## Commands
 
