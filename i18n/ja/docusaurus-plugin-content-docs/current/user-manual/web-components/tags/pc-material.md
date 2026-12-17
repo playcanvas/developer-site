@@ -49,7 +49,6 @@ description: "pc-material要素のリファレンス: カラー、メタルネ�
 | `emissive-map` | [Asset ID](../attributes.md#asset-and-material-ids) | - | エミッシブマップとして使用するテクスチャ [`<pc-asset>`](../pc-asset) の `id` |
 | `enable-ggx-specular` | Boolean | `"false"` | 異方性をサポートするGGXスペキュラモデルを使用するかどうか |
 | `flat-shading` | Boolean | `"false"` | 頂点から補間された法線の代わりに各三角形の幾何法線でマテリアルをシェーディングし、面がファセット状に見えるようにするかどうか |
-| `fresnel-model` | Enum | `"schlick"` | 浅い角度でのスペキュラ反射に使用するフレネルモデル: `"none"` \| `"schlick"` |
 | `gloss` | Number | `"0.25"` | マテリアルの光沢度。0（ラフ）から1（光沢）まで。`roughness`も参照してください |
 | `gloss-invert` | Boolean | `"false"` | グロスの値とマップを反転し、ラフネスとして扱うかどうか。`roughness`または`roughness-map`を設定すると自動的に有効になります |
 | `gloss-map` | [Asset ID](../attributes.md#asset-and-material-ids) | - | グロスマップとして使用するテクスチャ [`<pc-asset>`](../pc-asset) の `id` |
