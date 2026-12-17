@@ -25,17 +25,17 @@ curl -H "Authorization: Bearer {accessToken}" -H "Content-Type: application/json
 
 | 名前                      | タイプ        | 必須  | デフォルト      | 説明                                                                                                                                                                    |
 | ----------------------- | ---------- | :-: | :--------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `project_id`            | `number`   | ✔️  | —          | The id of the project.                                                                                                                                                |
-| `name`                  | `string`   | ✔️  | —          | The name of the app. Must be less than 1000 characters.                                                                                                               |
-| `scenes`                | `number[]` | ✔️  | —          | A list of scene ids to be included in the app. When you specify scenes then the first scene in the list will be used as the initial scene of the application.         |
-| `branch_id`             | `string`   |     | メインブランチ    | The id of the branch.                                                                                                                                                 |
-| `description`           | `string`   |     | —          | The description of the app. Must be less than 10,000 characters.                                                                                                      |
-| `version`               | `string`   |     | —          | The version of the app. Can be a string up to 20 characters.                                                                                                          |
-| `release_notes`         | `string`   |     | —          | Release notes for the app. Can be a string up to 10,000 characters.                                                                                                   |
-| `scripts_concatenate`   | `boolean`  |     | `false`    | Set it to true if you want scripts to be concatenated.                                                                                                                |
+| `project_id`            | `number`   | ✔️  | —          | プロジェクトID。 |
+| `name`                  | `string`   | ✔️  | —          | アプリの名前。1000文字未満にする必要があります。 |
+| `scenes`                | `number[]` | ✔️  | —          | アプリに含めるシーンIDのリスト。リストの最初のシーンがアプリケーションの初期シーンとして使用されます。 |
+| `branch_id`             | `string`   |     | メインブランチ    | ブランチID。 |
+| `description`           | `string`   |     | —          | アプリの説明。10,000文字未満にする必要があります。 |
+| `version`               | `string`   |     | —          | アプリのバージョン。最大20文字の文字列を指定できます。 |
+| `release_notes`         | `string`   |     | —          | アプリのリリースノート。最大10,000文字の文字列を指定できます。 |
+| `scripts_concatenate`   | `boolean`  |     | `false`    | スクリプトを連結する場合は true に設定します。 |
 | `scripts_minify`        | `boolean`  |     | `false`    | スクリプトを最小化する場合は true に設定します。`scripts_concatenate` が true の場合にのみ適用されます。                                                                                                 |
-| `scripts_sourcemaps`    | `boolean`  |     | `false`    | Set it to true if you want script sourcemaps to be generated.                                                                                                         |
-| `optimize_scene_format` | `boolean`  |     | `false`    | Set it to true if you want scenes to be in an optimized format (see [Optimize Scene Format](/user-manual/optimization/optimizing-scene-format) for more information). |
+| `scripts_sourcemaps`    | `boolean`  |     | `false`    | スクリプトのソースマップを生成する場合は true に設定します。 |
+| `optimize_scene_format` | `boolean`  |     | `false`    | シーンを最適化されたフォーマットにする場合は true に設定します（詳しくは[シーンフォーマットの最適化](/user-manual/optimization/optimizing-scene-format)を参照してください）。 |
 | `format`                | `string`   |     | `static`   | ダウンロードするパッケージタイプ: `static`または`npm`。[ビルドのダウンロード](/user-manual/editor/publishing/downloading/#download-formats)を参照してください。                                               |
 | `engine_version`        | `string`   |     | サポートされる最新版 | 特定のバージョンが必要な場合は、Engine のバージョン文字列（[リリースの一覧](https://github.com/playcanvas/engine/releases)）を設定します。省略すると、プロジェクトのメジャーバージョンで Editor がサポートする最新の Engine バージョンが使用されます。       |
 
@@ -73,13 +73,13 @@ curl -H "Authorization: Bearer {accessToken}" -H "Content-Type: application/json
 
 | コード | 説明       |
 | ---- | ----------------- |
-| 401  | Unauthorized      |
-| 403  | Forbidden         |
+| 401  | Unauthorized |
+| 403  | Forbidden |
 | 404  | Project not found |
-| 404  | Owner not found   |
-| 404  | Scene not found   |
+| 404  | Owner not found |
+| 404  | Scene not found |
 | 429  | Too many requests |
 
 ## レート制限
 
-このルートは[strict](/user-manual/api#rate-limiting)なレート制限を使用します。
+このルートは[厳格](/user-manual/api#rate-limiting)なレート制限を使用します。

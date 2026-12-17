@@ -66,18 +66,18 @@ Content-Type: application/javascript
 
 | 名前          | タイプ       | 必須  | デフォルト   | 説明                                                                                    |
 | ----------- | --------- | :-: | :-----: | ------------------------------------------------------------------------------------- |
-| `name`      | `string`  | ✔️  | —       | The name of the asset.                                                                |
-| `projectId` | `number`  | ✔️  | —       | The id of the project.                                                                |
-| `branchId`  | `string`  | ✔️  | —       | The id of the branch.                                                                 |
-| `parent`    | `number`  |     | —       | Parent asset's id.                                                                    |
-| `preload`   | `boolean` |     | —       | Preload the asset (true / false).                                                     |
-| `file`      | `file`    |     | —       | Data to store as the asset file.                                                      |
-| `pow2`      | `boolean` |     | `false` | Only used for textures. Resize the texture to power of two dimensions (true / false). |
+| `name`      | `string`  | ✔️  | —       | アセットの名前。 |
+| `projectId` | `number`  | ✔️  | —       | プロジェクトID。 |
+| `branchId`  | `string`  | ✔️  | —       | ブランチID。 |
+| `parent`    | `number`  |     | —       | 親アセットのID。 |
+| `preload`   | `boolean` |     | —       | アセットをプリロードするかどうか（true / false）。 |
+| `file`      | `file`    |     | —       | アセットファイルとして保存するデータ。 |
+| `pow2`      | `boolean` |     | `false` | テクスチャでのみ使用します。テクスチャのサイズを2のべき乗にリサイズするかどうか（true / false）。 |
 
 ## レスポンススキーマ
 
 ```none
-Status: 201
+ステータス: 201
 ```
 
 ```json
@@ -113,11 +113,11 @@ Status: 201
 
 | コード | 説明       |
 | ---- | ----------------- |
-| 401  | Unauthorized      |
-| 403  | Forbidden         |
+| 401  | Unauthorized |
+| 403  | Forbidden |
 | 404  | Project not found |
 | 429  | Too many requests |
 
 ## レート制限
 
-This route uses an [assets](/user-manual/api#rate-limiting) rate limit.
+このルートは[アセット](/user-manual/api#rate-limiting)のレート制限を使用します。
