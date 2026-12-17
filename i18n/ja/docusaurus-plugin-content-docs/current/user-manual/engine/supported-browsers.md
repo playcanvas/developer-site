@@ -23,7 +23,11 @@ iOSとiPadOSでは、Chrome、Firefox、EdgeもSafariと同じブラウザエン
 
 ## WebGPU
 
-EngineはデフォルトでWebGL 2.0を使用してレンダリングします。アプリケーションは、[`createGraphicsDevice`](https://api.playcanvas.com/engine/functions/createGraphicsDevice.html)でグラフィックスデバイスを作成する際に、代わりに[WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API)を要求できます。WebGPUが利用できない場合、EngineはWebGL 2.0にフォールバックします。WebGPUは以下で利用できます:
+WebGPUのサポートはベータ版ではなくなりました。エンジンのバージョン2.8.0以降、エンジンに組み込まれたシェーダーにはすべてWGSL版があります。WGSLはWebGPUで使われるシェーディング言語です。
+
+EngineはデフォルトでWebGL 2.0を使用してレンダリングします。アプリケーションは、[`createGraphicsDevice`](https://api.playcanvas.com/engine/functions/createGraphicsDevice.html)でグラフィックスデバイスを作成する際に、代わりに[WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API)を要求できます。WebGPUが利用できない場合、EngineはWebGL 2.0にフォールバックします。エディターでは、プロジェクトの[Device & API](../editor/interface/settings/rendering.md#device-and-api)設定で**Enable WebGPU**をオンにします。
+
+WebGPUは以下で利用できます:
 
 * **Chrome**: Windows、macOS、ChromeOSでは113以降、Androidでは121以降、Intel Gen12以降のGPUを搭載したLinuxでは144以降
 * **Edge**: WindowsとmacOSでは113以降、Intel Gen12以降のGPUを搭載したLinuxでは144以降
@@ -31,7 +35,7 @@ EngineはデフォルトでWebGL 2.0を使用してレンダリングします�
 * **Firefox**: Windowsでは141以降、Apple Silicon搭載のmacOSでは147以降
 * **Opera**: WindowsとmacOSで99以降
 
-WebGPUのサポートは現在も拡大しているため、最新の対応状況は[Can I use](https://caniuse.com/webgpu)で確認してください。
+ブラウザーのWebGPU対応は現在も拡大しているため、最新の対応状況は[Can I use](https://caniuse.com/webgpu)で確認してください。
 
 ## ブラウザサポートの確認 {#checking-browser-support}
 
