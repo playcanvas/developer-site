@@ -129,6 +129,11 @@ At device creation, the engine reads `navigator.gpu.wgslLanguageFeatures` and ad
   - **Preprocessor define:** `CAPS_TEXTURE_AND_SAMPLER_LET`
   - **Shader stages:** vertex, fragment, and compute
   - **Details:** Allows assigning texture and sampler variables to `let` bindings (preparation for bindless-style indirection patterns)
+- **`device.supportsAtomicVec2uMinMax`**
+  - **Engine injects:** `enable atomic_vec2u_min_max;`
+  - **Preprocessor define:** `CAPS_ATOMIC_VEC2U_MIN_MAX`
+  - **Shader stages:** vertex, fragment, and compute
+  - **Details:** 64-bit unsigned atomic minimum and maximum on `atomic<vec2u>` values in storage buffers, with `atomicStoreMin` and `atomicStoreMax`; see [64-bit Atomic Minimum and Maximum](#atomic-vec2u-min-max) below
 
 Example (compute) — use a linear workgroup index when `CAPS_LINEAR_INDEXING` is set, otherwise fall back to manual layout math:
 
@@ -171,3 +176,35 @@ fn main(@builtin(global_invocation_id) global_id: vec3u) {
 All `enable …;` directives must precede every module-scope declaration. The engine prepends its own directives (such as `enable subgroups;`) ahead of your shader source, so place your `enable subgroup_size_control;` at the very top of the chunk — before any `const`, `struct`, `var`, or `fn`. The order among the `enable` directives themselves does not matter.
 
 :::
+
+### 64-bit Atomic Minimum and Maximum {#atomic-vec2u-min-max}
+
+When `device.supportsAtomicVec2uMinMax` is true, shaders can take the atomic minimum or maximum of 64-bit unsigned integers, stored as `atomic<vec2u>` values in a storage buffer. The two components form one 64-bit value: component 0 holds the least significant 32 bits, and component 1 the most significant 32 bits. A typical use is a visibility buffer for software rasterization. With the depth in the most significant bits and an ID in the least significant bits, one atomic operation keeps both the nearest depth at a pixel and the ID of what is there.
+
+The feature has these limits:
+
+- `atomicStoreMin` and `atomicStoreMax` are the only built-in functions that work on `atomic<vec2u>`. They don't return a value.
+- `atomicLoad` isn't available. Read the values in a later pass, which binds the same buffer as `array<vec2u>`, or [read the buffer back to the CPU](/user-manual/graphics/shaders/compute-shaders#reading-data-back-to-cpu).
+- The values must be in a storage buffer with `read_write` access. `atomic<vec2u>` isn't allowed in `workgroup` memory.
+- It's a WebGPU feature, so the flag is always false on WebGL2. See the [WebGPU 157-160](https://developer.chrome.com/blog/new-in-webgpu-157-160#64-bit-atomic) overview.
+
+This compute shader draws points into a visibility buffer, keeping the nearest point at each pixel:
+
+```wgsl
+uniform pointCount: u32;
+uniform width: u32;
+var<storage, read> points: array<vec4f>; // xy: pixel coordinates, z: depth, larger is nearer
+var<storage, read_write> visibility: array<atomic<vec2u>>;
+
+@compute @workgroup_size(64, 1, 1)
+fn main(@builtin(global_invocation_id) global_id: vec3u) {
+    let i = global_id.x;
+    if (i >= uniform.pointCount) { return; }
+    let p = points[i];
+    let pixel = u32(p.y) * uniform.width + u32(p.x);
+    // the depth goes in the most significant bits; bitcast keeps the order of non-negative floats
+    atomicStoreMax(&visibility[pixel], vec2u(i, bitcast<u32>(p.z)));
+}
+```
+
+The visibility buffer is a `StorageBuffer` of 8 bytes per pixel, created with `BUFFERUSAGE_COPY_DST` and cleared with `clear()` before the points are drawn. The shader uses `atomicStoreMax` with a depth that is larger for nearer points, such as a [reversed depth](/user-manual/graphics/cameras/projection#reverse-z), so the zeros of the cleared buffer are farther than any point. A later pass declares the buffer as `var<storage, read> visibility: array<vec2u>;` and reads the index of the nearest point at a pixel from `visibility[pixel].x`.

@@ -37,10 +37,10 @@ Content-Type: application/json
 
 | 名前                   | タイプ      | 必須  | デフォルト       | 説明                                                                                        |
 | -------------------- | -------- | :-: | :---------: | ----------------------------------------------------------------------------------------- |
-| `name`               | `string` | ✔️  | —           | The name of the new branch. Must be non-empty and cannot exceed 1000 characters.          |
-| `projectId`          | `number` | ✔️  | —           | The id of the project.                                                                    |
-| `sourceBranchId`     | `string` | ✔️  | —           | The id of the branch to create the new branch from.                                       |
-| `sourceCheckpointId` | `string` |     | 最新のチェックポイント | The id of the checkpoint to create the new branch from. Must belong to the source branch. |
+| `name`               | `string` | ✔️  | —           | 新しいブランチの名前。空にはできず、1000文字を超えることはできません。 |
+| `projectId`          | `number` | ✔️  | —           | プロジェクトID。 |
+| `sourceBranchId`     | `string` | ✔️  | —           | 新しいブランチの作成元となるブランチのID。 |
+| `sourceCheckpointId` | `string` |     | 最新のチェックポイント | 新しいブランチの作成元となるチェックポイントのID。作成元のブランチに属している必要があります。 |
 
 ## レスポンススキーマ
 
@@ -69,11 +69,11 @@ Content-Type: application/json
 
 | コード | 説明                                        |
 | ---- | -------------------------------------------------- |
-| 400  | Invalid request / branch name already exists       |
-| 401  | Unauthorized                                       |
-| 403  | Forbidden                                          |
-| 404  | Project not found / Branch not found               |
-| 429  | Too many requests                                  |
+| 400  | Invalid request / branch name already exists |
+| 401  | Unauthorized |
+| 403  | Forbidden |
+| 404  | Project not found / Branch not found |
+| 429  | Too many requests |
 
 ## レート制限
 
