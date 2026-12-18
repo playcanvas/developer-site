@@ -51,12 +51,18 @@ A `<pc-anim>` inside a [`<pc-model>`](../pc-model) attaches to that model's own 
 | `activate` | Boolean | `"true"` | Whether playback starts automatically once clips are assigned. It does not stop a clip that is already playing |
 | `clip` | String | first assigned clip | Name of the active clip. Changing it switches playback, cross-fading over `transition-time`. A name matching no clip warns and leaves the selection alone |
 | `enabled` | Boolean | `"true"` | Enabled state of the component |
-| `speed` | Number | `"1"` | Playback speed multiplier applied across all clips, where 0 freezes playback |
+| `evaluation-interval` | Number | `"1"` | How often the animation poses the hierarchy it animates, in frames: 1 every frame, 2 every other frame, and so on. Clips, transitions and events still advance every frame. Raising it saves work on characters that are small or far away on screen, where the lower rate is hard to see. A whole number from 1 |
+| `offscreen-update` | Enum | `"full"` | How the animation updates while it is not visible: `"full"` \| `"state"` \| `"none"`. `full` updates it as usual, `state` advances clips, transitions and events without posing the hierarchy, and `none` pauses it until it is visible again. See [Offscreen Animation](#offscreen-animation) |
+| `speed` | Number | `"1"` | Playback speed multiplier applied across all clips, where 0 freezes playback and a negative value plays the clips backwards |
 | `transition-time` | Number | `"0"` | Cross-fade duration of switches made through `clip`, in seconds. 0 is a hard cut |
 
 </div>
 
 `speed` here multiplies the [per-clip `speed`](../pc-anim-clip#attributes), so a clip authored at `speed="1.4"` inside a component at `speed="0.5"` plays at 0.7.
+
+### Offscreen Animation
+
+`offscreen-update` decides visibility from the skinned or morphed meshes the animation drives: the animation is visible while one of them rendered in the previous frame, from any camera, shadow casting included. A hierarchy with no such mesh, such as one that only moves plain entities, never counts as visible, so leave it at `full`. A character that comes back into view shows its last pose for one frame before it catches up.
 
 ## Switching Clips
 
@@ -109,7 +115,7 @@ A GLB with a single walk cycle, declared twice: `walk` at its authored speed and
 
 ```html live-example
 <pc-app>
-    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/scripts/esm/camera-controls.mjs"></pc-asset>
+    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.25.0/scripts/esm/camera-controls.mjs"></pc-asset>
     <pc-asset src="https://developer.playcanvas.com/assets/t-rex.glb" id="t-rex"></pc-asset>
     <pc-material id="floor" diffuse="#3a3f4b"></pc-material>
     <pc-scene>
@@ -181,7 +187,7 @@ You can programmatically create and manipulate `<pc-anim>` elements using the [A
 | `clips` | The names of the assigned clips, in assignment order |
 | `component` | The underlying engine [AnimComponent](https://api.playcanvas.com/engine/classes/AnimComponent.html) |
 
-`activate`, `clip`, `speed` and `transitionTime` are also available as properties, mirroring the attributes above.
+`activate`, `clip`, `evaluationInterval`, `offscreenUpdate`, `speed` and `transitionTime` are also available as properties, mirroring the attributes above.
 
 Awaiting the element is not quite enough to guarantee a clip is playable: the component exists as soon as its host entity is ready, but each clip's track loads separately. Await the clips when you need the layer populated:
 

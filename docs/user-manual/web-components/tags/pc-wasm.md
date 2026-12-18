@@ -77,10 +77,9 @@ The event does not bubble, so listen on the element itself or with a capture-pha
 
 A main-thread module that fails to load does not stop the application. The element logs
 `pc-wasm failed to load module '<name>' - <error>` to the console, and the containing `<pc-app>`
-boots without the module — a failed `Ammo` leaves the app running without physics. The engine
-never tries to load a failed module again, so every `<pc-wasm>` for that module fails with it: one
-already waiting when the load fails, and one added later, in a second `<pc-app>` say, which fails
-straight away.
+boots without the module — a failed `Ammo` leaves the app running without physics. Every
+`<pc-wasm>` already waiting for the module when the load fails fires `error`. One added after the
+failure, in a second `<pc-app>` say, loads the module again from its own URLs.
 
 ## Example
 
@@ -115,7 +114,7 @@ Loading the `Ammo` physics module. The box only falls because the module is decl
 
 You can programmatically create and manipulate `<pc-wasm>` elements using the [WasmElement API](https://api.playcanvas.com/web-components/classes/WasmElement.html).
 
-The element exposes no engine object of its own. A main-thread module that loads is instantiated through the engine's `WasmModule` under its `name`. The two decoders go through the engine's own initializers instead, `basisInitialize` and `dracoInitialize`, and are never instantiated on the main thread, so an application that wants its own decoder setup (more workers, say) should call that initializer itself rather than declare a `<pc-wasm>` for it. Ammo's glue script defines the global `Ammo`, so scripts can use it directly; reach other modules through `WasmModule.getInstance(name, callback)`. Both depend on the load succeeding, which readiness does not tell you: after a failed load the element is still ready, but `Ammo` stays undefined and `getInstance` never calls its callback. Code that needs a module must handle that outcome — listen for the element's [`error`](#events) event and carry on without the module, running without physics for a failed `Ammo`, rather than wait on `getInstance`.
+The element exposes no engine object of its own. A main-thread module that loads is instantiated through the engine's `WasmModule` under its `name`. The two decoders go through the engine's own initializers instead, `basisInitialize` and `dracoInitialize`, and are never instantiated on the main thread, so an application that wants its own decoder setup (more workers, say) should call that initializer itself rather than declare a `<pc-wasm>` for it. Ammo's glue script defines the global `Ammo`, so scripts can use it directly; reach other modules through `WasmModule.getInstance(name, callback, errorCallback)`. Both depend on the load succeeding, which readiness does not tell you: after a failed load the element is still ready, but `Ammo` stays undefined and `getInstance` never calls its `callback`: a request waiting when the load fails gets its `errorCallback` if it passed one, and a request made after the failure loads the module again. Code that needs a module must handle that outcome — listen for the element's [`error`](#events) event and carry on without the module, running without physics for a failed `Ammo`.
 
 ## See Also
 

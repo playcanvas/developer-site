@@ -61,7 +61,7 @@ By default, brightness is relative: a light's `intensity` and the sky's `intensi
 | [`<pc-camera>`](../pc-camera) | `aperture`, `shutter`, `sensitivity` | f-stops, seconds and ISO, which together set the camera's exposure in place of `exposure` |
 | `<pc-scene>` | `ambient-luminance` | Lux, which scales `ambient-light` |
 
-None of these does anything until `physical-units` is set. Every `luminance` defaults to 0, so switching to physical units without setting them turns the lights off and the sky black. A daylight scene, with the values the engine's own physical units example uses:
+None of these does anything until `physical-units` is set. A light's `luminance` and `ambient-luminance` default to 0, so switching to physical units without setting them turns the lights and the ambient light off. The sky's defaults to 20000, around a clear daytime sky. A daylight scene, with the values the engine's own physical units example uses:
 
 ```html
 <pc-scene physical-units>
