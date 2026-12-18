@@ -22,7 +22,7 @@ The `<pc-sky>` tag gives a scene its sky from an image: a background drawn behin
 | `enabled` | Boolean | `"true"` | Whether the sky is drawn as the scene's background. It does not affect `lighting`: with `"false"`, the image still lights the scene without showing behind it |
 | `intensity` | Number | `"1"` | Brightness of the sky, and of the lighting it provides. Not used while the scene uses physical units, where `luminance` takes its place |
 | `lighting` | Boolean | `"false"` | Whether the sky's image also lights the scene, including the reflections in its materials. Read when the image loads |
-| `luminance` | Number | `"0"` | Luminance of the sky in candelas per square meter, used in place of `intensity`, for the skybox and the lighting it provides, while `physical-units` is set on [`<pc-scene>`](../pc-scene). A physical-units scene needs it set, or the sky renders black. See [Physical Units](../pc-scene#physical-units) |
+| `luminance` | Number | `"20000"` | Luminance of the sky in candelas per square meter, used in place of `intensity`, for the skybox and the lighting it provides, while `physical-units` is set on [`<pc-scene>`](../pc-scene). The default is around the luminance of a clear daytime sky. See [Physical Units](../pc-scene#physical-units) |
 | `mip-level` | Number | `"0"` | Mip level of the skybox, where 0 is the sharpest. Raising it selects a blurrier mip, which is how a skybox is softened without blurring the texture itself. Needs `lighting`, which is what creates the blurred mips |
 | `rotation` | Vector3 | `"0 0 0"` | Sky rotation as "X Y Z" Euler angles in degrees |
 | `scale` | Vector3 | `"100 100 100"` | Sky scale as "X Y Z" values. Used by the `box` and `dome` types |
@@ -36,7 +36,7 @@ An equirectangular texture as a dome-projected sky that also lights the scene (n
 
 ```html live-example
 <pc-app>
-    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/scripts/esm/camera-controls.mjs"></pc-asset>
+    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.25.0/scripts/esm/camera-controls.mjs"></pc-asset>
     <pc-asset id="skybox" src="https://developer.playcanvas.com/assets/sepulchral-chapel-rotunda-4k.webp"></pc-asset>
     <pc-scene>
         <pc-sky asset="skybox" type="dome" center="0 0.05 0" scale="20 20 20" lighting></pc-sky>

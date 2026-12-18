@@ -61,7 +61,7 @@ description: "pc-scene要素のリファレンス: pc-app内のシーンコン�
 | [`<pc-camera>`](../pc-camera) | `aperture`、`shutter`、`sensitivity` | F値、秒、ISO。これらが合わさって、`exposure`の代わりにカメラの露出を決めます |
 | `<pc-scene>` | `ambient-luminance` | ルクス。`ambient-light`をスケールします |
 
-`physical-units`が設定されるまで、これらはどれも効果がありません。`luminance`のデフォルトはいずれも0なので、これらを設定せずに物理単位に切り替えると、ライトは消え、スカイは黒くなります。エンジン自身の物理単位のサンプルと同じ値を使った、昼光のシーンです:
+`physical-units`が設定されるまで、これらはどれも効果がありません。ライトの`luminance`と`ambient-luminance`のデフォルトは0なので、これらを設定せずに物理単位に切り替えると、ライトと環境光は消えます。スカイの`luminance`のデフォルトは、晴れた日中の空とほぼ同じ20000です。エンジン自身の物理単位のサンプルと同じ値を使った、昼光のシーンです:
 
 ```html
 <pc-scene physical-units>

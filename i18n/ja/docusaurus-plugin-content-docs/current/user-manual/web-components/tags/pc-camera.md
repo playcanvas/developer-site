@@ -41,6 +41,7 @@ description: "pc-camera要素のリファレンス: エンジンのカメラComp
 | `projection` | Enum | `"perspective"` | カメラの投影方式: `"perspective"` \| `"orthographic"`。正射影のサイズは`ortho-height`で指定します |
 | `projection-offset` | Vector2 | `"0 0"` | シフトレンズのように、投影ウィンドウを視線方向からずらします。"X Y"値で、単位は視錐台の半分です。`"0 1"`はウィンドウを視錐台の高さの半分だけ上に移動します。カメラを水平に保ったままウィンドウをずらすと、背の高い被写体を垂直線が平行なままフレームに収められます。両方の投影方式に適用され、XRでは無視されます |
 | `rect` | Vector4 | `"0 0 1 1"` | "X Y Width Height"値としてのビューポート矩形 |
+| `reverse-z` | Boolean | `"false"` | WebGPUでカメラが反転した深度バッファー（reverse-z）でレンダリングするかどうか。遠くまで見渡すビューでも深度の精度が保たれ、遠くのサーフェスのZファイティングを防ぎます。WebGL 2とXRセッションでは使われません。[`<pc-app>`](../pc-app)の`stencil-buffer`がオンの間（デフォルトはオン）、一部のプラットフォームではキャンバスの深度バッファーが24ビットになり、効果はほとんどありません。深度バッファーを共有するカメラは同じ設定にする必要があり、深度を読み書きするカスタムシェーダーは`REVERSE_Z`定義に対応する必要があります。`clear-depth`の意味は変わりません |
 | `scene-color-map` | Boolean | `"false"` | 透明なオブジェクトを描画する前のシーンの色のコピーをカメラがレンダリングし、透過を持つglTFマテリアルなどの屈折するマテリアルがサンプリングできるようにするかどうか。毎フレーム画面全体をコピーするコストがかかるため、デフォルトではオフです。`cameraFrame`スクリプトを通して描画されるカメラは、代わりにそのスクリプトの`rendering.sceneColorMap`からこの設定を受け取るため、この属性は効果がありません |
 | `scissor-rect` | Vector4 | `"0 0 1 1"` | "X Y Width Height"値としてのシザー矩形 |
 | `sensitivity` | Number | `"1000"` | ISOで表す感度。[`<pc-scene>`](../pc-scene)に`physical-units`が設定されている間、`aperture`、`shutter`とともにカメラの露出を決めます |
