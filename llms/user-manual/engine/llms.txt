@@ -5,7 +5,7 @@ covers: [engine, ecs, scripting, assets, graphics, gaussian-splatting, physics, 
 
 > The PlayCanvas Engine is an open-source JavaScript 3D engine that renders with WebGL2 or WebGPU. It is published as `playcanvas` on npm, with TypeScript declarations, and runs every PlayCanvas product. This index describes Engine {{ENGINE_VERSION}}.
 
-Use this index to write code against the engine directly. React, Web Components and Editor projects run on the same engine, so the features covered here (entities and components, scripts, graphics, Gaussian splats, physics, animation, XR, user interface and assets) apply to them too. How each surface expresses them is in its own index: [React](/user-manual/react/llms.txt), [Web Components](/user-manual/web-components/llms.txt) and [Editor](/user-manual/editor/llms.txt).
+Use this index to write code against the engine directly. React, Web Components and Editor projects run on the same engine, so what this index covers applies to them too. How each surface expresses it is in its own index: [React](/user-manual/react/llms.txt), [Web Components](/user-manual/web-components/llms.txt) and [Editor](/user-manual/editor/llms.txt).
 
 ## Rules
 
@@ -171,6 +171,7 @@ Use this index to write code against the engine directly. React, Web Components 
 - [Blend Trees](/user-manual/animation/blend-trees/): 1D, 2D Cartesian, 2D Directional and Direct blend trees, State.Child clip paths, and keeping clips in step with syncAnimations.
 - [Layers and Masks](/user-manual/animation/layers-and-masks/): Several state machines on one model, overwrite and additive blending by weight, blendToWeight, normalizeWeights, and masks that limit a layer to part of a hierarchy.
 - [Animation Events](/user-manual/animation/events/): Adding named events to clips in the Editor or with AnimEvents, listening for them on the anim component, and when they fire.
+- [Vertex Animation Textures](/user-manual/animation/vertex-animation-textures/): Baking characters with VatBaker, and rendering crowds of them in one draw call with VatRenderer.
 
 ## Audio
 
@@ -272,7 +273,7 @@ Use this index to write code against the engine directly. React, Web Components 
 
 ## Examples and scripts
 
-- [Engine Examples Browser](https://playcanvas.com/examples): Hundreds of live examples by category, including animation, cameras, compute, Gaussian splatting, graphics, input, loaders, materials, physics, shaders, sound, user interface and XR. The source of each is at `https://github.com/playcanvas/engine/blob/main/examples/src/examples/<category>/<name>/example.mjs`, next to the files it imports: read it and port what you need rather than importing it.
+- [Engine Examples Browser](https://playcanvas.com/examples): Hundreds of live examples, in categories such as animation, cameras, Gaussian splatting, graphics, physics, shaders and XR. The source of each is at `https://github.com/playcanvas/engine/blob/main/examples/src/examples/<category>/<name>/example.mjs`, next to the files it imports: read it and port what you need rather than importing it.
 - [Engine scripts](https://github.com/playcanvas/engine/tree/main/scripts/esm): Production `Script` classes shipped in the npm package under `playcanvas/scripts/esm/`: camera controls, first- and third-person controllers, CameraFrame post-processing, planar reflections, a shadow catcher, a reference grid, a procedural sky, annotations, XR helpers and Gaussian splat effects.
 
 ## Optional
