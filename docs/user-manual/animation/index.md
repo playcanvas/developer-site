@@ -17,6 +17,7 @@ Load the T-Rex above, and drag to orbit around it. It is a [Web Components examp
 - **[Blend trees](/user-manual/animation/blend-trees/)** blend several clips in one state by the value of parameters, so a character can move smoothly from a walk into a run.
 - **[Layers and masks](/user-manual/animation/layers-and-masks/)** play several state graphs on one model at the same time, each limited to some of its nodes, so a character can wave while it walks.
 - **[Events](/user-manual/animation/events/)** fire at chosen times in a clip, for footstep sounds, effects or gameplay.
+- **[Vertex animation textures](/user-manual/animation/vertex-animation-textures/)** are a separate system for crowds. They bake a character's animations into a texture ahead of time, and render thousands of animated characters in one draw call.
 
 ## On Each Surface {#on-each-surface}
 
@@ -45,6 +46,7 @@ The anim component replaced the older **animation** component, which plays clips
 - [Blend Trees](/user-manual/animation/blend-trees/) - Blending clips by one or two parameters, or by a weight each.
 - [Layers and Masks](/user-manual/animation/layers-and-masks/) - Playing several graphs at once, blending them, and masking them to parts of a model.
 - [Animation Events](/user-manual/animation/events/) - Firing events at chosen times in a clip and handling them.
+- [Vertex Animation Textures](/user-manual/animation/vertex-animation-textures/) - Baking characters and rendering crowds of thousands of them in one draw call.
 
 ## See Also
 

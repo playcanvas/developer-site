@@ -1117,7 +1117,8 @@ const sidebars = {
         'user-manual/animation/state-graphs',
         'user-manual/animation/blend-trees',
         'user-manual/animation/layers-and-masks',
-        'user-manual/animation/events'
+        'user-manual/animation/events',
+        'user-manual/animation/vertex-animation-textures'
       ],
     },
     {
