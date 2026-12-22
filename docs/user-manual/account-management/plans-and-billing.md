@@ -19,7 +19,7 @@ If you have a promo code, enter it under **Have a promo code?** and select **App
 
 ## The Billing Tab {#billing-tab}
 
-To open it, select your name at the bottom of the Project Dashboard sidebar, choose **Account settings** and select the **Billing** tab. For an organization, switch to it with the account switcher at the top of the page first.
+To open it, select your name at the bottom of the Project Dashboard sidebar, choose **Account settings** and select the **Billing** tab. For an organization, switch to it with the account switcher at the top of the page first. Only an organization's owner can see its billing or change its plan.
 
 ![Billing](/img/user-manual/account-management/plans-and-billing/billing.webp)
 
