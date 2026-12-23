@@ -45,7 +45,7 @@ Your users download every asset before they see it. A model made for film or off
 | ---- | ---------------- | ---------------- |
 | [BlendSwap](https://blendswap.com/) | Community models and scenes, mostly as Blender files | Free. Each model has its own Creative Commons license |
 | [CGTrader](https://www.cgtrader.com/) | A large marketplace of models | Free and paid. Formats vary by listing |
-| [Cosindra](https://cosindra.ai/assetsmith/objects) | Props such as furniture, barrels, street and medieval objects, made with AI tools and downloaded as GLB. The files are full detail (130,000 to 200,000 triangles), so reduce them for the web | Free with an account, royalty-free, no credit required. The license forbids reselling the files |
+| [Cosindra](https://cosindra.ai/assetsmith/objects) | Props (furniture, barrels, street and medieval objects) and [humanoid animations](https://cosindra.ai/motionsmith/free-animations), made with AI tools and downloaded as GLB. The props are full detail, so [reduce them](https://cosindra.ai/guides/playcanvas-free-glb-models-animations) for the web | Free with an account, royalty-free, no credit required. The license forbids reselling the files |
 | [Fab](https://www.fab.com/) | Epic Games' marketplace. The Fab Standard License covers use in any engine, not just Unreal | Free and paid. Formats vary by listing |
 | [KayKit](https://kaylousberg.com/game-assets) | Low-poly packs by Kay Lousberg, in FBX, glTF and OBJ | Free versions are CC0. Paid versions add more models |
 | [Mixamo](https://www.mixamo.com/) | Rigged humanoid characters and a library of animations for them, downloaded as FBX. It can also rig your own humanoid models | Free with an Adobe account, royalty-free |
