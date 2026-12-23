@@ -43,6 +43,7 @@ Your users download every asset before they see it. A model made for film or off
 
 | Site | What you'll find | Cost and license |
 | ---- | ---------------- | ---------------- |
+| [3D Molier](https://3dmolierstudio.com/) | A searchable catalog of vehicles, aircraft, ships and industrial machinery | Paid. Formats vary by listing |
 | [BlendSwap](https://blendswap.com/) | Community models and scenes, mostly as Blender files | Free. Each model has its own Creative Commons license |
 | [CGTrader](https://www.cgtrader.com/) | A large marketplace of models | Free and paid. Formats vary by listing |
 | [Fab](https://www.fab.com/) | Epic Games' marketplace. The Fab Standard License covers use in any engine, not just Unreal | Free and paid. Formats vary by listing |
