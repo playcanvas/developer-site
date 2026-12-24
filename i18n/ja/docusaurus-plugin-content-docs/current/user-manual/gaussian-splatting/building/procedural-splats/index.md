@@ -164,16 +164,16 @@ const container = new GSplatContainer(device, maxSplats, format);
 
 ### 3. テクスチャデータの入力
 
-テクスチャをロックし、データを入力してからアンロックします：
+型付き配列にデータを入力してから、テクスチャに書き込みます：
 
 ```javascript
 // ストリーム名でテクスチャを取得
 const centerTex = container.getTexture('dataCenter');
 const colorTex = container.getTexture('dataColor');
 
-// 書き込み用にロック
-const centerData = centerTex.lock();  // RGBA32F用のFloat32Array
-const colorData = colorTex.lock();    // RGBA16F用のUint16Array
+// 各テクスチャのすべてのテクセルを保持する型付き配列
+const centerData = new Float32Array(centerTex.width * centerTex.height * 4);  // RGBA32F
+const colorData = new Uint16Array(colorTex.width * colorTex.height * 4);      // RGBA16F
 
 // 各スプラットのデータを入力
 for (let i = 0; i < numSplats; i++) {
@@ -190,9 +190,9 @@ for (let i = 0; i < numSplats; i++) {
     colorData[i * 4 + 3] = FloatPacking.float2Half(a);
 }
 
-// 完了したらアンロック
-centerTex.unlock();
-colorTex.unlock();
+// データをテクスチャに書き込み
+centerTex.write(centerData);
+colorTex.write(colorData);
 ```
 
 ### 4. 中心とバウンディングボックスの設定
@@ -233,16 +233,15 @@ entity.addComponent('gsplat', {
 
 作成後にスプラットデータを更新するには：
 
-1. テクスチャをロックし、データを変更し、アンロック
+1. データを変更し、テクスチャに再度書き込む
 2. 中心が変更された場合、`container.centers`を更新
 3. `container.update(numSplats, centersUpdated)`を呼び出す
 
 ```javascript
-// カラーテクスチャを更新
+// 以前書き込んだcolorData配列から、カラーテクスチャを更新
 const colorTex = container.getTexture('dataColor');
-const colorData = colorTex.lock();
 // ... colorDataを変更 ...
-colorTex.unlock();
+colorTex.write(colorData);
 
 // カウントを更新（中心が変更されていない場合はcentersUpdated=false）
 container.update(numSplats, false);

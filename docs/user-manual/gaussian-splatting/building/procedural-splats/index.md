@@ -164,16 +164,16 @@ const container = new GSplatContainer(device, maxSplats, format);
 
 ### 3. Fill Texture Data
 
-Lock textures, fill with data, then unlock:
+Fill typed arrays with the data, then write them to the textures:
 
 ```javascript
 // Get textures by stream name
 const centerTex = container.getTexture('dataCenter');
 const colorTex = container.getTexture('dataColor');
 
-// Lock for writing
-const centerData = centerTex.lock();  // Float32Array for RGBA32F
-const colorData = colorTex.lock();    // Uint16Array for RGBA16F
+// Typed arrays holding all the texels of each texture
+const centerData = new Float32Array(centerTex.width * centerTex.height * 4);  // RGBA32F
+const colorData = new Uint16Array(colorTex.width * colorTex.height * 4);      // RGBA16F
 
 // Fill data for each splat
 for (let i = 0; i < numSplats; i++) {
@@ -190,9 +190,9 @@ for (let i = 0; i < numSplats; i++) {
     colorData[i * 4 + 3] = FloatPacking.float2Half(a);
 }
 
-// Unlock when done
-centerTex.unlock();
-colorTex.unlock();
+// Write the data to the textures
+centerTex.write(centerData);
+colorTex.write(colorData);
 ```
 
 ### 4. Set Centers and Bounding Box
@@ -233,16 +233,15 @@ entity.addComponent('gsplat', {
 
 To update splat data after creation:
 
-1. Lock the texture, modify data, unlock
+1. Modify the data, and write it to the texture again
 2. If centers changed, update `container.centers`
 3. Call `container.update(numSplats, centersUpdated)`
 
 ```javascript
-// Update color texture
+// Update color texture, from the colorData array written before
 const colorTex = container.getTexture('dataColor');
-const colorData = colorTex.lock();
 // ... modify colorData ...
-colorTex.unlock();
+colorTex.write(colorData);
 
 // Update count (centersUpdated=false if centers didn't change)
 container.update(numSplats, false);

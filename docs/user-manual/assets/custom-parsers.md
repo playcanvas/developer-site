@@ -101,8 +101,6 @@ class TgaParser {
             ...textureOptions
         });
 
-        texture.upload();
-
         return texture;
     }
 }

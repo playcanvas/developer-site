@@ -35,9 +35,9 @@ The API introduces four main primitives:
 
 2. **`drawable` attribute** — Marks a child element of the canvas that can be drawn into a texture.
 
-3. **`texElementSubImage2D` and `drawElementImageToTexture`** — The WebGL and WebGPU methods that draw an element's rendered content into a texture. PlayCanvas calls them internally when you pass an HTML element to `Texture.setSource()`.
+3. **`texElementSubImage2D` and `drawElementImageToTexture`** — The WebGL and WebGPU methods that draw an element's rendered content into a texture. PlayCanvas calls them internally when you pass an HTML element to `Texture.write()`.
 
-4. **`paint` event** — Fires on the canvas whenever a child element's visual content changes. Use this to re-upload the texture so it stays in sync with the DOM.
+4. **`paint` event** — Fires on the canvas whenever a child element's visual content changes. Use this to write the element to the texture again, so it stays in sync with the DOM.
 
 ## Basic Usage — HTML as Texture
 
@@ -55,23 +55,19 @@ htmlElement.style.height = '512px';
 htmlElement.innerHTML = '<h1>Hello 3D World</h1>';
 canvas.appendChild(htmlElement);
 
-// 3. Create a texture and bind the HTML element as its source
+// 3. Create a texture at the size the element is drawn at
 const texture = new Texture(device, {
     width: 512,
     height: 512,
     format: PIXELFORMAT_RGBA8
 });
 
-// Wait for the first paint, then set the HTML element as the texture source
+// Write the element to the texture on each paint: the first one, and whenever the HTML
+// content changes
 canvas.addEventListener('paint', () => {
-    texture.setSource(htmlElement);
-}, { once: true });
-canvas.requestPaint();
-
-// Re-upload the texture whenever the HTML content changes
-canvas.addEventListener('paint', () => {
-    texture.upload();
+    texture.write(htmlElement);
 });
+canvas.requestPaint();
 
 // 4. Use the texture on a material
 const material = new StandardMaterial();
@@ -124,4 +120,4 @@ When `device.supportsHtmlTextures` is `false`, consider these approaches:
 ## API Reference
 
 - [GraphicsDevice.supportsHtmlTextures](https://api.playcanvas.com/engine/classes/GraphicsDevice.html#supportsHtmlTextures) — Detect HTML-in-Canvas support.
-- [Texture.setSource()](https://api.playcanvas.com/engine/classes/Texture.html#setSource) — Set an HTML element as a texture source.
+- [Texture.write()](https://api.playcanvas.com/engine/classes/Texture.html#write) — Write an HTML element to a texture, drawn scaled to the size of the texture.

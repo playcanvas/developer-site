@@ -1,6 +1,6 @@
 ---
 title: テクスチャ
-description: コードからテクスチャを作成して使用する方法を、2Dテクスチャ・キューブマップ・テクスチャ配列・ボリュームテクスチャ、ピクセルフォーマット、データのアップロード、サンプリング、ミップマップ、シェーダー、テクスチャデータの読み戻しとコピーとともに解説します。
+description: コードからテクスチャを作成して使用する方法を、2Dテクスチャ・キューブマップ・テクスチャ配列・ボリュームテクスチャ、ピクセルフォーマット、データの書き込み、ビデオテクスチャ、サンプリング、ミップマップ、シェーダー、テクスチャデータの読み戻しとコピー、デバイスロストとともに解説します。
 ---
 
 import Tabs from '@theme/Tabs';
@@ -54,12 +54,12 @@ const volume = new Texture(app.graphicsDevice, { width: 64, height: 64, depth: 3
 - **sRGBフォーマット** - ほとんどのカラー画像のように、sRGBで作成されたカラーテクスチャには、sRGBフォーマット（例：`PIXELFORMAT_SRGBA8`）か、フォーマットのsRGB版を選択する `srgb: true` オプションを使用します。サンプリング時にリニア空間へ変換されるため、ライティングが物理的に正しく保たれます。[リニアワークフロー](./linear-workflow/index.md)と[sRGBテクスチャの扱い](./linear-workflow/textures.md)を参照してください。
 - **HDRフォーマット** - 0から1の範囲外の値のための、半精度浮動小数点（`PIXELFORMAT_RGBA16F`）、単精度浮動小数点（`PIXELFORMAT_RGBA32F`）、小さい浮動小数点（`PIXELFORMAT_RG11B10F`）、およびコンパクトな共有指数の `PIXELFORMAT_RGB9E5` です。[HDRレンダリング](./linear-workflow/hdr-rendering.md)を参照してください。
 - **整数フォーマット** - 例えば `PIXELFORMAT_R8U` や `PIXELFORMAT_RGBA32U` で、整数値を保持します。フィルタリングはできず、シェーダーではテクセル座標で読み取ります。
-- **圧縮フォーマット** - DXT、ETC、PVRTC、ASTCなどのファミリーで、使用するメモリが大幅に少なくなります。通常はテクスチャアセットから生成されます。[テクスチャ圧縮](../optimization/texture-compression.md)を参照してください。
+- **圧縮フォーマット** - DXT、ETC2、ASTC、BCなどのファミリーで、使用するメモリが大幅に少なくなります。通常はテクスチャアセットから生成されます。[テクスチャ圧縮](../optimization/texture-compression.md)を参照してください。
 - **深度フォーマット** - `PIXELFORMAT_DEPTH`、`PIXELFORMAT_DEPTH16`、`PIXELFORMAT_DEPTHSTENCIL` で、レンダーターゲットの深度バッファとして使用します。
 
 すべてのフォーマットにレンダリングできるわけではありません。レンダーターゲットのページの[フォーマットの選択](./advanced-rendering/render-targets.md#choosing-a-format)を参照してください。
 
-## データのアップロード {#uploading-data}
+## データの書き込み {#writing-data}
 
 データはテクスチャの作成時に `levels` オプションで指定できます。このオプションは、最上位レベルから順に各ミップレベルのデータを保持します。
 
@@ -82,21 +82,70 @@ const volume = new Texture(app.graphicsDevice, {
 });
 ```
 
-データは後から更新することもできます。
-
-- [`lock`](https://api.playcanvas.com/engine/classes/Texture.html#lock) は、書き込むためのミップレベル（またはキューブマップの面）の型付き配列を返し、[`unlock`](https://api.playcanvas.com/engine/classes/Texture.html#unlock) がそれをアップロードします。ボリュームテクスチャの場合、型付き配列はミップレベルのすべての深度スライスを保持します。
-- [`setSource`](https://api.playcanvas.com/engine/classes/Texture.html#setsource) は、キャンバスやビデオなどのブラウザの画像ソースを設定します。
+[`Texture#write`](https://api.playcanvas.com/engine/classes/Texture.html#write) は、後からテクスチャにデータを書き込み、すぐにGPUへアップロードします。データは型付き配列、またはブラウザのソース（画像、ImageBitmap、キャンバス、ビデオ、VideoFrame、ImageData、HTML要素）です。1回の書き込みは、キューブマップの1つの面、配列の1つのレイヤー、またはボリュームテクスチャの1つのミップレベルを対象とし、デフォルトではその全体に書き込みます。
 
 ```javascript
-const pixels = texture.lock();
+// ミップレベル0を赤で埋め、そこからミップマップを生成します
+const pixels = new Uint8Array(texture.width * texture.height * 4);
 for (let i = 0; i < pixels.length; i += 4) {
     pixels[i] = 255;        // 赤
-    pixels[i + 1] = 0;      // 緑
-    pixels[i + 2] = 0;      // 青
     pixels[i + 3] = 255;    // アルファ
 }
-texture.unlock();
+texture.write(pixels);
+
+// キャンバスをキューブマップの面2に書き込みます
+cubemap.write(canvas, { face: 2 });
+
+// テクスチャ配列のレイヤー3の16x16の領域に書き込みます
+textureArray.write(regionPixels, { layer: 3, x: 32, y: 32, width: 16, height: 16 });
+
+// ボリュームテクスチャの1つの深度スライスに書き込みます
+volume.write(slicePixels, { slice: 5 });
 ```
+
+書き込みによってテクスチャのサイズが変わることはありません。型付き配列は領域のピクセルをちょうど保持している必要があり、ブラウザのソースは、`sourceX` と `sourceY` オプションによる任意の切り抜きの後で、領域と同じサイズである必要があります。例外はHTML要素で、領域に合わせて拡大縮小して描画されます。テクスチャのサイズを変更するには、内容を破棄する [`Texture#resize`](https://api.playcanvas.com/engine/classes/Texture.html#resize) を呼び出してから、再度書き込みます。
+
+```javascript
+texture.resize(image.width, image.height);
+texture.write(image);
+```
+
+ブラウザのソースは、`flipY` オプションで書き込み時に上下反転でき、`premultiplyAlpha` オプションで色にアルファを事前乗算できます。ImageBitmapは、`createImageBitmap` のオプションを使って作成時に両方を設定します。
+
+圧縮フォーマットは型付き配列からのみ、ブロックに揃えた領域に書き込めます。レンダーパスの中では書き込みを行えません。
+
+### 書き込んだデータの読み取り {#reading-written-data}
+
+[`Texture#getSource`](https://api.playcanvas.com/engine/classes/Texture.html#getsource) は、面、レイヤー、またはテクスチャのミップレベル全体に最後に書き込まれたデータ（型付き配列またはブラウザのソース）を参照で返します。例えば、テクスチャアセットの読み込み元の画像です。
+
+```javascript
+const image = asset.resource.getSource();
+
+// キューブマップの面3のミップレベル2に書き込まれたピクセル
+const pixels = cubemap.getSource({ mipLevel: 2, face: 3 });
+```
+
+一部だけを書き込んだミップレベル、生成したミップレベル、レンダリング先にしたミップレベルについては `null` を返します。返された型付き配列は変更せず、テクスチャを変更するには `write` を使用してください。
+
+### ビデオテクスチャ {#video-textures}
+
+[`VideoTexture`](https://api.playcanvas.com/engine/classes/VideoTexture.html) は、テクスチャにビデオ要素を表示し続けます。ビデオの新しいフレームを書き込み、テクスチャのサイズをビデオのサイズに合わせます。
+
+```javascript
+const video = document.createElement('video');
+video.src = 'clip.mp4';
+video.loop = true;
+video.muted = true;
+video.playsInline = true;
+video.play();
+
+const videoTexture = new VideoTexture(app.graphicsDevice, video);
+material.emissiveMap = videoTexture.texture;
+```
+
+ビデオはアプリケーションが制御します。ビデオ要素を通じて再生、一時停止、シーク、再生速度の変更を行うと、テクスチャはそれに追従します。フレームはビデオが新しいフレームを表示したときだけ書き込まれるため、一時停止中のビデオにはコストがかかりません。`resize` イベントはビデオのサイズを通知し、`frame` イベントは書き込まれた各フレームを通知します。テクスチャの読み戻しなど、新しいフレームのときだけ必要な処理に使用できます。ブラウザがビデオを自動再生するのはミュートされている場合だけで、iOSでは `playsInline` を設定した場合だけインラインで再生されます。Webカメラを表示するには、`getUserMedia` のストリームをビデオの `srcObject` に設定します。
+
+<EngineExample id="graphics/video-texture" title="Video Texture" />
 
 ## サンプリングのオプション {#sampling-options}
 
@@ -110,7 +159,17 @@ texture.unlock();
 
 ミップマップは、テクスチャを縮小してフィルタリングしたもので、遠くでもテクスチャを滑らかかつ高速にサンプリングできるようにします。`mipmaps` オプション（デフォルトで有効）で有効になり、その数はテクスチャの最大の寸法（ボリュームテクスチャの場合は深度も含む）で決まります。`numLevels` オプションで数を明示的に指定することもできます。
 
-データの最上位レベルだけを指定した場合、テクスチャのアップロード時に他のレベルが自動的に生成されます。これはボリュームテクスチャを含むすべての種類のテクスチャに適用されます。圧縮テクスチャと整数テクスチャは生成に対応しておらず、すべてのレベルを指定する必要があります。
+`mipLevel` を指定しない書き込みはミップレベル0に書き込み、そこから書き込んだ面またはレイヤーのミップマップを生成します。`mipLevel` を指定した場合は、0であってもアプリケーションがミップマップを管理します。他のミップレベルも書き込むか、[`Texture#generateMipmaps`](https://api.playcanvas.com/engine/classes/Texture.html#generatemipmaps) で生成します。圧縮テクスチャと整数テクスチャは生成に対応しておらず、すべてのミップレベルを書き込む必要があります。
+
+```javascript
+// キューブマップの6つの面を書き込み、すべての面のミップマップを1回で生成します
+faces.forEach((face, index) => cubemap.write(face, { face: index, mipLevel: 0 }));
+cubemap.generateMipmaps();
+```
+
+WebGLでは、キューブマップの面や配列のレイヤーのミップマップを生成すると、すべての面またはレイヤーのミップマップが生成されます。そのため、先にすべてを書き込んでから、ミップマップを1回だけ生成してください。
+
+`mipmapFilter` オプションとプロパティで、ミップマップの生成方法を選択します。`MIPMAPFILTER_BOX`（デフォルト）、より滑らかなミップマップのための `MIPMAPFILTER_GAUSSIAN`、またはエンジンがミップマップを生成せず、アプリケーションが自分で `generateMipmaps` を呼び出す `MIPMAPFILTER_NONE` です。
 
 ミップマップはテクスチャにレンダリングした後にも生成されます。レンダーターゲットのページの[ミップマップ](./advanced-rendering/render-targets.md#mipmaps)を参照してください。
 
@@ -167,15 +226,20 @@ WebGPUでは、テクスチャの一部（ミップレベルや配列レイヤ�
 
 ## 読み戻しとコピー {#reading-back-and-copying}
 
-[`Texture#read`](https://api.playcanvas.com/engine/classes/Texture.html#read) は、テクスチャのピクセルの矩形をGPUからダウンロードし、それを解決するPromiseを返します。キューブマップの面は `face` オプションで、テクスチャ配列のレイヤーは `layer` で、ボリュームテクスチャの深度スライスは `slice` で選択します。`slice` を指定しない場合、ボリュームのすべての深度スライスが1回の操作で順に読み取られます。
+[`Texture#read`](https://api.playcanvas.com/engine/classes/Texture.html#read) は、テクスチャのピクセルをGPUからダウンロードし、それを解決するPromiseを返します。デフォルトではミップレベル0全体を読み取ります。`mipLevel` オプションで別のミップレベルを、`x`、`y`、`width`、`height` オプションでその中の領域を選択します。キューブマップの面は `face` オプションで、テクスチャ配列のレイヤーは `layer` で、ボリュームテクスチャの深度スライスは `slice` で選択します。`slice` を指定しない場合、ボリュームのすべての深度スライスが1回の操作で順に読み取られます。
 
 ```javascript
-const pixels = await texture.read(0, 0, texture.width, texture.height, { mipLevel: 0 });
+const pixels = await texture.read();
+
+// ミップレベル1の16x16の領域
+const region = await texture.read({ x: 8, y: 8, width: 16, height: 16, mipLevel: 1 });
 
 // ボリュームテクスチャの1つの深度スライス、またはすべての深度スライス
-const slicePixels = await volume.read(0, 0, volume.width, volume.height, { slice: 5 });
-const volumePixels = await volume.read(0, 0, volume.width, volume.height);
+const slicePixels = await volume.read({ slice: 5 });
+const volumePixels = await volume.read();
 ```
+
+毎フレーム、または数フレームごとに行う読み取りには、`frequent` オプションを設定します。WebGLでは、そのような読み取りは1フレーム長くかかりますが、発行したフレームをストールさせません。
 
 [`Texture#copy`](https://api.playcanvas.com/engine/classes/Texture.html#copy) は、テクスチャの領域を同じフォーマットの別のテクスチャへGPU上でコピーします。同じ `face`、`layer`、`slice` オプションに対応しており、`slice` を指定しない場合はボリュームテクスチャのすべての深度スライスをコピーします。
 
@@ -190,6 +254,10 @@ destinationArray.copy(textureArray, { layer: 3 });
 ## テクスチャへのレンダリング {#rendering-into-textures}
 
 テクスチャにはレンダリングでき、キューブマップの面、テクスチャ配列のレイヤー、ボリュームテクスチャの深度スライスにもレンダリングできます。[レンダーターゲット](./advanced-rendering/render-targets.md)を参照してください。
+
+## デバイスロスト {#device-loss}
+
+テクスチャは書き込まれたデータ（各ミップレベル全体への最後の書き込み）をCPUメモリーに参照で保持し、グラフィックスデバイスがデバイスロストから復旧すると、エンジンがそれを再度書き込みます。保持されていない内容は失われるため、アプリケーションが再度書き込むか、生成するか、レンダリングします。対象は、一部だけを書き込んだミップレベル、`generateMipmaps` で生成したミップマップ（ミップレベル0の書き込みで再生成される場合を除く）、テクスチャにレンダリングした内容、または `copy` でコピーした内容です。[デバイスロストと復旧](./advanced-rendering/device-loss.md)を参照してください。
 
 ## テクスチャのメモリ {#texture-memory}
 
@@ -207,6 +275,8 @@ texture.destroy();
 ## 関連ページ {#related-pages}
 
 - [レンダーターゲット](./advanced-rendering/render-targets.md) - テクスチャへのレンダリングです。
+- [デバイスロストと復旧](./advanced-rendering/device-loss.md) - デバイスロスト後のテクスチャやその他のGPUコンテンツの復元です。
+- [Engine V3への移行: テクスチャ](../engine/migrating-to-v3/textures.md) - Engine V2向けに書かれたテクスチャのコードの移行です。
 - [リニアワークフロー](./linear-workflow/index.md)と[sRGBテクスチャの扱い](./linear-workflow/textures.md) - テクスチャの色空間です。
 - [HDRレンダリング](./linear-workflow/hdr-rendering.md) - HDRフォーマットとHDRレンダリングです。
 - [テクスチャ圧縮](../optimization/texture-compression.md) - 圧縮テクスチャのフォーマットです。

@@ -415,6 +415,10 @@
     "message": "アドオンライブラリ",
     "description": "The label for category Add-on Libraries in sidebar userManualSidebar"
   },
+  "sidebar.userManualSidebar.category.Migrating to Engine V3": {
+    "message": "Engine V3への移行",
+    "description": "The label for category Migrating to Engine V3 in sidebar userManualSidebar"
+  },
   "sidebar.tutorialsSidebar.link.tutorials-browse-all": {
     "message": "すべて見る",
     "description": "The label for link 'Browse All' in sidebar 'tutorialsSidebar' (item 'tutorials-browse-all')"

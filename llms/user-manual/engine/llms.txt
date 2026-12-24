@@ -33,6 +33,7 @@ Use this index to write code against the engine directly. React, Web Components 
 - [Snapchat Web Lens starter](/user-manual/getting-started/start-with-create-playcanvas/#snapchat-web-lens-starter): A portrait game set up for Snapchat Web Lenses, with the Web Lens API wired up and `npm run package` to check and zip the build.
 - [Developing with AI](/user-manual/engine/developing-with-ai/): Setting up a coding agent on an Engine project and verifying its changes in a browser.
 - [Engine Migrations](/user-manual/engine/migrations/): The breaking changes of each major release. Read it before using an API you remember from Engine 1.
+- [Migrating to Engine V3](/user-manual/engine/migrating-to-v3/): Moving code from Engine V2 area by area, such as [textures](/user-manual/engine/migrating-to-v3/textures/).
 - [Supported Browsers](/user-manual/engine/supported-browsers/): Minimum browser versions for WebGL2 and WebGPU.
 - [Running the Engine in Node.js](/user-manual/engine/running-in-node/): Running the engine on a server for multiplayer, asset processing or unit tests.
 

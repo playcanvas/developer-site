@@ -133,9 +133,9 @@ resource.format.addExtraStreams([
 // コンポーネント経由でインスタンステクスチャにアクセス
 const texture = entity.gsplat.getInstanceTexture('instanceTint');
 if (texture) {
-    const data = texture.lock();
+    const data = new Uint8Array(texture.width * texture.height * 4);
     // スプラットごとのテクスチャデータを埋める...
-    texture.unlock();
+    texture.write(data);
 }
 ```
 
