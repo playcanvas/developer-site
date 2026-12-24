@@ -33,6 +33,7 @@ Use this index to write code against the engine directly. React, Web Components 
 - [Snapchat Web Lens starter](/user-manual/getting-started/start-with-create-playcanvas/#snapchat-web-lens-starter): A portrait game set up for Snapchat Web Lenses, with the Web Lens API wired up and `npm run package` to check and zip the build.
 - [Developing with AI](/user-manual/engine/developing-with-ai/): Setting up a coding agent on an Engine project and verifying its changes in a browser.
 - [Engine Migrations](/user-manual/engine/migrations/): The breaking changes of each major release. Read it before using an API you remember from Engine 1.
+- [Migrating to Engine V3](/user-manual/engine/migrating-to-v3/): Moving code from Engine V2, such as [textures](/user-manual/engine/migrating-to-v3/textures/).
 - [Supported Browsers](/user-manual/engine/supported-browsers/): Minimum browser versions for WebGL2 and WebGPU.
 - [Running the Engine in Node.js](/user-manual/engine/running-in-node/): Running the engine on a server for multiplayer, asset processing or unit tests.
 
@@ -273,8 +274,8 @@ Use this index to write code against the engine directly. React, Web Components 
 
 ## Examples and scripts
 
-- [Engine Examples Browser](https://playcanvas.com/examples): Hundreds of live examples, in categories such as animation, cameras, Gaussian splatting, graphics, physics, shaders and XR. The source of each is at `https://github.com/playcanvas/engine/blob/main/examples/src/examples/<category>/<name>/example.mjs`, next to the files it imports: read it and port what you need rather than importing it.
-- [Engine scripts](https://github.com/playcanvas/engine/tree/main/scripts/esm): Production `Script` classes shipped in the npm package under `playcanvas/scripts/esm/`: camera controls, first- and third-person controllers, CameraFrame post-processing, planar reflections, a shadow catcher, a reference grid, a procedural sky, annotations, XR helpers and Gaussian splat effects.
+- [Engine Examples Browser](https://playcanvas.com/examples): Hundreds of live examples. The source of each is at `https://github.com/playcanvas/engine/blob/main/examples/src/examples/<category>/<name>/example.mjs`, next to the files it imports: read it and port what you need rather than importing it.
+- [Engine scripts](https://github.com/playcanvas/engine/tree/main/scripts/esm): Production `Script` classes shipped in the npm package under `playcanvas/scripts/esm/`: camera controls, character controllers, post-processing, reflections, XR helpers and more.
 
 ## Optional
 

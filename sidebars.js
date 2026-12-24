@@ -106,6 +106,17 @@ const sidebars = {
         'user-manual/engine/running-in-node',
         'user-manual/engine/versioning',
         'user-manual/engine/migrations',
+        {
+          type: 'category',
+          label: 'Migrating to Engine V3',
+          link: {
+            type: 'doc',
+            id: 'user-manual/engine/migrating-to-v3/index',
+          },
+          items: [
+            'user-manual/engine/migrating-to-v3/textures',
+          ],
+        },
         'user-manual/engine/developing-with-ai',
         {
           type: 'category',

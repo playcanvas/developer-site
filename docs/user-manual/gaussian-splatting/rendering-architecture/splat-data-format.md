@@ -133,9 +133,9 @@ resource.format.addExtraStreams([
 // Access the instance texture via the component
 const texture = entity.gsplat.getInstanceTexture('instanceTint');
 if (texture) {
-    const data = texture.lock();
+    const data = new Uint8Array(texture.width * texture.height * 4);
     // Fill texture data per splat...
-    texture.unlock();
+    texture.write(data);
 }
 ```
 

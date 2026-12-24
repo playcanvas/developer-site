@@ -13,6 +13,10 @@ It’s advisable to use the debug version of the engine when troubleshooting iss
 Give a coding assistant the current and target Engine versions so it can match your API usage to this guide. Following **[Developing with AI](/user-manual/engine/developing-with-ai/)**, review and test each related change group with the debug Engine.
 :::
 
+## Migration from 2.x to 3.0
+
+Engine V3 changes and removes APIs across the engine. See [Migrating to Engine V3](migrating-to-v3/index.md), which covers each area with the APIs that replace them.
+
 ## Migration from 2.4.0 to 2.5.0
 
 ### Breaking changes in 2.5.0

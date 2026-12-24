@@ -1,6 +1,6 @@
 ---
 title: Device Loss and Recovery
-description: Handle WebGL context loss and WebGPU device loss, restore GPU-generated data, and test recovery in PlayCanvas.
+description: Handle WebGL context loss and WebGPU device loss, restore GPU-generated data and asynchronous content, and test recovery in PlayCanvas.
 ---
 
 The browser can lose access to the GPU because of a driver reset, resource pressure, or a change in the system's graphics configuration. Treat loss as something an application may encounter during normal use.
@@ -9,14 +9,15 @@ In **WebGL2**, the rendering context is lost and the browser may restore it. In 
 
 ## What the engine restores
 
-PlayCanvas pauses its application update and rendering loop while the device is lost, then resumes after successful recovery. JavaScript objects, entities, and application state remain in memory. Browser timers, network requests, and asynchronous callbacks can still run during this pause.
+PlayCanvas pauses its application update and rendering loop while the device is lost, and while it restores [asynchronous content](#restoring-asynchronous-content), then resumes once recovery completes. JavaScript objects, entities, and application state remain in memory. Browser timers, network requests, and asynchronous callbacks can still run during this pause.
 
 The distinction is between recreating a resource and recovering its **contents**:
 
 | Resource or data | Recovery behavior |
 | --- | --- |
 | Engine-managed shaders, bindings, and pipelines | Recreated for the restored context or replacement device. |
-| Textures and vertex/index buffers with retained CPU sources | Uploaded again from those sources. |
+| Textures | Written again from the data they keep in CPU memory: the last write of each whole mip level. A mip level written only in part, generated mipmaps the restore doesn't generate again, and content rendered or copied to a texture are lost. See [Textures](../textures.md#device-loss). |
+| Vertex and index buffers | Uploaded again from their CPU data. |
 | Render targets | Recreated, but previously rendered pixels are lost. Render their contents again. |
 | Storage buffers | Recreated at the same size. Write their input data again or regenerate it with compute. |
 | Runtime lightmaps, generated environments, and one-off texture copies | Repeat the bake, generation, or copy operation. |
@@ -68,6 +69,26 @@ app.on('destroy', () => {
 Update the retained `values` when your application's input changes. Make restoration repeatable: another loss can happen later. Reuse engine resource objects and avoid creating duplicate listeners or resources on each recovery.
 
 For [runtime lightmaps](../lighting/runtime-lightmaps.md), schedule another bake after restoration, as the [baked-lighting example](https://playcanvas.github.io/#/lights-and-shadows/lights-baked) does. Regenerate application-created environment maps similarly. If `app.autoRender` is false, request a frame **after** the regenerated content is ready with `app.renderNextFrame = true`.
+
+## Restoring asynchronous content
+
+Content that takes time to restore, such as textures loaded again or data fetched from a server, is restored in a handler of the `devicerestoring` event. It fires once the engine has recreated its GPU resources and written the textures back, before `devicerestored`. The handler passes the promise of its work to `waitUntil`:
+
+```javascript
+device.on('devicerestoring', (event) => {
+    event.waitUntil(reloadStreamedTextures());
+});
+
+device.on('devicerestored', () => {
+    // all content is back: regenerate what is generated from it
+});
+```
+
+The application renders no frames until every promise passed to `waitUntil` has settled, so no frame shows incomplete content, and [`GraphicsDevice#restoring`](https://api.playcanvas.com/engine/classes/GraphicsDevice.html#restoring) is true meanwhile. Writes to the device work while it is restoring. `devicerestored` follows once the work has settled, so its handlers see the restored content, for example when they generate an environment from a texture. Without such work, both events fire at once.
+
+- `waitUntil` can only be called while the event is handled, so call it synchronously in the handler.
+- A rejected promise is reported in debug builds, and doesn't stop the restore. The content it was restoring stays missing.
+- If the device is lost again during the restore, the restore is abandoned, and `devicerestoring` fires again on the next one.
 
 ## Handling asynchronous reads
 
