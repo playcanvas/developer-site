@@ -11,6 +11,7 @@ PlayCanvas does not itself provide a tool to turn photos or video into a Gaussia
 |------|------------|-----------|------| :-----: |-------------|--------------|
 | [**Polycam**](https://poly.cam/) | Easy | iOS, Web | Freemium‡ | ❌ | Capture + Training | Mobile device |
 | [**Scaniverse**](https://scaniverse.com/) | Easy | iOS, Android, Web | Freemium | ❌ | Capture + Training | Mobile device |
+| [**Splatmaker**](https://splatmaker.com/) | Easy | Web | Paid | ❌ | Training (products) | |
 | [**RealityScan**](https://www.realityscan.com/) | Medium | Win | Free* | ❌ | Camera Poses | |
 | [**Postshot**](https://www.jawset.com/) | Medium | Win | Freemium† | ❌ | Camera Poses + Training | CUDA GPU |
 | [**LichtFeld Studio**](https://lichtfeld.io/) | Medium | Win, Linux | Free source / Paid installer | ✔️ | Training | CUDA GPU |
@@ -41,6 +42,9 @@ Select **Splat PLY** when you export a Gaussian splat capture from Polycam. The 
 
 [**Scaniverse**](https://scaniverse.com/) (iOS, Android, Web)  
 Capture app from Niantic Spatial that trains Gaussian splats on the device itself, with unlimited on-device capture and processing on the free tier. Paid plans add cloud processing, including splats from 360° camera video. Exports splats as PLY.
+
+[**Splatmaker**](https://splatmaker.com/) (Web)  
+Commercial cloud service for single products rather than scenes. Upload photos taken around an object and it computes camera poses and trains the splat in the cloud, so no local GPU is needed. Exports splats as PLY and SPZ. Credits are bought with a one-time top-up and the price is shown before each run.
 
 ## Medium/Pro Tools
 
