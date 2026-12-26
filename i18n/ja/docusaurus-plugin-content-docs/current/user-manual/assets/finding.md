@@ -45,6 +45,7 @@ Editor の [Asset Store](/user-manual/editor/assets/asset-store/) を使うと�
 | ------ | ---- | ---------------- |
 | [BlendSwap](https://blendswap.com/) | コミュニティによるモデルとシーン。ほとんどが Blender ファイル | 無料。モデルごとに Creative Commons ライセンスが異なります |
 | [CGTrader](https://www.cgtrader.com/) | 大規模なモデルのマーケットプレイス | 無料と有料。フォーマットは商品によって異なります |
+| [Cinevva](https://app.cinevva.com/mixamo) | リグ付きのマネキンと5つのアニメーションを収録したGLBファイル | ガイド付きのリギングとGLBの書き出しは無料。モデルとアニメーションは[Quaternius](https://quaternius.com/packs/universalanimationlibrary.html)制作（CC0） |
 | [Fab](https://www.fab.com/) | Epic Games のマーケットプレイス。Fab Standard License は Unreal に限らず、どのエンジンでの使用も認めています | 無料と有料。フォーマットは商品によって異なります |
 | [KayKit](https://kaylousberg.com/game-assets) | Kay Lousberg によるローポリのパック。FBX、glTF、OBJ 形式 | 無料版は CC0。有料版はモデルが追加されます |
 | [Mixamo](https://www.mixamo.com/) | リグ付きの人型キャラクターと、そのためのアニメーションのライブラリ。FBX でダウンロードします。自分の人型モデルにリグを付けることもできます | Adobe アカウントがあれば無料、ロイヤリティフリー |
