@@ -18,14 +18,14 @@ You attach a Collision component to an Entity in the same way you would attach a
 
 ```jsx copy
 import { Application, Entity } from '@playcanvas/react'
-import { Collision, Rigidbody, Render } from '@playcanvas/react/components'
+import { Collision, RigidBody, Render } from '@playcanvas/react/components'
 
 export default function Scene() {
   return (
     <Application usePhysics>
       <Entity>
         <Collision type="box" />
-        <Rigidbody type="dynamic" mass={12} />
+        <RigidBody type="dynamic" mass={12} />
         <Render type="box" />
       </Entity>
     </Application>
