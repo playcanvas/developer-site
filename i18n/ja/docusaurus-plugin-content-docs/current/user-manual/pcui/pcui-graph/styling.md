@@ -26,7 +26,7 @@ const schema = {
             name: 'standard node'
         },
         1: {
-            name: 'red node'
+            name: 'red node',
             fill: 'red' // このタイプのすべてのnodeの背景色を赤に更新します
         },
     }
