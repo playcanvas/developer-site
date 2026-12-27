@@ -13,7 +13,7 @@ description: "インタラクティブな todo リストの PCUI 例：項目の
 
 ```jsx
 import React, { useState } from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { Observer } from '@playcanvas/observer';
 
 import { Container, TextInput, BooleanInput, Label, SelectInput, Button, BindingTwoWay } from '@playcanvas/pcui/react';
@@ -65,5 +65,5 @@ export const TodoList = (props) => {
     );
 };
 
-ReactDOM.render(<TodoList />, document.body);
+createRoot(document.getElementById('root')).render(<TodoList />);
 ```
