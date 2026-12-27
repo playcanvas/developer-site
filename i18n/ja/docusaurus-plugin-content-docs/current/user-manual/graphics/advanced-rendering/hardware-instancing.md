@@ -1,6 +1,6 @@
 ---
 title: ハードウェアインスタンシング
-description: ハードウェアインスタンシングのフォーマット、MeshInstanceバッファ、シェーダーチャンク、繰り返しメッシュ向けのエンジン例です。
+description: ハードウェアインスタンシングのフォーマット、MeshInstanceバッファー、シェーダーチャンク、繰り返しメッシュ向けのエンジン例です。
 ---
 
 ハードウェアインスタンシング (Hardware instancing) は、GPUに複数の同一のメッシュを少数のドローコールでレンダリングする技術です。メッシュの各インスタンスは、異なる限定的な状態（例えば、位置、回転、スケール、色）を持つことができます。木や弾丸、パーティクル、または繰り返されるジオメトリを描画するのに適した技術です。
@@ -58,7 +58,7 @@ for (let i = 0; i < instanceCount; i++) {
 }
 ```
 
-### ステップ2: 頂点バッファの作成とインスタンシングの有効化
+### ステップ2: 頂点バッファーの作成とインスタンシングの有効化
 
 [`VertexFormat.getDefaultInstancingFormat`](https://api.playcanvas.com/engine/classes/VertexFormat.html#getdefaultinstancingformat)を使用してVertexBufferを作成し、MeshInstanceでインスタンシングを有効にします：
 
@@ -75,7 +75,7 @@ meshInst.setInstancing(vertexBuffer);
 
 ### 動的更新
 
-位置が毎フレーム変化する動的インスタンシングの場合、動的頂点バッファを作成して更新します：
+位置が毎フレーム変化する動的インスタンシングの場合、動的頂点バッファーを作成して更新します：
 
 ```javascript
 // create dynamic vertex buffer (no initial data)
@@ -174,7 +174,7 @@ material.update();
 
 ## インスタンシングを使用したカスタムシェーダー
 
-インスタンシングをサポートする完全なカスタムシェーダー（ShaderMaterialを使用）を書く場合、`INSTANCING`プリプロセッサ定義を使用して、インスタンシングコードを条件付きで含めます：
+インスタンシングをサポートする完全なカスタムシェーダー（ShaderMaterialを使用）を書く場合、`INSTANCING`プリプロセッサー定義を使用して、インスタンシングコードを条件付きで含めます：
 
 ### GLSLの例
 

@@ -5,7 +5,7 @@ description: Import Hierarchy を有効にすると、モデルが編集可能�
 
 import StepVideo from '@site/src/components/StepVideo';
 
-PlayCanvasでは、シーン内のエンティティ階層ごとにメッシュを持つモデルをインポートすることができます。これにより、エディタで異なるメッシュを直接編集することができます。コンポーネントを追加したり、他のエンティティをアタッチしたり、エンティティ階層内のエンティティを移動/回転/スケールしたりすることができます。
+PlayCanvasでは、シーン内のエンティティ階層ごとにメッシュを持つモデルをインポートすることができます。これにより、エディターで異なるメッシュを直接編集することができます。コンポーネントを追加したり、他のエンティティをアタッチしたり、エンティティ階層内のエンティティを移動/回転/スケールしたりすることができます。
 
 <StepVideo src="/video/user-manual/editor/assets/import-pipeline/import-hierarchy/edit-hierarchy.mp4" poster="/img/user-manual/editor/assets/import-pipeline/import-hierarchy/edit-hierarchy.webp" label="Edit model hierarchy in the Editor" width={945} height={480} />
 
@@ -43,7 +43,7 @@ PlayCanvasでは、シーン内のエンティティ階層ごとにメッシュ�
 | **[テクスチャ](/user-manual/editor/assets/inspectors/texture/)** | モデルファイルに埋め込まれたテクスチャ(ある場合)。これらは、関連するマテリアルに自動的にマップされます。 |
 | **[テンプレート](/user-manual/editor/templates/)** | モデルのシーン階層を保存するテンプレート。テンプレートのインスタンスを作成して、モデルをシーンに持ち込みます。 |
 | **Container** | モデルのすべてのメッシュを保存するGLB。 |
-| **Render** | Renderアセットは、コンテナアセット内のメッシュを参照し、[Renderコンポーネント](https://api.playcanvas.com/engine/classes/RenderComponent.html)でシーン内のメッシュをレンダリングするために使用されます。また、[Collisionコンポーネント](https://api.playcanvas.com/engine/classes/CollisionComponent.html)として、物理用のメッシュとしても使用できます。 |
+| **Render** | Renderアセットは、コンテナーアセット内のメッシュを参照し、[Renderコンポーネント](https://api.playcanvas.com/engine/classes/RenderComponent.html)でシーン内のメッシュをレンダリングするために使用されます。また、[Collisionコンポーネント](https://api.playcanvas.com/engine/classes/CollisionComponent.html)として、物理用のメッシュとしても使用できます。 |
 
 ## モデルの更新
 

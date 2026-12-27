@@ -1,9 +1,9 @@
 ---
-title: ワークバッファレンダリング
-description: "ワークバッファからソート済みスプラットを描画するレンダーパスのカスタマイズ：グローバルエフェクトとコピーデータとの連携。"
+title: ワークバッファーレンダリング
+description: "ワークバッファーからソート済みスプラットを描画するレンダーパスのカスタマイズ：グローバルエフェクトとコピーデータとの連携。"
 ---
 
-レンダリング操作は、ワークバッファからソートされたスプラットを描画します。エフェクトを適用したり、コピー中に書き込まれたカスタムデータを読み取ったり、すべてのスプラットの表示方法を変更したりするために、これをグローバルにカスタマイズできます。
+レンダリング操作は、ワークバッファーからソートされたスプラットを描画します。エフェクトを適用したり、コピー中に書き込まれたカスタムデータを読み取ったり、すべてのスプラットの表示方法を変更したりするために、これをグローバルにカスタマイズできます。
 
 :::note
 
@@ -13,7 +13,7 @@ description: "ワークバッファからソート済みスプラットを描画
 
 ## パイプラインの概要
 
-スプラットがワークバッファにコピーされソートされた後、**レンダリング**操作がそれらを描画します：
+スプラットがワークバッファーにコピーされソートされた後、**レンダリング**操作がそれらを描画します：
 
 ```mermaid
 flowchart LR
@@ -39,7 +39,7 @@ flowchart LR
     style Render stroke:#09f,stroke-width:3px
 ```
 
-コピーモディファイア（コンポーネントごと）とは異なり、レンダリングモディファイアは**グローバル**であり、ワークバッファからレンダリングされるすべてのスプラットに適用されます。
+コピーモディファイア（コンポーネントごと）とは異なり、レンダリングモディファイアは**グローバル**であり、ワークバッファーからレンダリングされるすべてのスプラットに適用されます。
 
 ## レンダリング操作のカスタマイズ
 
@@ -78,7 +78,7 @@ app.scene.gsplat.material.update();
 |----------|---------|
 | `modifySplatCenter(inout vec3 center)` | スプラットの位置を変更 |
 | `modifySplatRotationScale(vec3 originalCenter, vec3 modifiedCenter, inout vec4 rotation, inout vec3 scale)` | 回転とスケールを変更 |
-| `modifySplatColor(vec3 center, inout vec4 color)` | ワークバッファデータに基づいて色を変更 |
+| `modifySplatColor(vec3 center, inout vec4 color)` | ワークバッファーデータに基づいて色を変更 |
 
 `modifySplatCenter`は常に最初に実行されます。追加ストリームをサンプリングして値をグローバル変数に格納したり、3つの関数間で共有されるコードを実行したりするために使用できます。
 
@@ -94,7 +94,7 @@ app.scene.gsplat.material.update();
 
 ## 追加ストリームデータの読み取り
 
-[ワークバッファフォーマット](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-format)に追加ストリームを追加し、コピー操作中にデータを書き込んだ場合、ロード関数を使用してレンダリング中にそれを読み取ることができます。
+[ワークバッファーフォーマット](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-format)に追加ストリームを追加し、コピー操作中にデータを書き込んだ場合、ロード関数を使用してレンダリング中にそれを読み取ることができます。
 
 追加ストリームごとに、ロード関数が生成されます：`load{StreamName}()`。例えば、`splatId`という名前のストリームは`loadSplatId()`を生成します：
 
@@ -167,7 +167,7 @@ app.scene.gsplat.material.setParameter('uColorLookup', colorTexture);
 
 ### コンポーネントごとの色付け
 
-[ワークバッファフォーマットのカスタマイズ](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-format)と組み合わせることで、各スプラットがどのコンポーネントに属するかを識別し、ユニークな色を適用できます：
+[ワークバッファーフォーマットのカスタマイズ](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-format)と組み合わせることで、各スプラットがどのコンポーネントに属するかを識別し、ユニークな色を適用できます：
 
 1. コピー中：追加ストリームにコンポーネントIDを書き込む
 2. レンダリング中：IDを読み取り、テクスチャから色をルックアップ
@@ -178,7 +178,7 @@ const glslModifier = `
     uint componentId;  // すべてのモディファイア関数からアクセス可能なグローバル変数
 
     void modifySplatCenter(inout vec3 center) {
-        // ワークバッファからIDを読み取る（他の関数で使用可能）
+        // ワークバッファーからIDを読み取る（他の関数で使用可能）
         componentId = loadSplatId().r;
     }
     void modifySplatRotationScale(vec3 originalCenter, vec3 modifiedCenter,
@@ -203,6 +203,6 @@ const glslModifier = `
 
 ## 関連項目
 
-- [ワークバッファフォーマット](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-format) - コピー操作のカスタマイズ
+- [ワークバッファーフォーマット](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-format) - コピー操作のカスタマイズ
 - [スプラットデータフォーマット](/user-manual/gaussian-splatting/rendering-architecture/splat-data-format)
 - [スプラットレンダリングアーキテクチャ](/user-manual/gaussian-splatting/rendering-architecture)

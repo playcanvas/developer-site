@@ -8,10 +8,10 @@ description: "完成済みのスプラットファイルを、SuperSplat Editor�
 次のような場合にこの経路が適しています：
 
 - スプラットがすでにクリーンである（浮遊物がなく、不要な背景もなく、適切なサイズに調整されている）。
-- スプラットを別のツールで作成した — トレーニングパイプライン、スマートフォンスキャナ、または[Convert](/user-manual/supersplat/convert)ユーティリティや[splat-transform](/user-manual/splat-transform/) CLIなど。
+- スプラットを別のツールで作成した — トレーニングパイプライン、スマートフォンスキャナー、または[Convert](/user-manual/supersplat/convert)ユーティリティや[splat-transform](/user-manual/splat-transform/) CLIなど。
 - Editorを経由せずにすばやく公開したい。
 
-![Upload Splatダイアログ — Publish toセレクタと、クリックまたはドラッグでファイルをドロップする領域](/img/user-manual/supersplat/publishing/upload.webp)
+![Upload Splatダイアログ — Publish toセレクターと、クリックまたはドラッグでファイルをドロップする領域](/img/user-manual/supersplat/publishing/upload.webp)
 
 ## Uploadダイアログの起動
 
@@ -29,10 +29,10 @@ Upload Splatダイアログを開く方法は3つあります：
 
 | フォーマット | アップロードするファイル | 最大サイズ | 検証方法 |
 |--------|----------------|--------------|---------------------|
-| **PLY** | `.ply` | 15 GB | ガウシアンスプラットのデータを含むPLYファイルであること。メッシュや点群だけを含むPLYは拒否されます。 |
+| **PLY** | `.ply` | 15 GB | Gaussian Splatのデータを含むPLYファイルであること。メッシュや点群だけを含むPLYは拒否されます。 |
 | **SPZ** | `.spz` | 5 GB | 読み込み可能なSPZファイルであること。 |
 | **SOG** | `.sog` | 10 GB | 1つの`meta.json`ファイルと、期待されるSOGのWebPペイロードファイルを含むこと。 |
-| **Streamed SOGバンドル (SSOG)** | `.zip` | 10 GB | `lod-meta.json`と1つ以上のSOGチャンクフォルダを含むこと。[ストリーミングとパフォーマンス](/user-manual/supersplat/publishing/streaming)を参照してください。 |
+| **Streamed SOGバンドル (SSOG)** | `.zip` | 10 GB | `lod-meta.json`と1つ以上のSOGチャンクフォルダーを含むこと。[ストリーミングとパフォーマンス](/user-manual/supersplat/publishing/streaming)を参照してください。 |
 | **LCCまたはLCC2** | `.zip` | 10 GB | 正確に1つの`.lcc2`ファイル、または正確に1つの`.lcc`ファイルと隣接する`index.bin`および`data.bin`ファイルを含むこと。 |
 
 ファイルの内容は選択後に検証されます。Direct Uploadは`.compressed.ply`、`.ksplat`、`.splat`ファイルを直接受け付けません。これらの変換や、フォーマットの最大サイズに収めるための縮小には、[Convert](/user-manual/supersplat/convert)ユーティリティまたは[splat-transform CLI](/user-manual/splat-transform/)を使用してください。
@@ -76,7 +76,7 @@ Edit Splatビューから次のことができます：
 | エラー | 原因 |
 |-------|-------|
 | **Unrecognized Format** | 上記の対応構造のいずれにも合致しないファイル。 |
-| **No Gaussian Splat Data** | 有効なPLYファイルだが、ガウシアンスプラットではなくメッシュや点群を含んでいる。 |
+| **No Gaussian Splat Data** | 有効なPLYファイルだが、Gaussian Splatではなくメッシュや点群を含んでいる。 |
 | **File Too Large** | ファイルがそのフォーマットの最大サイズを超えている。メッセージに両方のサイズが表示されます。 |
 | **Upload Failed** | ネットワーク中断またはサーバー側の問題。再試行してください。問題が続く場合は接続を確認してください。 |
 

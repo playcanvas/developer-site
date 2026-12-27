@@ -41,7 +41,7 @@ Web Audio APIを使用すると、オーディオノードを作成し、オー�
 this.convolver = this.app.systems.sound.context.createConvolver();
 ```
 
-次に、[ここ](https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/buffer)で説明されているように、多くの音声サンプルをインパルス応答としてConvolverに使用しています。各オーディオサンプルはオーディオアセットであり、どのボタンを押すかに応じて、そのアセットを使用し、内部バッファをConvolverバッファに割り当てます。
+次に、[ここ](https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/buffer)で説明されているように、多くの音声サンプルをインパルス応答としてConvolverに使用しています。各オーディオサンプルはオーディオアセットであり、どのボタンを押すかに応じて、そのアセットを使用し、内部バッファーをConvolverバッファーに割り当てます。
 
 ```javascript
 var asset = this[assetName];

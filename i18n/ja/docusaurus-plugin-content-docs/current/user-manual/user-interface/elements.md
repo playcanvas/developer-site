@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 
 | タイプ | 描画するもの | 用途 |
 | --- | --- | --- |
-| **Group**（`ELEMENTTYPE_GROUP`） | なし | コンテナ、[レイアウトグループ](/user-manual/user-interface/layout-groups/)、不可視の入力領域。[グループエレメント](#group-elements)を参照してください |
+| **Group**（`ELEMENTTYPE_GROUP`） | なし | コンテナー、[レイアウトグループ](/user-manual/user-interface/layout-groups/)、不可視の入力領域。[グループエレメント](#group-elements)を参照してください |
 | **Image**（`ELEMENTTYPE_IMAGE`） | 単色、テクスチャ、またはスプライト | パネル、アイコン、ボタン、[マスク](/user-manual/user-interface/masks/)。[イメージエレメント](/user-manual/user-interface/image-elements/)を参照してください |
 | **Text**（`ELEMENTTYPE_TEXT`） | フォントアセットで描画する文字列 | ラベルやその他のテキスト。[テキストエレメント](/user-manual/user-interface/text-elements/)を参照してください |
 
@@ -194,7 +194,7 @@ background.element.width = label.element.calculatedWidth + 40;
 
 グループエレメントは何も描画しませんが、他のエレメントと同じように位置とサイズを持つため、インターフェースを整理するための手段になります。
 
-- **コンテナ**：パネル、メニュー、HUDのパーツをグループの下に置くと、まとめて移動、サイズ変更、表示、非表示にできます。グループのエンティティを無効にすると、その下にあるものがすべて非表示になります。
+- **コンテナー**：パネル、メニュー、HUDのパーツをグループの下に置くと、まとめて移動、サイズ変更、表示、非表示にできます。グループのエンティティを無効にすると、その下にあるものがすべて非表示になります。
 - **レイアウト**：[レイアウトグループ](/user-manual/user-interface/layout-groups/)は通常、子を並べるグループエレメントです。
 - **不可視の入力領域**：入力を有効にしたグループは、矩形全体で入力を受け取ります。これにより、[スクロールビュー](/user-manual/user-interface/scroll-views/)のコンテンツを、何もない部分でもドラッグできます。
 
@@ -212,7 +212,7 @@ background.element.width = label.element.calculatedWidth + 40;
 
 | プロパティ | 空間 | 用途 |
 | --- | --- | --- |
-| `screenCorners` | キャンバスの描画バッファのピクセル（左下隅から）。スクリーン空間のスクリーン上のエレメント用 | エレメント同士や、描画バッファの他の座標と比較する |
+| `screenCorners` | キャンバスの描画バッファーのピクセル（左下隅から）。スクリーン空間のスクリーン上のエレメント用 | エレメント同士や、描画バッファーの他の座標と比較する |
 | `canvasCorners` | キャンバスの左上隅からのCSSピクセル。スクリーン空間のスクリーン上のエレメント用 | エレメントの上に[HTML](/user-manual/user-interface/html-and-css/#over-an-element)を配置したり、マウスの位置と比較したりする |
 | `worldCorners` | ワールド空間。ワールド空間のスクリーン上のエレメントと、スクリーンのないエレメント用 | エレメントの位置に3Dオブジェクトを配置したり、エレメントに向けてレイを飛ばしたりする |
 

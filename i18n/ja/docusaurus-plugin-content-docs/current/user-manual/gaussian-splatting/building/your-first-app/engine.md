@@ -56,7 +56,7 @@ window.addEventListener('resize', () => app.resizeCanvas());
 
 これは、[`Application`](https://api.playcanvas.com/engine/classes/Application.html)クラスを使用して、以下のキャンバスを持つ空の3Dシーンを作成します。
 
-- ブラウザウィンドウ全体を埋めます (`FILLMODE_FILL_WINDOW`)
+- ブラウザーウィンドウ全体を埋めます (`FILLMODE_FILL_WINDOW`)
 - デバイスのピクセル比率に基づいて解像度を自動的に調整します (`RESOLUTION_AUTO`)
 - ウィンドウのサイズ変更時に適切にリサイズされます
 
@@ -226,6 +226,6 @@ import CodePenEmbed from '@site/src/components/CodePenEmbed';
 
 :::tip 自分で試してみましょう
 
-上記の2つのファイル（`index.html`と`main.js`）を同じディレクトリに作成し、ブラウザで`index.html`を開いて、最初のsplatアプリが動作するのを見てみましょう！その後、PlayCanvas Engineの全機能を使用して、好きなように拡張してください！
+上記の2つのファイル（`index.html`と`main.js`）を同じディレクトリに作成し、ブラウザーで`index.html`を開いて、最初のsplatアプリが動作するのを見てみましょう！その後、PlayCanvas Engineの全機能を使用して、好きなように拡張してください！
 
 :::

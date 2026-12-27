@@ -21,10 +21,10 @@ description: "pc-camera要素のリファレンス: エンジンのカメラComp
 | `aspect-ratio` | Number | `"1.7777777777777777"` | ビューの幅を高さで割った値（デフォルトは16:9）。`aspect-ratio-mode`が`"manual"`の間だけ使用されます |
 | `aspect-ratio-mode` | Enum | `"auto"` | アスペクト比をどこから取るか: `"auto"` \| `"manual"`。`"auto"`はカメラの描画先から毎フレーム取得します。`"manual"`は`aspect-ratio`を使用するため、キャンバスの形が変わっても投影は固定されたままです |
 | `clear-color` | Color | `"0.75 0.75 0.75 1"` | スペース区切りのRGBA値、16進数コード、または[名前付きカラー](https://github.com/playcanvas/web-components/blob/main/src/colors.ts)としての背景色 |
-| `clear-color-buffer` | Boolean | `"true"` | カメラがカラーバッファをクリアするかどうかを制御します |
-| `clear-depth` | Number | `"1"` | デプスバッファをクリアする際の深度値 |
-| `clear-depth-buffer` | Boolean | `"true"` | カメラがデプスバッファをクリアするかどうかを制御します |
-| `clear-stencil-buffer` | Boolean | `"true"` | カメラがステンシルバッファをクリアするかどうかを制御します |
+| `clear-color-buffer` | Boolean | `"true"` | カメラがカラーバッファーをクリアするかどうかを制御します |
+| `clear-depth` | Number | `"1"` | デプスバッファーをクリアする際の深度値 |
+| `clear-depth-buffer` | Boolean | `"true"` | カメラがデプスバッファーをクリアするかどうかを制御します |
+| `clear-stencil-buffer` | Boolean | `"true"` | カメラがステンシルバッファーをクリアするかどうかを制御します |
 | `clip-intersection` | Boolean | `"false"` | `clipping-planes`が、いずれかの平面の裏側にあるものではなく、すべての平面の裏側にあるものだけをクリップするかどうか。その場合、2つの平面はくさび形を、3つの平面は角を切り取ります |
 | `clipping-planes` | Planes | - | カメラがレンダリングするすべてのものの一部を、断面図のように切り取るワールド空間の平面。`"0 -1 0 3"`は高さ3から下を向く平面で、それより上にあるものをすべて隠します。平面の裏側、つまり法線が指す向きと反対側にあるものはレンダリングされません。影は切り取られずに落ち、スクリーン空間の要素はクリップされません。使用される平面は8つまでです。1つのオブジェクトだけを切り開き、シーンの残りをそのままにするには、その[`<pc-render>`](../pc-render)の`clipping-planes`を使用します |
 | `cull-faces` | Boolean | `"true"` | カメラが面をカリングするかどうかを制御します |

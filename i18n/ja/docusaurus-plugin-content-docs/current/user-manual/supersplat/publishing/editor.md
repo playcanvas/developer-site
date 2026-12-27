@@ -7,7 +7,7 @@ SuperSplat Editorからの公開では、編集したスプラットを[superspl
 
 Editorを開かずに完成済みのファイルを公開するには、[ダイレクトアップロード](/user-manual/supersplat/publishing/upload)を使います。公開の方法の比較と、公開したスプラットを誰が閲覧できるかは、[公開](/user-manual/supersplat/publishing/)で説明しています。
 
-superspl.atに公開する代わりに（または併用して）自前のサーバーで公開済みビューアをホストする方法については、[ビューアのセルフホスティング](/user-manual/supersplat/developers/self-hosting)を参照してください。
+superspl.atに公開する代わりに（または併用して）自前のサーバーで公開済みビューアーをホストする方法については、[ビューアーのセルフホスティング](/user-manual/supersplat/developers/self-hosting)を参照してください。
 
 ![SuperSplat Website](/img/user-manual/supersplat/publishing/supersplat-website.webp)
 
@@ -35,7 +35,7 @@ superspl.atに公開する代わりに（または併用して）自前のサー
    | **Background** | ビューアーの背景色。Editorの現在の背景色（[Preferences](/user-manual/supersplat/editor/interface/#preferences)ポップアップの**Colors**セクションで設定）がデフォルトになります |
    | **Field of View** | ビューアーのカメラの視野角（度）。画面の長辺方向で測ります。Editorカメラの現在の設定がデフォルトになります |
    | **Animation** | 有効にすると、[タイムライン](/user-manual/supersplat/editor/timeline/)で作成したカメラアニメーションがシーンにベイクされ、読み込み時に再生されます。タイムラインにキーフレームがある場合にのみ使用でき（その場合はデフォルトで有効）ます |
-   | **Loop Mode** | 含まれたカメラアニメーションのビューアでの再生方法：<br/>• **None**: 1回再生して停止<br/>• **Repeat**: 連続してループ<br/>• **Ping Pong**: 順方向と逆方向の再生を繰り返し<br/>タイムラインのループトグルから初期化されます - ループ有効なら**Repeat**、無効なら**None** |
+   | **Loop Mode** | 含まれたカメラアニメーションのビューアーでの再生方法：<br/>• **None**: 1回再生して停止<br/>• **Repeat**: 連続してループ<br/>• **Ping Pong**: 順方向と逆方向の再生を繰り返し<br/>タイムラインのループトグルから初期化されます - ループ有効なら**Repeat**、無効なら**None** |
 
 4. `Publish`を選択します。
 

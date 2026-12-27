@@ -3,7 +3,7 @@ title: アンチエイリアス
 description: "アンチエイリアスを使って学習された Gaussian スプラットが、必要な不透明度の補正付きでどのように検出・描画されるか、そしてリソースごとやシーン全体でそれを上書きする方法。"
 ---
 
-一部のスプラット学習ツールは、[Mip-Splatting](https://niujinshuchong.github.io/mip-splatting/) のように学習中にアンチエイリアスフィルタを適用します。Postshot はデフォルトでこれを行い、Brush と gsplat はモードとして提供しています。このように学習されたスプラットは、描画時にそれに対応する不透明度の補正が必要です。補正がないと、小さなスプラットや遠くのスプラットが明るくなりすぎ、髪の毛や毛皮のような細かいディテールがギラついて見えます。フィルタなしで学習されたスプラットは補正なしで描画する必要があり、補正を適用すると薄く見えてしまいます。
+一部のスプラット学習ツールは、[Mip-Splatting](https://niujinshuchong.github.io/mip-splatting/) のように学習中にアンチエイリアスフィルターを適用します。Postshot はデフォルトでこれを行い、Brush と gsplat はモードとして提供しています。このように学習されたスプラットは、描画時にそれに対応する不透明度の補正が必要です。補正がないと、小さなスプラットや遠くのスプラットが明るくなりすぎ、髪の毛や毛皮のような細かいディテールがギラついて見えます。フィルターなしで学習されたスプラットは補正なしで描画する必要があり、補正を適用すると薄く見えてしまいます。
 
 ## 自動検出
 
@@ -52,16 +52,16 @@ app.scene.gsplat.antiAlias = false;
 app.scene.gsplat.antiAlias = undefined;
 ```
 
-## フィルタサイズ
+## フィルターサイズ
 
-学習ツールによって使うアンチエイリアスフィルタは異なります。Mip-Splatting、Brush の mip モード、LichtFeld Studio、Spirula は 0.1 ピクセル² のフィルタで、gsplat のアンチエイリアスモードは 0.3 で学習します。ファイルにはサイズが記録されないため、学習ツールに合わせて [`app.scene.gsplat.antiAliasFilterSize`](https://api.playcanvas.com/engine/classes/GSplatParams.html#antialiasfiltersize) を設定してください。デフォルトは Mip-Splatting のフィルタである 0.1 です。スプラットの学習時より大きなフィルタを使うと、ぼやけて描画されます：
+学習ツールによって使うアンチエイリアスフィルターは異なります。Mip-Splatting、Brush の mip モード、LichtFeld Studio、Spirula は 0.1 ピクセル² のフィルターで、gsplat のアンチエイリアスモードは 0.3 で学習します。ファイルにはサイズが記録されないため、学習ツールに合わせて [`app.scene.gsplat.antiAliasFilterSize`](https://api.playcanvas.com/engine/classes/GSplatParams.html#antialiasfiltersize) を設定してください。デフォルトは Mip-Splatting のフィルターである 0.1 です。スプラットの学習時より大きなフィルターを使うと、ぼやけて描画されます：
 
 ```javascript
 // gsplat のアンチエイリアスモードで学習されたスプラット
 app.scene.gsplat.antiAliasFilterSize = 0.3;
 ```
 
-このサイズは補正付きで描画されるスプラットに適用されます。それ以外のスプラットは、常に標準的な学習の 0.3 フィルタで描画されます。
+このサイズは補正付きで描画されるスプラットに適用されます。それ以外のスプラットは、常に標準的な学習の 0.3 フィルターで描画されます。
 
 ## パフォーマンス
 

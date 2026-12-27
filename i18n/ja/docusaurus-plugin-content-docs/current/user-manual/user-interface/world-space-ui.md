@@ -150,8 +150,8 @@ app.on('update', () => {
     camera.camera.viewMatrix.transformPoint(head, inView);
     label.enabled = inView.z < 0;
 
-    // 1 CSSピクセルは描画バッファのcanvas.width / canvas.clientWidthピクセルで、1スクリーン単位は
-    // 描画バッファのscreen.scaleピクセル。スクリーンのy軸は上向き、キャンバスのy軸は下向き
+    // 1 CSSピクセルは描画バッファーのcanvas.width / canvas.clientWidthピクセルで、1スクリーン単位は
+    // 描画バッファーのscreen.scaleピクセル。スクリーンのy軸は上向き、キャンバスのy軸は下向き
     const canvas = app.graphicsDevice.canvas;
     const units = (canvas.width / canvas.clientWidth) / screen.screen.scale;
     label.setLocalPosition(onCanvas.x * units, (canvas.clientHeight - onCanvas.y) * units, 0);

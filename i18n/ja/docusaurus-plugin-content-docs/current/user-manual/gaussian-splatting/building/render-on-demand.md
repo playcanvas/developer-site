@@ -3,7 +3,7 @@ title: オンデマンドレンダリング
 description: "変化があったときだけGaussian splatをレンダリングする方法：autoRenderを無効にしたバックグラウンドのストリーミング、frame:requestイベント、オンデマンドレンダリングについて。"
 ---
 
-多くの場合静止しているシーン（プロダクトビューア、コンフィギュレータ、検査ツールなど）では、毎フレーム描画し直す必要はありません。PlayCanvasは**オンデマンド**でレンダリングできます。[`app.autoRender`](https://api.playcanvas.com/engine/classes/AppBase.html#autorender)を`false`に設定し、何かが実際に変化したときだけ[`app.renderNextFrame`](https://api.playcanvas.com/engine/classes/AppBase.html#rendernextframe)を設定してフレームを描画します。これにより、静止しているシーンではGPUがアイドル状態のままになります。一般的な手法については、最適化ガイドラインの[オンデマンドレンダリング](/user-manual/optimization/guidelines)を参照してください。
+多くの場合静止しているシーン（プロダクトビューアー、コンフィギュレーター、検査ツールなど）では、毎フレーム描画し直す必要はありません。PlayCanvasは**オンデマンド**でレンダリングできます。[`app.autoRender`](https://api.playcanvas.com/engine/classes/AppBase.html#autorender)を`false`に設定し、何かが実際に変化したときだけ[`app.renderNextFrame`](https://api.playcanvas.com/engine/classes/AppBase.html#rendernextframe)を設定してフレームを描画します。これにより、静止しているシーンではGPUがアイドル状態のままになります。一般的な手法については、最適化ガイドラインの[オンデマンドレンダリング](/user-manual/optimization/guidelines)を参照してください。
 
 Gaussian splatには1つ注意点があります。大規模な[Streamed SOG](/user-manual/gaussian-splatting/building/lod-streaming)シーンは、バックグラウンドでデータの読み込みと詳細レベルの調整を続けます。この処理は**レンダリングから分離**されており、フレームが描画されるかどうかに関係なく毎フレーム実行されます。そのため、アプリがアイドル状態でもシーンのストリーミングは進行します。スプラットシステムは、このバックグラウンド処理によって描画する価値のある新しいデータが生成されたときに、`frame:request`イベントで通知します。
 
@@ -31,7 +31,7 @@ app.systems.gsplat.on('frame:request', () => {
 | スプラットバジェット、LOD距離・範囲 | はい — 自動で処理されます |
 | カメラの移動 | いいえ — 自分でレンダリングします |
 | キャンバス／ビューポートのリサイズ | いいえ — 自分でレンダリングします |
-| マテリアルパラメータ（アルファクリップなど） | いいえ — 自分でレンダリングします |
+| マテリアルパラメーター（アルファクリップなど） | いいえ — 自分でレンダリングします |
 | シェーダーアニメーション（アニメーションするリビールエフェクトなど） | いいえ — 自分でレンダリングします |
 | スプラット・カメラ・レイヤーの追加／削除 | いいえ — 自分でレンダリングします |
 

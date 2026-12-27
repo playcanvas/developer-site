@@ -8,7 +8,7 @@ description: "WebGPU コンピュートシェーダーのバインドグルー�
 このページでは、バインドグループの **手動** 制御について説明します。これは現在も完全にサポートされています。リソースを記述する `computeBindGroupFormat`（および必要に応じて `computeUniformBufferFormats`）を自分で指定し、WGSL に明示的な `@group`/`@binding` インデックスを記述します。次のような場合に使用します：
 
 - バインディングレイアウトを正確に制御したい
-- 固定のバインディングでエンジンやアプリケーション所有のバッファと連携したい
+- 固定のバインディングでエンジンやアプリケーション所有のバッファーと連携したい
 - 明示的にバインドしたリソースと反映されるリソースを混在させたい
 
 :::note
@@ -32,19 +32,19 @@ const shader = new Shader(device, {
 });
 ```
 
-### ストレージバッファ
+### ストレージバッファー
 
-ストレージバッファは、大量のデータへの読み書きアクセスを可能にします：
+ストレージバッファーは、大量のデータへの読み書きアクセスを可能にします：
 
 ```javascript
-// 読み書き可能なストレージバッファ
+// 読み書き可能なストレージバッファー
 new BindStorageBufferFormat('particles', SHADERSTAGE_COMPUTE)
 
-// 読み取り専用のストレージバッファ
+// 読み取り専用のストレージバッファー
 new BindStorageBufferFormat('spheres', SHADERSTAGE_COMPUTE, true)
 ```
 
-WGSLでは、ストレージバッファに以下のようにアクセスします：
+WGSLでは、ストレージバッファーに以下のようにアクセスします：
 
 ```wgsl
 @group(0) @binding(0) var<storage, read_write> particles: array<f32>;
@@ -70,7 +70,7 @@ textureStore(outputTexture, vec2i(global_id.xy), color);
 
 ### 入力テクスチャ
 
-入力テクスチャは読み取り専用のテクスチャデータを提供します。最後のパラメータはサンプラーを含めるかどうかを制御します：
+入力テクスチャは読み取り専用のテクスチャデータを提供します。最後のパラメーターはサンプラーを含めるかどうかを制御します：
 
 ```javascript
 // サンプラーなしのテクスチャ（textureLoad用）
@@ -99,9 +99,9 @@ let color = textureSampleLevel(inputTexture, inputTexture_sampler, uv, 0.0);
 
 :::
 
-### ユニフォームバッファ
+### ユニフォームバッファー
 
-コンピュートシェーダーにユニフォームデータを渡すには、まずユニフォームバッファフォーマットを定義します：
+コンピュートシェーダーにユニフォームデータを渡すには、まずユニフォームバッファーフォーマットを定義します：
 
 ```javascript
 const uniformBufferFormat = new UniformBufferFormat(device, [
@@ -119,12 +119,12 @@ const shader = new Shader(device, {
     shaderLanguage: SHADERLANGUAGE_WGSL,
     cshader: shaderCode,
 
-    // ユニフォームバッファフォーマットを割り当て
+    // ユニフォームバッファーフォーマットを割り当て
     computeUniformBufferFormats: {
         ub: uniformBufferFormat
     },
 
-    // バインドグループにユニフォームバッファを含める
+    // バインドグループにユニフォームバッファーを含める
     computeBindGroupFormat: new BindGroupFormat(device, [
         new BindUniformBufferFormat('ub', SHADERSTAGE_COMPUTE),
         // ... その他のバインディング

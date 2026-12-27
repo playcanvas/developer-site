@@ -24,7 +24,7 @@ splat-transform input.ply view.webp \
 splat-transform input.ply view.webp --background 0,0,0,0
 ```
 
-`--camera-up` はワールドの上方向ベクトルを設定します（デフォルトは `0,1,0`）。`--camera-near` はニアクリップ距離を設定します（デフォルトは `0.2` で、リファレンスの3DGSラスタライザと同じです）。カメラからこの距離より近いスプラットはカリングされます。
+`--camera-up` はワールドの上方向ベクトルを設定します（デフォルトは `0,1,0`）。`--camera-near` はニアクリップ距離を設定します（デフォルトは `0.2` で、リファレンスの3DGSラスタライザーと同じです）。カメラからこの距離より近いスプラットはカリングされます。
 
 ## 360°パノラマ {#360-panoramas}
 
@@ -77,7 +77,7 @@ splat-transform input.ply view.webp \
 
 ## カメラアニメーション {#camera-animations}
 
-`--camera-track` は、単一のビューの代わりに、カメラアニメーションを連番のフレームシーケンスとしてレンダリングします。トラックには、[SuperSplat](/user-manual/supersplat/)エディターのプロジェクト、`animTracks` を含む[ビューア設定](/user-manual/supersplat/developers/experience-settings/)の `settings.json`、またはプレーンなフレームリストを使用できます。保存された `.ssproj` はZIPアーカイブなので、先に展開し、展開したディレクトリまたはその `document.json` を渡してください。フレームリストは次のようになります：
+`--camera-track` は、単一のビューの代わりに、カメラアニメーションを連番のフレームシーケンスとしてレンダリングします。トラックには、[SuperSplat](/user-manual/supersplat/)エディターのプロジェクト、`animTracks` を含む[ビューアー設定](/user-manual/supersplat/developers/experience-settings/)の `settings.json`、またはプレーンなフレームリストを使用できます。保存された `.ssproj` はZIPアーカイブなので、先に展開し、展開したディレクトリまたはその `document.json` を渡してください。フレームリストは次のようになります：
 
 ```json
 {
@@ -89,7 +89,7 @@ splat-transform input.ply view.webp \
 }
 ```
 
-エディターのプロジェクトとビューア設定は、エディターやビューアでの再生と同じ方法で評価されます。フレームリストはエントリ間で線形補間されます。`frameRate` のデフォルトは30で、`fov` のないフレームは `--camera-fov` を、`up` のないフレームは `--camera-up` を使用します。各フレームは `<name>.NNNN.webp` として書き込まれ、トラック内のフレームインデックスで番号付けされます。
+エディターのプロジェクトとビューアー設定は、エディターやビューアーでの再生と同じ方法で評価されます。フレームリストはエントリ間で線形補間されます。`frameRate` のデフォルトは30で、`fov` のないフレームは `--camera-fov` を、`up` のないフレームは `--camera-up` を使用します。各フレームは `<name>.NNNN.webp` として書き込まれ、トラック内のフレームインデックスで番号付けされます。
 
 ```bash
 # 展開したSuperSplatプロジェクトのカメラアニメーションの全フレームをレンダリング
@@ -106,5 +106,5 @@ splat-transform scene.ply view.webp --camera-track track.json \
 ## 関連項目 {#see-also}
 
 - [画像出力オプション](/user-manual/splat-transform/cli-reference#image-output-options) — すべてのレンダリングオプションとそのデフォルト値。
-- [SuperSplat エディター → タイムライン](/user-manual/supersplat/editor/timeline) — `--camera-track` でレンダリングするカメラアニメーションの作成。
+- [SuperSplat Editor → タイムライン](/user-manual/supersplat/editor/timeline) — `--camera-track` でレンダリングするカメラアニメーションの作成。
 - [ライブラリの使用](/user-manual/splat-transform/library) — `writeImage` と `loadCameraTrack` を使ったJavaScriptからのレンダリング。

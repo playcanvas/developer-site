@@ -67,9 +67,9 @@ JavaScriptを使用してエンティティの動作を制御できます。 エ
 
 [詳細を見る](/user-manual/editor/assets/inspectors/material/)
 
-## 新しいシェーダを作成するには?
+## 新しいシェーダーを作成するには?
 
-アセットパネルから新しいシェーダアセットを作成できます。**Add Asset -> Shader**をクリックしてください。
+アセットパネルから新しいシェーダーアセットを作成できます。**Add Asset -> Shader**をクリックしてください。
 
 [チュートリアルを見る](http://developer.playcanvas.com/tutorials/custom-shaders/)
 
@@ -113,7 +113,7 @@ JavaScriptを使用してエンティティの動作を制御できます。 エ
 
 サウンドを再生するには、Entityに[Sound component](/user-manual/editor/scenes/components/sound/)を追加する必要があります。その後、[Audio assets](/user-manual/editor/assets/inspectors/audio/) を再生するスロットを作成することができます。スロットを追加して、オーディオアセットをアセットフィールドにドラッグアンドドロップします。サウンドを聞くためには、[AudioListener component](/user-manual/editor/scenes/components/audiolistener/)をEntityに追加する必要があります。通常はカメラEntityに追加します。
 
-オーディオアセットは、コンピュータからAssetsパネルにオーディオファイルをドラッグアンドドロップすることで作成できます。
+オーディオアセットは、コンピューターからAssetsパネルにオーディオファイルをドラッグアンドドロップすることで作成できます。
 
 [チュートリアルを見る](/tutorials/basic-audio/)
 
@@ -141,7 +141,7 @@ Translate / Rotate / Scaleツールを切り替えるには、それぞれ<kbd>1
 
 ## アセットをアップロードするには?
 
-アセットをアップロードするには、コンピュータからファイルをAssetsパネルにドラッグアンドドロップするだけです。ファイルはサーバーで処理され、Assetsパネルにすぐに表示されます。
+アセットをアップロードするには、コンピューターからファイルをAssetsパネルにドラッグアンドドロップするだけです。ファイルはサーバーで処理され、Assetsパネルにすぐに表示されます。
 
 [詳細を見る](/user-manual/editor/assets/importing/)
 

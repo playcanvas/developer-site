@@ -138,7 +138,7 @@ this.loadJsonFromRemote("https://api.github.com/", function (data) {
 </TabItem>
 </Tabs>
 
-このコードでは、標準のWebブラウザAPIを使用して、URL（この場合はGitHub API）からJSONデータをリクエストしています。ESM版は`fetch`を使用し、`res.json()`でレスポンスを解析します。Classic版は`XMLHttpRequest`を使用し、`"load"`イベントを受け取った後に`JSON.parse`でレスポンスを解析します。どちらの場合も、データは`callback`関数を介して返されます。
+このコードでは、標準のWebブラウザーAPIを使用して、URL（この場合はGitHub API）からJSONデータをリクエストしています。ESM版は`fetch`を使用し、`res.json()`でレスポンスを解析します。Classic版は`XMLHttpRequest`を使用し、`"load"`イベントを受け取った後に`JSON.parse`でレスポンスを解析します。どちらの場合も、データは`callback`関数を介して返されます。
 
 `loadJsonFromRemote` の呼び出しは、**非同期**であることに注意してください。
 

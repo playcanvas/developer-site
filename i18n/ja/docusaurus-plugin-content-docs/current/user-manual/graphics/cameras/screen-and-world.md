@@ -36,7 +36,7 @@ entity.setPosition(pos);
 ```javascript
 const screenPos = camera.camera.worldToScreen(entity.getPosition());
 
-// キャンバスを覆うコンテナの中で、絶対配置のHTML要素を
+// キャンバスを覆うコンテナーの中で、絶対配置のHTML要素を
 // エンティティの上に配置する
 htmlElement.style.left = `${screenPos.x}px`;
 htmlElement.style.top = `${screenPos.y}px`;

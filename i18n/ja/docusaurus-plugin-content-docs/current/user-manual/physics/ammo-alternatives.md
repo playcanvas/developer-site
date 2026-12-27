@@ -19,7 +19,7 @@ ammo.jsはおそらく最も人気があり、よく知られたJavaScript物理
 | [cannon.js](https://github.com/schteppe/cannon.js) | JavaScript | ✔️        |            |    | ✔️  |             |                                                       |
 | [Oimo.js](https://github.com/lo-th/Oimo.js)        | JavaScript | ✔️        |            |    | ✔️  |             |                                                       |
 
-JavaScript以外で書かれたエンジンは、それぞれ別のバインディングプロジェクトによってブラウザ向けにコンパイルされています。Rapierは`@dimforge/rapier2d`と`@dimforge/rapier3d`、Joltは[JoltPhysics.js](https://github.com/jrouwe/JoltPhysics.js)、Box3Dは[box3d.js](https://github.com/isaac-mason/box3d.js)、PhysXは[physx-js-webidl](https://github.com/fabmax/physx-js-webidl)を使用します。このうちエンジンの作者自身がメンテナンスしているバインディングは、RapierとJoltのみです。
+JavaScript以外で書かれたエンジンは、それぞれ別のバインディングプロジェクトによってブラウザー向けにコンパイルされています。Rapierは`@dimforge/rapier2d`と`@dimforge/rapier3d`、Joltは[JoltPhysics.js](https://github.com/jrouwe/JoltPhysics.js)、Box3Dは[box3d.js](https://github.com/isaac-mason/box3d.js)、PhysXは[physx-js-webidl](https://github.com/fabmax/physx-js-webidl)を使用します。このうちエンジンの作者自身がメンテナンスしているバインディングは、RapierとJoltのみです。
 
 これらの多くはWebAssemblyのビルドのみを提供しています。ただし、EmscriptenはWebAssemblyの代わりに[asm.js](https://developer.mozilla.org/ja/docs/Games/Tools/asm.js)を出力できるため、Joltとbox2d.jsはJavaScriptのビルドも提供しています。asm.jsのビルドはJavaScriptが動作する環境であればどこでも実行でき、WebAssemblyのサポートを必要としませんが、同等のWebAssemblyビルドよりも低速でサイズも大きくなります。特別な理由がない限りWebAssemblyを選択してください。
 

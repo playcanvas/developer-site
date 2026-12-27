@@ -1,13 +1,13 @@
 ---
 title: Audio
-description: ブラウザがサポートする音声形式向けのオーディオ Asset Inspector。長さのメタデータと、使用前にクリップを試聴する組み込み再生コントロールを備えます。
+description: ブラウザーがサポートする音声形式向けのオーディオ Asset Inspector。長さのメタデータと、使用前にクリップを試聴する組み込み再生コントロールを備えます。
 ---
 
 Audioアセットは、[Sound Component](/user-manual/editor/scenes/components/sound/)を使用して再生できる音声ファイルです。
 
-Webブラウザでサポートされているすべてのオーディオ形式は、PlayCanvasでサポートされています。インポート時にオーディオファイルに対して処理は行われません。選ぶべき形式と、読み込んだサウンドが使用するメモリの量については、[オーディオアセット](/user-manual/audio/audio-assets/)を参照してください。
+Webブラウザーでサポートされているすべてのオーディオ形式は、PlayCanvasでサポートされています。インポート時にオーディオファイルに対して処理は行われません。選ぶべき形式と、読み込んだサウンドが使用するメモリの量については、[オーディオアセット](/user-manual/audio/audio-assets/)を参照してください。
 
-MP3、AAC、Ogg Vorbis、WAVなどの一般的な形式は、すべてのモダンブラウザでサポートされています。
+MP3、AAC、Ogg Vorbis、WAVなどの一般的な形式は、すべてのモダンブラウザーでサポートされています。
 
 :::tip
 MP3は圧縮率が高く、[互換性も優れている](https://caniuse.com/mp3)ため推奨されます。

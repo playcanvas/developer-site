@@ -90,7 +90,7 @@ SDKはZIP形式でダウンロードされます。解凍してください: `ph
 
 ### SDKのインポート
 
-ダウンロードしたSDKをPlayCanvasエディターにインポートします。
+ダウンロードしたSDKをPlayCanvas Editorにインポートします。
 
 #### エディターにSDKをアップロード
 
@@ -109,7 +109,7 @@ SDKはZIP形式でダウンロードされます。解凍してください: `ph
 マルチプレイヤー実装では、以下の機能を実行します。
 
 1. リアルタイム通信と負荷分散のためにPhotonクラスを使用
-2. Photonマスターサーバに接続
+2. Photonマスターサーバーに接続
 3. ルームの作成または参加
 4. 他のプレイヤーの動作と移動の同期
 
@@ -249,7 +249,7 @@ PhotonLoadBalancingPlayCanvas.prototype.initialize = function () {
 
 #### Root entityのスクリプトを設定する
 
-エディタで **photon-loadbalancing-playcanvas** スクリプトをRootエンティティに添付します。
+エディターで **photon-loadbalancing-playcanvas** スクリプトをRootエンティティに添付します。
 
 ![Root Entity - Inspector](/img/tutorials/multiplayer-photon/11.webp)
 
@@ -267,9 +267,9 @@ this.loadBalancingClient = new Photon.LoadBalancing.LoadBalancingClient( this.ws
 - **appId** アプリケーション識別子の値。
 - **appVersion** バージョニングに使用されます。異なるバージョンは互いに接続できません。
 
-### マスターサーバに接続する
+### マスターサーバーに接続する
 
-#### `connectToRegionMaster` を使用してマスターサーバに接続する
+#### `connectToRegionMaster` を使用してマスターサーバーに接続する
 
 <Tabs defaultValue="esm" groupId='script-code'>
 <TabItem value="esm" label="ESM">
@@ -314,7 +314,7 @@ PhotonLoadBalancingPlayCanvas.prototype.initialize = function () {
 </TabItem>
 </Tabs>
 
-- **connectToRegionMaster** 指定されたリージョンのマスターサーバに接続します。
+- **connectToRegionMaster** 指定されたリージョンのマスターサーバーに接続します。
 - **this.region** リージョンを設定するために使用されます。
 
 connectToRegionMaster を実行してロビーに接続できた場合はJoinedLobbyがログに表示されます。

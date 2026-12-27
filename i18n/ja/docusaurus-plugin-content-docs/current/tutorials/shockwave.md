@@ -2,7 +2,7 @@
 title: 'ショックウェーブ'
 tags: [posteffects]
 thumb: /img/tutorials/shockwave/thumbnail.webp
-description: ポストエフェクトのシェーダーでフレームバッファに放射状のショックウェーブ歪みを加え、衝撃やシネマティックなカメラの脈動に使います。
+description: ポストエフェクトのシェーダーでフレームバッファーに放射状のショックウェーブ歪みを加え、衝撃やシネマティックなカメラの脈動に使います。
 ---
 
 import Link from '@docusaurus/Link';

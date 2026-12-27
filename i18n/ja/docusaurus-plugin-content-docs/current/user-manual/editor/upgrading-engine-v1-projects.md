@@ -40,7 +40,7 @@ sRGBについて詳しくは、リニアワークフローの[テクスチャ](/
 
 ### スクリプト {#scripts}
 
-アップグレードではスクリプトは変更されません。Engine V2では一部のEngine V1のAPIが変更または削除されたため、[エンジンマイグレーション](/user-manual/engine/migrations/)ガイドと照らし合わせてスクリプトを確認してください。その後、**Debug** [起動オプション](/user-manual/editor/interface/launch-page/)にチェックを入れてプロジェクトを起動し、ブラウザのJavaScriptコンソールにエラーや非推奨の警告が出ていないか確認します。
+アップグレードではスクリプトは変更されません。Engine V2では一部のEngine V1のAPIが変更または削除されたため、[エンジンマイグレーション](/user-manual/engine/migrations/)ガイドと照らし合わせてスクリプトを確認してください。その後、**Debug** [起動オプション](/user-manual/editor/interface/launch-page/)にチェックを入れてプロジェクトを起動し、ブラウザーのJavaScriptコンソールにエラーや非推奨の警告が出ていないか確認します。
 
 :::ai
 **[Editor MCP Server](/user-manual/editor/mcp-server/)** を使うと、AIアシスタントがEngine V1のAPIを使っているスクリプトを見つけて更新し、プロジェクトを起動して結果を確認できます。そのページには、アシスタントがEngine V1のプロジェクトを移行する[デモ](/user-manual/editor/mcp-server/#verify-the-running-result)があります。

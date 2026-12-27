@@ -2,7 +2,7 @@
 title: カスタムポストエフェクト
 tags: [posteffects]
 thumb: /img/tutorials/custom-posteffect/thumbnail.webp
-description: シェーダーとカスタムポストエフェクトで、最終フレームバッファに水彩ぼかしと紙の粒状感を重ねます。
+description: シェーダーとカスタムポストエフェクトで、最終フレームバッファーに水彩ぼかしと紙の粒状感を重ねます。
 ---
 
 import Tabs from '@theme/Tabs';

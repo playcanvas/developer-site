@@ -7,7 +7,7 @@ description: ドキュメント内で直接実行・編集できる、ライブ�
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px', margin: '24px 0 40px' }}>
   <a className="card padding--md shadow--md" href="/user-manual/react/examples/model-viewer" style={{ color: 'inherit', textDecoration: 'none' }}>
-    <div style={{ fontWeight: 700, fontSize: '1.1rem', marginBottom: '6px' }}>モデルビューア</div>
+    <div style={{ fontWeight: 700, fontSize: '1.1rem', marginBottom: '6px' }}>モデルビューアー</div>
     <div style={{ opacity: 0.8 }}>環境ライティング、シャドウキャッチャー、自動回転するオービットコントロールを備えた glb モデルを読み込みます。</div>
   </a>
   <a className="card padding--md shadow--md" href="/user-manual/react/examples/motion" style={{ color: 'inherit', textDecoration: 'none' }}>

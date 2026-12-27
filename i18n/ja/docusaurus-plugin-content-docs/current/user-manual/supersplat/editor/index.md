@@ -1,9 +1,9 @@
 ---
 title: SuperSplat Editor
-description: "SuperSplat Editor：3Dガウシアンスプラットをクリーンアップ、最適化、アニメーション化するためのオープンソースのブラウザベースエディタ。"
+description: "SuperSplat Editor：3D Gaussian Splatをクリーンアップ、最適化、アニメーション化するためのオープンソースのブラウザーベースエディター。"
 ---
 
-[SuperSplat Editor](https://superspl.at/editor)は、[SuperSplatプラットフォーム](../)の中核をなすオープンソースのブラウザベースエディタです。生のスプラットキャプチャをクリーンアップしたり、浮遊物をトリミングしたり、シーンをクロップしたり、色を補正したり、カメラアニメーションを作成したり、完成したスプラットを共有できる状態に公開したりするためのツールです。EditorはMITライセンスの下で[GitHubでオープンソース](https://github.com/playcanvas/supersplat)であり、完全にブラウザ内で動作します — あなたが公開を選ぶまで何もアップロードされません。
+[SuperSplat Editor](https://superspl.at/editor)は、[SuperSplatプラットフォーム](../)の中核をなすオープンソースのブラウザーベースエディターです。生のスプラットキャプチャをクリーンアップしたり、浮遊物をトリミングしたり、シーンをクロップしたり、色を補正したり、カメラアニメーションを作成したり、完成したスプラットを共有できる状態に公開したりするためのツールです。EditorはMITライセンスの下で[GitHubでオープンソース](https://github.com/playcanvas/supersplat)であり、完全にブラウザー内で動作します — あなたが公開を選ぶまで何もアップロードされません。
 
 スプラットがすでにクリーンな場合は、Editorを使わずに[直接アップロード](/user-manual/supersplat/publishing/upload/)できます。
 
@@ -29,9 +29,9 @@ SuperSplat Editorのより包括的なガイドについては、この詳細な
 
 ## システム要件 {#system-requirements}
 
-- **WebGPUに対応したブラウザ** — 最新のChromeまたはEdge、Safari 26以降、あるいはWebGPUを有効にしたFirefox。WebGPUが利用できない場合、Editorは読み込まれずに起動時にメッセージを表示します。
-- **GPUアクセラレーション** — ブラウザのハードウェアアクセラレーションを有効にしておいてください。非常に大きなスプラットには専用GPUが有効です。
-- **インストール不要** — すべてブラウザで動作します。必要に応じて、ブラウザのアドレスバーからEditorをアプリとしてインストールすることもできます。インストールすると、ファイルマネージャーから`.ply`、`.splat`、`.sog`、`.spz`、`.ksplat`、`.ssproj`ファイルを直接開けます。
+- **WebGPUに対応したブラウザー** — 最新のChromeまたはEdge、Safari 26以降、あるいはWebGPUを有効にしたFirefox。WebGPUが利用できない場合、Editorは読み込まれずに起動時にメッセージを表示します。
+- **GPUアクセラレーション** — ブラウザーのハードウェアアクセラレーションを有効にしておいてください。非常に大きなスプラットには専用GPUが有効です。
+- **インストール不要** — すべてブラウザーで動作します。必要に応じて、ブラウザーのアドレスバーからEditorをアプリとしてインストールすることもできます。インストールすると、ファイルマネージャーから`.ply`、`.splat`、`.sog`、`.spz`、`.ksplat`、`.ssproj`ファイルを直接開けます。
 
 ## 次のステップ
 
@@ -42,4 +42,4 @@ SuperSplat Editorのより包括的なガイドについては、この詳細な
 - [スプラットの管理](scene-management)で複数のキャプチャを扱い、[色と外観](color-and-appearance)で見た目を整える
 - [キーボードショートカット](keyboard-shortcuts)を参照し、ワークフローが期待どおりに動作しない場合は[トラブルシューティング](troubleshooting)を確認する
 - スプラットがクリーンになったら、superspl.atに[公開](/user-manual/supersplat/publishing/editor/)し、[Manageページ](/user-manual/supersplat/publishing/manage/)に表示し、[Studio](../studio/)で開きます
-- ブラウザの実験的な[WebMCP](webmcp)ツールを通じて、AIエージェントにシーンの確認と編集を任せる
+- ブラウザーの実験的な[WebMCP](webmcp)ツールを通じて、AIエージェントにシーンの確認と編集を任せる
