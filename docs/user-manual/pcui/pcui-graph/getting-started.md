@@ -22,7 +22,9 @@ It is assumed you already have the `@playcanvas/pcui` package installed in your 
 You can import the `Graph` component as follows:
 
 ```javascript
-import { Graph } from '@playcanvas/pcui-graph';
+import Graph from '@playcanvas/pcui-graph';
+import '@playcanvas/pcui/styles';
+import '@playcanvas/pcui-graph/styles';
 ```
 
 ## Creating a Graph
