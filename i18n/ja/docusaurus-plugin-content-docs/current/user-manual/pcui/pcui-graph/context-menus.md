@@ -11,23 +11,21 @@ description: "PCUI Graph の canvas、ノード、エッジのコンテキスト
 const graph = new Graph(schema, {
     contextMenuItems: [
         {
-            {
-                text: 'Add a hello node',
-                action: GRAPH.GRAPH_ACTIONS.ADD_NODE,
-                nodeType: NODE_KEYS.HELLO,
-                attributes: {
-                    name: 'New hello'
-                    'Editable boolean': true
-                }
-            },
-            {
-                text: 'Add a world node',
-                action: GRAPH.GRAPH_ACTIONS.ADD_NODE,
-                nodeType: NODE_KEYS.WORLD,
-                attributes: {
-                    name: 'New world'
-                    'Editable boolean': true
-                }
+            text: 'Add a hello node',
+            action: Graph.GRAPH_ACTIONS.ADD_NODE,
+            nodeType: NODE_KEYS.HELLO,
+            attributes: {
+                name: 'New hello',
+                editableBoolean: true
+            }
+        },
+        {
+            text: 'Add a world node',
+            action: Graph.GRAPH_ACTIONS.ADD_NODE,
+            nodeType: NODE_KEYS.WORLD,
+            attributes: {
+                name: 'New world',
+                editableBoolean: true
             }
         }
     ]
