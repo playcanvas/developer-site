@@ -30,7 +30,7 @@ const schema = {
     edges: {
         [EDGE_KEYS.HELLO_TO_WORLD]: {
             from: [NODE_KEYS.HELLO], // this edge can connect nodes of type NODE_KEYS.HELLO
-            to: [NODE_KEYS.WORLD] // to nodes of type NODE_KEYS.WORLD,
+            to: [NODE_KEYS.WORLD], // to nodes of type NODE_KEYS.WORLD
             stroke: 'blue'
         }
     }
@@ -94,28 +94,31 @@ const schema = {
             name: 'Foobar',
             attributes: [
                 {
-                    name: 'Editable boolean',
+                    name: 'editableBoolean',
                     type: 'BOOLEAN_INPUT'
                 },
                 {
-                    name: 'Editable text',
+                    name: 'editableText',
                     type: 'TEXT_INPUT'
                 },
                 {
-                    name: 'Editable number',
+                    name: 'editableNumber',
                     type: 'NUMERIC_INPUT'
                 },
                 {
-                    name: 'Editable 2D vector',
-                    type: 'VEC2_INPUT'
+                    name: 'editableVec2',
+                    type: 'VEC_2_INPUT',
+                    defaultValue: { x: 0, y: 0 }
                 },
                 {
-                    name: 'Editable 3D vector',
-                    type: 'VEC3_INPUT'
+                    name: 'editableVec3',
+                    type: 'VEC_3_INPUT',
+                    defaultValue: { x: 0, y: 0, z: 0 }
                 },
                 {
-                    name: 'Editable 4D vector',
-                    type: 'VEC4_INPUT'
+                    name: 'editableVec4',
+                    type: 'VEC_4_INPUT',
+                    defaultValue: { x: 0, y: 0, z: 0, w: 0 }
                 }
             ]
         }
@@ -127,5 +130,5 @@ Editable attributes for a given node type must have unique names as they are sto
 
 ```javascript
 const selectedItemId = graph.selectedItem.id;
-const currentBooleanValue = graph.data.nodes[selectedItemId].attributes['Editable boolean'].value;
+const currentBooleanValue = graph.data.nodes[selectedItemId].attributes.editableBoolean;
 ```
