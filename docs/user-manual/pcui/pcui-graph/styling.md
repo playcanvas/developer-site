@@ -26,7 +26,7 @@ const schema = {
             name: 'standard node'
         },
         1: {
-            name: 'red node'
+            name: 'red node',
             fill: 'red' // Update the background color of any nodes of this type to red
         },
     }
