@@ -13,7 +13,7 @@ In this example you can interact with the input slider to update the progress ba
 
 ```jsx
 import React, { useState } from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 
 import { Observer, History } from '@playcanvas/observer';
 import { Container, Button, SliderInput, Progress, Label, BindingTwoWay } from '@playcanvas/pcui/react';
@@ -48,5 +48,5 @@ const HistoryExample = (props) => {
     );
 };
 
-ReactDOM.render(<HistoryExample />, document.body);
+createRoot(document.getElementById('root')).render(<HistoryExample />);
 ```
