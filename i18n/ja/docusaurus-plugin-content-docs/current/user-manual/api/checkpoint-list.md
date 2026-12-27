@@ -30,9 +30,9 @@ Authorization: Bearer {accessToken}
 
 | 名前         | タイプ      | 必須  | デフォルト | 説明                                                                                                  |
 | ---------- | -------- | :-: | :---: | --------------------------------------------------------------------------------------------------- |
-| `branchId` | `string` | ✔️  | —     | The id of the branch.                                                                               |
-| `limit`    | `number` |     | —     | The maximum number of checkpoints to return. Cannot exceed 50.                                      |
-| `skip`     | `string` |     | —     | A checkpoint id. The result will only contain checkpoints that were created before this checkpoint. |
+| `branchId` | `string` | ✔️  | —     | ブランチID。 |
+| `limit`    | `number` |     | —     | 返すチェックポイントの最大数。50を超えることはできません。 |
+| `skip`     | `string` |     | —     | チェックポイントID。結果には、このチェックポイントより前に作成されたチェックポイントのみが含まれます。 |
 
 ## レスポンススキーマ
 
@@ -64,9 +64,9 @@ Authorization: Bearer {accessToken}
 
 | コード | 説明       |
 | ---- | ----------------- |
-| 401  | Unauthorized      |
-| 403  | Forbidden         |
-| 404  | Branch not found  |
+| 401  | Unauthorized |
+| 403  | Forbidden |
+| 404  | Branch not found |
 | 429  | Too many requests |
 
 ## レート制限

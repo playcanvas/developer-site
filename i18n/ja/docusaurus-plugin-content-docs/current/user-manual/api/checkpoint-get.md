@@ -30,7 +30,7 @@ Authorization: Bearer {accessToken}
 
 | 名前   | タイプ      | 必須  | デフォルト | 説明                        |
 | ---- | -------- | :-: | :---: | ------------------------- |
-| `id` | `string` | ✔️  | —     | The id of the checkpoint. |
+| `id` | `string` | ✔️  | —     | チェックポイントID。 |
 
 ## レスポンススキーマ
 
@@ -55,10 +55,10 @@ Authorization: Bearer {accessToken}
 
 | コード | 説明          |
 | ---- | -------------------- |
-| 401  | Unauthorized         |
-| 403  | Forbidden            |
+| 401  | Unauthorized |
+| 403  | Forbidden |
 | 404  | Checkpoint not found |
-| 429  | Too many requests    |
+| 429  | Too many requests |
 
 ## レート制限
 

@@ -23,7 +23,7 @@ curl -H "Authorization: Bearer {accessToken}" https://playcanvas.com/api/apps/{i
 
 | 名前   | タイプ      | 必須  | デフォルト | 説明                 |
 | ---- | -------- | :-: | :---: | ------------------ |
-| `id` | `number` | ✔️  | —     | The id of the app. |
+| `id` | `number` | ✔️  | —     | アプリID。 |
 
 ## レスポンススキーマ
 
@@ -59,9 +59,9 @@ curl -H "Authorization: Bearer {accessToken}" https://playcanvas.com/api/apps/{i
 
 | コード | 説明       |
 | ---- | ----------------- |
-| 401  | Unauthorized      |
-| 403  | Forbidden         |
-| 404  | App not found     |
+| 401  | Unauthorized |
+| 403  | Forbidden |
+| 404  | App not found |
 | 404  | Project not found |
 | 429  | Too many requests |
 

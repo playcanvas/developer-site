@@ -30,7 +30,7 @@ Authorization: Bearer {accessToken}
 
 | 名前          | タイプ      | 必須  | デフォルト | 説明                     |
 | ----------- | -------- | :-: | :---: | ---------------------- |
-| `projectId` | `number` | ✔️  | —     | The id of the project. |
+| `projectId` | `number` | ✔️  | —     | プロジェクトID。 |
 
 ## レスポンススキーマ
 
@@ -65,8 +65,8 @@ Authorization: Bearer {accessToken}
 
 | コード | 説明       |
 | ---- | ----------------- |
-| 401  | Unauthorized      |
-| 403  | Forbidden         |
+| 401  | Unauthorized |
+| 403  | Forbidden |
 | 404  | Project not found |
 | 429  | Too many requests |
 

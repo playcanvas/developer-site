@@ -51,12 +51,18 @@ description: "pc-anim要素のリファレンス: エンティティ階層上で
 | `activate` | Boolean | `"true"` | クリップが割り当てられた時点で再生を自動的に開始するかどうか。すでに再生中のクリップを停止させるものではありません |
 | `clip` | String | 最初に割り当てられたクリップ | アクティブなクリップの名前。変更すると再生が切り替わり、`transition-time`にわたってクロスフェードします。どのクリップにも一致しない名前は警告を出し、選択はそのままになります |
 | `enabled` | Boolean | `"true"` | コンポーネントの有効状態 |
-| `speed` | Number | `"1"` | すべてのクリップに適用される再生速度の倍率。0で再生が停止します |
+| `evaluation-interval` | Number | `"1"` | アニメーションが対象の階層にポーズを適用する間隔（フレーム数）。1で毎フレーム、2で1フレームおき、というように適用します。クリップ、トランジション、イベントは引き続き毎フレーム進みます。値を上げると、画面上で小さいキャラクターや遠くのキャラクターの処理を減らせます。そうしたキャラクターでは、更新頻度が下がってもほとんど目立ちません。1以上の整数です |
+| `offscreen-update` | Enum | `"full"` | アニメーションが見えていない間の更新方法: `"full"` \| `"state"` \| `"none"`。`full`は通常どおり更新し、`state`は階層にポーズを適用せずにクリップ、トランジション、イベントを進め、`none`は再び見えるまで一時停止します。[画面外のアニメーション](#offscreen-animation)を参照 |
+| `speed` | Number | `"1"` | すべてのクリップに適用される再生速度の倍率。0で再生が停止し、負の値でクリップが逆再生されます |
 | `transition-time` | Number | `"0"` | `clip`による切り替えのクロスフェード時間（秒）。0はハードカットです |
 
 </div>
 
 ここでの`speed`は[クリップごとの`speed`](../pc-anim-clip#attributes)に乗算されます。そのため`speed="1.4"`で記述されたクリップは、`speed="0.5"`のコンポーネント内では0.7倍で再生されます。
+
+### 画面外のアニメーション {#offscreen-animation}
+
+`offscreen-update`は、アニメーションが動かすスキンメッシュやモーフメッシュから見えているかどうかを判断します。そのいずれかが前のフレームで、いずれかのカメラから（シャドウの描画も含めて）レンダリングされていれば、アニメーションは見えているとみなされます。そうしたメッシュを持たない階層（通常のエンティティだけを動かすものなど）は見えているとみなされることがないため、`full`のままにしてください。再び視界に入ったキャラクターは、1フレームの間だけ最後のポーズを表示してから追いつきます。
 
 ## クリップの切り替え {#switching-clips}
 
@@ -109,7 +115,7 @@ const done = baseLayer.activeStateCurrentTime >= baseLayer.activeStateDuration;
 
 ```html live-example
 <pc-app>
-    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/scripts/esm/camera-controls.mjs"></pc-asset>
+    <pc-asset src="https://cdn.jsdelivr.net/npm/playcanvas@2.25.0/scripts/esm/camera-controls.mjs"></pc-asset>
     <pc-asset src="https://developer.playcanvas.com/assets/t-rex.glb" id="t-rex"></pc-asset>
     <pc-material id="floor" diffuse="#3a3f4b"></pc-material>
     <pc-scene>
@@ -181,7 +187,7 @@ const done = baseLayer.activeStateCurrentTime >= baseLayer.activeStateDuration;
 | `clips` | 割り当てられたクリップの名前を、割り当て順で返します |
 | `component` | 内部のエンジンの[AnimComponent](https://api.playcanvas.com/engine/classes/AnimComponent.html) |
 
-`activate`、`clip`、`speed`、`transitionTime`も、上記の属性に対応するプロパティとして利用できます。
+`activate`、`clip`、`evaluationInterval`、`offscreenUpdate`、`speed`、`transitionTime`も、上記の属性に対応するプロパティとして利用できます。
 
 要素をawaitするだけでは、クリップが再生可能であることまでは保証されません。コンポーネントはホストのエンティティがreadyになった時点で存在しますが、各クリップのトラックは別に読み込まれます。レイヤーが埋まっている必要があるときはクリップをawaitしてください。
 
