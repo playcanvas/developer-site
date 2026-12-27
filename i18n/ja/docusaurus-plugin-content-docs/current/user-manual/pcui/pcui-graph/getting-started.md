@@ -22,7 +22,9 @@ npm install @playcanvas/pcui-graph --save-dev
 `Graph`コンポーネントは次のようにインポートできます:
 
 ```javascript
-import { Graph } from '@playcanvas/pcui-graph';
+import Graph from '@playcanvas/pcui-graph';
+import '@playcanvas/pcui/styles';
+import '@playcanvas/pcui-graph/styles';
 ```
 
 ## グラフの作成
