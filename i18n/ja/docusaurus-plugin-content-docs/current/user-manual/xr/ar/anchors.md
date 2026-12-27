@@ -23,7 +23,7 @@ app.xr.on('start', () => {
 });
 ```
 
-`app.xr.anchors.supported`は、ブラウザがアンカーを実装している場合に`true`になります。アンカーを利用できるセッションが開始すると、`available`が`true`になり、`app.xr.anchors`が`available`を発火します。
+`app.xr.anchors.supported`は、ブラウザーがアンカーを実装している場合に`true`になります。アンカーを利用できるセッションが開始すると、`available`が`true`になり、`app.xr.anchors`が`available`を発火します。
 
 ## アンカーの作成 {#creating-anchors}
 
@@ -93,7 +93,7 @@ const followAnchor = (anchor) => {
 
 ## 永続化 {#persistence}
 
-Meta Questなど、永続化をサポートするデバイスでは、アンカーをセッションの終了後も残せます。[プラットフォーム](/user-manual/xr/platforms/#ar-features)を参照してください。`app.xr.anchors.persistence`は、ブラウザが永続化をサポートしている場合に`true`になります。`anchor.persist()`はアンカーに識別子（UUID）を与え、後のセッションでその識別子からアンカーを復元できるようにします。
+Meta Questなど、永続化をサポートするデバイスでは、アンカーをセッションの終了後も残せます。[プラットフォーム](/user-manual/xr/platforms/#ar-features)を参照してください。`app.xr.anchors.persistence`は、ブラウザーが永続化をサポートしている場合に`true`になります。`anchor.persist()`はアンカーに識別子（UUID）を与え、後のセッションでその識別子からアンカーを復元できるようにします。
 
 ```javascript
 anchor.persist((err, uuid) => {

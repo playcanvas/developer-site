@@ -23,7 +23,7 @@ camera.addComponent('camera', {
 });
 app.root.addChild(camera);
 
-// エンティティを変換してカメラの向きを定める
+// エンティティのトランスフォームを変更して、カメラの向きを定める
 camera.setPosition(0, 5, 10);
 camera.lookAt(0, 0, 0);
 ```
@@ -71,7 +71,7 @@ camera.lookAt(0, 0, 0);
 * [カメラコントロール](camera-controls.md) — エンジン付属のスクリプトで、オービット・フライ・一人称のナビゲーションを追加します。
 * [スクリーン座標とワールド座標](screen-and-world.md) — 2Dスクリーン位置と3Dワールド位置を相互に変換します。
 * [Scene Picker](scene-picker.md) — スクリーン座標の下にあるオブジェクトを正確に選択します。
-* [Depthレイヤー](depth-layer.md) — シーンのカラーバッファと深度バッファにシェーダーからアクセスします。
+* [Depthレイヤー](depth-layer.md) — シーンのカラーバッファーと深度バッファーにシェーダーからアクセスします。
 
 ## さらに先へ
 

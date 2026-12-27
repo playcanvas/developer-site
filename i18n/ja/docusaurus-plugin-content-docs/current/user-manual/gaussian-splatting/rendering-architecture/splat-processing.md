@@ -30,9 +30,9 @@ Gaussian Splatsは、スプラットごとの属性（位置、回転、スケ�
 
 ## 基本的な使い方
 
-### 1. プロセッサの作成
+### 1. プロセッサーの作成
 
-ソース（スプラットデータの読み取り元）、宛先（書き込み先のストリーム）、各スプラットを処理するシェーダーコードを指定してプロセッサを作成します：
+ソース（スプラットデータの読み取り元）、宛先（書き込み先のストリーム）、各スプラットを処理するシェーダーコードを指定してプロセッサーを作成します：
 
 ```javascript
 const processor = new GSplatProcessor(
@@ -72,7 +72,7 @@ const processor = new GSplatProcessor(
 );
 ```
 
-### 2. パラメータの設定と実行
+### 2. パラメーターの設定と実行
 
 処理シェーダーのユニフォームを設定し、すべてのスプラットを処理するために実行します：
 
@@ -85,15 +85,15 @@ processor.setParameter('uBrushColor', [1, 0, 0, 1]);
 processor.process();
 ```
 
-## コンストラクタ
+## コンストラクター
 
 ```javascript
 new GSplatProcessor(device, source, destination, options)
 ```
 
-**パラメータ：**
+**パラメーター：**
 
-| パラメータ | 型 | 説明 |
+| パラメーター | 型 | 説明 |
 |-----------|------|-------------|
 | `device` | GraphicsDevice | グラフィックスデバイス |
 | `source` | GSplatProcessorBinding | ソースデータバインディング |
@@ -154,11 +154,11 @@ void process() {
 | `srcNumSplats` | `uint` | ソースリソースのスプラット数 |
 | `dstNumSplats` | `uint` | 宛先リソースのスプラット数 |
 
-パディングピクセル（`splat.index >= dstNumSplats`の場合）はプロセッサによって自動的にスキップされます。
+パディングピクセル（`splat.index >= dstNumSplats`の場合）はプロセッサーによって自動的にスキップされます。
 
 ### 読み取り（ソース）
 
-ソースストリームが指定されていない場合、プロセッサは以下を提供します：
+ソースストリームが指定されていない場合、プロセッサーは以下を提供します：
 
 | 関数 | 戻り値 | 説明 |
 |----------|--------|-------------|
@@ -197,7 +197,7 @@ vec4 otherCenter = loadDataCenterWithIndex(neighborIndex);
 
 ### setParameter(name, value)
 
-シェーダーユニフォームパラメータを設定します。
+シェーダーユニフォームパラメーターを設定します。
 
 ```javascript
 // スカラー
@@ -212,11 +212,11 @@ processor.setParameter('uBrushTex', brushTexture);
 
 ### getParameter(name)
 
-以前に設定したパラメータ値を取得します。
+以前に設定したパラメーター値を取得します。
 
 ### deleteParameter(name)
 
-パラメータを削除します。
+パラメーターを削除します。
 
 ### process()
 
@@ -224,7 +224,7 @@ processor.setParameter('uBrushTex', brushTexture);
 
 ### destroy()
 
-すべてのGPUリソースを解放します。プロセッサの使用が終了したら呼び出します。
+すべてのGPUリソースを解放します。プロセッサーの使用が終了したら呼び出します。
 
 ### blendState
 

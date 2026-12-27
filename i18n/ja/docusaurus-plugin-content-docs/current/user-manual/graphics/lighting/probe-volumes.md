@@ -141,7 +141,7 @@ volume.activeLighting = 1;
 
 ## デバイスのサポート {#device-support}
 
-ベイクはハーフフロートまたはフロートのテクスチャにレンダリングします。WebGPU は常にこれらをサポートし、WebGL2 デバイスではフロートカラーバッファの拡張機能が必要ですが、古いデバイスやローエンドのモバイルデバイスの中にはこれを持たないものがあります。ベイクする前に [`ProbeVolumeBaker.isSupported`][isSupported] を確認してください。ベイクできないデバイスでは、事前にプローブをベイクし、`ProbeVolume.deserialize` で読み込んでください。
+ベイクはハーフフロートまたはフロートのテクスチャにレンダリングします。WebGPU は常にこれらをサポートし、WebGL2 デバイスではフロートカラーバッファーの拡張機能が必要ですが、古いデバイスやローエンドのモバイルデバイスの中にはこれを持たないものがあります。ベイクする前に [`ProbeVolumeBaker.isSupported`][isSupported] を確認してください。ベイクできないデバイスでは、事前にプローブをベイクし、`ProbeVolume.deserialize` で読み込んでください。
 
 ## サンプル {#example}
 

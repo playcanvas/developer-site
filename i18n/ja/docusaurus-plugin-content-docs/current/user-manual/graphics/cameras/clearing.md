@@ -8,9 +8,9 @@ description: カメラがレンダーターゲットをクリアする方法を�
 ```javascript
 camera.camera.clearColor = new Color(0, 0, 0);
 
-camera.camera.clearColorBuffer = true;   // カラーバッファをクリア（デフォルト: true）
-camera.camera.clearDepthBuffer = true;   // 深度バッファをクリア（デフォルト: true）
-camera.camera.clearStencilBuffer = true; // ステンシルバッファをクリア（デフォルト: true）
+camera.camera.clearColorBuffer = true;   // カラーバッファーをクリア（デフォルト: true）
+camera.camera.clearDepthBuffer = true;   // 深度バッファーをクリア（デフォルト: true）
+camera.camera.clearStencilBuffer = true; // ステンシルバッファーをクリア（デフォルト: true）
 ```
 
 クリアカラーは、実質的にシーンの背景色です。ただし、シーンにスカイボックスがある場合は、クリアカラーは完全に覆われます。

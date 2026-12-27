@@ -1,6 +1,6 @@
 ---
 title: Transform Feedback
-description: 頂点シェーダーの出力をGPU上の頂点バッファにキャプチャします。単一のインターリーブバッファ、またはvaryingごとに1つのバッファを使用します。
+description: 頂点シェーダーの出力をGPU上の頂点バッファーにキャプチャします。単一のインターリーブバッファー、またはvaryingごとに1つのバッファーを使用します。
 ---
 
 Transform feedback runs a vertex shader and captures its output into vertex buffers instead of rasterizing it. The result stays on the GPU, so simulation state never travels back to the CPU, and the buffers it writes can be fed straight into a subsequent render pass.

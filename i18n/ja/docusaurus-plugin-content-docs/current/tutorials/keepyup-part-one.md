@@ -1,6 +1,6 @@
 ---
 title: "シンプルなゲームの作成 - パート1: シーンのセットアップ"
-description: PlayCanvasエディターで、タップして遊ぶサッカーゲーム「Keepy Up」を作り始めます。スタータープロジェクトをフォークし、スタジアムとボールを配置して、カメラとライトを設定します。
+description: PlayCanvas Editorで、タップして遊ぶサッカーゲーム「Keepy Up」を作り始めます。スタータープロジェクトをフォークし、スタジアムとボールを配置して、カメラとライトを設定します。
 tags: [games]
 thumb: /img/tutorials/keepyup-part-one/thumbnail.webp
 ---
@@ -24,7 +24,7 @@ thumb: /img/tutorials/keepyup-part-one/thumbnail.webp
 
 :::info[はじめる前に]
 
-- 無料の[PlayCanvasアカウント](https://login.playcanvas.com/signup)とデスクトップブラウザが必要です。
+- 無料の[PlayCanvasアカウント](https://login.playcanvas.com/signup)とデスクトップブラウザーが必要です。
 - エディターを使ったことがない場合は、先に[初めてのアプリ](/user-manual/editor/getting-started/your-first-app/)を進めてください。15分ほどで、このシリーズで使うパネルの使い方を学べます。
 - 自分の作業と比べたいときは、いつでも[完成したプロジェクト](https://playcanvas.com/project/1660780/overview/keepy-up)を見ることができます。
 
@@ -60,7 +60,7 @@ Game という名前のシーンには、Camera と Light だけが入ってい�
 1. ツールバーの一番下にある歯車アイコンを選択して、[Inspector](/user-manual/editor/interface/inspector/)（インスペクター）にプロジェクトの **Settings** を開きます。
 2. **Rendering** を展開し、セクションの下のほうにある **Device Pixel Ratio** をオンにします。
 
-新しいプロジェクトは、最初からブラウザのウィンドウ全体に表示され、その解像度に合わせるようになっているので、ここで変更するものは他にありません。
+新しいプロジェクトは、最初からブラウザーのウィンドウ全体に表示され、その解像度に合わせるようになっているので、ここで変更するものは他にありません。
 
 ## 3. スタジアムを追加する {#add-the-stadium}
 

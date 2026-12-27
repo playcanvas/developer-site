@@ -19,7 +19,7 @@ description: "レガシーの Script ブルーム：intensity、threshold、blur
 
 ![Image with effect](/img/user-manual/graphics/posteffects/legacy/with-bloom.webp)
 
-ビルトインのブルームエフェクトは以下のパラメータを持ちます:
+ビルトインのブルームエフェクトは以下のパラメーターを持ちます:
 
 * **Bloom Intensity**: エフェクトの強度
 * **Bloom Threshold**: この閾値より明るいピクセルのみがエフェクトの対象となります。0から1の間の値を取ります。

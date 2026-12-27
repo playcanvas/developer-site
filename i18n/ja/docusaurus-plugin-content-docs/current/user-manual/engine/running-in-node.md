@@ -3,7 +3,7 @@ title: Node.jsでエンジンを実行する
 description: Node.jsでPlayCanvas Engineをサーバー側で使い、マルチプレイヤーサーバー、アセット処理ツール、単体テストに活用します。
 ---
 
-[Node.js](https://nodejs.org/)は、Windows、Linux、macOSなどで動作するクロスプラットフォームのオープンソースJavaScriptランタイム環境です。これはV8 JavaScriptエンジン上で動作し、ウェブブラウザの外部でJavaScriptコードを実行します。Node.jsを使用すると、開発者はJavaScriptでコマンドラインツールやサーバーサイドスクリプティングを作成できます。
+[Node.js](https://nodejs.org/)は、Windows、Linux、macOSなどで動作するクロスプラットフォームのオープンソースJavaScriptランタイム環境です。これはV8 JavaScriptエンジン上で動作し、ウェブブラウザーの外部でJavaScriptコードを実行します。Node.jsを使用すると、開発者はJavaScriptでコマンドラインツールやサーバーサイドスクリプティングを作成できます。
 
 PlayCanvas EngineはNode.jsでの実行を完全にサポートしています。これは次のような場合に役立ちます。
 
@@ -48,7 +48,7 @@ app.start();
 
 ## アプリケーションの更新 {#updating-the-application}
 
-ブラウザでは、`app.start()`は`requestAnimationFrame`で駆動されるメインループを開始します。Node.jsには`requestAnimationFrame`がないため、メインループは実行されません。代わりに、必要なレートで[`app.update(dt)`](https://api.playcanvas.com/engine/classes/AppBase.html#update)を呼び出してください。これにより、スクリプト、アニメーション、物理など、登録したコンポーネントシステムが更新され、レンダリングは一切行われません。
+ブラウザーでは、`app.start()`は`requestAnimationFrame`で駆動されるメインループを開始します。Node.jsには`requestAnimationFrame`がないため、メインループは実行されません。代わりに、必要なレートで[`app.update(dt)`](https://api.playcanvas.com/engine/classes/AppBase.html#update)を呼び出してください。これにより、スクリプト、アニメーション、物理など、登録したコンポーネントシステムが更新され、レンダリングは一切行われません。
 
 ```javascript
 const TICK_RATE = 20; // 1秒あたりの更新回数

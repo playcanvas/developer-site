@@ -1,12 +1,12 @@
 ---
-title: ワークバッファフォーマット
-description: "ワークバッファフォーマット：コピーステージのカスタマイズ、ストリーム、リソースからワークバッファへのデータの流れ。"
+title: ワークバッファーフォーマット
+description: "ワークバッファーフォーマット：コピーステージのカスタマイズ、ストリーム、リソースからワークバッファーへのデータの流れ。"
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-ワークバッファフォーマットは、ワークバッファで利用可能なデータストリームと、スプラットデータがリソースからどのようにコピーされるかを定義します。コピー操作をカスタマイズして、スプラットを変換し、コンポーネントごとの追加データを書き込むことができます。
+ワークバッファーフォーマットは、ワークバッファーで利用可能なデータストリームと、スプラットデータがリソースからどのようにコピーされるかを定義します。コピー操作をカスタマイズして、スプラットを変換し、コンポーネントごとの追加データを書き込むことができます。
 
 :::note
 
@@ -16,7 +16,7 @@ import TabItem from '@theme/TabItem';
 
 ## パイプラインの概要
 
-スプラットデータは**コピー**操作を通じてリソースからワークバッファに流れます：
+スプラットデータは**コピー**操作を通じてリソースからワークバッファーに流れます：
 
 ```mermaid
 flowchart LR
@@ -46,7 +46,7 @@ flowchart LR
 
 ## コピー操作のカスタマイズ
 
-各gsplatコンポーネントで`setWorkBufferModifier()`を使用して、そのスプラットがワークバッファにどのようにコピーされるかをカスタマイズします。
+各gsplatコンポーネントで`setWorkBufferModifier()`を使用して、そのスプラットがワークバッファーにどのようにコピーされるかをカスタマイズします。
 
 ### モディファイア関数
 
@@ -91,7 +91,7 @@ entity.gsplat.setWorkBufferModifier({
 
 ## 追加ストリームの追加 {#adding-extra-streams}
 
-デフォルトでは、ワークバッファには標準的なスプラットデータ（位置、色、回転、スケール）が含まれています。カスタムのスプラットごとのデータを格納するために追加ストリームを追加できます：
+デフォルトでは、ワークバッファーには標準的なスプラットデータ（位置、色、回転、スケール）が含まれています。カスタムのスプラットごとのデータを格納するために追加ストリームを追加できます：
 
 ```javascript
 // コンポーネントIDを格納するストリームを追加（R32U = unsigned int）
@@ -109,7 +109,7 @@ app.scene.gsplat.format.addExtraStreams([
 
 :::note
 
-ストリームは一度追加すると削除できません。`GSPLAT_STREAM_INSTANCE`ストレージオプションはワークバッファフォーマットでは無視されます。
+ストリームは一度追加すると削除できません。`GSPLAT_STREAM_INSTANCE`ストレージオプションはワークバッファーフォーマットでは無視されます。
 
 :::
 
@@ -119,7 +119,7 @@ app.scene.gsplat.format.addExtraStreams([
 
 :::note
 
-各`setWorkBufferModifier`は、ワークバッファフォーマットで定義された**すべての**追加ストリームに書き込む必要があります。すべてのコンポーネントは同じワークバッファフォーマットを共有するため、モディファイアは一貫している必要があります。
+各`setWorkBufferModifier`は、ワークバッファーフォーマットで定義された**すべての**追加ストリームに書き込む必要があります。すべてのコンポーネントは同じワークバッファーフォーマットを共有するため、モディファイアは一貫している必要があります。
 
 :::
 
@@ -248,7 +248,7 @@ fn modifySplatColor(center: vec3f, color: ptr<function, vec4f>) {
 entity.gsplat.setWorkBufferModifier({ glsl: glslModifier, wgsl: wgslModifier });
 ```
 
-ブラインドデータはアセットから読み取られ、ワークバッファには含まれません。描画時にフィールドを使用するには、コピーの際に[追加ストリーム](#adding-extra-streams)へ書き込んでください。
+ブラインドデータはアセットから読み取られ、ワークバッファーには含まれません。描画時にフィールドを使用するには、コピーの際に[追加ストリーム](#adding-extra-streams)へ書き込んでください。
 
 Blind Dataサンプルは、SOGバージョン3のファイルから2つのフィールドを読み取ります。ロゴに光沢を加える `logo` フラグと、スプラットの残りの部分に色相の波を走らせる `edge` 距離です。**View** オプションでは、フィールドそのものを表示します。
 
@@ -260,12 +260,12 @@ Blind Dataサンプルは、SOGバージョン3のファイルから2つのフ�
 
 <EngineExample id="gaussian-splatting/streamed-instances" title="LOD Instancesサンプル" />
 
-- ワークバッファへの`splatId`ストリームの追加
+- ワークバッファーへの`splatId`ストリームの追加
 - `setWorkBufferModifier()`を使用したコピー中のコンポーネントIDの書き込み
 - `setParameter()`によるユニフォームの受け渡し
 
 ## 関連項目
 
-- [ワークバッファレンダリング](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-rendering) - レンダリング操作のカスタマイズ
+- [ワークバッファーレンダリング](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-rendering) - レンダリング操作のカスタマイズ
 - [スプラットデータフォーマット](/user-manual/gaussian-splatting/rendering-architecture/splat-data-format)
 - [スプラットレンダリングアーキテクチャ](/user-manual/gaussian-splatting/rendering-architecture)

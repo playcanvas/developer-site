@@ -2,7 +2,7 @@
 title: プログラムでのエンティティ作成
 tags: [procedural, basics]
 thumb: /img/tutorials/programmatically-creating/thumbnail.webp
-description: Script から Entity をインスタンス化し Scene のルートに親子付けし、Component を付けてエディタなしでオブジェクトを構築します。
+description: Script から Entity をインスタンス化し Scene のルートに親子付けし、Component を付けてエディターなしでオブジェクトを構築します。
 ---
 
 import Tabs from '@theme/Tabs';
@@ -12,7 +12,7 @@ import TabItem from '@theme/TabItem';
     <iframe src="https://playcanv.as/p/1VjdIY7v/" title="Programmatically Creating Entities" allow="camera; microphone; xr-spatial-tracking; fullscreen" allowfullscreen></iframe>
 </div>
 
-通常、PlayCanvas エディターを使用してエンティティを作成し、ゲームのさまざまなパーツを作成するためにコンポーネントやスクリプトのコレクションを作成することが多いです。しかし、スクリプトでエンティティを作成することもできます。このチュートリアルでは、その方法を説明します。
+通常、PlayCanvas Editorを使用してエンティティを作成し、ゲームのさまざまなパーツを作成するためにコンポーネントやスクリプトのコレクションを作成することが多いです。しかし、スクリプトでエンティティを作成することもできます。このチュートリアルでは、その方法を説明します。
 
 ## エンティティの作成
 

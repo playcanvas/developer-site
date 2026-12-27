@@ -1,6 +1,6 @@
 ---
 title: <pc-sound>
-description: "pc-sound要素のリファレンス: pc-sound-slotスロットと共有オーディオ設定をEntity上でまとめるサウンドComponentのコンテナです。"
+description: "pc-sound要素のリファレンス: pc-sound-slotスロットと共有オーディオ設定をEntity上でまとめるサウンドComponentのコンテナーです。"
 ---
 
 `<pc-sound>`タグは、子の[`<pc-sound-slot>`](../pc-sound-slot)のサウンドをエンティティの位置で再生するサウンドコンポーネントを追加します。音量、ピッチ、位置サウンドが距離によってどう減衰するかといった設定は、すべてのスロットに適用されます。

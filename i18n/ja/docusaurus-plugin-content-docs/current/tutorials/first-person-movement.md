@@ -196,7 +196,7 @@ export class FirstPersonMovement extends Script {
 
 ### 仕組み {#how-looking-works}
 
-- **ポインターロック。** マウスポインターは画面の端で止まるので、そのままでは視点もそこで止まってしまいます。[`enablePointerLock`](https://api.playcanvas.com/engine/classes/Mouse.html#enablepointerlock)はポインターを隠し、マウスの動きを制限なく報告します。ブラウザはクリックへの応答としてしかこれを許可しないので、`onMouseDown` の中で呼び出しています。また、<kbd>Esc</kbd>キーを押すと、ブラウザは必ずポインターを戻します。
+- **ポインターロック。** マウスポインターは画面の端で止まるので、そのままでは視点もそこで止まってしまいます。[`enablePointerLock`](https://api.playcanvas.com/engine/classes/Mouse.html#enablepointerlock)はポインターを隠し、マウスの動きを制限なく報告します。ブラウザーはクリックへの応答としてしかこれを許可しないので、`onMouseDown` の中で呼び出しています。また、<kbd>Esc</kbd>キーを押すと、ブラウザーは必ずポインターを戻します。
 - **ヨーとピッチ。** スクリプトは2つの角度を保持します。`yaw`（ヨー）は視点を左右に向け、`pitch`（ピッチ）は上下に傾けます。`mousemove` イベントは、マウスが動いた距離 `dx` と `dy` をピクセル単位で渡します。これに **Look Speed** を掛けた値で、角度を変えます。
 - **クランプ。** [`math.clamp`](https://api.playcanvas.com/engine/functions/math.clamp.html)は、`pitch` を-90度から90度の間に保ちます。これがないと、真上を越えて傾け続けることができ、世界が逆さまに見えてしまいます。
 - **回転するのはCameraだけ。** `update` は両方の角度をCameraに適用します。Playerは回転しません。Rigid BodyのAngular Factorが0だからです。

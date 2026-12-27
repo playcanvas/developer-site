@@ -1,11 +1,11 @@
 ---
 title: PlayCanvas Editor
-description: "PlayCanvasのアプリやゲームをチームで作れる、ブラウザベースのビジュアルエディターです。Editorで作ったゲーム、始め方、Editorでできること、このセクションの全体像を紹介します。"
+description: "PlayCanvasのアプリやゲームをチームで作れる、ブラウザーベースのビジュアルエディターです。Editorで作ったゲーム、始め方、Editorでできること、このセクションの全体像を紹介します。"
 ---
 
 import Link from '@docusaurus/Link';
 
-PlayCanvas Editorは、ウェブブラウザで動く3Dアプリやゲームを作るためのビジュアルエディターで、Editor自体もブラウザで動きます。チームでリアルタイムにシーンを作り、JavaScriptで動きを加え、どんなデバイスでもテストし、リンク1つでウェブに公開できます。
+PlayCanvas Editorは、ウェブブラウザーで動く3Dアプリやゲームを作るためのビジュアルエディターで、Editor自体もブラウザーで動きます。チームでリアルタイムにシーンを作り、JavaScriptで動きを加え、どんなデバイスでもテストし、リンク1つでウェブに公開できます。
 
 ![ガラスのチェスセットがあるゲームルームを表示したPlayCanvas Editor。Viewportではキングが選択され、左にシーンのエンティティ、右のInspectorにキングのコンポーネント、下にチェスの駒のアセットが表示されています。](/img/user-manual/editor/editor-seemore-games-room.webp)
 
@@ -66,12 +66,12 @@ PlayCanvas Editorは、ウェブブラウザで動く3Dアプリやゲームを�
 
 ## PlayCanvas Editorを使う理由 {#why-the-playcanvas-editor}
 
-- **インストール不要。** Editorはブラウザで動き、プロジェクトはオンラインに保存されるので、どのコンピューターからでも作業を続けられます。
+- **インストール不要。** Editorはブラウザーで動き、プロジェクトはオンラインに保存されるので、どのコンピューターからでも作業を続けられます。
 - **リアルタイムで一緒に作れる。** 同じシーンで作業している全員が、互いの変更をその場で見られます。誰がいるかの表示とチャットも組み込まれています。[リアルタイムコラボレーション](realtime-collaboration.md)を参照してください。
 - **変更が実行中のアプリに反映される。** シーンを別のタブやスマートフォンで[起動](interface/launch-page/index.md)すると、Editorでの編集がその場で反映されます。
 - **バージョン管理を内蔵。** [チェックポイント](version-control/checkpoints.md)を保存し、[ブランチ](version-control/branches.md)でアイデアを試して[マージ](version-control/merging.md)で戻せます。競合したものは両方のバージョンを比べられます。
 - **好きな方法でコードを書ける。** 組み込みの[コードエディター](scripting/code-editor.md)を使うことも、使い慣れたツールやAIコーディングアシスタントと一緒に[Visual Studio Code](scripting/vscode-extension.md)を使うこともできます。
-- **ブラウザが動く場所ならどこへでも公開できる。** [playcanvas.comでビルドをホスト](publishing/playcanvas-hosting.md)して共有できるリンクで公開することも、[ダウンロード](publishing/downloading.md)して自分でホストすることも、[プレイアブル広告](publishing/playable-ads/index.md)や[モバイルアプリ](/user-manual/publishing/mobile/)としてパッケージすることもできます。
+- **ブラウザーが動く場所ならどこへでも公開できる。** [playcanvas.comでビルドをホスト](publishing/playcanvas-hosting.md)して共有できるリンクで公開することも、[ダウンロード](publishing/downloading.md)して自分でホストすることも、[プレイアブル広告](publishing/playable-ads/index.md)や[モバイルアプリ](/user-manual/publishing/mobile/)としてパッケージすることもできます。
 - **フル機能のEngineが土台。** Editorのプロジェクトはオープンソースの[PlayCanvas Engine](../engine/index.md)で動くので、グラフィックス、物理演算、アニメーション、ユーザーインターフェースについてこのマニュアルで説明していることは、すべてEditorのプロジェクトにも当てはまります。
 - **オープンソース。** Editor自体も[GitHub](https://github.com/playcanvas/editor)でMITライセンスのもとオープンに開発されています。
 

@@ -15,11 +15,11 @@ XRセッションとは、ユーザーのヘッドセットやスマートフォ
 | VR | `XRTYPE_VR` (`'immersive-vr'`) | シーンだけが見え、周囲の世界はシーンに置き換わります |
 | AR | `XRTYPE_AR` (`'immersive-ar'`) | 現実世界の上にシーンが重なって見えます。現実世界は、ヘッドセットのパススルーカメラや透過型ディスプレイ、またはスマートフォンのカメラを通して見えます |
 
-両方を利用できるデバイスもあります。Meta QuestなどのヘッドセットではVRとARの両方を、Androidスマートフォンでは通常ARだけを利用できます。デスクトップのブラウザでは、PC VRヘッドセットが接続されている間はVRを利用できます。[プラットフォーム](/user-manual/xr/platforms/)を参照してください。ARセッションだけでできることは、[AR](/user-manual/xr/ar/)セクションで説明しています。
+両方を利用できるデバイスもあります。Meta QuestなどのヘッドセットではVRとARの両方を、Androidスマートフォンでは通常ARだけを利用できます。デスクトップのブラウザーでは、PC VRヘッドセットが接続されている間はVRを利用できます。[プラットフォーム](/user-manual/xr/platforms/)を参照してください。ARセッションだけでできることは、[AR](/user-manual/xr/ar/)セクションで説明しています。
 
 ## 利用可能かどうかの確認 {#checking-availability}
 
-`app.xr.supported`は、ブラウザがWebXRをそもそもサポートしている場合に`true`になります。あるセッションタイプを今すぐ開始できるかどうかは別の問題で、それは`app.xr.isAvailable(type)`で確認します。エンジンは、アプリケーションの開始時と、デバイスが接続または切断されるたびに、ブラウザに問い合わせます。ブラウザの応答は非同期のため、アプリケーションの開始直後は、しばらく`isAvailable`が`false`を返します。`available`イベントをリッスンして、ボタンの表示を最新の状態に保ちます。
+`app.xr.supported`は、ブラウザーがWebXRをそもそもサポートしている場合に`true`になります。あるセッションタイプを今すぐ開始できるかどうかは別の問題で、それは`app.xr.isAvailable(type)`で確認します。エンジンは、アプリケーションの開始時と、デバイスが接続または切断されるたびに、ブラウザーに問い合わせます。ブラウザーの応答は非同期のため、アプリケーションの開始直後は、しばらく`isAvailable`が`false`を返します。`available`イベントをリッスンして、ボタンの表示を最新の状態に保ちます。
 
 ```javascript
 const updateButtons = () => {
@@ -33,11 +33,11 @@ updateButtons();
 
 `available`のハンドラーには、セッションタイプとその利用可否が渡されます。`available:immersive-vr`イベントと`available:immersive-ar`イベントは、それぞれ1つのタイプについてだけ発火し、利用可否だけが渡されます。
 
-ブラウザがセッションタイプを利用可能と報告できるのは、ページがセキュアコンテキストにあり、iframe内の場合は`xr-spatial-tracking`が許可されているときだけです。また、WebGPUをヘッドセットに表示できないブラウザでWebGPUデバイスを使っている場合も、エンジンはVRとARを利用不可と報告します。[要件](/user-manual/xr/using-webxr/#requirements)を参照してください。
+ブラウザーがセッションタイプを利用可能と報告できるのは、ページがセキュアコンテキストにあり、iframe内の場合は`xr-spatial-tracking`が許可されているときだけです。また、WebGPUをヘッドセットに表示できないブラウザーでWebGPUデバイスを使っている場合も、エンジンはVRとARを利用不可と報告します。[要件](/user-manual/xr/using-webxr/#requirements)を参照してください。
 
 ## セッションの開始 {#starting-a-session}
 
-セッションは、クリックなどのユーザー操作のハンドラーから、カメラに対して開始します。それ以外のタイミングで要求されたセッションは、ブラウザに拒否されます。
+セッションは、クリックなどのユーザー操作のハンドラーから、カメラに対して開始します。それ以外のタイミングで要求されたセッションは、ブラウザーに拒否されます。
 
 ```javascript
 button.addEventListener('click', () => {
@@ -51,7 +51,7 @@ button.addEventListener('click', () => {
 });
 ```
 
-[カメラコンポーネント](https://api.playcanvas.com/engine/classes/CameraComponent.html#startxr)の`startXr(type, spaceType, options)`は、`app.xr.start(camera.camera, type, spaceType, options)`と同じ処理を行います。2番目の引数は[参照空間](#reference-spaces)です。ブラウザが先にユーザーに許可を求めることがあるため、開始には少し時間がかかります。セッションが実行されると、コールバックが`null`で呼び出され、`app.xr`が`start`を発火します。
+[カメラコンポーネント](https://api.playcanvas.com/engine/classes/CameraComponent.html#startxr)の`startXr(type, spaceType, options)`は、`app.xr.start(camera.camera, type, spaceType, options)`と同じ処理を行います。2番目の引数は[参照空間](#reference-spaces)です。ブラウザーが先にユーザーに許可を求めることがあるため、開始には少し時間がかかります。セッションが実行されると、コールバックが`null`で呼び出され、`app.xr`が`start`を発火します。
 
 ```javascript
 app.xr.on('start', () => {
@@ -65,10 +65,10 @@ app.xr.on('start', () => {
 | --- | --- |
 | `XR is not available` | セッションタイプが[利用可能](#checking-availability)ではない |
 | `XR session is already started`または`XR session is already starting` | 一度に実行できるセッションは1つだけ |
-| ブラウザからの`SecurityError` | 要求がユーザー操作から行われなかった |
-| ブラウザからの`NotSupportedError` | デバイスがそのセッションタイプをその参照空間で実行できない、またはユーザーが許可しなかった |
+| ブラウザーからの`SecurityError` | 要求がユーザー操作から行われなかった |
+| ブラウザーからの`NotSupportedError` | デバイスがそのセッションタイプをその参照空間で実行できない、またはユーザーが許可しなかった |
 
-最初の2つは、コールバックにだけ報告されます。ブラウザからのエラーは、`app.xr`の`error`イベントとしても発火されます。
+最初の2つは、コールバックにだけ報告されます。ブラウザーからのエラーは、`app.xr`の`error`イベントとしても発火されます。
 
 ### XrSessionスクリプトを使う {#with-the-xrsession-script}
 
@@ -96,7 +96,7 @@ WebXRでは、ハンドトラッキングや部屋の平面の検出など、ほ
 | `imageTracking` | AR | `app.xr.imageTracking`に追加された画像の[画像トラッキング](/user-manual/xr/ar/image-tracking/) |
 | `meshDetection` | AR | [メッシュ検出](/user-manual/xr/ar/mesh-detection/) |
 | `planeDetection` | AR | [平面検出](/user-manual/xr/ar/plane-detection/) |
-| `optionalFeatures` | 両方 | その他のWebXR機能名の配列。そのままブラウザに渡されます |
+| `optionalFeatures` | 両方 | その他のWebXR機能名の配列。そのままブラウザーに渡されます |
 | `framebufferScaleFactor` | 両方 | デバイスの推奨解像度に対する、セッションの解像度。[パフォーマンス](/user-manual/xr/optimizing-webxr/#resolution)を参照してください |
 | `callback` | 両方 | セッションが開始したとき、または開始に失敗したときに呼び出される関数 |
 
@@ -167,7 +167,7 @@ app.xr.on('start', () => {
 | `type` | セッションタイプ（`'immersive-vr'`または`'immersive-ar'`） |
 | `spaceType` | `'local-floor'`などの参照空間 |
 | `camera` | カメラのエンティティ |
-| `session` | ブラウザの[`XRSession`](https://developer.mozilla.org/docs/Web/API/XRSession)オブジェクト |
+| `session` | ブラウザーの[`XRSession`](https://developer.mozilla.org/docs/Web/API/XRSession)オブジェクト |
 
 セッションの実行中は、ヘッドセットがフレームループを駆動します。フレームはモニターではなくヘッドセットのリフレッシュレート（多くの場合、毎秒72、90、120フレーム）で届き、ページ自体の`requestAnimationFrame`コールバックは止まることがあります。独自のタイマーではなく、アプリケーションの`update`イベントを使用してください。`app.xr`も、カメラと入力を更新した後に、毎フレーム、セッションの[`XRFrame`](https://developer.mozilla.org/docs/Web/API/XRFrame)を渡して`update`を発火します。
 
@@ -203,7 +203,7 @@ app.xr.on('end', () => {
 
 ## WebXRの直接使用 {#using-webxr-directly}
 
-エンジンは、ほとんどのアプリケーションが使うWebXRの機能をカバーしています。それ以外の機能を使うには、ブラウザのオブジェクトを直接使用します。必要な機能を`optionalFeatures`で要求し、セッションの開始後に`app.xr.session`を使用してください。
+エンジンは、ほとんどのアプリケーションが使うWebXRの機能をカバーしています。それ以外の機能を使うには、ブラウザーのオブジェクトを直接使用します。必要な機能を`optionalFeatures`で要求し、セッションの開始後に`app.xr.session`を使用してください。
 
 例えば、ルームスケールのアプリケーションでは、`bounded-floor`セッションの境界を描画できます。境界は床の上の点からなる多角形で、点の位置は空間の原点（リグの位置）を基準にしています。
 

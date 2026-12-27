@@ -3,7 +3,7 @@ title: シーンピッカー
 description: Picker API で画面座標からメッシュとスプラットを選択し、非同期読み取りと、任意で深度に基づくワールド座標を取得します。
 ---
 
-`Picker` クラスは、画面をクリックまたはタッチした座標からメッシュインスタンスを選択する手段を提供します。カメラの視点からシーンをオフスクリーンバッファに一意の ID カラーでレンダリングすることで、クリックしたオブジェクトを効率よく識別します。Picker は通常のメッシュと Gaussian Splats の両方をサポートし、WebGL2 と WebGPU のバックエンドで動作します。
+`Picker` クラスは、画面をクリックまたはタッチした座標からメッシュインスタンスを選択する手段を提供します。カメラの視点からシーンをオフスクリーンバッファーに一意の ID カラーでレンダリングすることで、クリックしたオブジェクトを効率よく識別します。Picker は通常のメッシュと Gaussian Splats の両方をサポートし、WebGL2 と WebGPU のバックエンドで動作します。
 
 ## 基本的な使い方
 
@@ -15,7 +15,7 @@ const picker = new Picker(app, width, height, depth);
 
 基本的なワークフローは次の 3 ステップです。
 
-1. **準備** — [`prepare(camera, scene, layers)`](https://api.playcanvas.com/engine/classes/Picker.html#prepare) を呼び出してピック用バッファをレンダリングします。フレームごとに 1 回、またはカメラやシーンが変わったときだけ実行します。
+1. **準備** — [`prepare(camera, scene, layers)`](https://api.playcanvas.com/engine/classes/Picker.html#prepare) を呼び出してピック用バッファーをレンダリングします。フレームごとに 1 回、またはカメラやシーンが変わったときだけ実行します。
 2. **リサイズ** — 必要に応じて [`resize(width, height)`](https://api.playcanvas.com/engine/classes/Picker.html#resize) で Picker の解像度を調整します。
 3. **クエリ** — [`getSelectionAsync(x, y, width, height)`](https://api.playcanvas.com/engine/classes/Picker.html#getSelectionAsync) で、ピックされたメッシュインスタンスを非同期に取得します。
 
@@ -25,13 +25,13 @@ API の詳細は [Picker API リファレンス](https://api.playcanvas.com/engi
 
 ## 深度のサポート
 
-既定では、Picker はメッシュインスタンス ID のみを取得します。ただし、コンストラクタの第 4 引数に `true` を渡すと深度ピッキングを有効にできます。
+既定では、Picker はメッシュインスタンス ID のみを取得します。ただし、コンストラクターの第 4 引数に `true` を渡すと深度ピッキングを有効にできます。
 
 ```javascript
 const picker = new Picker(app, width, height, true);
 ```
 
-深度ピッキングが有効な場合、Picker はメッシュ ID とともに深度値を取得します。この追加情報により、オブジェクト表面のクリック位置の正確な 3D ワールド座標を計算でき、オブジェクトの配置、距離の計測、エディタツールの作成などに役立ちます。
+深度ピッキングが有効な場合、Picker はメッシュ ID とともに深度値を取得します。この追加情報により、オブジェクト表面のクリック位置の正確な 3D ワールド座標を計算でき、オブジェクトの配置、距離の計測、エディターツールの作成などに役立ちます。
 
 ## ワールド座標のピッキング
 
@@ -55,7 +55,7 @@ picker.getWorldPointAsync(x, y).then((worldPoint) => {
 
 Picker のパフォーマンスは、次のように最適化できます。
 
-**低解像度**：ピック用バッファを画面解像度より小さくレンダリングすると、パフォーマンスが大きく向上します。例として、画面解像度の 0.25 倍を使う場合：
+**低解像度**：ピック用バッファーを画面解像度より小さくレンダリングすると、パフォーマンスが大きく向上します。例として、画面解像度の 0.25 倍を使う場合：
 
 ```javascript
 const pickerScale = 0.25;
@@ -71,7 +71,7 @@ const picker = new Picker(
 
 **非同期読み取り**：Picker の非同期 API により、GPU からピクセルデータを読み取る間もメインスレッドをブロックせず、スムーズなフレームレートを維持できます。
 
-**選択的な更新**：`prepare()` は必要なときだけ呼び出します。カメラとオブジェクトが静的なら、以前レンダリングしたピック用バッファを再利用し、再度 `prepare()` を呼ばなくても構いません。
+**選択的な更新**：`prepare()` は必要なときだけ呼び出します。カメラとオブジェクトが静的なら、以前レンダリングしたピック用バッファーを再利用し、再度 `prepare()` を呼ばなくても構いません。
 
 ## Gaussian Splatting のサポート
 

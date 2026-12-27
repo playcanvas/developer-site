@@ -218,14 +218,14 @@ entity.light.shadowType = SHADOW_PCSS_32F;
 // 任意の微調整
 entity.light.penumbraSize = 2; // ペナンブラの全体的なサイズ（柔らかさ）
 entity.light.penumbraFalloff = 1; // 距離に応じて柔らかさが増す速さ、1 以上
-entity.light.shadowSamples = 16; // フィルタサンプル数。多いほど滑らかでコスト増
+entity.light.shadowSamples = 16; // フィルターサンプル数。多いほど滑らかでコスト増
 entity.light.shadowBlockerSamples = 16; // 0 でコンタクトハードニングを無効化
 ```
 
 </TabItem>
 <TabItem value="editor" label="Editor">
 
-Hierarchy でライトを選択し、[Lightコンポーネント](/user-manual/editor/scenes/components/light)で **Shadow Type** を **PCSS (Soft Shadows)** に設定します。**Penumbra Size** と **Penumbra Falloff** もそこに表示されます。サンプル数は現在 Light Component のエディタ UI には公開されていないため、スクリプトで設定する必要があります。
+Hierarchy でライトを選択し、[Lightコンポーネント](/user-manual/editor/scenes/components/light)で **Shadow Type** を **PCSS (Soft Shadows)** に設定します。**Penumbra Size** と **Penumbra Falloff** もそこに表示されます。サンプル数は現在 Light Component のエディター UI には公開されていないため、スクリプトで設定する必要があります。
 
 </TabItem>
 <TabItem value="react" label="React">

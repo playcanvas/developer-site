@@ -61,7 +61,7 @@ this.app.scenes.changeScene('Some Scene Name', (err, loadedSceneRootEntity) => {
 </div>
 
 :::warning
-同じシーン階層の複数のインスタンスを同時に読み込むことはできません。エンティティにはエディタで一意のGUIDが割り当てられており、複数のインスタンスを読み込むとGUIDの競合が発生します。
+同じシーン階層の複数のインスタンスを同時に読み込むことはできません。エンティティにはエディターで一意のGUIDが割り当てられており、複数のインスタンスを読み込むとGUIDの競合が発生します。
 
 エンティティ階層の複数のインスタンスが必要な場合は、代わりに[テンプレート](/user-manual/editor/templates/)を使用してください。テンプレートはインスタンス化時に一意のGUIDを生成します。
 :::
@@ -76,7 +76,7 @@ this.app.scenes.changeScene('Some Scene Name', (err, loadedSceneRootEntity) => {
 
 :::note
 
-[アプリケーションルートノード](https://api.playcanvas.com/engine/classes/AppBase.html#root)は、エディタでシーン内に表示されるデフォルトで「Root」という名前のシーン階層ルートエンティティではありません。シーン階層ルートエンティティはアプリケーションルートノードの子になります。
+[アプリケーションルートノード](https://api.playcanvas.com/engine/classes/AppBase.html#root)は、エディターでシーン内に表示されるデフォルトで「Root」という名前のシーン階層ルートエンティティではありません。シーン階層ルートエンティティはアプリケーションルートノードの子になります。
 
 :::
 
@@ -112,7 +112,7 @@ this.app.scenes.loadSceneSettings(sceneItem, (err) => {
 
 `loadSceneHierarchy`と`loadSceneSettings`は、階層または設定を読み込むために必要なデータの取得方法において類似した動作をします。
 
-関数が呼び出されると、シーンデータのサーバーへの非同期ネットワークリクエストを実行します。これは、シーンの読み込みリクエストとブラウザがネットワークリクエストを完了するまでの間に遅延（ネットワーク速度、接続、シーンのサイズに依存）があり、その間アプリケーションは更新を続けていることを意味します。
+関数が呼び出されると、シーンデータのサーバーへの非同期ネットワークリクエストを実行します。これは、シーンの読み込みリクエストとブラウザーがネットワークリクエストを完了するまでの間に遅延（ネットワーク速度、接続、シーンのサイズに依存）があり、その間アプリケーションは更新を続けていることを意味します。
 
 ネットワークリクエストが完了すると、エンジンは以下を実行します：
 
@@ -121,7 +121,7 @@ this.app.scenes.loadSceneSettings(sceneItem, (err) => {
 - 読み込まれたシーンからエンティティとコンポーネントを作成し、階層を[アプリケーションルートノード](https://api.playcanvas.com/engine/classes/AppBase.html#root)に追加する
 - 読み込まれたシーン内のScriptTypesで`initialize`と`postInitialize`関数を呼び出す
 - `loadSceneHierarchy`関数に渡されたコールバックを呼び出す
-- （オプション）[コールバック](https://api.playcanvas.com/engine/types/LoadHierarchyCallback.html)は読み込まれたシーンルートエンティティをパラメータとして受け取り、必要に応じて変更や再ペアレントが可能
+- （オプション）[コールバック](https://api.playcanvas.com/engine/types/LoadHierarchyCallback.html)は読み込まれたシーンルートエンティティをパラメーターとして受け取り、必要に応じて変更や再ペアレントが可能
 
 `loadSceneSettings`
 

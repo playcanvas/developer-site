@@ -7,7 +7,7 @@ PlayCanvasは、[公式の外部ツール](https://github.com/playcanvas/playcan
 
 SnapchatのPlayable Adでは、[MRAID 2.0 API](https://www.iab.com/guidelines/mraid/)標準が使用され、広告用のアセットは`index.html`に埋め込むのではなく、外部に置く必要があります。
 
-外部アセットは、唯一の名前が付けられたフォルダに置かれる必要があります(このツールが対応しているため)。このため、SnapchatのCDNサーバーにアップロードされます。
+外部アセットは、唯一の名前が付けられたフォルダーに置かれる必要があります(このツールが対応しているため)。このため、SnapchatのCDNサーバーにアップロードされます。
 
 このツールには[GitHub](https://github.com/playcanvas/playcanvas-rest-api-tools#converting-a-project-into-a-single-html-file)のドキュメントにあるいくつかの制限があるため、注意してください。
 
@@ -61,7 +61,7 @@ Snapchatにはまだ公式のテストツールがありませんので、Snapch
     }
 ```
 
-`folder_name`はユニークな文字列でなければなりません。この目的のため、[GUIDジェネレータ](https://www.guidgenerator.com/)からランダムなGUIDを使用するか、Snapchatの代表者から使用する必要がある特定の文字列を受け取る必要があります。
+`folder_name`はユニークな文字列でなければなりません。この目的のため、[GUIDジェネレーター](https://www.guidgenerator.com/)からランダムなGUIDを使用するか、Snapchatの代表者から使用する必要がある特定の文字列を受け取る必要があります。
 
 そして、以下のコマンドを実行します。
 

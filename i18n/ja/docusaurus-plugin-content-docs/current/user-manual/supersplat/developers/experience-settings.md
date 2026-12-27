@@ -75,7 +75,7 @@ type ExperienceSettings = {
 };
 ```
 
-ほとんどのフィールドはStudioのコントロールで作成します。カメラアニメーションは、SuperSplatエディターのタイムラインで作成し、公開時にベイクすることもできます。詳細はクロスリファレンスをたどってください。
+ほとんどのフィールドはStudioのコントロールで作成します。カメラアニメーションは、SuperSplat Editorのタイムラインで作成し、公開時にベイクすることもできます。詳細はクロスリファレンスをたどってください。
 
 | フィールド | 作成場所 |
 |-------|-------------|
@@ -89,20 +89,20 @@ type ExperienceSettings = {
 | `hasStartPose` | エディターからの公開時に設定されます |
 | コリジョンボクセルデータ | このJSONではなく、[シーンアセット](/user-manual/supersplat/studio/collision)として別に格納 |
 
-## ビューアでの解釈
+## ビューアーでの解釈
 
 いくつかのフィールドは、スキーマだけではわからない動作をします：
 
-- **`background.skyboxUrl`** — オープンソースのビューアは設定からスカイボックスを読み込みません。superspl.atのシーンページと埋め込みでは、superspl.atがスカイボックスをビューアに直接渡すため、Studioでアップロードしたスカイボックスが表示されます。ビューアを自分でホストする場合は、`skybox` [URLパラメータ](/user-manual/supersplat/developers/embedding#url-parameters)または`skyboxUrl`オプションで画像を渡してください。
-- **`soundUrl`** — ブラウザは自動で再生される音声をブロックするため、サウンドは訪問者がビューア内を最初にクリックしたときに再生が始まります。
-- **`cameras`と`animTracks`** — フォーマット上は複数指定できますが、ビューアは最初のカメラだけを使い、最初のトラックだけを再生します。
+- **`background.skyboxUrl`** — オープンソースのビューアーは設定からスカイボックスを読み込みません。superspl.atのシーンページと埋め込みでは、superspl.atがスカイボックスをビューアーに直接渡すため、Studioでアップロードしたスカイボックスが表示されます。ビューアーを自分でホストする場合は、`skybox` [URLパラメーター](/user-manual/supersplat/developers/embedding#url-parameters)または`skyboxUrl`オプションで画像を渡してください。
+- **`soundUrl`** — ブラウザーは自動で再生される音声をブロックするため、サウンドは訪問者がビューアー内を最初にクリックしたときに再生が始まります。
+- **`cameras`と`animTracks`** — フォーマット上は複数指定できますが、ビューアーは最初のカメラだけを使い、最初のトラックだけを再生します。
 - **`annotations[].text`** — プレーンテキストとして表示されるため、HTMLマークアップはレンダリングされません。
-- **`startMode: 'annotation'`** — 受け付けられますが、ビューアは`default`の場合と同じように開始します。
-- **`antiAlias`** — 上のスキーマには含まれませんが、Studioが追加します：Studioの[Anti-aliasing](/user-manual/supersplat/studio/look-and-tone#anti-aliasing)スイッチをオフにすると`antiAlias: false`が保存されます。superspl.atのシーンページと埋め込みはこれを適用し、`false`でない限り補正はオンになります。オープンソースのビューアは設定ファイルからこれを読みません。その場合は`aa` [URLパラメータ](/user-manual/supersplat/developers/embedding#url-parameters)で指定し、指定がなければ各スプラットファイル自身のアンチエイリアスのタグで決まります。
+- **`startMode: 'annotation'`** — 受け付けられますが、ビューアーは`default`の場合と同じように開始します。
+- **`antiAlias`** — 上のスキーマには含まれませんが、Studioが追加します：Studioの[Anti-aliasing](/user-manual/supersplat/studio/look-and-tone#anti-aliasing)スイッチをオフにすると`antiAlias: false`が保存されます。superspl.atのシーンページと埋め込みはこれを適用し、`false`でない限り補正はオンになります。オープンソースのビューアーは設定ファイルからこれを読みません。その場合は`aa` [URLパラメーター](/user-manual/supersplat/developers/embedding#url-parameters)で指定し、指定がなければ各スプラットファイル自身のアンチエイリアスのタグで決まります。
 
 ## 作成時の制限 {#authoring-limits}
 
-ビューアはスキーマが許す値であれば何でもレンダリングしますが、設定を書き出すツールは次の範囲内に収めてください。この範囲は`validateSettings(settings, { limits: true })`でチェックされます：
+ビューアーはスキーマが許す値であれば何でもレンダリングしますが、設定を書き出すツールは次の範囲内に収めてください。この範囲は`validateSettings(settings, { limits: true })`でチェックされます：
 
 | フィールド | 制限 |
 |-------|-------|
@@ -115,11 +115,11 @@ type ExperienceSettings = {
 | `vignette.intensity` / `inner` / `outer` / `curvature` | 0～1 / 0～3 / 0～3 / 0.01～10 |
 | `fringing.intensity` | 0～100 |
 
-公開済みの設定の中には、古いデフォルトに由来する`bloom.intensity`の`1`のように、これらの範囲を外れるものがあります。そのため、ビューアはファイルを読み込むときにこれらの制限を適用しません。
+公開済みの設定の中には、古いデフォルトに由来する`bloom.intensity`の`1`のように、これらの範囲を外れるものがあります。そのため、ビューアーはファイルを読み込むときにこれらの制限を適用しません。
 
 ## 設定の生成と検証 {#generating-and-validating-settings}
 
-ビューアのnpmパッケージは、`/settings`エントリからスキーマの型とヘルパーをエクスポートしています。これを使えば、ビューアが受け付ける設定をパイプラインから書き出せます：
+ビューアーのnpmパッケージは、`/settings`エントリからスキーマの型とヘルパーをエクスポートしています。これを使えば、ビューアーが受け付ける設定をパイプラインから書き出せます：
 
 ```ts
 import {
@@ -168,6 +168,6 @@ const { min, max, step } = POST_EFFECT_RANGES.bloom.intensity;
 ## 関連項目
 
 - [Viewer / embedding](/user-manual/supersplat/developers/embedding) — Viewerに`settings.json` URLを指定する方法
-- [Viewer API](/user-manual/supersplat/developers/viewer-api) — 自分のページで作成したビューアに設定を渡す
+- [Viewer API](/user-manual/supersplat/developers/viewer-api) — 自分のページで作成したビューアーに設定を渡す
 - [Viewer / self-hosting](/user-manual/supersplat/developers/self-hosting) — これらの設定のコピーを同梱した自己完結型Viewerをエクスポートする
 - [API & Integrations](/user-manual/supersplat/developers/api-integrations) — 独自のコードからsuperspl.atへスプラットを公開する

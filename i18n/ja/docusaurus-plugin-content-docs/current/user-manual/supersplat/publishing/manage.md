@@ -23,7 +23,7 @@ Manageへのアクセスには、PlayCanvasアカウントでのサインイン�
 | **Size** | 公開済みスプラットの人間が読めるファイルサイズ。 |
 | **Actions** | **Edit details**（鉛筆）、**Open in Studio**、**Delete**（ゴミ箱）のアイコンボタン。ボタンにマウスを乗せると名前が表示されます。 |
 
-列ヘッダをクリックして並べ替えます。並べ替え可能なフィールドは**Date**（デフォルト — 新しい順）、**Views**、**Likes**、**Size**です。リストは**1ページあたり25スプラット**でページネーションされます。
+列ヘッダーをクリックして並べ替えます。並べ替え可能なフィールドは**Date**（デフォルト — 新しい順）、**Views**、**Likes**、**Size**です。リストは**1ページあたり25スプラット**でページネーションされます。
 
 ## 検索
 
@@ -31,7 +31,7 @@ Manageへのアクセスには、PlayCanvasアカウントでのサインイン�
 
 ## 新しいスプラットのアップロード
 
-ページヘッダの**Upload Splat**ボタンを押すとUploadダイアログが開きます。詳しいフローは[Direct Upload](/user-manual/supersplat/publishing/upload)を参照してください。
+ページヘッダーの**Upload Splat**ボタンを押すとUploadダイアログが開きます。詳しいフローは[Direct Upload](/user-manual/supersplat/publishing/upload)を参照してください。
 
 ## スプラットのメタデータを編集する {#editing-splat-metadata}
 

@@ -48,7 +48,7 @@ compute.setSceneColorMap(cameraEntity.camera.sceneColorMapHandle);
 
 ## ディスパッチ {#the-dispatch}
 
-各コンピュートインスタンスは、そのインスタンスに設定されたディスパッチサイズとパラメーターでディスパッチされます。これらはフレームのレンダリング前か、ディスパッチ直前の [`onBefore`](https://api.playcanvas.com/engine/classes/FramePass.html#onbefore) で設定します。`onBefore` は、シェーダーが書き込むバッファの準備（たとえばクリア）にも使用します。
+各コンピュートインスタンスは、そのインスタンスに設定されたディスパッチサイズとパラメーターでディスパッチされます。これらはフレームのレンダリング前か、ディスパッチ直前の [`onBefore`](https://api.playcanvas.com/engine/classes/FramePass.html#onbefore) で設定します。`onBefore` は、シェーダーが書き込むバッファーの準備（たとえばクリア）にも使用します。
 
 [前述のとおり](#reading-what-the-camera-rendered)アタッチした、カメラのシーンカラーマップの各テクセルを処理するシェーダーは、カラーマップのサイズでディスパッチされます。そのハンドルは、カメラが最後にレンダリングしたマップのサイズを持ちます。このサイズは、カメラがレンダースケールでレンダリングする場合や、独自のレンダーターゲットにレンダリングする場合は、キャンバスのサイズとは異なります。深度マップのハンドルも同じ [`width`](https://api.playcanvas.com/engine/classes/SceneDepthMapHandle.html#width) と [`height`](https://api.playcanvas.com/engine/classes/SceneDepthMapHandle.html#height) を持ちます。
 

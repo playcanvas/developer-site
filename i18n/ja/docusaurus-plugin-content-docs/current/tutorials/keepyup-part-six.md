@@ -131,7 +131,7 @@ export class Effects extends Script {
 
 パート3と4のイベントが、ここで役に立ちます。このスクリプトは `ball:kicked`、`game:start`、`game:over` を聞くだけで、これまでのスクリプトを変更する必要はありませんでした。`ball:kicked` イベントはキックが当たった点を渡すので、スクリプトはパーティクルエフェクトをそこに移動してから再生し直します。
 
-ブラウザは、プレイヤーがページを操作するまで、ページが音を鳴らすことを許可しません。このゲームでは、最初の音はプレイヤーの最初のタップによって鳴るので、問題になりません。
+ブラウザーは、プレイヤーがページを操作するまで、ページが音を鳴らすことを許可しません。このゲームでは、最初の音はプレイヤーの最初のタップによって鳴るので、問題になりません。
 
 ## 進み具合を確認する {#check-your-progress}
 
@@ -156,7 +156,7 @@ export class Effects extends Script {
 
 ゲームを自分のものにするためのアイデアをいくつか紹介します。
 
-- **ベストスコアを記録する。** 新しいスクリプトで `game:over` を聞き、ブラウザの [`localStorage`](https://developer.mozilla.org/ja/docs/Web/API/Window/localStorage) に最高スコアを保存します。
+- **ベストスコアを記録する。** 新しいスクリプトで `game:over` を聞き、ブラウザーの [`localStorage`](https://developer.mozilla.org/ja/docs/Web/API/Window/localStorage) に最高スコアを保存します。
 - **難しくする。** 1点ごとに、ボールの `gravity` を少しずつ大きくします。
 - **見た目を変える。** ボールの色を変えたり、別の背景を作ったりします。
 

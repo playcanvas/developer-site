@@ -32,7 +32,7 @@ import TabItem from '@theme/TabItem';
 
 ## Animationコンポーネント
 
-モデルにアニメーションを適用するには、animationコンポーネントをエンティティに追加します。エディターでは **Animation (Legacy)** と表示されます。以下は、PlayCanvasエディターで表示されるスキンキャラクターの設定です。
+モデルにアニメーションを適用するには、animationコンポーネントをエンティティに追加します。エディターでは **Animation (Legacy)** と表示されます。以下は、PlayCanvas Editorで表示されるスキンキャラクターの設定です。
 
 ![Animated Entity](/img/tutorials/animation_blending.webp)
 
