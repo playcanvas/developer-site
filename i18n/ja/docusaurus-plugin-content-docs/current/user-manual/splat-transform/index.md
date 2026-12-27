@@ -22,7 +22,7 @@ SplatTransform は、[MITライセンスの下でGitHubにてオープンソー�
 SplatTransformは、開発者がGaussian splatsを扱う際に直面する問題を解決します：
 
 🔄 **幅広いフォーマットサポート** — PLY、SPZ、glTFからSOG、Streamed SOGまで一般的なスプラットフォーマット間で変換でき、CSV、スタンドアロンHTMLビューアー、WebP画像にもエクスポート可能（[全一覧](/user-manual/splat-transform/cli-reference#supported-formats)）  
-🛠️ **強力な変換機能** — スプラットを正確に平行移動、回転、拡大縮小  
+🛠️ **強力なトランスフォーム機能** — スプラットを正確に平行移動、回転、拡大縮小  
 🧹 **スマートフィルタリング** — NaN/Inf の除去、値・ボックス・球・球面調和バンド・フローター寄与によるフィルタリング、シード点周辺の連結クラスターのみを保持  
 📐 **デシメーションと並べ替え** — 1億以上のガウシアンにスケールするメモリ制限付きのマージベースデシメーション（均一または誤差適応型）による単純化と、空間局所性のためのMortonコードによる並べ替え  
 🧱 **コリジョン生成** — シーンをスパースオクツリーにボクセル化し、ランタイム物理エンジン用の`.collision.glb`メッシュを出力  
@@ -134,7 +134,7 @@ for file in *.ksplat; do
 done
 ```
 
-### 変換 {#transformations}
+### トランスフォーム {#transformations}
 
 ```bash
 # スケールと平行移動
@@ -143,7 +143,7 @@ splat-transform bunny.ply -s 0.5 -t 0,0,10 bunny_scaled.ply
 # Y軸を中心に90度回転
 splat-transform input.ply -r 0,90,0 output.ply
 
-# 複数の変換を連結
+# 複数のトランスフォームを連結
 splat-transform input.ply -s 2 -t 1,0,0 -r 0,0,45 output.ply
 ```
 
@@ -202,7 +202,7 @@ splat-transform \
   props.ply -t -3,0,2 -s 1.2 \
   complete_scene.ply
 
-# 結合結果に最終的な変換を適用
+# 結合結果に最終的なトランスフォームを適用
 splat-transform input1.ply input2.ply output.ply -t 0,0,10 -s 0.5
 ```
 
@@ -220,7 +220,7 @@ splat-transform input.ply --stats output.ply
 # スクリプト処理用にJSONとして統計情報を出力
 splat-transform input.ply --stats json null
 
-# 変換前後で統計情報を出力
+# トランスフォームの前後で統計情報を出力
 splat-transform input.ply --stats -s 0.5 --stats output.ply
 
 # クリーンアップしたデータをスプレッドシートでの分析用にエクスポート

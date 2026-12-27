@@ -7,7 +7,7 @@ description: Entity、Component、Asset、Scene、Material、Scriptなど、主�
 
 ## アニメーション (Animation) {#animation}
 
-アニメーション (Animation) は、[Entities](#entity) のプロパティを時間経過とともにアニメーション化するために使用されるキーフレームデータを含む [Asset](#asset) です。アニメーションは、変換（位置、回転、スケール）、マテリアルプロパティ、およびその他のアニメーション可能な値を制御できます。PlayCanvasでは、アニメーションは通常3Dコンテンツ作成ツールからインポートされるか、Animationコンポーネントを使用して作成され、Animationコンポーネント APIを介してスクリプトで制御できます。
+アニメーション (Animation) は、[Entities](#entity) のプロパティを時間経過とともにアニメーション化するために使用されるキーフレームデータを含む [Asset](#asset) です。アニメーションは、トランスフォーム（位置、回転、スケール）、マテリアルプロパティ、およびその他のアニメーション可能な値を制御できます。PlayCanvasでは、アニメーションは通常3Dコンテンツ作成ツールからインポートされるか、Animationコンポーネントを使用して作成され、Animationコンポーネント APIを介してスクリプトで制御できます。
 
 ## アプリケーション (Application) {#application}
 
@@ -64,7 +64,7 @@ DOM (Document Object Model) とは、HTML ドキュメントを表す方法で�
 
 エンティティは、[PlayCanvas Engine](#playcanvas-engine)でアプリケーションを構築するための要素の一つです。多くの場合、エンティティはゲームやアプリケーションの単一のオブジェクトを表すものですが、単一のオブジェクトは複数のエンティティで構成されることもあります。
 
-すべての Entity には、位置、回転、スケールがあります。変換は親ノードから継承し、子ノードに供給されます。
+すべての Entity には、位置、回転、スケールがあります。トランスフォームは親ノードから継承し、子ノードに供給されます。
 
 ## フレームワーク (Framework) {#framework}
 
@@ -85,7 +85,7 @@ Gizmo とは、エンティティの属性を編集するためにマウスで�
 
 ## ヒエラルキー (Hierarchy) {#hierarchy}
 
-ヒエラルキー (Hierarchy) は、[Scene](#scene) 内の [Entities](#entity) のツリー構造を表示する [PlayCanvas Editor](#playcanvas-editor) のパネルです。エンティティ間の親子関係を表示し、エンティティの整理、選択、名前変更、並び替えを可能にします。ヒエラルキーは、子エンティティが親の変換を継承する変換継承構造を反映します。
+ヒエラルキー (Hierarchy) は、[Scene](#scene) 内の [Entities](#entity) のツリー構造を表示する [PlayCanvas Editor](#playcanvas-editor) のパネルです。エンティティ間の親子関係を表示し、エンティティの整理、選択、名前変更、並び替えを可能にします。ヒエラルキーは、子エンティティが親のトランスフォームを継承する変換継承構造を反映します。
 
 ## High Dynamic Range {#high-dynamic-range}
 

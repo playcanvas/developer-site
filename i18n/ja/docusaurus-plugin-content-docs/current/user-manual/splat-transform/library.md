@@ -100,7 +100,7 @@ const [source] = await readFile({
     fileSystem
 });
 
-// アクションを適用：変換は遅延合成され、フィルターはチャンクごとにストリーミングされます
+// アクションを適用：トランスフォームは遅延合成され、フィルターはチャンクごとにストリーミングされます
 const pool = createChunkDataPool();
 const processed = await processSourceBridged(source, [
     { kind: 'scale', value: 0.5 },

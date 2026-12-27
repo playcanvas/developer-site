@@ -23,7 +23,7 @@ camera.addComponent('camera', {
 });
 app.root.addChild(camera);
 
-// エンティティを変換してカメラの向きを定める
+// エンティティのトランスフォームを変更して、カメラの向きを定める
 camera.setPosition(0, 5, 10);
 camera.lookAt(0, 0, 0);
 ```
