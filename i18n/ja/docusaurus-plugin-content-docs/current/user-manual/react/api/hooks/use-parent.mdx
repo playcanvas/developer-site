@@ -16,7 +16,7 @@ function MyComponent() {
   
   // 親 Entity のプロパティにアクセス
   console.log('Parent name:', parent.name)
-  console.log('Parent position:', parent.position)
+  console.log('Parent position:', parent.getPosition())
   
   return null
 }
@@ -60,9 +60,9 @@ function EntityInfo() {
   return (
     <div>
       <p>Entity Name: {parent.name}</p>
-      <p>Position: {parent.position.toString()}</p>
-      <p>Rotation: {parent.rotation.toString()}</p>
-      <p>Scale: {parent.scale.toString()}</p>
+      <p>Position: {parent.getPosition().toString()}</p>
+      <p>Rotation: {parent.getEulerAngles().toString()}</p>
+      <p>Scale: {parent.getLocalScale().toString()}</p>
     </div>
   )
 }
