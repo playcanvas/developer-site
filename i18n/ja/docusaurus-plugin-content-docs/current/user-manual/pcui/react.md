@@ -7,14 +7,11 @@ PCUIコンポーネントはReactアプリケーションで直接使用でき�
 
 ```jsx
 import * as React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { TextInput } from '@playcanvas/pcui/react';
 import '@playcanvas/pcui/styles';
 
-ReactDOM.render(
-    <TextInput />,
-    document.body
-);
+createRoot(document.getElementById('root')).render(<TextInput />);
 ```
 
 この例は基本的なテキスト入力コンポーネントをレンダリングします。以下で動作を確認できます。
