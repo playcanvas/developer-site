@@ -17,9 +17,11 @@ Translate the meaning, not the words. English idioms rarely survive a literal tr
 
 | English | Wrong | Right |
 | --- | --- | --- |
-| A script is required to cook up this behavior. | この動作をクックアップするには | この動作を実装するには |
-| You don't want the animation to pop. | 突然変わりが生じる | 動きが不自然に飛ぶ |
-| Blend back on key release. | キーのリリースで | キーを離すと |
+| A script is required to cook up this behavior. | この動作をクックアップするには | この動作を実装するにはスクリプトが必要です。 |
+| You don't want the animation to pop. | 突然変わりが生じる | アニメーションが不自然に切り替わらないようにします。 |
+| Blend back on key release. | キーのリリースで | キーを離すと元のアニメーションにブレンドして戻します。 |
+| PlayCanvas supports WebGPU out of the box. | 箱から出してすぐに | PlayCanvasは標準でWebGPUに対応しています。 |
+| Under the hood, the engine uses WebGL2. | フードの下で | エンジンの内部ではWebGL2を使用しています。 |
 | The normal rate limit | 法線のレート制限 | 通常のレート制限 |
 
 The last row is a false friend: 法線 is a surface normal. Check that each technical term means the same thing in context.
@@ -186,6 +188,7 @@ Use these terms consistently. For a term that isn't listed, see how the Physics,
 | scene | シーン | |
 | hierarchy (the scene graph or a bone hierarchy) | 階層 | Not the panel. |
 | parent, child | 親, 子 | |
+| transform | トランスフォーム | Not 変換. |
 
 ### Assets and Graphics
 
