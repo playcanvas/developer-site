@@ -58,4 +58,4 @@ sceneMat.update();
 - [フラグメントステージのカスタマイズ](/user-manual/gaussian-splatting/building/custom-shaders/fragment) — ピクセル単位の色の変更
 - [Varying ストリーム](/user-manual/gaussian-splatting/building/custom-shaders/varyings) — スプラットごとのデータを頂点ステージからフラグメントステージに渡す
 - [リライティング](/user-manual/gaussian-splatting/building/relighting) — フラグメントフックを基に、プロキシメッシュを使ってスプラットを照らす
-- [ワークバッファレンダリング](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-rendering) — ソート済みスプラットを描画するグローバルなレンダーパスをカスタマイズ
+- [ワークバッファーレンダリング](/user-manual/gaussian-splatting/rendering-architecture/work-buffer-rendering) — ソート済みスプラットを描画するグローバルなレンダーパスをカスタマイズ

@@ -1,11 +1,11 @@
 ---
-title: サポートされているブラウザ
-description: PlayCanvasに必要な最小ブラウザバージョン。Chrome、Safari、Firefox、Edge、Opera、およびWebGL 2.0とWebGPUのサポートについて説明します。
+title: サポートされているブラウザー
+description: PlayCanvasに必要な最小ブラウザーバージョン。Chrome、Safari、Firefox、Edge、Opera、およびWebGL 2.0とWebGPUのサポートについて説明します。
 ---
 
-PlayCanvas Engineは、[WebGL 2.0](https://en.wikipedia.org/wiki/WebGL#WebGL_2)と、[ビルドターゲット](#build-target)で説明するJavaScriptの機能をサポートするブラウザが必要です。最小ブラウザバージョンは以下の通りです:
+PlayCanvas Engineは、[WebGL 2.0](https://en.wikipedia.org/wiki/WebGL#WebGL_2)と、[ビルドターゲット](#build-target)で説明するJavaScriptの機能をサポートするブラウザーが必要です。最小ブラウザーバージョンは以下の通りです:
 
-| ブラウザ                                    | バージョン | Win | macOS | Linux | Chrome OS | Android | iOS |
+| ブラウザー                                    | バージョン | Win | macOS | Linux | Chrome OS | Android | iOS |
 | ------------------------------------------- | ---------- | --- | ----- | ----- | --------- | ------- | --- |
 | [Chrome](https://www.google.com/chrome/)    | 85+        | ✔️  | ✔️    | ✔️    | ✔️        | ✔️      | ✔️  |
 | [Safari](https://www.apple.com/safari/)     | 15+        |     | ✔️    |       |           |         | ✔️  |
@@ -19,7 +19,7 @@ iOSとiPadOSでは、Chrome、Firefox、Edge、OperaもSafariと同じブラウ�
 
 :::tip
 
-最高のパフォーマンスと[WebGPU](#webgpu)などの新機能へのアクセスのために、最新のブラウザを使用することをお勧めします。
+最高のパフォーマンスと[WebGPU](#webgpu)などの新機能へのアクセスのために、最新のブラウザーを使用することをお勧めします。
 
 :::
 
@@ -44,9 +44,9 @@ LinuxとAndroidには、さらに次の要件があります：
 
 ブラウザーのWebGPU対応は現在も拡大しているため、最新の対応状況は[Can I use](https://caniuse.com/webgpu)と[WebGPUの実装状況](https://github.com/gpuweb/gpuweb/wiki/Implementation-Status)で確認してください。
 
-## ブラウザサポートの確認 {#checking-browser-support}
+## ブラウザーサポートの確認 {#checking-browser-support}
 
-お使いのブラウザがWebGL 2.0をサポートしているか確認するには、[webglreport.com](https://webglreport.com/?v=2)にアクセスしてください。WebGPUについては、[webgpureport.org](https://webgpureport.org/)で確認できます。🎉
+お使いのブラウザーがWebGL 2.0をサポートしているか確認するには、[webglreport.com](https://webglreport.com/?v=2)にアクセスしてください。WebGPUについては、[webgpureport.org](https://webgpureport.org/)で確認できます。🎉
 
 ## ビルドターゲット {#build-target}
 

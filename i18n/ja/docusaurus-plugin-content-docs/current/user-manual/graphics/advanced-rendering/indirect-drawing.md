@@ -1,15 +1,15 @@
 ---
 title: 間接描画
-description: WebGPUの間接ドロースロット、GPUバッファパラメータ、コンピュート駆動のカリング、フレームごとのスロット割り当てルールです。
+description: WebGPUの間接ドロースロット、GPUバッファーパラメーター、コンピュート駆動のカリング、フレームごとのスロット割り当てルールです。
 ---
 
-間接描画は、描画呼び出しのパラメーター(頂点数、インスタンス数など)がCPUによって直接指定されるのではなく、GPUバッファメモリに格納されるGPU駆動のレンダリング手法です。これにより、コンピュートシェーダーがレンダリングパラメーターを動的に生成または変更できるようになり、より効率的なGPU駆動のレンダリングワークフローが可能になります。
+間接描画は、描画呼び出しのパラメーター(頂点数、インスタンス数など)がCPUによって直接指定されるのではなく、GPUバッファーメモリに格納されるGPU駆動のレンダリング手法です。これにより、コンピュートシェーダーがレンダリングパラメーターを動的に生成または変更できるようになり、より効率的なGPU駆動のレンダリングワークフローが可能になります。
 
 この機能は現在、**WebGPUでのみサポートされています** ([`GraphicsDevice.supportsIndirectDraw`](https://api.playcanvas.com/engine/classes/GraphicsDevice.html#supportsindirectdraw)を使用してサポート状況を確認できます) 。他のプラットフォームでは無視され、メッシュインスタンスは通常の描画呼び出しとしてレンダリングされます。
 
 ## 間接描画の仕組み
 
-従来のレンダリングでは、CPUが各描画呼び出しについて頂点数やインスタンス数などの描画パラメーターを指定します。間接描画では、これらのパラメーターはGPUバッファに格納され、GPUがレンダリング中にそれらを読み取ります。これにより以下が可能になります:
+従来のレンダリングでは、CPUが各描画呼び出しについて頂点数やインスタンス数などの描画パラメーターを指定します。間接描画では、これらのパラメーターはGPUバッファーに格納され、GPUがレンダリング中にそれらを読み取ります。これにより以下が可能になります:
 
 - **GPU駆動のカリング**: コンピュートシェーダーがどのオブジェクトをレンダリングするかを決定できます
 - **動的インスタンス数**: プロシージャルに描画するインスタンス数を制御できます
@@ -20,7 +20,7 @@ description: WebGPUの間接ドロースロット、GPUバッファパラメー�
 
 ### 間接描画の設定
 
-間接描画では、間接描画バッファにスロットを割り当て、それをメッシュインスタンスに割り当てる必要があります。**重要**: スロットはフレームごとに新しく割り当てる必要があります:
+間接描画では、間接描画バッファーにスロットを割り当て、それをメッシュインスタンスに割り当てる必要があります。**重要**: スロットはフレームごとに新しく割り当てる必要があります:
 
 ```javascript
 // フレームごとに新しいスロットを取得する
@@ -32,7 +32,7 @@ const indirectSlot = app.graphicsDevice.getIndirectDrawSlot();
 meshInstance.setIndirect(null, indirectSlot);
 ```
 
-### バッファサイズの設定
+### バッファーサイズの設定
 
 フレームごとの間接描画呼び出しの最大数を制御します:
 
@@ -41,9 +41,9 @@ meshInstance.setIndirect(null, indirectSlot);
 app.graphicsDevice.maxIndirectDrawCount = 2048;
 ```
 
-### 間接描画バッファの理解
+### 間接描画バッファーの理解
 
-間接描画バッファは、描画呼び出しのパラメーターを保持するストレージバッファです。これはグラフィックスデバイスによって自動的に管理されます:
+間接描画バッファーは、描画呼び出しのパラメーターを保持するストレージバッファーです。これはグラフィックスデバイスによって自動的に管理されます:
 
 - `app.graphicsDevice.indirectDrawBuffer` を介してアクセス
 - `maxIndirectDrawCount` プロパティによってサイズが制御されます
@@ -51,10 +51,10 @@ app.graphicsDevice.maxIndirectDrawCount = 2048;
 
 ### スロットのレイアウト {#slot-layout}
 
-エンジンは、インデックスバッファを持つメッシュにはインデックス付き描画（`drawIndexedIndirect`）を、インデックスバッファを持たないメッシュにはインデックスなし描画（`drawIndirect`）を発行します。2つの描画は同じ20バイトのスロットから異なるレイアウトを読み取るため、メッシュに合ったレイアウトで書き込んでください:
+エンジンは、インデックスバッファーを持つメッシュにはインデックス付き描画（`drawIndexedIndirect`）を、インデックスバッファーを持たないメッシュにはインデックスなし描画（`drawIndirect`）を発行します。2つの描画は同じ20バイトのスロットから異なるレイアウトを読み取るため、メッシュに合ったレイアウトで書き込んでください:
 
 ```wgsl
-// インデックスバッファを持つメッシュ: 5つのワードすべてが読み取られる
+// インデックスバッファーを持つメッシュ: 5つのワードすべてが読み取られる
 struct DrawIndexedIndirectArgs {
     indexCount: u32,
     instanceCount: u32,
@@ -63,7 +63,7 @@ struct DrawIndexedIndirectArgs {
     firstInstance: u32
 };
 
-// インデックスバッファを持たないメッシュ: 最初の4つのワードのみが読み取られる
+// インデックスバッファーを持たないメッシュ: 最初の4つのワードのみが読み取られる
 struct DrawIndirectArgs {
     vertexCount: u32,
     instanceCount: u32,
@@ -106,13 +106,13 @@ device.computeDispatch([compute], 'GenerateIndirectDraw');
 
 ## APIリファレンス
 
-詳細なAPIドキュメントについては、以下のPlayCanvasエンジンクラスとメソッドを参照してください:
+詳細なAPIドキュメントについては、以下のPlayCanvas Engineクラスとメソッドを参照してください:
 
 - [`MeshInstance.setIndirect()`](https://api.playcanvas.com/engine/classes/MeshInstance.html#setindirect) - 間接レンダリング用にメッシュインスタンスを設定する
 - [`GraphicsDevice.supportsIndirectDraw`](https://api.playcanvas.com/engine/classes/GraphicsDevice.html#supportsindirectdraw) - デバイスが間接描画をサポートしているかを確認する
 - [`GraphicsDevice.supportsIndirectFirstInstance`](https://api.playcanvas.com/engine/classes/GraphicsDevice.html#supportsindirectfirstinstance) - 間接描画で0以外の `firstInstance` を使用できるかを確認する
-- [`GraphicsDevice.getIndirectDrawSlot()`](https://api.playcanvas.com/engine/classes/GraphicsDevice.html#getindirectdrawslot) - 間接描画バッファにスロットを割り当てる
-- [`GraphicsDevice.indirectDrawBuffer`](https://api.playcanvas.com/engine/classes/GraphicsDevice.html#indirectdrawbuffer) - 間接描画バッファにアクセスする
+- [`GraphicsDevice.getIndirectDrawSlot()`](https://api.playcanvas.com/engine/classes/GraphicsDevice.html#getindirectdrawslot) - 間接描画バッファーにスロットを割り当てる
+- [`GraphicsDevice.indirectDrawBuffer`](https://api.playcanvas.com/engine/classes/GraphicsDevice.html#indirectdrawbuffer) - 間接描画バッファーにアクセスする
 - [`GraphicsDevice.maxIndirectDrawCount`](https://api.playcanvas.com/engine/classes/GraphicsDevice.html#maxindirectdrawcount) - フレームごとの間接描画呼び出しの最大数を制御する
 
 ## ライブサンプル

@@ -25,7 +25,7 @@ app.xr.on('start', () => {
 });
 ```
 
-`app.xr.meshDetection.supported`は、ブラウザがメッシュ検出を実装している場合に`true`になります。`available`は、メッシュ検出のあるセッションが開始すると`true`になり、そのとき`app.xr.meshDetection`が`available`を発火します。メッシュ検出を提供するデバイスは多くありません。[プラットフォーム](/user-manual/xr/platforms/#ar-features)を参照してください。Meta Quest 3と3Sは、ユーザーが設定した部屋のメッシュを報告します。また、[平面検出](/user-manual/xr/ar/plane-detection/#requesting-plane-detection)で説明しているように、`app.xr.initiateRoomCapture()`を使うと部屋のセットアップの開始を求めることができます。
+`app.xr.meshDetection.supported`は、ブラウザーがメッシュ検出を実装している場合に`true`になります。`available`は、メッシュ検出のあるセッションが開始すると`true`になり、そのとき`app.xr.meshDetection`が`available`を発火します。メッシュ検出を提供するデバイスは多くありません。[プラットフォーム](/user-manual/xr/platforms/#ar-features)を参照してください。Meta Quest 3と3Sは、ユーザーが設定した部屋のメッシュを報告します。また、[平面検出](/user-manual/xr/ar/plane-detection/#requesting-plane-detection)で説明しているように、`app.xr.initiateRoomCapture()`を使うと部屋のセットアップの開始を求めることができます。
 
 ## メッシュ {#meshes}
 

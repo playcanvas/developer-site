@@ -11,7 +11,7 @@ description: "PlayCanvasのXRでよくある問題の原因と解決方法: 利�
 | --- | --- | --- |
 | VRやARが利用可能にならず、XRを開始するボタンが表示されない | ページがセキュアコンテキストにない | HTTPSで配信するか、`localhost`から配信します。[デバイスでのテスト](/user-manual/xr/testing/#testing-on-a-device)を参照してください |
 | | XRを許可していないiframeの中にページがある | `<iframe>`に`allow="xr-spatial-tracking"`を追加します。デバッグビルドでは、この理由で利用可能かどうかの確認をスキップすると、エンジンが警告をログに出力します |
-| | グラフィックスデバイスがWebGPUを使用しているが、ブラウザがWebGPUをヘッドセットに表示できない | WebGL 2を使用します。[グラフィックスデバイスの選択](/user-manual/xr/using-webxr/#choosing-a-graphics-device)を参照してください |
+| | グラフィックスデバイスがWebGPUを使用しているが、ブラウザーがWebGPUをヘッドセットに表示できない | WebGL 2を使用します。[グラフィックスデバイスの選択](/user-manual/xr/using-webxr/#choosing-a-graphics-device)を参照してください |
 | | デバイスがそのセッションタイプをサポートしていない（Apple Vision ProでのARなど） | [プラットフォーム](/user-manual/xr/platforms/)を参照してください |
 | | アプリケーションの開始時に、コードが`isAvailable`を一度だけ確認している | 結果は非同期で届きます。`available`イベントをリッスンしてください。[利用可能かどうかの確認](/user-manual/xr/sessions/#checking-availability)を参照してください |
 | | アプリケーションにXRマネージャーがないため、`app.xr`が`null`になっている | `AppBase`で作成したアプリケーションの`AppOptions`に、`options.xr = XrManager`を追加します |

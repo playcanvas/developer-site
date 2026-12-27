@@ -6,19 +6,19 @@ description: "エンジン、エディター、React、Web ComponentsでWebXRを
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-XRアプリケーションは、没入型セッションでも実行できる通常のPlayCanvasアプリケーションです。ユーザーがXRに入るまでは、他のアプリケーションと同じようにページ上のキャンバスに描画します。ユーザーがボタンを押してVRに入ると、ブラウザは表示をヘッドセットに引き渡します。その後エンジンは、ユーザーの頭に追従するカメラから、片目ごとに1回ずつシーンを描画します。このページでは、それぞれの環境でXRをセットアップし、最初のVRシーンを構築します。床の上にいくつかの図形を置き、ユーザーのコントローラーのモデルを表示し、VRに入るためのボタンを用意します。
+XRアプリケーションは、没入型セッションでも実行できる通常のPlayCanvasアプリケーションです。ユーザーがXRに入るまでは、他のアプリケーションと同じようにページ上のキャンバスに描画します。ユーザーがボタンを押してVRに入ると、ブラウザーは表示をヘッドセットに引き渡します。その後エンジンは、ユーザーの頭に追従するカメラから、片目ごとに1回ずつシーンを描画します。このページでは、それぞれの環境でXRをセットアップし、最初のVRシーンを構築します。床の上にいくつかの図形を置き、ユーザーのコントローラーのモデルを表示し、VRに入るためのボタンを用意します。
 
 <video autoPlay muted loop controls playsInline src="/video/xr-first-vr-scene.mp4" style={{width: '100%', height: 'auto'}} />
 
 ## 要件 {#requirements}
 
-ブラウザが、没入型セッションの基盤となるWeb APIであるWebXRを提供するのは、次の条件を満たす場合だけです。
+ブラウザーが、没入型セッションの基盤となるWeb APIであるWebXRを提供するのは、次の条件を満たす場合だけです。
 
-- **ページがセキュアコンテキストにある。** HTTPSで配信してください。`http://localhost`のページもセキュアとみなされるため、自分のコンピューター上のブラウザならこれで十分です。ただし、ネットワーク経由でページを読み込むヘッドセットでは十分ではありません。[デバイスでのテスト](/user-manual/xr/testing/#testing-on-a-device)を参照してください。
+- **ページがセキュアコンテキストにある。** HTTPSで配信してください。`http://localhost`のページもセキュアとみなされるため、自分のコンピューター上のブラウザーならこれで十分です。ただし、ネットワーク経由でページを読み込むヘッドセットでは十分ではありません。[デバイスでのテスト](/user-manual/xr/testing/#testing-on-a-device)を参照してください。
 - **ユーザーがセッションを開始する。** セッションは、ボタンのクリックなどのユーザー操作に応答したときにしか開始できません。ページの読み込み時やタイマーからXRに入ることはできません。
-- **iframeが許可している。** iframe内のページでは、その`<iframe>`要素に`allow="xr-spatial-tracking"`が必要です。これがないと、ブラウザはページからXRを隠し、エンジンはすべてのセッションタイプを利用不可と報告します。
+- **iframeが許可している。** iframe内のページでは、その`<iframe>`要素に`allow="xr-spatial-tracking"`が必要です。これがないと、ブラウザーはページからXRを隠し、エンジンはすべてのセッションタイプを利用不可と報告します。
 
-グラフィックスデバイスも、ヘッドセットに表示できる必要があります。WebGL 2は常に表示できます。WebGPUで表示できるのは、WebGPUでのWebXRをサポートするブラウザだけで、そのようなブラウザはまだ多くありません。[グラフィックスデバイスの選択](#choosing-a-graphics-device)を参照してください。
+グラフィックスデバイスも、ヘッドセットに表示できる必要があります。WebGL 2は常に表示できます。WebGPUで表示できるのは、WebGPUでのWebXRをサポートするブラウザーだけで、そのようなブラウザーはまだ多くありません。[グラフィックスデバイスの選択](#choosing-a-graphics-device)を参照してください。
 
 ## セットアップ {#setting-up}
 
@@ -61,14 +61,14 @@ app.start();
 window.addEventListener('resize', () => app.resizeCanvas());
 ```
 
-`createGraphicsDevice`は、ブラウザがWebXRをサポートしていれば、常にXRと互換性のあるデバイスを作成します。`ContainerHandler`は、コントローラーと手のglTFモデルを読み込みます。残りのセットアップについては、[Engineをスタンドアロンで使用する](/user-manual/engine/standalone/)を参照してください。
+`createGraphicsDevice`は、ブラウザーがWebXRをサポートしていれば、常にXRと互換性のあるデバイスを作成します。`ContainerHandler`は、コントローラーと手のglTFモデルを読み込みます。残りのセットアップについては、[Engineをスタンドアロンで使用する](/user-manual/engine/standalone/)を参照してください。
 
 </TabItem>
 <TabItem value="editor" label="Editor">
 
 起動したアプリケーションや公開したアプリケーションにはXRマネージャーがあるため、コードを書く必要はありません。[Settings](/user-manual/editor/interface/settings/rendering/)パネルの**RENDERING**セクションで、2つの設定を確認してください。
 
-- **Enable WebGPU。** オンにすると、アプリケーションはブラウザにWebGPUがあれば常にWebGPUを使用するため、WebGPUをヘッドセットに表示できないブラウザではXRが利用できなくなります。XRアプリケーションではオフにし、**Enable WebGL 2.0**はオンのままにしてください。
+- **Enable WebGPU。** オンにすると、アプリケーションはブラウザーにWebGPUがあれば常にWebGPUを使用するため、WebGPUをヘッドセットに表示できないブラウザーではXRが利用できなくなります。XRアプリケーションではオフにし、**Enable WebGL 2.0**はオンのままにしてください。
 - **Device Pixel Ratio。** オンにすると、ディスプレイのフル解像度で描画し、XRではヘッドセットのフル解像度で描画します。[パフォーマンス](/user-manual/xr/optimizing-webxr/#resolution)を参照してください。
 
 </TabItem>
@@ -92,7 +92,7 @@ Web Componentsの残りのセットアップについては、[XRのサポート
 
 ### グラフィックスデバイスの選択 {#choosing-a-graphics-device}
 
-XRセッションは、WebXRとグラフィックスAPIの間のバインディングを通して、描画したフレームを表示します。WebXRを備えたブラウザはすべて、WebGL用のバインディングを持っています。WebGPU用のバインディングを持つのは、Meta Quest BrowserやApple Vision ProのSafariなど一部のブラウザだけで、Chromeではフラグを有効にしない限り使えません。[プラットフォーム](/user-manual/xr/platforms/)を参照してください。このバインディングがないブラウザでWebGPUデバイスを使うと、エンジンはVRとARを利用不可と報告します。そのため、XRアプリケーションで安全なのはWebGL 2です。
+XRセッションは、WebXRとグラフィックスAPIの間のバインディングを通して、描画したフレームを表示します。WebXRを備えたブラウザーはすべて、WebGL用のバインディングを持っています。WebGPU用のバインディングを持つのは、Meta Quest BrowserやApple Vision ProのSafariなど一部のブラウザーだけで、Chromeではフラグを有効にしない限り使えません。[プラットフォーム](/user-manual/xr/platforms/)を参照してください。このバインディングがないブラウザーでWebGPUデバイスを使うと、エンジンはVRとARを利用不可と報告します。そのため、XRアプリケーションで安全なのはWebGL 2です。
 
 XRで動作する環境ではWebGPUを使い、それ以外ではWebGL 2を使うには、デバイスを作成する前に[`XrManager.isDeviceSupported`](https://api.playcanvas.com/engine/classes/XrManager.html#isdevicesupported)で確認します。これは静的メソッドなので、アプリケーションがまだない段階でも呼び出せます。
 
@@ -103,7 +103,7 @@ const device = await createGraphicsDevice(canvas, {
 });
 ```
 
-このメソッドが`true`に解決されるのはヘッドセットが利用可能な間だけなので、ヘッドセットのないデスクトップブラウザではWebGL 2が使われます。WebGPUでのステレオ描画では、エンジンはまだグラブパスとカメラごとのポストプロセスをサポートしていません。また、ARでのGPU深度センシングにはWebGLが必要です。
+このメソッドが`true`に解決されるのはヘッドセットが利用可能な間だけなので、ヘッドセットのないデスクトップブラウザーではWebGL 2が使われます。WebGPUでのステレオ描画では、エンジンはまだグラブパスとカメラごとのポストプロセスをサポートしていません。また、ARでのGPU深度センシングにはWebGLが必要です。
 
 ## 最初のVRシーン {#your-first-vr-scene}
 
@@ -401,9 +401,9 @@ rig          XrSession and XrControllers scripts: the user's place in the world
 
 ## 試してみる {#trying-it}
 
-シーンを試すのにヘッドセットは必要ありません。ChromeまたはEdgeに[Immersive Web Emulator](https://chromewebstore.google.com/detail/immersive-web-emulator/cgffilbpcibhmcfbgggfhfolhkfbhmik)ブラウザ拡張機能をインストールし、ページを開いて**Enter VR**を選択します。拡張機能はページの上にコントロールを表示し、エミュレートされたヘッドセットとコントローラーを動かせます。
+シーンを試すのにヘッドセットは必要ありません。ChromeまたはEdgeに[Immersive Web Emulator](https://chromewebstore.google.com/detail/immersive-web-emulator/cgffilbpcibhmcfbgggfhfolhkfbhmik)ブラウザー拡張機能をインストールし、ページを開いて**Enter VR**を選択します。拡張機能はページの上にコントロールを表示し、エミュレートされたヘッドセットとコントローラーを動かせます。
 
-ヘッドセットで試すには、ヘッドセットのブラウザでHTTPS経由でページを開きます。どちらの方法についても、またヘッドセットでエディターの起動ページを開く方法についても、[テストとデバッグ](/user-manual/xr/testing/)を参照してください。
+ヘッドセットで試すには、ヘッドセットのブラウザーでHTTPS経由でページを開きます。どちらの方法についても、またヘッドセットでエディターの起動ページを開く方法についても、[テストとデバッグ](/user-manual/xr/testing/)を参照してください。
 
 エンジンのVRのサンプルは、歩き回れるギャラリーです。
 

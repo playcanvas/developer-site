@@ -19,7 +19,7 @@ The Editor APIは[GitHub](https://github.com/playcanvas/editor-api)でオープ�
 
 ## 自動化の例
 
-APIはブラウザの開発者ツールコンソールを介してアクセスでき、繰り返しタスクを自動化することができます。以下の例では、エディタを使用して、タグ「red」を持つすべてのエンティティを検索し、ブラウザコンソールでコードを実行して無効にしています。
+APIはブラウザーの開発者ツールコンソールを介してアクセスでき、繰り返しタスクを自動化することができます。以下の例では、エディターを使用して、タグ「red」を持つすべてのエンティティを検索し、ブラウザーコンソールでコードを実行して無効にしています。
 
 <StepVideo src="/video/user-manual/editor/editor-api/disable-red-boxes.mp4" poster="/img/user-manual/editor/editor-api/disable-red-boxes.webp" width={1921} height={1080} />
 
@@ -34,11 +34,11 @@ Editor API コード:
 })();
 ```
 
-## エディタの機能の拡張
+## エディターの機能の拡張
 
 エディターに追加の機能を追加し、カスタムインタフェース(ボタンの追加など)を作成することができます。これは、ブラウザー拡張または[ユーザースクリプト](https://en.wikipedia.org/wiki/Userscript)などで実行することができます。
 
-これら2つのうち、よりアクセスしやすいのはユーザースクリプトで、エディタの上にカスタムコードを実行することができます。
+これら2つのうち、よりアクセスしやすいのはユーザースクリプトで、エディターの上にカスタムコードを実行することができます。
 
 以下には、[Viewport](/user-manual/editor/interface/viewport)にボタンが追加され、ボックスをシーンにランダムに配置する例があります。
 
@@ -142,11 +142,11 @@ PlayCanvas チームは現在、[Violentmonkey](https://violentmonkey.github.io/
 これは、エディターが完全にロードされたときのイベントを待つためのプライベートなエディターAPI (Editor API)です。このイベントを使用することで、エディター機能を拡張するためのコードが実行される前に、Editor APIが利用可能であることが確保されます。
 
 ```javascript
-    // ボタンを追加する前に、エディタが利用可能になるまで待つ
+    // ボタンを追加する前に、エディターが利用可能になるまで待つ
     editor.once('load', () => createButton());
 ```
 
-作成されるボタンは、エディタも使用している[PCUI](https://github.com/playcanvas/pcui)フレームワークライブラリからのものです。また、ボタンをアタッチするためのビューポートDOMを取得するために、いくつかのプライベートAPIを使用しています。
+作成されるボタンは、エディターも使用している[PCUI](https://github.com/playcanvas/pcui)フレームワークライブラリからのものです。また、ボタンをアタッチするためのビューポートDOMを取得するために、いくつかのプライベートAPIを使用しています。
 
 ```javascript
     function createButton() {

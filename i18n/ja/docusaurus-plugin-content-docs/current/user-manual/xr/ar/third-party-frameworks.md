@@ -1,9 +1,9 @@
 ---
 title: サードパーティのフレームワーク
-description: "iPhoneやiPadのSafariなど、WebXRのないブラウザで、PlayCanvasと連携するサードパーティのWeb ARフレームワークを使ってARを実現する方法を説明します。対象はZappar Universal AR、Blippar WebAR SDK、8th Wallです。"
+description: "iPhoneやiPadのSafariなど、WebXRのないブラウザーで、PlayCanvasと連携するサードパーティのWeb ARフレームワークを使ってARを実現する方法を説明します。対象はZappar Universal AR、Blippar WebAR SDK、8th Wallです。"
 ---
 
-iPhoneとiPadでは、Safariを含むどのブラウザもWebXRのARに対応していないため、エンジンはそこでARセッションを開始できません。この穴を埋めるのが、サードパーティのWeb ARフレームワークです。これらのフレームワークは、JavaScriptとWebAssemblyを使ってカメラの画像から周囲の世界を自らトラッキングし、その結果でPlayCanvasのカメラを動かします。そのため、Safariやその他のモバイルブラウザで動作します。ほとんどのフレームワークは、顔のトラッキングなど、WebXRにはないトラッキングも提供しています。
+iPhoneとiPadでは、Safariを含むどのブラウザーもWebXRのARに対応していないため、エンジンはそこでARセッションを開始できません。この穴を埋めるのが、サードパーティのWeb ARフレームワークです。これらのフレームワークは、JavaScriptとWebAssemblyを使ってカメラの画像から周囲の世界を自らトラッキングし、その結果でPlayCanvasのカメラを動かします。そのため、Safariやその他のモバイルブラウザーで動作します。ほとんどのフレームワークは、顔のトラッキングなど、WebXRにはないトラッキングも提供しています。
 
 これらのフレームワークは他社の製品で、それぞれに独自のライセンスと価格、独自のシーンのセットアップ方法があります。`app.xr`は使わないため、[AR](/user-manual/xr/ar/)セクションの他のページの内容は当てはまりません。
 
@@ -27,9 +27,9 @@ Zapparの[Getting Started with PlayCanvas](https://docs.zap.works/universal-ar/p
 
 ## WebXRとフレームワークの併用 {#combining-webxr-and-a-framework}
 
-WebXRのARは無料でブラウザに組み込まれており、デバイスが対応していれば、このセクションのすべての機能を利用できます。フレームワークを使えば、iPhoneやiPadにもARを届けられます。1つのアプリケーションで両方を使うこともできます。`app.xr.isAvailable(XRTYPE_AR)`を確認し、`true`であればWebXRのセッションを開始し、そうでなければフレームワークにフォールバックします。両者はカメラのセットアップ方法が異なるため、コンテンツを配置するコードは、周囲の世界をトラッキングするコードと分けておいてください。
+WebXRのARは無料でブラウザーに組み込まれており、デバイスが対応していれば、このセクションのすべての機能を利用できます。フレームワークを使えば、iPhoneやiPadにもARを届けられます。1つのアプリケーションで両方を使うこともできます。`app.xr.isAvailable(XRTYPE_AR)`を確認し、`true`であればWebXRのセッションを開始し、そうでなければフレームワークにフォールバックします。両者はカメラのセットアップ方法が異なるため、コンテンツを配置するコードは、周囲の世界をトラッキングするコードと分けておいてください。
 
 ## 関連情報 {#see-also}
 
 - [AR](/user-manual/xr/ar/) - WebXRによるAR
-- [プラットフォーム](/user-manual/xr/platforms/) - WebXRに対応したデバイスとブラウザ
+- [プラットフォーム](/user-manual/xr/platforms/) - WebXRに対応したデバイスとブラウザー

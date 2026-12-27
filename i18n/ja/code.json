@@ -452,7 +452,7 @@
     "message": "ビジュアルに作る"
   },
   "homepage.start.editor.description": {
-    "message": "ブラウザで動く共同編集エディターで、シーンの組み立てからスクリプトの追加、公開までを行えます。インストールは不要です。"
+    "message": "ブラウザーで動く共同編集エディターで、シーンの組み立てからスクリプトの追加、公開までを行えます。インストールは不要です。"
   },
   "homepage.start.editor.action": {
     "message": "最初のアプリを作成"
@@ -474,13 +474,13 @@
     "description": "Followed by links to the Engine, React and Web Components getting started guides"
   },
   "homepage.start.splats.imageAlt": {
-    "message": "superspl.atで公開されたミツバチのガウシアンスプラット"
+    "message": "superspl.atで公開されたミツバチのGaussian Splat"
   },
   "homepage.start.splats.title": {
-    "message": "ガウシアンスプラットを公開する"
+    "message": "Gaussian Splatを公開する"
   },
   "homepage.start.splats.description": {
-    "message": "撮影したスプラットをブラウザでクリーンアップしてsuperspl.atに公開し、あらゆるデバイスで誰とでも共有できます。"
+    "message": "撮影したスプラットをブラウザーでクリーンアップしてsuperspl.atに公開し、あらゆるデバイスで誰とでも共有できます。"
   },
   "homepage.start.splats.action": {
     "message": "最初のスプラットを公開"
@@ -510,7 +510,7 @@
     "message": "ほかのすべての製品の土台となるオープンソースのエンジンです。WebGL2またはWebGPUで描画し、npmやCDNから利用できます。"
   },
   "homepage.products.editor.description": {
-    "message": "シーンの構築、アセットの管理、アプリの公開を行える、ブラウザベースの共同編集エディターです。"
+    "message": "シーンの構築、アセットの管理、アプリの公開を行える、ブラウザーベースの共同編集エディターです。"
   },
   "homepage.products.react.description": {
     "message": "@playcanvas/reactのReactコンポーネントとフックで、シーンを宣言的に構築できます。"
@@ -519,7 +519,7 @@
     "message": "<pc-*>カスタム要素を使い、プレーンなHTMLでシーンを構築できます。ビルドの手順は不要です。"
   },
   "homepage.products.supersplat.description": {
-    "message": "3Dガウシアンスプラットをクリーンアップ、公開、共有し、Studioで仕上げて、どこにでも埋め込めます。"
+    "message": "3D Gaussian Splatをクリーンアップ、公開、共有し、Studioで仕上げて、どこにでも埋め込めます。"
   },
   "homepage.products.splatTransform.description": {
     "message": "スプラットファイルの変換、フィルタリング、結合と、ストリーミング用LODの生成を行うCLIとライブラリです。"
@@ -558,7 +558,7 @@
     "message": "ガウシアン・スプラッティング"
   },
   "homepage.topics.gaussianSplatting.description": {
-    "message": "3Dガウシアンスプラットの撮影、レンダリング、アプリ開発。"
+    "message": "3D Gaussian Splatの撮影、レンダリング、アプリ開発。"
   },
   "homepage.topics.animation.title": {
     "message": "アニメーション"
@@ -606,7 +606,7 @@
     "message": "ユーザーマニュアルを見る"
   },
   "homepage.examples.engine.imageAlt": {
-    "message": "Clustered Area Lightsのサンプルをソースコードと並べて表示しているエンジンの例のブラウザ"
+    "message": "Clustered Area Lightsのサンプルをソースコードと並べて表示しているエンジンの例のブラウザー"
   },
   "homepage.examples.engine.title": {
     "message": "エンジンの例"
@@ -630,7 +630,7 @@
     "message": "React の例"
   },
   "homepage.examples.react.description": {
-    "message": "@playcanvas/reactで作られたモデルビューア、物理演算、モーション、テキストのサンプル。"
+    "message": "@playcanvas/reactで作られたモデルビューアー、物理演算、モーション、テキストのサンプル。"
   },
   "homepage.examples.webComponents.imageAlt": {
     "message": "カラースウォッチの上に浮かぶ銀色のスポーツカー"
@@ -755,7 +755,7 @@
     "description": "Button label to load an embedded PlayCanvas engine example"
   },
   "engineExample.openInBrowser": {
-    "message": "サンプルブラウザで開く",
+    "message": "サンプルブラウザーで開く",
     "description": "Button label to open a PlayCanvas engine example, with its controls panel, in the Examples Browser"
   },
   "liveExample.badge": {
@@ -807,7 +807,7 @@
     "description": "Shown while a Gaussian splat demo loads"
   },
   "gaussianSplatDemo.unsupported": {
-    "message": "このデモにはWebGL 2が必要ですが、お使いのブラウザは対応していません。",
+    "message": "このデモにはWebGL 2が必要ですが、お使いのブラウザーは対応していません。",
     "description": "Shown when the browser cannot run a Gaussian splat demo"
   },
   "gaussianSplatDemo.orbitHint": {
@@ -879,11 +879,11 @@
     "description": "Title of the tutorials index page"
   },
   "tutorials.description": {
-    "message": "PlayCanvasエディターのステップバイステップのチュートリアルとサンプルプロジェクト。",
+    "message": "PlayCanvas Editorのステップバイステップのチュートリアルとサンプルプロジェクト。",
     "description": "Meta description of the tutorials index page"
   },
   "tutorials.lead": {
-    "message": "ステップバイステップのチュートリアルでPlayCanvasエディターを学んだり、サンプルプロジェクトを開いて作り方を確認したりできます。",
+    "message": "ステップバイステップのチュートリアルでPlayCanvas Editorを学んだり、サンプルプロジェクトを開いて作り方を確認したりできます。",
     "description": "Introduction under the title of the tutorials index page"
   },
   "tutorials.kind.label": {

@@ -3,7 +3,7 @@ title: 注釈
 description: "公開済みスプラットに3D空間配置のテキストホットスポットを追加します — 訪問者はそれをクリックして、キュレーションされた視点を順に移動できます。"
 ---
 
-**Annotations**は、[Studio](/user-manual/supersplat/studio/)で公開済みスプラットに配置する3D空間配置のテキストホットスポットです。ビューア側では、各注釈は訪問者がクリックできる番号付きのホットスポットとして表示されます。クリックすると、カメラがキュレーションされた姿勢に移動し、タイトルと本文が表示されます。注釈を使って、機能を説明したり、ストーリーを語ったり、シーンのセルフガイドツアーを提供したりできます。
+**Annotations**は、[Studio](/user-manual/supersplat/studio/)で公開済みスプラットに配置する3D空間配置のテキストホットスポットです。ビューアー側では、各注釈は訪問者がクリックできる番号付きのホットスポットとして表示されます。クリックすると、カメラがキュレーションされた姿勢に移動し、タイトルと本文が表示されます。注釈を使って、機能を説明したり、ストーリーを語ったり、シーンのセルフガイドツアーを提供したりできます。
 
 ![3つの注釈があり、1つを選択してビューポートにカードを表示したAnnotationsタブ](/img/user-manual/supersplat/studio/annotations.webp)
 
@@ -15,8 +15,8 @@ description: "公開済みスプラットに3D空間配置のテキストホッ�
 |-------|-------------|
 | **Position** | ホットスポットマーカーがシーン内で置かれるワールド空間の`[x, y, z]`。 |
 | **Title** | 注釈が選択されたときに表示される短い見出し。 |
-| **Text** | より長い本文。ビューアではプレーンテキストとして表示されます。 |
-| **Camera** | この注釈が選択されたときにビューアがアニメーションする[カメラ姿勢](/user-manual/supersplat/studio/cameras)。 |
+| **Text** | より長い本文。ビューアーではプレーンテキストとして表示されます。 |
+| **Camera** | この注釈が選択されたときにビューアーがアニメーションする[カメラ姿勢](/user-manual/supersplat/studio/cameras)。 |
 | **Extras** | カスタム統合のための自由形式のメタデータ。Studioは保持しますが、編集するコントロールはありません。[インポートする設定](/user-manual/supersplat/studio/#saving-changes)で指定してください。 |
 
 ## 注釈の追加 {#adding-an-annotation}
@@ -42,15 +42,15 @@ description: "公開済みスプラットに3D空間配置のテキストホッ�
 
 ## 訪問者の使い方
 
-[シーンページ](/user-manual/supersplat/viewing/scene-page)では、ビューアが各注釈を番号付きのホットスポットとして表示します。ホットスポットを選択するとカメラが注釈のビューへなめらかに移動してタイトルとテキストが表示され、ナビゲータを使うとリストの順に注釈をたどれます。訪問者が注釈でできることは、すべて[ビューアの操作](/user-manual/supersplat/viewing/controls#annotations)で説明しています。
+[シーンページ](/user-manual/supersplat/viewing/scene-page)では、ビューアーが各注釈を番号付きのホットスポットとして表示します。ホットスポットを選択するとカメラが注釈のビューへなめらかに移動してタイトルとテキストが表示され、ナビゲーターを使うとリストの順に注釈をたどれます。訪問者が注釈でできることは、すべて[ビューアーの操作](/user-manual/supersplat/viewing/controls#annotations)で説明しています。
 
 <video autoPlay muted loop controls src='/video/supersplat-annotations-visitor.mp4' style={{width: '100%', height: 'auto'}} />
 
-訪問者がホットスポットを選択し、ナビゲータで注釈を順にたどっています。ミツバチは[danylyon](https://superspl.at/user/danylyon)によるものです。
+訪問者がホットスポットを選択し、ナビゲーターで注釈を順にたどっています。ミツバチは[danylyon](https://superspl.at/user/danylyon)によるものです。
 
 :::note
 
-設定フォーマットはシーンのstart modeとして`annotation`を受け付けますが、ビューアはこの値を反映しません。シーンは常に[開始カメラ](/user-manual/supersplat/studio/cameras)またはカメラアニメーションから始まります。
+設定フォーマットはシーンのstart modeとして`annotation`を受け付けますが、ビューアーはこの値を反映しません。シーンは常に[開始カメラ](/user-manual/supersplat/studio/cameras)またはカメラアニメーションから始まります。
 
 :::
 

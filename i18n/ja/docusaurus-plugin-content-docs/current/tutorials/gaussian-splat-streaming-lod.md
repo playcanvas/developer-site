@@ -1,5 +1,5 @@
 ---
-title: '3DガウシアンスプラットStreamed SOG'
+title: '3D Gaussian SplatStreamed SOG'
 tags: [gaussiansplatting]
 thumb: /img/tutorials/gaussian-splat-streaming-lod/thumbnail.webp
 description: Streamed SOGで巨大なGaussian splatシーンをストリーミングし、大規模環境を段階的に読み込みます。

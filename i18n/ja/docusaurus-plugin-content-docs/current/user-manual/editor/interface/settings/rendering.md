@@ -1,7 +1,7 @@
 ---
 title: レンダリング設定
 sidebar_label: Rendering
-description: シーンごとのスカイ、クラスタードライト、シャドウ、ガウシアンスプラット、露出、フォグの設定と、プロジェクト全体の解像度、グラフィックスデバイス、キャンバス、圧縮ライブラリのオプションです。
+description: シーンごとのスカイ、クラスタードライト、シャドウ、Gaussian Splat、露出、フォグの設定と、プロジェクト全体の解像度、グラフィックスデバイス、キャンバス、圧縮ライブラリのオプションです。
 ---
 
 ライティング、解像度、各種レンダリング機能を制御します。
@@ -41,7 +41,7 @@ description: シーンごとのスカイ、クラスタードライト、シャ�
 | **Intensity** | 露出に合わせるためのスカイボックスの強度。 |
 | **Rotation** | スカイボックスの回転。 |
 | **Mip** | 事前フィルター済みスカイボックスの Mip レベル。値が大きいほど低解像度でよりブラーの強い Mip を選択します。 |
-| **Sky Depth Write** | スカイを深度バッファに書き込むかどうか。無効にすると、3D ジオメトリをスカイの上に描画できます。 |
+| **Sky Depth Write** | スカイを深度バッファーに書き込むかどうか。無効にすると、3D ジオメトリをスカイの上に描画できます。 |
 
 ### クラスタードライティング {#clustered-lighting}
 
@@ -58,32 +58,32 @@ description: シーンごとのスカイ、クラスタードライト、シャ�
 | **Shadow Type** | すべてのシャドウで使用するフィルタリング方式。 |
 | **Area Lights Enabled** | クラスタードライトでエリアライトをサポート。 |
 
-### ガウシアンスプラッティング (Gaussian Splatting) {#gaussian-splatting}
+### Gaussian Splatting {#gaussian-splatting}
 
-[ガウシアンスプラット](/user-manual/gaussian-splatting)のレンダリングに関するシーン全体の設定です。エンティティごとのLOD範囲とLOD距離は[GSplatコンポーネント](/user-manual/editor/scenes/components/gsplat)で設定します。
+[Gaussian Splat](/user-manual/gaussian-splatting)のレンダリングに関するシーン全体の設定です。エンティティごとのLOD範囲とLOD距離は[GSplatコンポーネント](/user-manual/editor/scenes/components/gsplat)で設定します。
 
 | 設定 | 説明 |
 | --- | --- |
 | **Radial Sorting** | ビュー深度ではなく、カメラからの放射距離でスプラットをソートします。 |
-| **LOD Update Distance** | ガウシアンスプラットのLOD更新を引き起こすカメラの移動距離。 |
+| **LOD Update Distance** | Gaussian SplatのLOD更新を引き起こすカメラの移動距離。 |
 | **LOD Update Angle** | LOD更新を引き起こすカメラの回転角度（度）。0に設定すると角度による更新が無効になります。 |
 | **LOD Behind Penalty** | LOD選択時に、カメラの背後にあるスプラットノードに適用される距離の乗数。 |
 | **LOD Underfill Limit** | 最適なデータの読み込み中に使用できる、より低詳細なLODレベルの数。 |
 | **Splat Budget** | シーン全体でレンダリングするスプラット数。**Splat Budget Mode** の設定に従って使用されます。0に設定すると予算なしになります。 |
 | **Splat Budget Mode** | スプラット予算の使い方:<ul><li><strong>Target</strong>: 予算を使い切るまで詳細度を上げます</li><li><strong>Limit</strong>: 各 GSplat の LOD 距離で詳細度を決め、予算に収める必要がある場合にのみ詳細度を下げます</li></ul> |
-| **Alpha Clip** | ガウシアンスプラットのシャドウ、ピッキング、プリパスのレンダリングに使用するアルファしきい値。 |
+| **Alpha Clip** | Gaussian Splatのシャドウ、ピッキング、プリパスのレンダリングに使用するアルファしきい値。 |
 | **Forward Alpha Clip** | この値を下回るスプラットがフォワードパスから除外されるアルファしきい値。 |
 | **Min Pixel Size** | この値を下回るスプラットが破棄される、スクリーン空間での最小サイズ。 |
 | **Min Contribution** | この値を下回るスプラットがカリングされる、視覚的な寄与の最小値。0に設定すると無効になります。 |
 | **Foveation Strength** | 画面の端に向かうほど強まる寄与カリングの強度。0に設定すると無効になります。GPUソートのラスターレンダラーにのみ適用され、それ以外のレンダラーでは効果がありません。 |
 | **Foveation Center** | フォービエーションが適用されない、保護される画面中央の半径。 |
 | **Anti-Alias** | アンチエイリアスを有効にして学習されたスプラットに、アンチエイリアスの補正を適用します。 |
-| **Use Fog** | シーンのフォグをガウシアンスプラットに適用します。 |
-| **Use Tonemapping** | カメラのトーンマッピングとシーンの露出をガウシアンスプラットに適用します。シーン内の他のオブジェクトには影響しません。 |
+| **Use Fog** | シーンのフォグをGaussian Splatに適用します。 |
+| **Use Tonemapping** | カメラのトーンマッピングとシーンの露出をGaussian Splatに適用します。シーン内の他のオブジェクトには影響しません。 |
 | **Color Update Angle** | 球面調和関数によるカラー更新を引き起こす視線角度の変化量。 |
 | **Cooldown Ticks** | 未使用のストリーミングスプラットリソースがアンロードされるまでに待機するティック数。 |
-| **Data Format** | ガウシアンスプラットのレンダリングに使用するワークバッファの形式。オプション：Compact、Large。 |
-| **Enable IDs** | ガウシアンスプラットのワークバッファに一意のコンポーネントIDを格納します。 |
+| **Data Format** | Gaussian Splatのレンダリングに使用するワークバッファーの形式。オプション：Compact、Large。 |
+| **Enable IDs** | Gaussian Splatのワークバッファーに一意のコンポーネントIDを格納します。 |
 
 ### 露出とフォグ {#exposure-and-fog}
 
@@ -107,7 +107,7 @@ description: シーンごとのスカイ、クラスタードライト、シャ�
 | --- | --- |
 | **Resolution Width / Height** | アプリケーションの幅／高さ（ピクセル）。 |
 | **Resolution Mode** | キャンバスのサイズ変更時に解像度を変更するかどうか。 |
-| **Fill Mode** | キャンバスがブラウザウィンドウをどのように満たすか。 |
+| **Fill Mode** | キャンバスがブラウザーウィンドウをどのように満たすか。 |
 
 ### デバイスと API (Device & API) {#device-and-api}
 
@@ -122,11 +122,11 @@ description: シーンごとのスカイ、クラスタードライト、シャ�
 
 | 設定 | 説明 |
 | --- | --- |
-| **Power Preference** | WebGL に希望の電力モードを示します:<ul><li><strong>Default</strong>: ブラウザに委ねる</li><li><strong>High Performance</strong>: 描画性能を優先</li><li><strong>Low Power</strong>: 省電力を優先</li></ul> |
-| **Anti-aliasing** | 無効化するとバックバッファのアンチエイリアスを無効にします。 |
-| **Device Pixel Ratio** | デバイスピクセル比でキャンバスのバックバッファ解像度を乗算（例: Retina では 2x）。シャープさが増す一方で GPU/メモリ使用量も増えます。 |
+| **Power Preference** | WebGL に希望の電力モードを示します:<ul><li><strong>Default</strong>: ブラウザーに委ねる</li><li><strong>High Performance</strong>: 描画性能を優先</li><li><strong>Low Power</strong>: 省電力を優先</li></ul> |
+| **Anti-aliasing** | 無効化するとバックバッファーのアンチエイリアスを無効にします。 |
+| **Device Pixel Ratio** | デバイスピクセル比でキャンバスのバックバッファー解像度を乗算（例: Retina では 2x）。シャープさが増す一方で GPU/メモリ使用量も増えます。 |
 | **Transparent Canvas** | キャンバスの背景を透過にして、Web ページの背景を透過表示できます。ページデザインや UI とアプリを重ねる用途に有用です。 |
-| **Preserve Drawing Buffer** | 明示的にクリアするまで描画バッファを保持します。スクリーンショット取得などに有用です。 |
+| **Preserve Drawing Buffer** | 明示的にクリアするまで描画バッファーを保持します。スクリーンショット取得などに有用です。 |
 
 ### 外部ライブラリ {#external-libraries}
 

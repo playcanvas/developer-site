@@ -20,7 +20,7 @@ PlayCanvasアカウントを作成するには、[playcanvas.com](https://playca
 ## メールアドレスでサインアップする {#sign-up-with-email}
 
 1. メールアドレスを入力し、**Send Verification Code**を選択します。PlayCanvasから6桁のコードがメールで届きます。
-2. コードを入力し、**Verify Code**を選択します。メールが届かない場合は、迷惑メールフォルダを確認するか、**Resend Code**を選択します。
+2. コードを入力し、**Verify Code**を選択します。メールが届かない場合は、迷惑メールフォルダーを確認するか、**Resend Code**を選択します。
 
    <img loading="lazy" alt="確認コード" width="496" src="/img/user-manual/account-management/user-accounts/sign-up-verification-code.webp" />
 

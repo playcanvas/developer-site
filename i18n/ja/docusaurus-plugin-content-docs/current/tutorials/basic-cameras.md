@@ -2,14 +2,14 @@
 title: カメラの基本操作
 tags: [camera,basics]
 thumb: /img/tutorials/basic-cameras/thumbnail.webp
-description: Camera Entity を追加して Scene を画面にレンダリングし、表示に必要な最低限のエディタ設定を学びます。
+description: Camera Entity を追加して Scene を画面にレンダリングし、表示に必要な最低限のエディター設定を学びます。
 ---
 
 ## カメラエンティティ
 
 PlayCanvasアプリケーションで作成されたシーンを表示するには、カメラエンティティを使ってシーンを画面にレンダリングします。カメラは [Component](/user-manual/glossary#component) としてエンティティに追加されます。
 
-PlayCanvasエディターからシーンを実行するには、少なくとも1つの有効なカメラエンティティがシーンに必要です。
+PlayCanvas Editorからシーンを実行するには、少なくとも1つの有効なカメラエンティティがシーンに必要です。
 
 ## カメラエンティティの作成
 
@@ -22,7 +22,7 @@ PlayCanvasエディターからシーンを実行するには、少なくとも1
 
 既存のエンティティにカメラを追加することもできます。エンティティを選択し、[Inspector](/user-manual/editor/interface/inspector)（インスペクター）で **Add Component** をクリックして **Camera** を選択します。
 
-以下の動画は、これらのボタンがエディタのどこにあるかを示しています。
+以下の動画は、これらのボタンがエディターのどこにあるかを示しています。
 
 <video autoPlay muted loop controls src='/video/basic-cameras-add-camera.mp4' style={{width: '100%', height: 'auto'}} />
 
@@ -34,7 +34,7 @@ PlayCanvasエディターからシーンを実行するには、少なくとも1
 
 有効な場合、シーンのロード時にカメラはシーンを自身のレンダーターゲットにレンダリングします。複数のカメラを同時に有効にすることができ、これはスプリットスクリーンのゲームやミニマップなどの実装に役立ちます。**Priority** プロパティは、有効なカメラのレンダリング順序を決定します。
 
-### Clear Color Buffer / Clear Color（クリアカラーバッファ／クリアカラー）
+### Clear Color Buffer / Clear Color（クリアカラーバッファー／クリアカラー）
 
 **Clear Color Buffer** が有効な場合、シーンをレンダリングする前に、カメラはレンダーターゲットにあった内容（前回レンダリングされたフレーム）を消去し、**Clear Color** で埋めます。
 

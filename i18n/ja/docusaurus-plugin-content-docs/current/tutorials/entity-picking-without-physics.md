@@ -7,7 +7,7 @@ description: 物理エンジンを使わず数学的なレイテストでメッ�
 
 import Link from '@docusaurus/Link';
 
-物理システム（公開プロジェクトに追加で1MB）やフレームバッファを使用せずにオブジェクトをピックする方法を示すサンプル。
+物理システム（公開プロジェクトに追加で1MB）やフレームバッファーを使用せずにオブジェクトをピックする方法を示すサンプル。
 
 <div className="iframe-container">
     <iframe src="https://playcanv.as/p/Sd7PcPNL/" title="Entity picking without physics" allow="camera; microphone; xr-spatial-tracking; fullscreen" allowfullscreen></iframe>

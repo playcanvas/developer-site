@@ -4,11 +4,11 @@ description: "SOGバージョン2の仕様：WebPテクスチャ、meta.jsonの�
 sidebar_label: SOG v2
 ---
 
-**SOG (Spatially Ordered Gaussians)** は、3D Gaussian Splatデータのコンパクトなコンテナです。量子化（本質的に非可逆）による高い圧縮を実現し、通常、同等のPLYファイルよりも**約15～20倍小さい**ファイルを生成します。
+**SOG (Spatially Ordered Gaussians)** は、3D Gaussian Splatデータのコンパクトなコンテナーです。量子化（本質的に非可逆）による高い圧縮を実現し、通常、同等のPLYファイルよりも**約15～20倍小さい**ファイルを生成します。
 
 **[SplatTransform](https://github.com/playcanvas/splat-transform)** を使用してSOGファイルを作成し、**[PlayCanvas Viewer](https://playcanvas.com/viewer)** でプレビューできます。
 
-このドキュメントはSOG**バージョン2**の仕様です。現行のバージョンは[バージョン3](./sog.md)です。バージョン2は引き続きすべてのPlayCanvasツールで読み込むことができ、バージョン3より前のビューア向けに書き出すこともできます。
+このドキュメントはSOG**バージョン2**の仕様です。現行のバージョンは[バージョン3](./sog.md)です。バージョン2は引き続きすべてのPlayCanvasツールで読み込むことができ、バージョン3より前のビューアー向けに書き出すこともできます。
 
 ## 1. ファイルセット {#1-file-set}
 

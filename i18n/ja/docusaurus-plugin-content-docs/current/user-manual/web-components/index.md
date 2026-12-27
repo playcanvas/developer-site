@@ -90,15 +90,15 @@ PlayCanvas Web Componentsを使えば、HTMLだけでリアルタイム3Dをウ�
   </div>
 </div>
 
-[サンプルブラウザ](https://playcanvas.github.io/web-components/examples/)には、ウェブカメラAR、車両やラグドール、パーティクル、ポジショナルサウンド、2Dと3Dのユーザーインターフェースなど、さらに多くのサンプルがあります。
+[サンプルブラウザー](https://playcanvas.github.io/web-components/examples/)には、ウェブカメラAR、車両やラグドール、パーティクル、ポジショナルサウンド、2Dと3Dのユーザーインターフェースなど、さらに多くのサンプルがあります。
 
 ## PlayCanvas Web Componentsを使用する理由 {#why-playcanvas-web-components}
 
 - **HTMLがそのままAPI。** ビルドステップもエンジンのボイラープレートもなしに、完全でインタラクティブなシーンをマークアップで構築できます。JavaScriptが必要になるのは、[独自の動作](scripting.md)を加えたいときだけです。
-- **すべての属性がライブ。** JavaScriptから、フレームワークから、あるいはブラウザの開発者ツールから直接属性を変更すると、シーンは即座に更新されます。共通の規約については[属性](attributes.md)を参照してください。
+- **すべての属性がライブ。** JavaScriptから、フレームワークから、あるいはブラウザーの開発者ツールから直接属性を変更すると、シーンは即座に更新されます。共通の規約については[属性](attributes.md)を参照してください。
 - **フルスペックのエンジンが土台。** これは簡略化されたおもちゃのレイヤーではありません。何千ものウェブアプリケーションを支えているものと同じ[PlayCanvas Engine](../engine/index.md)がレンダリングを担い、WebGPUファーストでWebGL 2への自動フォールバックを備えています。タグで足りないことがあれば、どの要素も[エンジンのオブジェクトを渡してくれます](programmatic-access.md)。
-- **フレームワークではなくウェブ標準。** コンポーネントは[Custom Elements](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements)なので、プレーンなHTMLページでも、DOMに描画する任意のフレームワークと組み合わせても動作します。ブラウザに求めるのは、WebGL 2またはWebGPU、ES Modules、Custom Elementsだけです。いずれも現行のChrome、Edge、Firefox、Safariで標準対応しています。
-- **エディタがすべてのタグを知っている。** パッケージにはCustom Elements Manifestが同梱されているため、VS CodeやJetBrains系のIDEが[タグと属性を補完](getting-started.md#editor-support)し、入力中にそのドキュメントを表示します。
+- **フレームワークではなくウェブ標準。** コンポーネントは[Custom Elements](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements)なので、プレーンなHTMLページでも、DOMに描画する任意のフレームワークと組み合わせても動作します。ブラウザーに求めるのは、WebGL 2またはWebGPU、ES Modules、Custom Elementsだけです。いずれも現行のChrome、Edge、Firefox、Safariで標準対応しています。
+- **エディターがすべてのタグを知っている。** パッケージにはCustom Elements Manifestが同梱されているため、VS CodeやJetBrains系のIDEが[タグと属性を補完](getting-started.md#editor-support)し、入力中にそのドキュメントを表示します。
 - **オープンソース、MITライセンス。** [GitHub](https://github.com/playcanvas/web-components)でオープンに開発されており、個人・商用を問わず自由に利用でき、コントリビューションも歓迎です。
 
 ## どこから始めますか？ {#where-do-you-want-to-start}
@@ -121,8 +121,8 @@ PlayCanvas Web Componentsを使えば、HTMLだけでリアルタイム3Dをウ�
   <div className="col col--6">
     <Link className="card path-card" to="/user-manual/gaussian-splatting/building/your-first-app/web-components/">
       <div className="card__header"><h3>✨ Gaussian splatがある</h3></div>
-      <div className="card__body"><p>スプラットビューアのページをステップバイステップで構築します。キャプチャを読み込み、周回できるカメラを加え、スプラットの描画に合わせてアプリを調整します。</p></div>
-      <div className="card__footer">Webコンポーネントの使用 →</div>
+      <div className="card__body"><p>スプラットビューアーのページをステップバイステップで構築します。キャプチャを読み込み、周回できるカメラを加え、スプラットの描画に合わせてアプリを調整します。</p></div>
+      <div className="card__footer">Web Componentsの使用 →</div>
     </Link>
   </div>
   <div className="col col--6">

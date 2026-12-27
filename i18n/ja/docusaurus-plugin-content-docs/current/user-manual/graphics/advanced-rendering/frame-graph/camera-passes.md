@@ -35,7 +35,7 @@ flowchart LR
 次の例では、フォワードパスがシーンをテクスチャにレンダリングし、[シェーダークアッドパス](render-pass-shader-quad.md)がそれに色味を付けて画面に描画します。
 
 ```javascript
-// シーンのレンダリング先となる、バックバッファと同じサイズのテクスチャ
+// シーンのレンダリング先となる、バックバッファーと同じサイズのテクスチャ
 const texture = new Texture(app.graphicsDevice, {
     name: 'SceneTexture',
     width: 4,
@@ -49,7 +49,7 @@ const texture = new Texture(app.graphicsDevice, {
 });
 const renderTarget = new RenderTarget({ colorBuffer: texture, depth: true });
 
-// ワールドレイヤーと UI レイヤーをテクスチャにレンダリングし、テクスチャは毎フレームバックバッファのサイズにリサイズされます
+// ワールドレイヤーと UI レイヤーをテクスチャにレンダリングし、テクスチャは毎フレームバックバッファーのサイズにリサイズされます
 const scenePass = new RenderPassForward(app.graphicsDevice, app.scene, cameraEntity.camera);
 scenePass.name = 'ScenePass';
 scenePass.init(renderTarget, { resizeSource: null });

@@ -5,19 +5,19 @@ description: "SuperSplat Editorの起動、インポート、選択、変形、�
 
 ## Editorが起動しない
 
-EditorにはWebGPUが必要です。読み込まれる代わりに「SuperSplat requires WebGPU, which this browser does not support」と表示される場合は、[対応ブラウザ](/user-manual/supersplat/editor/#system-requirements)に切り替え、ブラウザの設定でハードウェアアクセラレーションが有効になっていることを確認してください。複数のGPUを搭載したマシンでは、ブラウザが専用GPUを使用できるようにする必要があります。
+EditorにはWebGPUが必要です。読み込まれる代わりに「SuperSplat requires WebGPU, which this browser does not support」と表示される場合は、[対応ブラウザー](/user-manual/supersplat/editor/#system-requirements)に切り替え、ブラウザーの設定でハードウェアアクセラレーションが有効になっていることを確認してください。複数のGPUを搭載したマシンでは、ブラウザーが専用GPUを使用できるようにする必要があります。
 
-「SuperSplat failed to start」と表示される場合は、ブラウザのコンソールで詳細を確認し、[問題を報告](#reporting-a-problem)する際にその内容を含めてください。
+「SuperSplat failed to start」と表示される場合は、ブラウザーのコンソールで詳細を確認し、[問題を報告](#reporting-a-problem)する際にその内容を含めてください。
 
 ## ファイルをインポートできない
 
 - [インポートとエクスポート](import-export.md)に記載された形式であることを確認します。メッシュまたは点群データだけを含む一般的な（「vanilla」）PLYは読み込めません。SuperSplatには、位置（`x`、`y`、`z`）、スケール（`scale_*`）、回転（`rot_*`）、不透明度、球面調和関数による色（`f_dc_*`、および任意の`f_rest_*`）などのGaussian属性を含む3DGS PLYが必要です。[3DGS PLYと通常のPLYの違い](/user-manual/gaussian-splatting/formats/ply)も参照してください。
-- 複数の関連ファイルで構成される形式の場合、相対ファイルパスを維持できるように親フォルダをEditorへドラッグします。
-- URLからインポートする場合、リモートサーバーでCross-Origin Resource Sharing（CORS）によるブラウザからの取得を許可する必要があります。
-- ブラウザでメモリ不足が報告される場合は、詳細度の低いソースファイルを試し、GPUを多用するほかのタブを閉じ、スプラットを個別にインポートします。
-- 選択したファイルの読み取りをブラウザが拒否した場合、SuperSplatは**File Access Blocked**を表示します。**OK**をクリックし、ブラウザのファイルダイアログで同じファイルをもう一度選択すると続行できます。その他の読み取りエラーでは、ブラウザが示した理由とともに**Error Loading File**メッセージが表示されます。
+- 複数の関連ファイルで構成される形式の場合、相対ファイルパスを維持できるように親フォルダーをEditorへドラッグします。
+- URLからインポートする場合、リモートサーバーでCross-Origin Resource Sharing（CORS）によるブラウザーからの取得を許可する必要があります。
+- ブラウザーでメモリ不足が報告される場合は、詳細度の低いソースファイルを試し、GPUを多用するほかのタブを閉じ、スプラットを個別にインポートします。
+- 選択したファイルの読み取りをブラウザーが拒否した場合、SuperSplatは**File Access Blocked**を表示します。**OK**をクリックし、ブラウザーのファイルダイアログで同じファイルをもう一度選択すると続行できます。その他の読み取りエラーでは、ブラウザーが示した理由とともに**Error Loading File**メッセージが表示されます。
 - 複数のファイルを一度にインポートした場合、SuperSplatが認識できないファイルは**Import Files**ダイアログで**Not supported**として一覧表示されてスキップされ、残りのファイルは通常どおりインポートされます。[複数ファイルのインポート](import-export.md#importing-several-files)を参照してください。
-- 署名付きのダウンロードリンクなど、ファイル拡張子のないURLから読み込むスプラットでは、形式を識別するために`filename`パラメータが必要です。[インポートとエクスポート](import-export.md#importing-splats)のURL読み込みの説明を参照してください。
+- 署名付きのダウンロードリンクなど、ファイル拡張子のないURLから読み込むスプラットでは、形式を識別するために`filename`パラメーターが必要です。[インポートとエクスポート](import-export.md#importing-splats)のURL読み込みの説明を参照してください。
 
 ## 選択範囲が表示サーフェスと一致しない
 
@@ -72,9 +72,9 @@ SOGとViewer Appのエクスポートでは、GPUでスプラットを圧縮し�
 - 公開するには、PlayCanvasアカウントでsuperspl.atに[サインイン](/user-manual/supersplat/publishing/#account)する必要があります。
 - Publishダイアログで`Publish`がメッセージとともに無効になっている場合は、アカウントが[公開の上限](/user-manual/supersplat/publishing/#limits)のいずれかに達しています。再び公開できる時刻はメッセージに表示されます。
 - ガウシアン数が4000万を超えるシーンは、**Generate LODs**をオンにした場合にのみ公開できます。ストリーミングしない単一のファイルとして公開したい場合は、先に不要なガウシアンを削除してください。
-- 動画コーデックの対応状況はブラウザによって異なります。Render Videoダイアログでは、現在の設定でブラウザやデバイスがエンコードできない解像度は無効になります。解像度、フレームレート、ビットレートを下げるか、別の形式やコーデックを試すか、ブラウザやグラフィックスドライバーを更新してください。
-- ダウンロードのブロック、プライベートブラウジングの制限、空きメモリ不足によって、大きなレンダリングやエクスポートが完了しないことがあります。File System Access APIに対応していないブラウザでは、レンダリングとエクスポートはダウンロードとして提供されます。
+- 動画コーデックの対応状況はブラウザーによって異なります。Render Videoダイアログでは、現在の設定でブラウザーやデバイスがエンコードできない解像度は無効になります。解像度、フレームレート、ビットレートを下げるか、別の形式やコーデックを試すか、ブラウザーやグラフィックスドライバーを更新してください。
+- ダウンロードのブロック、プライベートブラウジングの制限、空きメモリ不足によって、大きなレンダリングやエクスポートが完了しないことがあります。File System Access APIに対応していないブラウザーでは、レンダリングとエクスポートはダウンロードとして提供されます。
 
 ## 問題の報告 {#reporting-a-problem}
 
-問題が解決しない場合は、Editorで**Help > Log an Issue**を開き、Editorのバージョン、ブラウザのバージョン、OS、GPU、ソース形式、おおよそのガウシアン数、問題を再現する手順を記載してください。Editorのバージョンと使用中のGPUは、**About**ダイアログ（**Help > About SuperSplat**、またはビューポート右下隅のバージョン表示をクリック）で確認できます。[SuperSplat Discordコミュニティ](https://discord.gg/qcydPEtn65)で質問することもできます。
+問題が解決しない場合は、Editorで**Help > Log an Issue**を開き、Editorのバージョン、ブラウザーのバージョン、OS、GPU、ソース形式、おおよそのガウシアン数、問題を再現する手順を記載してください。Editorのバージョンと使用中のGPUは、**About**ダイアログ（**Help > About SuperSplat**、またはビューポート右下隅のバージョン表示をクリック）で確認できます。[SuperSplat Discordコミュニティ](https://discord.gg/qcydPEtn65)で質問することもできます。

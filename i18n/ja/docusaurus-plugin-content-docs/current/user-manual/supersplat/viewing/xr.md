@@ -3,36 +3,36 @@ title: VRとARでの表示
 description: "SuperSplat ViewerでスプラットにVRで入り込んだり、ARで部屋に配置したりします：セッションの開始、テレポート、つかんでの移動とスケール変更、ARでの配置、アイスクリームモード、ハンドメニュー。"
 ---
 
-[SuperSplat Viewer](/user-manual/supersplat/developers/viewer/)はWebXRに対応しています。ヘッドセットや、ブラウザがARに対応しているスマートフォンでは、訪問者はVRでスプラットの中に入り込んだり、ARで周囲の部屋にスプラットを配置したりできます。[シーンページ](/user-manual/supersplat/viewing/scene-page)、埋め込み、[セルフホスト](/user-manual/supersplat/developers/self-hosting)したビューアのいずれでも同じように動作します。
+[SuperSplat Viewer](/user-manual/supersplat/developers/viewer/)はWebXRに対応しています。ヘッドセットや、ブラウザーがARに対応しているスマートフォンでは、訪問者はVRでスプラットの中に入り込んだり、ARで周囲の部屋にスプラットを配置したりできます。[シーンページ](/user-manual/supersplat/viewing/scene-page)、埋め込み、[セルフホスト](/user-manual/supersplat/developers/self-hosting)したビューアーのいずれでも同じように動作します。
 
 ## セッションの開始 {#entering-a-session}
 
-**Enter AR**と**Enter VR**は、ブラウザが対応している場合に[ツールバー](/user-manual/supersplat/viewing/controls#the-toolbar)に表示され、シーンの読み込みが完了すると使えるようになります。セッションを終了するには、[メニュー](#the-menu)で**Exit VR**または**Exit AR**を選ぶか、ブラウザ自体のコントロールを使います。
+**Enter AR**と**Enter VR**は、ブラウザーが対応している場合に[ツールバー](/user-manual/supersplat/viewing/controls#the-toolbar)に表示され、シーンの読み込みが完了すると使えるようになります。セッションを終了するには、[メニュー](#the-menu)で**Exit VR**または**Exit AR**を選ぶか、ブラウザー自体のコントロールを使います。
 
-ブラウザによっては、WebGLではセッションを実行できても、WebGPUではできない場合があります。そのようなブラウザでビューアがWebGPUで動作しているときは、ボタンを押すと代わりに**WebGL Required**ダイアログが開きます。このダイアログで**OK**を押すと、ページURLに`webgl`が追加され、ビューアがWebGLで再読み込みされます。
+ブラウザーによっては、WebGLではセッションを実行できても、WebGPUではできない場合があります。そのようなブラウザーでビューアーがWebGPUで動作しているときは、ボタンを押すと代わりに**WebGL Required**ダイアログが開きます。このダイアログで**OK**を押すと、ページURLに`webgl`が追加され、ビューアーがWebGLで再読み込みされます。
 
-Apple Vision Proでは、SafariがVRのリクエストを保留したままにすることがあります。その場合、ビューアには「**Nothing happening? Switch tabs and back.**」と表示されます。
+Apple Vision Proでは、SafariがVRのリクエストを保留したままにすることがあります。その場合、ビューアーには「**Nothing happening? Switch tabs and back.**」と表示されます。
 
 :::tip VRで開始
 
-ビューアを自分でホストする場合、`vr`[URLパラメータ](/user-manual/supersplat/developers/embedding#url-parameters)を指定すると、シーンの読み込み中に**Tap to enter VR**プロンプトが表示されます。これをタップすると、シーンが配置され次第VRセッションが始まり、シーンの残りの部分はセッション中にストリーミングされます。カメラアニメーションは一時停止した状態で始まります。
+ビューアーを自分でホストする場合、`vr`[URLパラメーター](/user-manual/supersplat/developers/embedding#url-parameters)を指定すると、シーンの読み込み中に**Tap to enter VR**プロンプトが表示されます。これをタップすると、シーンが配置され次第VRセッションが始まり、シーンの残りの部分はセッション中にストリーミングされます。カメラアニメーションは一時停止した状態で始まります。
 
 :::
 
 ## セッション中の変化
 
-- セッションは、ビューアのカメラの位置から、カメラが向いている方向を向いた状態で始まります。
+- セッションは、ビューアーのカメラの位置から、カメラが向いている方向を向いた状態で始まります。
 - [ポストエフェクト](/user-manual/supersplat/studio/post-effects)は描画されません。ただし、シーンのトーンマッピングは適用されます。
 - ARでは、[スカイボックス](/user-manual/supersplat/studio/look-and-tone#skybox)と背景が非表示になり、部屋が透けて見えます。
 - [ストリーミングされるシーン](/user-manual/supersplat/publishing/streaming)は距離だけでディテールを選ぶため、頭の向きを変えても新しいディテールはストリーミングされません。
 - Meta QuestとPicoのヘッドセットでは、セッションは固定フォービエーションでレンダリングされ、ヘッドセットが対応していれば72 Hzを目標とし、より低いガウシアンバジェットを使います（[ストリーミングとパフォーマンス](/user-manual/supersplat/publishing/streaming#near-instant-loads-and-the-gaussian-budget)を参照）。Qualityが**Performance**の段階では、解像度も0.8倍でレンダリングされます。
 - [コリジョン](/user-manual/supersplat/studio/collision)のオーバーレイはオフになります。
 
-セッションが終了すると、スプラットは作成時の配置に戻り、ビューア自体の設定も元に戻ります。
+セッションが終了すると、スプラットは作成時の配置に戻り、ビューアー自体の設定も元に戻ります。
 
 ## シーンとオブジェクト {#scenes-and-objects}
 
-ビューアは、[開始カメラ](/user-manual/supersplat/studio/cameras)がスプラットの範囲の外側にある場合（彫像や製品のスキャンなど）はスプラットを**オブジェクト**として、内側から始まる場合（部屋や風景など）は**シーン**として扱います。
+ビューアーは、[開始カメラ](/user-manual/supersplat/studio/cameras)がスプラットの範囲の外側にある場合（彫像や製品のスキャンなど）はスプラットを**オブジェクト**として、内側から始まる場合（部屋や風景など）は**シーン**として扱います。
 
 - **VRでのシーン**は、実物大で周囲を取り囲みます。[テレポート](#moving-around-in-vr)で中を移動し、シーンをつかむと自分自身が移動・スケールされるため、常にシーンの床の上にいることになります。
 - **オブジェクト**は、目の前のテーブルほどの高さに、最大80 cmの大きさで、開始カメラが映していた面をこちらに向けて配置されます。テレポートではなく、[つかむ操作](#grabbing-turning-and-scaling)で扱います。
@@ -85,7 +85,7 @@ ARセッションが始まると、スプラットが目の前に薄く表示さ
 
 ## メニュー {#the-menu}
 
-メニューには、セッション中のビューアの設定がまとめられています。
+メニューには、セッション中のビューアーの設定がまとめられています。
 
 - **ハンドトラッキング**では、片方の手のひらを開いて自分のほうに向けます。その横にメニューが表示されるので、もう一方の手の人差し指の先で行をつつきます。
 - **コントローラー**では、XボタンまたはAボタンを押すと、そのコントローラーでメニューが開閉します。もう一方のコントローラーで行を指し、トリガーを引きます。
@@ -103,6 +103,6 @@ Steam Frameのコントローラーのように、手の情報も報告するコ
 
 ## 関連項目
 
-- [ビューアの操作](/user-manual/supersplat/viewing/controls) — セッション外でのビューアのツールバーとパネル
+- [ビューアーの操作](/user-manual/supersplat/viewing/controls) — セッション外でのビューアーのツールバーとパネル
 - [コリジョン](/user-manual/supersplat/studio/collision) — シーンをウォーカブルにし、VRでテレポートできるようにする
-- [ビューアAPI](/user-manual/supersplat/developers/viewer-api#fullscreen-and-xr) — 自分のコードからセッションを開始・終了する
+- [ビューアーAPI](/user-manual/supersplat/developers/viewer-api#fullscreen-and-xr) — 自分のコードからセッションを開始・終了する

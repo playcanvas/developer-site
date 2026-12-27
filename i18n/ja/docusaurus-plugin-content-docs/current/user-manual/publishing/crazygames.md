@@ -6,7 +6,7 @@ description: "Editor、Engine、React、Web Componentsのプロジェクトか�
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-[CrazyGames](https://www.crazygames.com)は、ブラウザゲームのプラットフォームです。ゲームをホストし、ゲーム内の広告による収益を開発者に分配します。そのSDKで、動画広告、バナー、プレイヤーアカウント、クラウドセーブを追加できます。
+[CrazyGames](https://www.crazygames.com)は、ブラウザーゲームのプラットフォームです。ゲームをホストし、ゲーム内の広告による収益を開発者に分配します。そのSDKで、動画広告、バナー、プレイヤーアカウント、クラウドセーブを追加できます。
 
 CrazyGamesの[SDKドキュメント](https://docs.crazygames.com/sdk/intro/)には、いくつかのエンジン向けのガイドがあります。PlayCanvasのゲームはHTML5 SDKを使います。このページでは、Editor、Engine、React、Web Componentsで作成したプロジェクトでの使い方を説明します。
 

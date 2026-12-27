@@ -2,7 +2,7 @@
 title: 'カメラビューポートでのレイキャスト'
 tags: [input, camera, physics, raycast]
 thumb: /img/tutorials/raycast-with-camera-viewports/thumbnail.webp
-description: 分割ビューポートでポインタ座標をカメラごとのレイに変換し、各ペインで正しい 3D 領域にピッキングが当たるようにします。
+description: 分割ビューポートでポインター座標をカメラごとのレイに変換し、各ペインで正しい 3D 領域にピッキングが当たるようにします。
 ---
 
 import Link from '@docusaurus/Link';

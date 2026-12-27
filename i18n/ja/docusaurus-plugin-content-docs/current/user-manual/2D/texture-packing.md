@@ -20,7 +20,7 @@ PlayCanvasと互換性のあるいくつかのテクスチャパッキングツ�
 
 ([ウェブサイト](https://www.codeandweb.com/tp-online))
 
-TexturePacker Onlineはブラウザで動作する無料のツールで、テクスチャパッキングの基本機能を実行できます。
+TexturePacker Onlineはブラウザーで動作する無料のツールで、テクスチャパッキングの基本機能を実行できます。
 
 ![](/img/user-manual/2D/texture-packer/texture-packer-online-steps.png)
 
@@ -44,9 +44,9 @@ TexturePackerはダウンロードできる有料ツールで、テクスチャ�
 2. 出力ファイル -> PlayCanvasを設定します。
 3. スプライトシートを発行するをクリックして、テクスチャアトラスとJSONフレームデータを作成します。
 
-## スプライトエディタ内でのフレーム作成
+## スプライトエディター内でのフレーム作成
 
-テクスチャアトラスファイルをエディタにアップロードして、[Texture Atlasアセット](/user-manual/editor/assets/inspectors/texture-atlas/)を作成したら、スプライトエディタを開きます。
+テクスチャアトラスファイルをエディターにアップロードして、[Texture Atlasアセット](/user-manual/editor/assets/inspectors/texture-atlas/)を作成したら、スプライトエディターを開きます。
 
 ![](/img/user-manual/2D/texture-packer/playcanvas-sprite-editor.png)
 

@@ -73,7 +73,7 @@ app.scene.gsplat.splatBudgetMode = GSPLAT_BUDGET_LIMIT;
 
 [`Scene.gsplat`](https://api.playcanvas.com/engine/classes/Scene.html#gsplat)プロパティは、gsplatレンダリングのシーン全体の設定へのアクセスを提供します。これには以下のオプションが含まれます：
 
-- パフォーマンスチューニングパラメータ
+- パフォーマンスチューニングパラメーター
 - デバッグ可視化設定
 - メモリ管理制御
 - ストリームロード動作

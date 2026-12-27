@@ -87,7 +87,7 @@ app.start();
 | `CameraComponentSystem` | `camera` | カメラ | |
 | `LightComponentSystem` | `light` | ディレクショナル、オムニ、スポット、エリアライト | |
 | `ScriptComponentSystem` | `script` | スクリプト | スクリプトを`script`アセットとして読み込む場合は`ScriptHandler` |
-| `GSplatComponentSystem` | `gsplat` | ガウシアンスプラット | `GSplatHandler` |
+| `GSplatComponentSystem` | `gsplat` | Gaussian Splat | `GSplatHandler` |
 | `ParticleSystemComponentSystem` | `particlesystem` | パーティクルシステム | パーティクルのテクスチャ用に`TextureHandler` |
 | `AnimComponentSystem` | `anim` | アニメーションステートグラフとアニメーションレイヤー | `animclip`と`animstategraph`アセットを読み込む場合は`AnimClipHandler`と`AnimStateGraphHandler` |
 | `AnimationComponentSystem` | `animation` | 従来のアニメーション再生（`anim`に置き換えられました） | `AnimationHandler` |
@@ -115,7 +115,7 @@ app.start();
 | `TextureHandler` | `texture` | 画像、HDR画像、圧縮テクスチャ |
 | `ContainerHandler` | `container` | glTFとGLBのモデル（メッシュ、マテリアル、テクスチャ、アニメーションを含む） |
 | `ScriptHandler` | `script` | スクリプトを定義するJavaScriptファイル |
-| `GSplatHandler` | `gsplat` | ガウシアンスプラットのファイル |
+| `GSplatHandler` | `gsplat` | Gaussian Splatのファイル |
 | `CubemapHandler` | `cubemap` | キューブマップ |
 | `MaterialHandler` | `material` | JSONとして保存されたマテリアル |
 | `RenderHandler` | `render` | `container`アセットを参照するメッシュ（Editorからエクスポートされたもの） |

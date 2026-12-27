@@ -7,7 +7,7 @@ Gaussian splatを作成したら、編集やプロジェクトへの統合に進
 
 ## PlayCanvas Model Viewer
 
-[PlayCanvas Model Viewer](https://playcanvas.com/viewer)は、Gaussian splatsを含む3Dコンテンツをブラウザで直接、即座にプレビューできるウェブベースのツールです。
+[PlayCanvas Model Viewer](https://playcanvas.com/viewer)は、Gaussian splatsを含む3Dコンテンツをブラウザーで直接、即座にプレビューできるウェブベースのツールです。
 
 <video autoPlay muted loop controls src='/video/playcanvas-splat-viewer.mp4' style={{width: '100%', height: 'auto'}} />
 
@@ -25,7 +25,7 @@ Model Viewerは、以下の一般的に使用されるGaussian splatフォーマ
 ### Splatsの表示方法
 
 1. **アクセス** [playcanvas.com/viewer](https://playcanvas.com/viewer)
-2. ファイルシステムからビューアへsplatを**ドラッグ＆ドロップ**します
+2. ファイルシステムからビューアーへsplatを**ドラッグ＆ドロップ**します
 
    :::info[unbundled SOGシーンの表示]
    **SOG (unbundled)** フォーマットの場合：`meta.json`と`.webp`画像を含む**親フォルダー**をドラッグします
@@ -47,14 +47,14 @@ PlayCanvas Model Viewerは**オープンソース**であり、[GitHub](https://
 
 - **独自のバージョンをホストする** - ローカルサーバーを使用するか、独自のインフラストラクチャにデプロイして、完全に制御できます
 - **新しい機能を追加する** - 追加のファイルフォーマットやカスタムUIのサポートを追加する
-- **貢献する** - 問題やプルリクエストを提出して、全員のためにビューアを改善するのに役立てる
+- **貢献する** - 問題やプルリクエストを提出して、全員のためにビューアーを改善するのに役立てる
 
 ## 公開済みスプラットの表示
 
-スプラットがすでにsuperspl.atに公開されている場合、ガウシアンスプラットに特化した2つのビューア側オプションがあります：
+スプラットがすでにsuperspl.atに公開されている場合、Gaussian Splatに特化した2つのビューアー側オプションがあります：
 
 - **公開[シーンページ](/user-manual/supersplat/viewing/scene-page)**（`superspl.at/scene/<hash>`） — スプラットを最も簡単に共有する方法で、[Studio](/user-manual/supersplat/studio/)でカメラ、アニメーション、注釈、ポストエフェクト、コリジョンを含めてキュレーション済みのスプラットにも適しています。
-- **[SuperSplat Viewer](/user-manual/supersplat/developers/viewer/)** — シーンページを動かしているオープンソースのウェブビューア。`@playcanvas/supersplat-viewer`としてnpmで利用でき、自分のサイトに埋め込んだり、単一ファイルのHTMLエクスポートとしてセルフホストできます。
+- **[SuperSplat Viewer](/user-manual/supersplat/developers/viewer/)** — シーンページを動かしているオープンソースのウェブビューアー。`@playcanvas/supersplat-viewer`としてnpmで利用でき、自分のサイトに埋め込んだり、単一ファイルのHTMLエクスポートとしてセルフホストできます。
 
 上記のPlayCanvas Model Viewerは、任意のスプラットファイル（および他の3Dコンテンツ）を素早くプレビューしたいとき、公開前またはプリフライトチェックの一環として、依然として適切なツールです。
 

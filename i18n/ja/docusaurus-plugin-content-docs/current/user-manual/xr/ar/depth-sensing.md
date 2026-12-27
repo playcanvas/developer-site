@@ -30,7 +30,7 @@ app.xr.on('start', () => {
 
 **用途**は、深度マップがどこにあるかを表します。JavaScriptから読み取れるメモリ上（`XRDEPTHSENSINGUSAGE_CPU`）か、GPU上のテクスチャ（`XRDEPTHSENSINGUSAGE_GPU`）です。**データ形式**は、各値の格納方法です。32ビット浮動小数点数（`XRDEPTHSENSINGFORMAT_F32`）、2バイト（`XRDEPTHSENSINGFORMAT_L8A8`）、16ビット整数（`XRDEPTHSENSINGFORMAT_R16U`）のいずれかです。エンジンはまず希望した設定をリクエストし、次にそれ以外の設定をリクエストするため、セッションはデバイスが提供するいずれかの設定になります。どちらのオプションも省略でき、`depthSensing: {}`ではどの設定でも受け入れます。
 
-`app.xr.views.supportedDepth`は、ブラウザが深度センシングを実装している場合に`true`になり、`availableDepth`は、深度センシングのあるセッションが開始すると`true`になります。`depthUsage`と`depthFormat`はセッションで得られた設定を表し、`depthGpuOptimized`はGPUの用途で`true`になります。ブラウザの実装に基づいて、各デバイスが提供するものは次のとおりです。
+`app.xr.views.supportedDepth`は、ブラウザーが深度センシングを実装している場合に`true`になり、`availableDepth`は、深度センシングのあるセッションが開始すると`true`になります。`depthUsage`と`depthFormat`はセッションで得られた設定を表し、`depthGpuOptimized`はGPUの用途で`true`になります。ブラウザーの実装に基づいて、各デバイスが提供するものは次のとおりです。
 
 | デバイス | 用途 | 形式 | 深度マップ |
 | --- | --- | --- | --- |

@@ -12,7 +12,7 @@ import TabItem from '@theme/TabItem';
     <iframe src="https://playcanv.as/p/6wt5T87E/" title="Video Textures" allow="camera; microphone; xr-spatial-tracking; fullscreen" allowfullscreen></iframe>
 </div>
 
-[このチュートリアルのプロジェクト](https://playcanvas.com/project/405850)をエディタから試すことができます。
+[このチュートリアルのプロジェクト](https://playcanvas.com/project/405850)をエディターから試すことができます。
 
 このプロジェクトは、テクスチャとランタイムを作成し、ビデオファイルをダウンロードして再生し、ビデオをテクスチャにレンダリングします。このテクスチャは、モデルに適用され、シーンで使用されます。
 

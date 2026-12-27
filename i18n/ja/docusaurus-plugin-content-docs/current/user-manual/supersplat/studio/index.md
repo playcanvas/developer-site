@@ -21,13 +21,13 @@ Studioは **`https://superspl.at/scene/<hash>/studio`** で動作します。Stu
 
 :::note デスクトップ推奨
 
-Studioはキーボードとマウスを備えたデスクトップブラウザ向けに作られています。スマートフォンやタブレットで開くと「Studio works best on desktop」という警告が表示されます。続行することもできますが、UIの制約があります。
+Studioはキーボードとマウスを備えたデスクトップブラウザー向けに作られています。スマートフォンやタブレットで開くと「Studio works best on desktop」という警告が表示されます。続行することもできますが、UIの制約があります。
 
 :::
 
 ## レイアウト
 
-- **ヘッダ**: **Back to manage**、シーン名、右側に**Timeline**、**Import**、**Export**、**View**、**Save**。[変更の保存](#saving-changes)を参照してください。
+- **ヘッダー**: **Back to manage**、シーン名、右側に**Timeline**、**Import**、**Export**、**View**、**Save**。[変更の保存](#saving-changes)を参照してください。
 - **左パネル**（2つのタブ）：
   - **Scene**: シーンの見た目と動作を構成するセクション。上から順に：
     - [Look & Tone](/user-manual/supersplat/studio/look-and-tone): 背景色、スカイボックス、トーンマッピング、High Precision Rendering、アンチエイリアス。
@@ -74,9 +74,9 @@ Studioはキーボードとマウスを備えたデスクトップブラウザ�
 
 例外はスカイボックスとコリジョンのファイルで、追加した時点で**Save**なしにアップロードされます。
 
-ヘッダの他のボタンは、設定をファイルとして扱います：
+ヘッダーの他のボタンは、設定をファイルとして扱います：
 
-- **Export**は、現在の設定を`settings-<hash>.json`としてダウンロードします。たとえば[自分でホストするビューア](/user-manual/supersplat/developers/embedding)で使えます。
+- **Export**は、現在の設定を`settings-<hash>.json`としてダウンロードします。たとえば[自分でホストするビューアー](/user-manual/supersplat/developers/embedding)で使えます。
 - **Import**は、確認の後、現在の設定を選択したJSONファイルで置き換えます。公開するには**Save**をクリックしてください。
 - **View**はシーンページを開きます。
 
@@ -84,12 +84,12 @@ Studioは、古いバージョンの形式で保存された設定も読み込�
 
 ## AIエージェント {#ai-agents}
 
-実験的な[WebMCP API](https://webmachinelearning.github.io/webmcp/)に対応したブラウザでは、Studioはツールを登録し、AIエージェントが開いているStudioタブで作業できるようにします。Editorの[AIエージェント（WebMCP）](/user-manual/supersplat/editor/webmcp)のツールと同様です。エージェントは、シーンとライブカメラの読み取り、スプラット上の点のピック、ビューポートの画像キャプチャ、カメラと注釈の作成・更新、カメラアニメーションの編集、タイムラインの再生やシークができます。エージェントの編集はあなたの元に戻す履歴を共有します。
+実験的な[WebMCP API](https://webmachinelearning.github.io/webmcp/)に対応したブラウザーでは、Studioはツールを登録し、AIエージェントが開いているStudioタブで作業できるようにします。Editorの[AIエージェント（WebMCP）](/user-manual/supersplat/editor/webmcp)のツールと同様です。エージェントは、シーンとライブカメラの読み取り、スプラット上の点のピック、ビューポートの画像キャプチャ、カメラと注釈の作成・更新、カメラアニメーションの編集、タイムラインの再生やシークができます。エージェントの編集はあなたの元に戻す履歴を共有します。
 
 エージェントは保存できません。エージェントが行ったことを確認し、自分で**Save**をクリックしてください。
 
 ## 関連項目
 
 - [Experience Settings](/user-manual/supersplat/developers/experience-settings) — Studioが書き、Viewerが読むJSONコントラクト
-- [ビューアの操作](/user-manual/supersplat/viewing/controls) — キュレーションしたシーンを訪問者がどう操作するか
+- [ビューアーの操作](/user-manual/supersplat/viewing/controls) — キュレーションしたシーンを訪問者がどう操作するか
 - [シーンページ](/user-manual/supersplat/viewing/scene-page) — Studioの変更が保存された後に訪問者が見るもの

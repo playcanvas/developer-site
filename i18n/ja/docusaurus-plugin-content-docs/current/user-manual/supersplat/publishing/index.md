@@ -40,4 +40,4 @@ superspl.atは、公開されるすべてのスプラットを[SOG](/user-manual
 - [Editorからの公開](/user-manual/supersplat/publishing/editor) — Publishダイアログ、そのオプション、既存のシーンへの再公開
 - [ダイレクトアップロード](/user-manual/supersplat/publishing/upload) — 対応フォーマット、詳細レベル、アップロードのエラー
 - [管理](/user-manual/supersplat/publishing/manage) — 公開したスプラットの編集、共有、削除
-- [ストリーミングとパフォーマンス](/user-manual/supersplat/publishing/streaming) — SOG、Streamed SOG、ビューアのガウシアンバジェット
+- [ストリーミングとパフォーマンス](/user-manual/supersplat/publishing/streaming) — SOG、Streamed SOG、ビューアーのガウシアンバジェット
