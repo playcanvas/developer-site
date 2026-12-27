@@ -131,7 +131,7 @@ diagnostic(off, derivative_uniformity);
   - **説明:** テクスチャ・サンプラー変数を `let` バインディングに代入できるようにします（バインドレス的な間接参照パターンへの準備）
 - **`device.supportsAtomicVec2uMinMax`**
   - **エンジンが注入:** `enable atomic_vec2u_min_max;`
-  - **プリプロセッサ定義:** `CAPS_ATOMIC_VEC2U_MIN_MAX`
+  - **プリプロセッサー定義:** `CAPS_ATOMIC_VEC2U_MIN_MAX`
   - **シェーダー段階:** 頂点・フラグメント・コンピュート
   - **説明:** ストレージバッファー内の`atomic<vec2u>`値に対する、64ビット符号なし整数のアトミックな最小値・最大値の操作を`atomicStoreMin`と`atomicStoreMax`で行います。下記の[64ビットのアトミックな最小値と最大値](#atomic-vec2u-min-max)を参照してください
 

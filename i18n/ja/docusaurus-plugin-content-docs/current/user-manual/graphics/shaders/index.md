@@ -116,7 +116,7 @@ camera.setShaderPass('custom');
 
 ### リバースZの定義 {#reverse-z-define}
 
-カメラが[リバースZ](/user-manual/graphics/cameras/projection#reverse-z)でレンダリングする場合、そのシェーダーは `REVERSE_Z` 定義付きでコンパイルされます。このとき深度バッファはニア面で 1、ファー面で 0 を格納するため、深度値を書き込む、またはカメラの深度を読み取るカスタムシェーダーは、値を反転する必要があります:
+カメラが[リバースZ](/user-manual/graphics/cameras/projection#reverse-z)でレンダリングする場合、そのシェーダーは `REVERSE_Z` 定義付きでコンパイルされます。このとき深度バッファーはニア面で 1、ファー面で 0 を格納するため、深度値を書き込む、またはカメラの深度を読み取るカスタムシェーダーは、値を反転する必要があります:
 
 ```glsl
 #ifdef REVERSE_Z
