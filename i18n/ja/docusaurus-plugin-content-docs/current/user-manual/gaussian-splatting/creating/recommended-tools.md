@@ -11,6 +11,7 @@ PlayCanvas自体は、写真や動画をGaussian splatに変換するツール�
 |------|------------|-----------|------| :-----: |-------------|--------------|
 | [**Polycam**](https://poly.cam/) | 簡単 | iOS, Web | フリーミアム‡ | ❌ | キャプチャ + トレーニング | モバイルデバイス |
 | [**Scaniverse**](https://scaniverse.com/) | 簡単 | iOS, Android, Web | フリーミアム | ❌ | キャプチャ + トレーニング | モバイルデバイス |
+| [**Splatmaker**](https://splatmaker.com/) | 簡単 | Web | 有料 | ❌ | トレーニング（商品向け） | |
 | [**RealityScan**](https://www.realityscan.com/) | 中級 | Win | 無料* | ❌ | カメラポーズ | |
 | [**Postshot**](https://www.jawset.com/) | 中級 | Win | フリーミアム† | ❌ | カメラポーズ + トレーニング | CUDA GPU |
 | [**LichtFeld Studio**](https://lichtfeld.io/) | 中級 | Win, Linux | ソース無料 / インストーラー有料 | ✔️ | トレーニング | CUDA GPU |
@@ -41,6 +42,9 @@ PolycamからGaussian splatキャプチャをエクスポートする際は、**
 
 [**Scaniverse**](https://scaniverse.com/) (iOS, Android, Web)  
 Niantic Spatialによるキャプチャアプリで、Gaussian splatのトレーニングをデバイス上で行います。無料プランでも、デバイス上でのキャプチャと処理は無制限です。有料プランでは、360°カメラの動画からのsplat生成を含むクラウド処理が利用できます。splatはPLY形式でエクスポートできます。
+
+[**Splatmaker**](https://splatmaker.com/) (Web)  
+シーンではなく単体の商品を対象とした商用クラウドサービスです。被写体の周囲から撮影した写真をアップロードすると、カメラポーズの計算とsplatのトレーニングをクラウド上で行うため、ローカルGPUは不要です。splatはPLYおよびSPZ形式でエクスポートできます。クレジットは一回限りのチャージで購入し、実行前に毎回価格が表示されます。
 
 ## 中級/プロ向けツール
 
