@@ -46,6 +46,7 @@ Your users download every asset before they see it. A model made for film or off
 | [BlendSwap](https://blendswap.com/) | Community models and scenes, mostly as Blender files | Free. Each model has its own Creative Commons license |
 | [CGTrader](https://www.cgtrader.com/) | A large marketplace of models | Free and paid. Formats vary by listing |
 | [Fab](https://www.fab.com/) | Epic Games' marketplace. The Fab Standard License covers use in any engine, not just Unreal | Free and paid. Formats vary by listing |
+| [Horrd](https://horrd.com/models/small-glb/) | Props and furniture in GLB files under 2 MB, with triangle counts for each model | Free, CC0 |
 | [KayKit](https://kaylousberg.com/game-assets) | Low-poly packs by Kay Lousberg, in FBX, glTF and OBJ | Free versions are CC0. Paid versions add more models |
 | [Mixamo](https://www.mixamo.com/) | Rigged humanoid characters and a library of animations for them, downloaded as FBX. It can also rig your own humanoid models | Free with an Adobe account, royalty-free |
 | [Poly Haven](https://polyhaven.com/models) | Realistic props, furniture and plants, in glTF, FBX and Blender formats | Free, CC0 |
