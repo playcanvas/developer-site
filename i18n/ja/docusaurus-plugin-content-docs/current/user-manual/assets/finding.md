@@ -46,6 +46,7 @@ Editor の [Asset Store](/user-manual/editor/assets/asset-store/) を使うと�
 | [BlendSwap](https://blendswap.com/) | コミュニティによるモデルとシーン。ほとんどが Blender ファイル | 無料。モデルごとに Creative Commons ライセンスが異なります |
 | [CGTrader](https://www.cgtrader.com/) | 大規模なモデルのマーケットプレイス | 無料と有料。フォーマットは商品によって異なります |
 | [Fab](https://www.fab.com/) | Epic Games のマーケットプレイス。Fab Standard License は Unreal に限らず、どのエンジンでの使用も認めています | 無料と有料。フォーマットは商品によって異なります |
+| [Horrd](https://horrd.com/models/small-glb/) | 2 MB未満のGLB形式の小物や家具。モデルごとに三角形数を掲載 | 無料、CC0 |
 | [KayKit](https://kaylousberg.com/game-assets) | Kay Lousberg によるローポリのパック。FBX、glTF、OBJ 形式 | 無料版は CC0。有料版はモデルが追加されます |
 | [Mixamo](https://www.mixamo.com/) | リグ付きの人型キャラクターと、そのためのアニメーションのライブラリ。FBX でダウンロードします。自分の人型モデルにリグを付けることもできます | Adobe アカウントがあれば無料、ロイヤリティフリー |
 | [Poly Haven](https://polyhaven.com/models) | リアルな小物、家具、植物。glTF、FBX、Blender 形式 | 無料、CC0 |
